@@ -152,7 +152,7 @@ sphere_program(velocity-camera src/apps/camera/main.cpp src/apps/camera/capture.
 sphere_program(velocity-forcequit src/apps/forcequit/main.cpp)
 sphere_program(velocity-packages src/apps/packages/main.cpp)
 sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to computers close by, and its service
-sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
+sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
 sphere_program(velocity-installer src/apps/installer/main.cpp src/apps/installer/common.cpp)   # Install Velocity OS (live medium)
 sphere_program(velocity-setup src/apps/setup/main.cpp src/apps/installer/common.cpp)   # Setup Assistant (first login)
 sphere_program(velocity-greeter src/greeter/main.cpp src/greeter/greetd.cpp src/greeter/users.cpp)   # the login screen (greetd)
