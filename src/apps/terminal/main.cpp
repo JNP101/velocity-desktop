@@ -15,6 +15,7 @@
 #include <cmath>
 #include <csignal>
 #include <filesystem>
+#include <glib.h>
 #include <memory>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -254,6 +255,9 @@ protected:
     void click(const std::string& hit, bool dbl) override;
     std::vector<Menu> menus() override;
     void action(int id) override;
+    platform::DropAnswer dragOver(const platform::DragOffer& o) override;
+    void dragLeave() override;
+    void drop(float x, float y, uint32_t action, const std::string& mime, const std::string& data) override;
     void languageChanged() override {
         pop_.open = false;   // its items were made in the other language
         updateTitle();
@@ -307,6 +311,7 @@ private:
     }
     std::string newTabShell() const;
     bool lastFocus_ = false;
+    bool dropping_ = false;     // something that can be dropped is over the window
     float blinkT0_ = 0;
     int blinkPhase_ = -1;
     float lastPoll_ = -10;
@@ -842,6 +847,68 @@ void TerminalApp::paste() {
     });
 }
 
+// ================================================================== drag and drop
+// Files dropped on the window: their paths, quoted for the shell, each with a space after it (a link
+// that isn't a file: its address); text: the text. Typed into the tab in front as a paste is, so a
+// shell with bracketed paste doesn't run it.
+
+static std::string shellQuoted(const std::string& s) {
+    static const char* plain = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_./+-,:@%=^";
+    if (!s.empty() && s.find_first_not_of(plain) == std::string::npos) return s;
+    std::string q = "'";
+    for (char c : s) q += c == '\'' ? std::string("'\\''") : std::string(1, c);
+    return q + "'";
+}
+
+platform::DropAnswer TerminalApp::dragOver(const platform::DragOffer& o) {
+    static const char* const mimes[] = {"text/uri-list", "text/plain;charset=utf-8", "UTF8_STRING", "text/plain"};
+    std::string mime;
+    for (const char* m : mimes)
+        if (std::find(o.mimes.begin(), o.mimes.end(), m) != o.mimes.end()) {
+            mime = m;
+            break;
+        }
+    Tab* t = active();
+    bool can = t && !t->dead && !mime.empty() && (o.sourceActions & platform::DndCopy);
+    if (can != dropping_) {
+        dropping_ = can;
+        redraw();
+    }
+    if (!can) return {};
+    return {platform::DndCopy, platform::DndCopy, mime};
+}
+
+void TerminalApp::dragLeave() {
+    if (!dropping_) return;
+    dropping_ = false;
+    redraw();
+}
+
+void TerminalApp::drop(float, float, uint32_t, const std::string& mime, const std::string& data) {
+    dropping_ = false;
+    std::string text;
+    if (mime == "text/uri-list") {
+        gchar** uris = g_uri_list_extract_uris(data.c_str());
+        for (gchar** u = uris; u && *u; u++) {
+            std::string one = *u;
+            if (gchar* f = g_filename_from_uri(*u, nullptr, nullptr)) {
+                one = f;
+                g_free(f);
+            }
+            text += shellQuoted(one) + " ";
+        }
+        g_strfreev(uris);
+    } else {
+        text = data;
+    }
+    if (Tab* t = active(); t && !t->dead && !text.empty()) {
+        t->pty.write(t->vt->encodePaste(text));
+        t->sel.on = false;
+        toBottom(t);
+    }
+    redraw();
+}
+
 // ================================================================== menus
 
 std::vector<Menu> TerminalApp::menus() {
@@ -1015,6 +1082,13 @@ void TerminalApp::build(ui::Node& root, bool focused) {
     ui::Node& term = L.box().absolute(kInset, kBar).size(card_.w, card_.h).hit("term");
     term.onPaint([this, focused](const Rect&) { drawGrid(grid_, focused); });
     root.add(term);
+    if (dropping_) {   // where a drop goes: the card, ringed in the accent
+        ui::Node& ring = L.box().absolute(kInset, kBar).size(card_.w, card_.h);
+        ring.onPaint([&R](const Rect& f) {
+            R.rectBorder({f.x + 1, f.y + 1, f.w - 2, f.h - 2}, 8, kAccent.alpha(0.08f), 2, kAccent);
+        });
+        root.add(ring);
+    }
     if (Tab* t = active(); t && t->scroll > 0) {
         std::string s = trn("Scrolled back %1 line", "Scrolled back %1 lines", t->scroll);
         float bw = ts().measure(Medium, 11, s) + 20;
