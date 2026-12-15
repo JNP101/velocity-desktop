@@ -62,6 +62,8 @@ constexpr float kWinR = 26;
 constexpr float kSideInset = 8, kSideR = kWinR - kSideInset;
 // Menus: 18 px corners, highlight 6 px in and concentric (18 - 6 = 12).
 constexpr float kMenuR = 18, kMenuPad = 6, kMenuHiR = kMenuR - kMenuPad;
+// Alerts: 26 px corners around 30 px pill buttons (15 px ends), 20 px in from the edge
+constexpr float kAlertR = 26, kAlertBtnH = 30;
 // Titles (a window's, a page's, an alert's): Inter's display cut, bold, which sets them tighter
 // than the text around them
 constexpr text::Font kTitleFont = text::Display;

@@ -1168,7 +1168,7 @@ void ActivityMonitor::buildInfo(ui::Node& root) {
         bool hot = hover() == hid && en;
         ui::Node& b = L.box().h(26).pad(16, 0).center().hit(en ? hid : "");
         b.onPaint([&R, def, hot, en](const Rect& f) {
-            R.rect(f, 8, !en ? fg(0.06f) : def ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(hot ? 0.22f : 0.14f));
+            R.rect(f, f.h / 2, !en ? fg(0.06f) : def ? (hot ? accentHot() : kAccent) : fg(hot ? 0.22f : 0.14f));
         });
         b.add(L.label(label, Medium, 13, !en ? fg(0.35f) : def ? Color::white() : kInk));
         btns.add(b);
@@ -1225,25 +1225,15 @@ void ActivityMonitor::buildAlert(ui::Node& root) {
     const Rect W = window();
     ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
-    ui::Node& card = L.box().column().w(360).pad(20, 18).gap(6);
-    card.zoom(alertShown_.zoom);
-    card.onPaint([&R](const Rect& f) { popoverGlass(R, f, 22); });
-    for (auto& l : wrap(alert_.title, Bold, 13.5f, 320)) card.add(L.label(l, Bold, 13.5f, kInk).h(18));
-    card.add(L.box().h(2));
-    if (!alert_.msg.empty())
-        for (auto& l : wrap(alert_.msg, Regular, 12, 320)) card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
-    ui::Node& btns = L.box().row().gap(8).justify(YGJustifyFlexEnd).margin(YGEdgeTop, 12);
+    // the last button is the default (Force Quit in red)
+    std::vector<AlertButton> btns;
     for (size_t i = 0; i < alert_.buttons.size(); i++) {
-        std::string hid = "alert:" + std::to_string(i);
-        bool def = i + 1 == alert_.buttons.size(), hot = hover() == hid;
-        ui::Node& b = L.box().h(26).pad(14, 0).center().hit(hid);
-        b.onPaint([&R, def, hot](const Rect& f) {
-            R.rect(f, 8, def ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(hot ? 0.22f : 0.14f));
-        });
-        b.add(L.label(alert_.buttons[i].first, Medium, 13, def ? Color::white() : kInk));
-        btns.add(b);
+        const std::string& label = alert_.buttons[i].first;
+        bool def = i + 1 == alert_.buttons.size();
+        btns.push_back({label, "alert:" + std::to_string(i), def, label == tr("Cancel"), true, def && label == tr("Force Quit")});
     }
-    card.add(btns);
+    ui::Node& card = alertCard(alert_.title, alert_.msg, btns, {}, alert_.buttons.size() > 2 ? 320 : 280);
+    card.zoom(alertShown_.zoom);
     dim.add(card);
     root.add(dim);
 }

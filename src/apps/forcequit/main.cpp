@@ -295,7 +295,7 @@ void ForceQuit::buildConfirm(ui::Node& root) {
         bool def = i == 1, hot = hover() == hid;
         ui::Node& bn = L.box().h(28).grow(1).center().hit(hid);
         bn.onPaint([&R, def, hot](const Rect& f) {
-            R.rect(f, 8, def ? (hot ? kRedHot : kRed) : fg(hot ? 0.22f : 0.14f));
+            R.rect(f, f.h / 2, def ? (hot ? kRedHot : kRed) : fg(hot ? 0.22f : 0.14f));
         });
         bn.add(L.label(i == 0 ? tr("Cancel") : ok, Medium, 13, def ? Color::white() : kInk));
         btns.add(bn);

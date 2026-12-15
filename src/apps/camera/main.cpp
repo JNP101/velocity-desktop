@@ -775,7 +775,7 @@ void CameraApp::buildShutterRow(ui::Node& col) {
         bool on = countdownOn_, hot = hover() == "countdown";
         ui::Node& b = L.box().row().h(34).pad(14, 0).gap(7).align(YGAlignCenter).hit("countdown");
         b.onPaint([&R, on, hot](const Rect& f) {
-            if (on) R.rect(f, f.h / 2, hot ? Color::rgb(30, 120, 255) : kAccent);
+            if (on) R.rect(f, f.h / 2, hot ? accentHot() : kAccent);
             else capsule(R, f, hot);
         });
         ui::Node& ic = L.box().size(15, 15);
@@ -903,19 +903,8 @@ void CameraApp::buildAlert(ui::Node& root) {
     const Rect W = window();
     ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
-    ui::Node& card = L.box().column().w(360).pad(20, 18).gap(6);
+    ui::Node& card = alertCard(alert_.title, alert_.msg, {{tr("OK"), "alert:ok", true}});
     card.zoom(alertShown_.zoom);
-    card.onPaint([&R](const Rect& f) { popoverGlass(R, f, 22); });
-    for (auto& l : wrap(alert_.title, Bold, 13.5f, 320)) card.add(L.label(l, Bold, 13.5f, kInk).h(18));
-    if (!alert_.msg.empty())
-        for (auto& l : wrap(alert_.msg, Regular, 12, 320)) card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
-    ui::Node& btns = L.box().row().justify(YGJustifyFlexEnd).margin(YGEdgeTop, 12);
-    bool hot = hover() == "alert:ok";
-    ui::Node& b = L.box().h(26).pad(18, 0).center().hit("alert:ok");
-    b.onPaint([&R, hot](const Rect& f) { R.rect(f, 8, hot ? Color::rgb(30, 120, 255) : kAccent); });
-    b.add(L.label(tr("OK"), Medium, 13, Color::white()));
-    btns.add(b);
-    card.add(btns);
     dim.add(card);
     root.add(dim);
 }

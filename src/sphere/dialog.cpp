@@ -16,7 +16,7 @@ using text::Regular;
 
 namespace {
 
-constexpr float kCardW = 380;
+constexpr float kCardW = 320;
 const Color kProblem = Color::rgb(255, 69, 58);
 
 uint32_t decode(const std::string& s, size_t i, size_t* next) {
@@ -258,6 +258,55 @@ bool App::dialogInput(const platform::InputEvent& e) {
 
 // ------------------------------------------------------------------------------------------- drawing
 
+ui::Node& App::alertCard(const std::string& title, const std::string& msg, std::vector<AlertButton> buttons,
+                         const std::function<void(ui::Node&, float)>& extra, float width) {
+    auto& L = layout_;
+    auto& R = r_;
+    const float pad = 20, inner = width - 2 * pad, gapX = 10, gapY = 8;
+    const float half = (inner - gapX) / 2;
+    bool side = buttons.size() <= 2;
+    for (auto& b : buttons) side = side && ts_.measure(text::Semibold, 13, b.label) <= half - 16;
+    if (side && buttons.size() == 2 && buttons[0].primary && !buttons[1].primary) std::swap(buttons[0], buttons[1]);
+    if (!side) {
+        std::stable_partition(buttons.begin(), buttons.end(), [](const AlertButton& b) { return b.primary; });
+        std::stable_partition(buttons.begin(), buttons.end(), [](const AlertButton& b) { return !b.cancel; });
+    }
+
+    ui::Node& card = L.box().column().w(width).pad(pad, 18).gap(4);
+    card.onPaint([&R](const Rect& f) { popoverGlass(R, f, kAlertR); });
+    for (auto& l : wrap(ts_, kTitleFont, 14, title, inner)) card.add(L.label(l, kTitleFont, 14, kInk).h(19));
+    if (!msg.empty()) {
+        card.add(L.box().h(1));
+        for (auto& l : wrap(ts_, Regular, 12, msg, inner)) card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
+    }
+    if (extra) extra(card, inner);
+
+    ui::Node& row = L.box().gap(side ? gapX : gapY).margin(YGEdgeTop, 14);
+    if (side) row.row();
+    else row.column();
+    for (auto& b : buttons) {
+        bool hot = b.enabled && hover() == b.hit, primary = b.primary, red = b.destructive, en = b.enabled;
+        float w = side ? (buttons.size() == 1 ? inner : half) : inner;
+        ui::Node& p = L.box().size(w, kAlertBtnH).center().hit(en ? b.hit : "");
+        p.onPaint([&R, primary, red, hot, en](const Rect& f) {
+            float r = f.h / 2;
+            if (primary) {
+                Color c = red ? Color::rgb(235, 64, 52) : kAccent;
+                R.rect(f, r, c.alpha(en ? 1 : 0.4f));
+                if (hot) R.rect(f, r, Color::white(0.12f));
+            } else {
+                R.rect(f, r, fg(hot ? 0.22f : 0.13f));
+            }
+        });
+        text::Font font = primary ? text::Semibold : Medium;
+        Color ink = primary ? Color::white(en ? 1 : 0.6f) : kInk.alpha(en ? 1 : 0.45f);
+        p.add(L.label(ts_.ellipsize(font, 13, b.label, w - 16), font, 13, ink));
+        row.add(p);
+    }
+    card.add(row);
+    return card;
+}
+
 void App::buildDialog(ui::Node& root, const Presence& p) {
     auto& L = layout_;
     auto& R = r_;
@@ -265,68 +314,49 @@ void App::buildDialog(ui::Node& root, const Presence& p) {
     ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dlg:bg");
     pop(dim, p);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.3f)); });
-    const float cw = std::min(kCardW, W.w - 32), inner = cw - 40;
-    ui::Node& card = L.box().column().w(cw).pad(20, 18).gap(5).hit("dlg:card");
-    card.onPaint([&R](const Rect& f) { popoverGlass(R, f, 20); });
-    for (auto& l : wrap(ts_, Bold, 13.5f, dlg_.title, inner)) card.add(L.label(l, Bold, 13.5f, kInk).h(19));
-
-    auto button = [&](ui::Node& row, const std::string& label, const std::string& hid, bool primary, bool enabled) {
-        bool hot = enabled && hover() == hid;
-        float tw = ts_.measure(Medium, 13, label);
-        ui::Node& b = L.box().h(26).w(std::max(76.f, tw + 30)).center().hit(enabled ? hid : "dlg:card");
-        b.onPaint([&R, primary, hot, enabled](const Rect& f) {
-            if (primary) R.rect(f, 8, kAccent.alpha(enabled ? (hot ? 0.85f : 1) : 0.4f));
-            else R.rect(f, 8, fg(hot ? 0.22f : 0.13f));
-        });
-        Color ink = primary ? Color::white(enabled ? 1 : 0.6f) : kInk.alpha(enabled ? 1 : 0.45f);
-        b.add(L.label(label, Medium, 13, ink));
-        row.add(b);
-    };
-
+    const float cw = std::min(kCardW, W.w - 32);
+    ui::Node* card = nullptr;
     if (dlg_.kind == dlg_.Progress) {
-        if (!dlg_.detail.empty())
-            for (auto& l : wrap(ts_, Regular, 12, dlg_.detail, inner)) card.add(L.label(l, Regular, 12, fg(0.7f)).h(16));
-        // the bar: how far, or a stripe going back and forth
-        ui::Node& bar = L.box().h(6).margin(YGEdgeTop, 10);
-        float fr = dlg_.fraction;
-        bar.onPaint([this, &R, fr](const Rect& f) {
-            R.rect(f, 3, fg(0.12f));
-            if (fr >= 0) {
-                if (fr > 0) R.rect({f.x, f.y, std::max(6.f, f.w * fr), f.h}, 3, kAccent);
-                return;
-            }
-            float seg = f.w * 0.3f, k = 0.5f - 0.5f * std::cos(now() * 2.2f);
-            R.rect({f.x + (f.w - seg) * k, f.y, seg, f.h}, 3, kAccent);
-            animate();
-        });
-        card.add(bar);
-        if (dlg_.onCancel) {
-            ui::Node& btns = L.box().row().justify(YGJustifyFlexEnd).margin(YGEdgeTop, 12);
-            button(btns, dlg_.stopping ? tr("Stopping…") : tr("Cancel"), "dlg:cancel", false, !dlg_.stopping);
-            card.add(btns);
-        }
+        std::vector<AlertButton> btns;
+        if (dlg_.onCancel) btns.push_back({dlg_.stopping ? tr("Stopping…") : tr("Cancel"), "dlg:cancel", false, true, !dlg_.stopping});
+        card = &alertCard(dlg_.title, dlg_.detail, btns, [&](ui::Node& c, float) {
+            // the bar: how far, or a stripe going back and forth
+            ui::Node& bar = L.box().h(6).margin(YGEdgeTop, 10);
+            float fr = dlg_.fraction;
+            bar.onPaint([this, &R](const Rect& f) {
+                float fr = dlg_.fraction;
+                R.rect(f, 3, fg(0.12f));
+                if (fr >= 0) {
+                    if (fr > 0) R.rect({f.x, f.y, std::max(6.f, f.w * fr), f.h}, 3, kAccent);
+                    return;
+                }
+                float seg = f.w * 0.3f, k = 0.5f - 0.5f * std::cos(now() * 2.2f);
+                R.rect({f.x + (f.w - seg) * k, f.y, seg, f.h}, 3, kAccent);
+                animate();
+            });
+            (void)fr;
+            c.add(bar);
+        }, cw);
     } else {
-        if (!dlg_.q.message.empty())
-            for (auto& l : wrap(ts_, Regular, 12, dlg_.q.message, inner)) card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
-        ui::Node& field = L.box().h(26).margin(YGEdgeTop, 8).hit("dlg:field");
-        field.onPaint([this](const Rect& f) {
-            dlgField_ = f;
-            drawTextField(dlg_.field, f, 13, 0, dlg_.caretT0, !tm_.open || tm_.t == &dlg_.field, dlg_.q.secure);
-            if (dlg_.field.text.empty() && !dlg_.q.placeholder.empty())
-                ts_.drawIn(r_, Regular, 13, {f.x + 8, f.y, f.w - 16, f.h}, dlg_.q.placeholder, fg(0.35f), 0);
-        });
-        card.add(field);
         std::string problem = dlg_.q.error.empty() ? dialogProblem() : dlg_.q.error;
-        // why OK waits; an empty field's is left unsaid (it's plain to see)
-        bool waits = !dialogProblem().empty();
-        if (problem.find_first_not_of(' ') != std::string::npos && !(dlg_.field.text.empty() && dlg_.q.error.empty()))
-            for (auto& l : wrap(ts_, Regular, 11.5f, problem, inner)) card.add(L.label(l, Regular, 11.5f, kProblem).h(15));
-        ui::Node& btns = L.box().row().justify(YGJustifyFlexEnd).gap(8).margin(YGEdgeTop, 12);
-        button(btns, tr("Cancel"), "dlg:cancel", false, true);
-        button(btns, dlg_.q.ok, "dlg:ok", true, !waits);
-        card.add(btns);
+        bool waits = !dialogProblem().empty();   // why OK waits; an empty field's is left unsaid (it's plain to see)
+        card = &alertCard(dlg_.title, dlg_.q.message,
+                          {{tr("Cancel"), "dlg:cancel", false, true}, {dlg_.q.ok, "dlg:ok", true, false, !waits}},
+                          [&](ui::Node& c, float inner) {
+            ui::Node& field = L.box().h(28).margin(YGEdgeTop, 8).hit("dlg:field");
+            field.onPaint([this](const Rect& f) {
+                dlgField_ = f;
+                drawTextField(dlg_.field, f, 13, 0, dlg_.caretT0, !tm_.open || tm_.t == &dlg_.field, dlg_.q.secure);
+                if (dlg_.field.text.empty() && !dlg_.q.placeholder.empty())
+                    ts_.drawIn(r_, Regular, 13, {f.x + 8, f.y, f.w - 16, f.h}, dlg_.q.placeholder, fg(0.35f), 0);
+            });
+            c.add(field);
+            if (problem.find_first_not_of(' ') != std::string::npos && !(dlg_.field.text.empty() && dlg_.q.error.empty()))
+                for (auto& l : wrap(ts_, Regular, 11.5f, problem, inner)) c.add(L.label(l, Regular, 11.5f, kProblem).h(15));
+        }, cw);
     }
-    dim.add(card);
+    card->hit("dlg:card");
+    dim.add(*card);
     root.add(dim);
 }
 

@@ -1088,7 +1088,7 @@ void Files::buildPanelBar(ui::Node& content) {
         float w = std::max(84.f, ts().measure(Medium, 13, label) + 30);
         ui::Node& b = L.box().size(w, 28).center().hit(en ? hid : "");
         b.onPaint([&R, primary, hot, en](const Rect& f) {
-            Color c = primary && en ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(!en ? 0.06f : hot ? 0.2f : 0.13f);
+            Color c = primary && en ? (hot ? accentHot() : kAccent) : fg(!en ? 0.06f : hot ? 0.2f : 0.13f);
             R.rect(f, 14, c);
         });
         b.add(L.label(label, Medium, 13, !en ? fg(0.35f) : primary ? Color::white() : kInk));
@@ -4076,7 +4076,7 @@ void Files::buildConnect(ui::Node& root) {
         bool hot = hover() == id;
         ui::Node& b = L.box().h(26).pad(16, 0).center().hit(id);
         b.onPaint([&R, def, hot](const Rect& f) {
-            R.rect(f, 8, def ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(hot ? 0.22f : 0.14f));
+            R.rect(f, f.h / 2, def ? (hot ? accentHot() : kAccent) : fg(hot ? 0.22f : 0.14f));
         });
         b.add(L.label(label, Medium, 13, def ? Color::white() : kInk));
         btns.add(b);
@@ -4157,7 +4157,7 @@ void Files::buildLogin(ui::Node& root) {
         bool hot = hover() == id;
         ui::Node& b = L.box().h(26).pad(16, 0).center().hit(id);
         b.onPaint([&R, def, hot](const Rect& f) {
-            R.rect(f, 8, def ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(hot ? 0.22f : 0.14f));
+            R.rect(f, f.h / 2, def ? (hot ? accentHot() : kAccent) : fg(hot ? 0.22f : 0.14f));
         });
         b.add(L.label(label, Medium, 13, def ? Color::white() : kInk));
         btns.add(b);
@@ -4175,21 +4175,17 @@ void Files::buildAlert(ui::Node& root) {
     const Rect W = window();
     ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
-    // wide enough for its buttons (a copy's question has four)
-    float bw = 0;
-    for (auto& b : alert_.buttons) bw += ts().measure(Medium, 13, tr(b.first)) + 32 + 8;
-    float cw = std::max(340.f, bw + 40);
-    ui::Node& card = L.box().column().w(cw).pad(20, 18).gap(6);
-    card.zoom(alertShown_.zoom);
-    card.onPaint([&R](const Rect& f) {
-        popoverGlass(R, f, 22);
-    });
-    // wrap the text by hand: labels are one line
-    auto wrap = [&](const std::string& t, Font f, float size, float maxW) { return wrapText(f, size, t, maxW); };
-    for (auto& l : wrap(alert_.title, Bold, 13.5f, cw - 40)) card.add(L.label(l, Bold, 13.5f, kInk).h(18));
-    card.add(L.box().h(2));
-    for (auto& l : wrap(alert_.msg, Regular, 12, cw - 40)) card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
-    if (!alert_.check.empty()) {
+    // the last button is the default; deleting for good and emptying the Trash say so in red
+    std::vector<AlertButton> btns;
+    for (size_t i = 0; i < alert_.buttons.size(); i++) {
+        const auto& [label, act] = alert_.buttons[i];
+        bool def = i + 1 == alert_.buttons.size();
+        btns.push_back({tr(label), "alert:" + std::to_string(i), def, label == std::string("Cancel"), true,
+                        def && (act == ActDeleteNowSure || act == ActEmptyTrashNow)});
+    }
+    std::string check = alert_.check;
+    ui::Node& card = alertCard(alert_.title, alert_.msg, btns, [&](ui::Node& c, float) {
+        if (check.empty()) return;
         bool on = clashAll_, hot = hover() == "alert:check";
         ui::Node& row = L.box().row().h(22).gap(7).align(YGAlignCenter).margin(YGEdgeTop, 10).hit("alert:check");
         ui::Node& box = L.box().size(15, 15);
@@ -4202,21 +4198,10 @@ void Files::buildAlert(ui::Node& root) {
             }
         });
         row.add(box);
-        row.add(L.label(alert_.check, Regular, 12, kInk));
-        card.add(row);
-    }
-    ui::Node& btns = L.box().row().gap(8).justify(YGJustifyFlexEnd).margin(YGEdgeTop, 12);
-    for (size_t i = 0; i < alert_.buttons.size(); i++) {
-        std::string hid = "alert:" + std::to_string(i);
-        bool def = i + 1 == alert_.buttons.size(), hot = hover() == hid;
-        ui::Node& b = L.box().h(26).pad(16, 0).center().hit(hid);
-        b.onPaint([&R, def, hot](const Rect& f) {
-            R.rect(f, 8, def ? (hot ? Color::rgb(30, 120, 255) : kAccent) : fg(hot ? 0.22f : 0.14f));
-        });
-        b.add(L.label(tr(alert_.buttons[i].first), Medium, 13, def ? Color::white() : kInk));
-        btns.add(b);
-    }
-    card.add(btns);
+        row.add(L.label(check, Regular, 12, kInk));
+        c.add(row);
+    }, alert_.buttons.size() > 2 ? 320 : 280);
+    card.zoom(alertShown_.zoom);
     dim.add(card);
     root.add(dim);
 }

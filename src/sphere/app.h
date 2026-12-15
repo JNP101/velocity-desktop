@@ -165,6 +165,17 @@ protected:
     // the spinning progress indicator in `f` (keeps the window animating)
     void spinner(const Rect& f, Color c);
 
+    // An app's own alert (sphere/dialog.cpp): a glass card with the title and the message, left-aligned,
+    // what `extra` adds under them (a checkbox, say), and the buttons as pills: side by side and equal
+    // while two fit (the default on the right), else stacked, the default on top and Cancel last.
+    // The caller puts the card where it goes (over its dimmed window) and handles the buttons' hits.
+    struct AlertButton {
+        std::string label, hit;
+        bool primary = false, cancel = false, enabled = true, destructive = false;
+    };
+    ui::Node& alertCard(const std::string& title, const std::string& msg, std::vector<AlertButton> buttons,
+                        const std::function<void(ui::Node& card, float inner)>& extra = {}, float width = 280);
+
     // ---- dialogs (sphere/dialog.cpp): a card over the dimmed window, one at a time. While it is up it takes
     // the keys and clicks (the window's own buttons still work); a new one takes the place of the one up.
     //
