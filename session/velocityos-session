@@ -161,6 +161,12 @@ if [ "${VELOCITYOS_ELECTRON_MENUS:-0}" = 1 ]; then export ELECTRON_OZONE_PLATFOR
 # sudo -A and other askpass users get Velocity OS's password prompt
 export SUDO_ASKPASS="$HERE/velocityos-askpass"
 
+# what the session lent itself (the GTK theme, the accent) goes back when it ends
+session_end() {
+  if command -v give_gtk_theme_back >/dev/null 2>&1; then give_gtk_theme_back; fi
+  if command -v give_accent_back >/dev/null 2>&1; then give_accent_back; fi
+}
+
 # ---- other apps' windows look like Velocity OS's (VELOCITYOS_WINDOW_STYLE=app in session.conf: leave them be)
 # titlebars velocity-compositor draws (Qt, X11 apps...) are its own; GTK 3/4 and libadwaita apps (they
 # draw their own): the Velocity OS GTK theme, traffic lights on the left. The button order is GNOME's
@@ -204,8 +210,27 @@ if [ "${VELOCITYOS_WINDOW_STYLE:-velocityos}" != app ]; then
         esac
         rm -f "$STATE/gtk-theme-before"
       }
-      trap give_gtk_theme_back EXIT
+      trap session_end EXIT
     fi
+    # libadwaita apps take GNOME's accent-color: Velocity's own accent (settings.conf "accent" unset or
+    # "velocity") is nearest its "blue". While accent-color still has the distribution's default (some make
+    # it orange) it says blue for the session, and the default comes back at logout; one you chose stays.
+    vacc="$(sed -n 's/^accent *= *//p' "${XDG_CONFIG_HOME:-$HOME/.config}/velocityos/settings.conf" 2>/dev/null | tail -n1)"
+    if [ -z "$vacc" ] || [ "$vacc" = velocity ]; then
+      acur="$(gs org.gnome.desktop.interface accent-color)"
+      if [ -n "$acur" ] && [ "$acur" != blue ] && [ "$acur" = "$(GSETTINGS_BACKEND=memory gs org.gnome.desktop.interface accent-color)" ]; then
+        gsettings set org.gnome.desktop.interface accent-color blue 2>/dev/null && : > "$STATE/accent-taken"
+      fi
+    fi
+    give_accent_back() {
+      [ -f "$STATE/accent-taken" ] || return 0
+      vacc="$(sed -n 's/^accent *= *//p' "${XDG_CONFIG_HOME:-$HOME/.config}/velocityos/settings.conf" 2>/dev/null | tail -n1)"
+      if { [ -z "$vacc" ] || [ "$vacc" = velocity ]; } && [ "$(gs org.gnome.desktop.interface accent-color)" = blue ]; then
+        gsettings reset org.gnome.desktop.interface accent-color 2>/dev/null || true
+      fi
+      rm -f "$STATE/accent-taken"
+    }
+    trap session_end EXIT
   elif [ -d "$PREFIX/share/themes/VelocityOS" ]; then   # (an older install: fixed for the session)
     if [ "$VELOCITYOS_DARK" = 1 ]; then export GTK_THEME=VelocityOS:dark; else export GTK_THEME=VelocityOS; fi
   fi

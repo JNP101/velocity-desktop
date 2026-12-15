@@ -4071,7 +4071,7 @@ Page SystemSettings::appearance() {
             auto& R = r();
             n.row().align(YGAlignCenter).pad(14, 0).gap(9);
             n.add(L.label(tr("Accent color"), Regular, 13, kInk).grow());
-            // Velocity's own first (the default; GNOME's accent-color goes back to its default then)
+            // Velocity's own first (the default; GNOME's accent-color says blue then, the nearest for other apps)
             static const std::pair<const char*, Color> cols[] = {
                 {"velocity", kVelocityAccent}, {"blue", cBlue}, {"purple", cPurple}, {"pink", cPink}, {"red", cRed},
                 {"orange", cOrange}, {"yellow", Color::rgb(255, 204, 0)}, {"green", cGreen}, {"teal", cTeal},
@@ -5653,9 +5653,8 @@ void SystemSettings::click(const std::string& part, bool) {
         refreshArea();
     } else if (part.rfind("accent:", 0) == 0) {
         std::string name = part.substr(7);
-        settings().setStr("accent", name);   // "velocity": ours; other apps get the distribution's default
-        if (name == "velocity") S::gsReset(IFACE, "accent-color");
-        else S::gsSetString(IFACE, "accent-color", name);
+        settings().setStr("accent", name);   // "velocity": ours, which other apps (libadwaita) see as blue
+        S::gsSetString(IFACE, "accent-color", name == "velocity" ? "blue" : name);
         saveSettings();           // the shell and the other apps take the accent again
         applyGlass(settings());   // this window too, now
     } else if (part.rfind("glass:", 0) == 0) {   // Appearance: the glass's style

@@ -89,7 +89,8 @@ void applyGlass(const Settings& s);
 // what the compositor's backdrop blur (behind windows' sidebars, menus) is scaled by for this glass
 float glassBlurScale(const Settings& s);
 // the accent colour: Velocity's own while settings.conf "accent" is unset or "velocity" and GNOME's
-// accent-color still has the distribution's default (or says "blue"); else the one accent-color names
+// accent-color says "blue" (the nearest of its names, for libadwaita apps; the session sets it while it
+// has the distribution's default) or still has that default; else the one accent-color names
 Color accentColor();
 // whether the accent is Velocity's own now
 bool velocityAccent();

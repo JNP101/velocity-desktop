@@ -115,6 +115,9 @@ touched. See [Screenshots](#screenshots-1) under Development.
   menu bar, the Dock, menus, sidebars, controls): Clear, Standard, Realistic (a thick lens, colour
   fringes, bright edges) and Frosted, each previewed as a lens over a little scene. Opacity, a tint of
   the accent colour and edge highlights on top; the compositor's backdrop blur follows the look.
+- **Velocity's accent.** An indigo blue of its own, the default, first among the accent colours in
+  Appearance; other apps (libadwaita) get the nearest of GNOME's, blue, for the session. Glass panels
+  catch a line of light along their top edge, and every app's alerts are one card with pill buttons.
 - **Fonts** (System Settings ▸ Appearance ▸ Advanced). A font of your own for each kind of writing:
   International (Latin, Greek, Cyrillic...), Thai, Chinese / Japanese / Korean, and monospaced, chosen
   from the fonts that can write it. Velocity OS apps and the shell switch at once; other apps get them
