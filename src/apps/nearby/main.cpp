@@ -3,13 +3,16 @@
 //                               to send them. "Choose Files…" when none were given.
 //   velocity-nearby --serve     the service the session starts: announces this computer while it is visible
 //                               and opens the window below for every offer
-//   velocity-nearby --incoming  (the service's, the connection as fd 3) "<name> would like to share…":
-//                               Decline / Accept, then the files come into Downloads
+//   velocity-nearby --incoming [--phone]   (the service's, the connection as fd 3; --phone: the phone
+//                               protocol's, sphere/nearbyphone.h) "<name> would like to share…": Decline /
+//                               Accept, then the files come into Downloads
 #include "sphere/app.h"
 #include "sphere/docicons.h"
 #include "sphere/firewall.h"
 #include "sphere/motion.h"
 #include "sphere/nearby.h"
+#include "sphere/nearbyphone.h"
+#include "sphere/appindex.h"
 
 #include <gio/gio.h>
 #include <xkbcommon/xkbcommon-keysyms.h>
@@ -152,7 +155,7 @@ public:
         setMinSize(incoming ? 400 : 440, incoming ? 164 : 480);
     }
     // the offer read before the window opened (--incoming)
-    void takeOffer(int fd, nb::Offer o) { inFd_ = fd; offer_ = std::move(o); }
+    void takeOffer(std::unique_ptr<nb::Incoming> in) { offer_ = in->offer; in_ = std::move(in); }
 
 protected:
     bool toolbarWindow() const override { return false; }
@@ -194,7 +197,7 @@ protected:
     }
     void closing(Closing) override {
         for (auto& [id, t] : sends_) t->cancel = true;
-        if (incoming_ && inFd_ >= 0 && !recv_) nb::decline(inFd_);
+        if (incoming_ && in_ && !recv_ && !answered_) in_->decline();
         if (recv_) recv_->cancel = true;
     }
 
@@ -217,6 +220,9 @@ private:
     std::vector<std::string> chosen_;
     bool chosenReady_ = false;
     bool canChoose_ = false;
+    std::unique_ptr<nb::phone::Finder> finder_;   // phones and other computers (the phone protocol)
+    void phoneEvents();
+    bool hidden(const Shown& s) const;   // a Nearby computer's phone-protocol self: shown once
     // the firewall keeps Nearby's ports closed: others can't find this computer or send to it
     bool fwClosed_ = false, fwBusy_ = false;
     float fwAt_ = -100;
@@ -230,7 +236,8 @@ private:
     std::string statusOf(const std::string& id, Color& c) const;
 
     // ---- taking in
-    int inFd_ = -1;
+    std::unique_ptr<nb::Incoming> in_;
+    bool answered_ = false;
     nb::Offer offer_;
     std::shared_ptr<nb::Transfer> recv_;
     float askedAt_ = 0;
@@ -250,19 +257,22 @@ void Nearby::started(const std::vector<std::string>& args) {
         watchFd(wake_[0], [this] {
             char b[64];
             while (::read(wake_[0], b, sizeof b) > 0) {}
+            if (finder_) phoneEvents();
+            if (in_ && !answered_ && !senderGone_ && in_->gone()) senderGone_ = true;
             redraw();
         });
     if (incoming_) {
         askedAt_ = now();
+        in_->setWake(wake_[1]);
         // the sender may give up while this is asked: its end closes
-        watchFd(inFd_, [this] {
-            char c;
-            if (recv(inFd_, &c, 1, MSG_PEEK | MSG_DONTWAIT) <= 0) {
-                unwatchFd(inFd_);
-                senderGone_ = true;
-                redraw();
-            }
-        });
+        if (in_->fd() >= 0)
+            watchFd(in_->fd(), [this] {
+                if (in_->gone()) {
+                    unwatchFd(in_->fd());
+                    senderGone_ = true;
+                    redraw();
+                }
+            });
         return;
     }
     gchar* z = g_find_program_in_path("zenity");
@@ -291,21 +301,56 @@ void Nearby::started(const std::vector<std::string>& args) {
         });
     beacon_.who();
     lastWho_ = now();
+    finder_ = std::make_unique<nb::phone::Finder>(wake_[1]);
+}
+
+void Nearby::phoneEvents() {
+    for (auto& e : finder_->take()) {
+        auto it = peers_.find(e.peer.id);
+        if (e.gone) {
+            if (it != peers_.end()) it->second.alive = false;
+            continue;
+        }
+        if (it == peers_.end()) {
+            order_.push_back(e.peer.id);
+            peers_[e.peer.id] = {e.peer, true};
+        } else {
+            it->second.p = e.peer;
+            it->second.alive = true;
+        }
+    }
+}
+
+bool Nearby::hidden(const Shown& s) const {
+    if (!s.p.phone) return false;
+    for (auto& [id, o] : peers_)
+        if (!o.p.phone && o.alive && nb::phone::endpointId(id) == s.p.endpoint) return true;
+    return false;
 }
 
 void Nearby::tick() {
     if (incoming_) {
         // nobody answered for two minutes: no
-        if (!recv_ && inFd_ >= 0 && !senderGone_ && now() - askedAt_ > 120) {
-            nb::decline(inFd_);
-            inFd_ = -1;
+        if (!recv_ && !answered_ && !senderGone_ && now() - askedAt_ > 120) {
+            in_->decline();
+            answered_ = true;
             quit();
         }
         // tests: VELOCITY_NEARBY_AUTOACCEPT=1 says yes after 2 s (the question can be pictured first), =decline no
         static const std::string autoAnswer = getenv("VELOCITY_NEARBY_AUTOACCEPT") ? getenv("VELOCITY_NEARBY_AUTOACCEPT") : "";
-        if (!autoAnswer.empty() && !recv_ && inFd_ >= 0 && !senderGone_ && now() - askedAt_ > 2) {
+        if (!autoAnswer.empty() && !recv_ && !answered_ && !senderGone_ && now() - askedAt_ > 2) {
             if (autoAnswer == "decline") { click("decline", false); return; }
             acceptOffer();
+        }
+        if (recv_ && recv_->state == nb::State::Done && !told_ && !offer_.link.empty()) {   // a link: opened
+            told_ = true;
+            std::string link;
+            { std::lock_guard<std::mutex> g(recv_->m); link = recv_->link; }
+            if (link.rfind("http://", 0) == 0 || link.rfind("https://", 0) == 0) {
+                withToken([this, link](std::string token) { apps::openUri(link, token); quit(); });
+            } else {
+                copyText(link);   // (anything else: to paste)
+            }
         }
         if (recv_ && recv_->state == nb::State::Done && !told_) {
             told_ = true;
@@ -321,8 +366,8 @@ void Nearby::tick() {
         visible_ = nb::visible();
     }
     double t = nb::monoNow();
-    for (auto& [id, s] : peers_)
-        if (s.alive && t - s.p.seen > nb::kPeerLife && !sends_.count(id)) { s.alive = false; redraw(); }
+    for (auto& [id, s] : peers_)   // (the phone protocol's go when mDNS says so)
+        if (!s.p.phone && s.alive && t - s.p.seen > nb::kPeerLife && !sends_.count(id)) { s.alive = false; redraw(); }
     {
         std::lock_guard<std::mutex> g(chosenM_);
         if (chosenReady_) {
@@ -349,21 +394,24 @@ void Nearby::checkFirewall() {
     }
     fw::refresh([this] {
         const fw::State& s = fw::state();
-        bool closed = s.installed && s.enabled && (!fw::allows(nb::kPort, "udp") || !fw::allows(nb::kTcpPort, "tcp"));
+        bool closed = s.installed && s.enabled &&
+                      (!fw::allows(nb::kPort, "udp") || !fw::allows(nb::kTcpPort, "tcp") || !fw::allows(nb::phone::kPort, "tcp"));
         if (closed != fwClosed_) { fwClosed_ = closed; redraw(); }
     });
 }
 
-// both ports, through the firewall helper (an administrator's password)
+// the three ports, through the firewall helper (an administrator's password); mDNS (5353) ufw lets in already
 void Nearby::openFirewall() {
     if (fwBusy_) return;
     fwBusy_ = true;
     fw::add("allow", std::to_string(nb::kPort) + "/udp", "Nearby", [this](bool ok, const std::string&) {
         if (!ok) { fwBusy_ = false; redraw(); return; }
         fw::add("allow", std::to_string(nb::kTcpPort) + "/tcp", "Nearby", [this](bool, const std::string&) {
-            fwBusy_ = false;
-            fwAt_ = -100;   // look again
-            redraw();
+            fw::add("allow", std::to_string(nb::phone::kPort) + "/tcp", "Nearby", [this](bool, const std::string&) {
+                fwBusy_ = false;
+                fwAt_ = -100;   // look again
+                redraw();
+            });
         });
     });
     redraw();
@@ -373,7 +421,7 @@ void Nearby::sendTo(const std::string& id, const std::vector<nb::Item>& items) {
     auto it = peers_.find(id);
     if (it == peers_.end()) return;
     if (auto old = sends_.find(id); old != sends_.end()) old->second->cancel = true;
-    sends_[id] = nb::send(it->second.p, items, wake_[1]);
+    sends_[id] = it->second.p.phone ? nb::phone::send(it->second.p, items, wake_[1]) : nb::send(it->second.p, items, wake_[1]);
     redraw();
 }
 
@@ -409,7 +457,10 @@ std::string Nearby::statusOf(const std::string& id, Color& c) const {
     const nb::Transfer& t = *it->second;
     switch (t.state.load()) {
     case nb::State::Connecting:
-    case nb::State::Waiting: return tr("Waiting…");
+    case nb::State::Waiting: {
+        std::lock_guard<std::mutex> g(const_cast<nb::Transfer&>(t).m);
+        return t.code.empty() ? tr("Waiting…") : trf("Waiting… Code %1", t.code);
+    }
     case nb::State::Moving: return trf("Sending… %1%", (int)std::lround(t.fraction() * 100));
     case nb::State::Done: c = Color::rgb(52, 199, 89); return tr("Sent");
     case nb::State::Declined: c = Color::rgb(255, 149, 0); return tr("Declined");
@@ -438,7 +489,8 @@ void Nearby::buildPeer(ui::Node& root, const Shown& s, const Rect& f, float alph
         // the computer it is on, small, at its foot
         Rect badge{a.x + a.w - 24, a.y + a.h - 24, 26, 26};
         R.rect(badge, 13, isDark() ? Color::rgb(44, 44, 46) : Color::white());
-        symbol(badge.inset(5), p.kind == "laptop" ? "display" : "desktopcomputer", fg(0.75f), 0);
+        symbol(badge.inset(5), p.kind == "phone" || p.kind == "tablet" ? "smartphone" : p.kind == "laptop" ? "display" : "desktopcomputer",
+               fg(0.75f), 0);
         if (t && (t->state == nb::State::Moving || t->state == nb::State::Waiting || t->state == nb::State::Connecting)) {
             float frac = t->state == nb::State::Moving ? t->fraction() : -1;
             if (frac >= 0) progressRing(R, a.inset(-5), frac, kAccent, fg(0.10f), 3.5f);
@@ -530,7 +582,7 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
     const bool still = motion::reduceMotion();
     ui::Node& radar = L.box().absolute(0, top).size(W.w, bot - top);
     bool anyone = false;
-    for (auto& [id, s] : peers_) anyone = anyone || s.alive;
+    for (auto& [id, s] : peers_) anyone = anyone || (s.alive && !hidden(s));
     radar.onPaint([&R, cx0 = cx, cy0 = cy - top, maxR, t, still](const Rect& f) {
         const float cx = f.x + cx0, cy = f.y + cy0;   // (painted rects are the surface's)
         R.pushClip(f);
@@ -565,7 +617,7 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
     for (auto& id : order_) {
         auto it = peers_.find(id);
         if (it == peers_.end()) continue;
-        Presence p = presence("peer:" + id, it->second.alive, 0.8f);
+        Presence p = presence("peer:" + id, it->second.alive && !hidden(it->second), 0.8f);
         if (!p.visible) { peers_.erase(it); sends_.erase(id); continue; }
         keep.push_back(id);
         shown.push_back(&it->second);
@@ -701,12 +753,20 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
     if (senderGone_ && !recv_) {
         title = trf("%1 stopped sharing.", offer_.fromName);
         sub = tr("Nothing was saved.");
+    } else if (st == nb::State::Waiting && !offer_.link.empty()) {
+        title = trf("%1 would like to share a link.", offer_.fromName);
+        sub = offer_.link;
     } else if (st == nb::State::Waiting) {
         title = one ? trf("%1 would like to share “%2”.", offer_.fromName, what) : trf("%1 would like to share %2.", offer_.fromName, what);
         sub = trf("From %1 · %2", offer_.fromDevice, bytesText(offer_.total));
     } else if (st == nb::State::Moving) {
         title = trf("Receiving from %1…", offer_.fromName);
         sub = trf("%1 of %2", bytesText(recv_->done.load()), bytesText(offer_.total));
+    } else if (st == nb::State::Done && !offer_.link.empty()) {
+        title = trf("The link from %1 was opened.", offer_.fromName);
+        std::lock_guard<std::mutex> g(recv_->m);
+        sub = recv_->link;
+        if (sub.rfind("http://", 0) != 0 && sub.rfind("https://", 0) != 0) title = trf("The text from %1 was copied.", offer_.fromName);
     } else if (st == nb::State::Done) {
         title = one ? trf("“%1” from %2 is in Downloads.", what, offer_.fromName) : trf("%1 from %2 are in Downloads.", what, offer_.fromName);
         sub = trf("From %1 · %2", offer_.fromDevice, bytesText(offer_.total));
@@ -716,6 +776,8 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
         title = st == nb::State::Cancelled ? tr("The transfer was cancelled.") : tr("The files couldn't be received.");
         sub = st == nb::State::Cancelled ? tr("Nothing was saved.") : why;
     }
+    if (!offer_.code.empty() && (st == nb::State::Waiting || st == nb::State::Moving) && !(senderGone_ && !recv_))
+        sub += "  ·  " + trf("Code %1", offer_.code);   // (the same on their screen)
     const float tx = 100, tw = W.w - tx - 20;
     auto lines = wrap(ts(), Semibold, 13.5f, title, tw);
     if (lines.size() > 2) {   // two lines at most: the last one cut short
@@ -747,7 +809,7 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
         button(row, tr("Accept"), "accept", true, 110);
     } else if (st == nb::State::Moving) {
         button(row, tr("Cancel"), "cancel", false, 110);
-    } else if (st == nb::State::Done) {
+    } else if (st == nb::State::Done && offer_.link.empty()) {
         button(row, tr("Show in Files"), "show", false, 130);
         button(row, tr("Done"), "done", true, 110);
     } else {
@@ -757,10 +819,11 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
 }
 
 void Nearby::acceptOffer() {
-    if (inFd_ < 0 || recv_) return;
-    unwatchFd(inFd_);
-    recv_ = nb::accept(inFd_, offer_, nb::downloadsDir(), wake_[1]);
-    inFd_ = -1;   // (the transfer's now)
+    if (!in_ || answered_ || recv_) return;
+    if (in_->fd() >= 0) unwatchFd(in_->fd());
+    answered_ = true;
+    recv_ = in_->accept(nb::downloadsDir(), wake_[1]);
+    if (!recv_) senderGone_ = true;
     redraw();
 }
 
@@ -768,8 +831,11 @@ void Nearby::click(const std::string& hit, bool) {
     if (incoming_) {
         if (hit == "accept") acceptOffer();
         else if (hit == "decline") {
-            if (inFd_ >= 0) nb::decline(inFd_);
-            inFd_ = -1;
+            if (in_ && !answered_) {
+                if (in_->fd() >= 0) unwatchFd(in_->fd());
+                in_->decline();
+            }
+            answered_ = true;
             quit();
         } else if (hit == "cancel" && recv_) recv_->cancel = true;
         else if (hit == "show") {
@@ -832,21 +898,23 @@ int main(int argc, char** argv) {
             auto self = std::filesystem::read_symlink("/proc/self/exe", ec);
             return nb::serve(ec ? argv[0] : self.string());
         }
-    bool incoming = false;
+    bool incoming = false, phone = false;
     std::vector<char*> rest;
     for (int i = 0; i < argc; i++) {
         if (!strcmp(argv[i], "--incoming")) incoming = true;
+        else if (!strcmp(argv[i], "--phone")) phone = true;
         else rest.push_back(argv[i]);
     }
     Nearby app(incoming);
     if (incoming) {
-        nb::Offer o;
-        if (fcntl(3, F_GETFD) < 0 || !nb::readOffer(3, o)) {
+        if (fcntl(3, F_GETFD) < 0) return 1;
+        fcntl(3, F_SETFD, FD_CLOEXEC);
+        auto in = phone ? nb::phone::incoming(3) : nb::incoming(3);
+        if (!in) {
             fprintf(stderr, "[nearby] no offer on fd 3\n");
             return 1;
         }
-        fcntl(3, F_SETFD, FD_CLOEXEC);
-        app.takeOffer(3, std::move(o));
+        app.takeOffer(std::move(in));
     }
     return app.run((int)rest.size(), rest.data());
 }

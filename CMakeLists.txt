@@ -11,7 +11,8 @@ endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(DEPS REQUIRED IMPORTED_TARGET
   wayland-client wayland-egl wayland-cursor egl glesv2
-  freetype2 harfbuzz fontconfig xkbcommon libpng gdk-pixbuf-2.0 gio-2.0 gio-unix-2.0 libpulse alsa libdrm)
+  freetype2 harfbuzz fontconfig xkbcommon libpng gdk-pixbuf-2.0 gio-2.0 gio-unix-2.0 libpulse alsa libdrm
+  libcrypto>=3.0)   # (libcrypto: Nearby's phone protocol)
 pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
 # ext-background-effect-v1 came with wayland-protocols 1.45: older systems (Debian 13 has 1.44) use the
 # copy in protocols/ (MIT, from wayland-protocols)
@@ -100,6 +101,8 @@ add_library(sphere STATIC
   src/sphere/keyboard.cpp
   src/sphere/ipc.cpp
   src/sphere/nearby.cpp
+  src/sphere/nearbyphone.cpp
+  src/sphere/nearbymdns.cpp
   src/sphere/settings.cpp
   src/sphere/docicons.cpp
   src/sphere/fonts.cpp

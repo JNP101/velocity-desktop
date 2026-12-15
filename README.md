@@ -174,7 +174,7 @@ Each app is its own process, drawn by libsphere's `App` class, and talks to the 
 | **Calculator** | `velocity-calculator` | Basic and Scientific modes, keyboard input, copy and paste |
 | **Camera** | `velocity-camera` | Webcam preview (V4L2), a shutter with a countdown, photos saved to Pictures |
 | **Disk Utility** | `velocity-diskutil` | Disks and volumes, First Aid, Erase, a partition editor that resizes, LUKS, LVM and ZFS. Everything goes through UDisks2 and polkit |
-| **Nearby** | `velocity-nearby` | Files straight to computers close by, on the same network. The computers around show on a radar, each as a circle with its person's initials; click one, or drop files on it, to send (Share Nearby… in Files sends the selection). The other computer asks first (Decline / Accept) and saves into Downloads; the sender sees Waiting…, the progress round the circle, then Sent or Declined. Allow me to be discovered by: No One / Everyone. See [Nearby](#nearby) |
+| **Nearby** | `velocity-nearby` | Files straight to phones and computers close by, on the same network. The computers around show on a radar, each as a circle with its person's initials; click one, or drop files on it, to send (Share Nearby… in Files sends the selection). The other computer asks first (Decline / Accept) and saves into Downloads; the sender sees Waiting…, the progress round the circle, then Sent or Declined. Allow me to be discovered by: No One / Everyone. See [Nearby](#nearby) |
 | **Force Quit** | `velocity-forcequit` | Alt+Super+Esc: every open app, Velocity's own and others' |
 | **Package Installer** | `velocity-packages` | Opens `.deb` files (from Files, the Dock's Downloads stack, a browser, or dropped on its window) on Debian-based systems: the app's own name and icon from inside the package, its version, description, size and maintainer, whether it (or another version) is installed, and what else apt would install with it (`apt-get -s`, run as you). Install, Upgrade, Reinstall, Downgrade and Remove run `apt-get` through pkexec, with its progress in a bar and its own words under Details if it fails; Open starts the app it installed. A package for another architecture, or one whose dependencies can't be met, says so before anything runs. `VELOCITY_FAKE_APT=1` (or `fail`, `installed`, `older`, `unmet`) for testing: nothing then runs as root |
 | **Login screen** | `velocity-greeter` | A greetd greeter: clock, accounts, password, power. It fades into the session |
@@ -215,7 +215,10 @@ again while it is open, from anywhere, it shows the page in the window that is a
 
 ### Nearby
 
-Nearby sends files between computers on one local network, with nothing to set up and no account.
+Nearby sends files between computers on one local network, with nothing to set up and no account, and
+to and from phones and other computers through the share protocol most phones and PCs have built in.
+It works with Android phones and tablets, Windows PCs with Google's Quick Share app, and Linux computers
+with rquickshare, without installing anything on Velocity OS.
 `velocity-nearby --serve` runs for the session (`velocityos-shell-loop` starts it; it ends with the
 session): while the computer is visible it says so every 2 s, and for every offer it opens a small window
 that asks. The Nearby window (Launchpad, Share Nearby… in Files, System Settings > General > Sharing)
@@ -227,13 +230,23 @@ asks who is there and sends.
   answers Accept or Decline, then the bytes follow and the receiver says when all is saved. Names that
   would leave Downloads (`..`, absolute paths) refuse the whole offer; a name already there gets a
   number (`photo 2.jpg`); a transfer that stops part way leaves nothing behind.
+- **Phones and other computers:** found over mDNS (`_FC9F5ED42C8A._tcp`, through Avahi) and sent to over
+  TCP port **47013**. This protocol is encrypted (a P-256 key exchange, then AES-256 and HMAC-SHA256),
+  and both screens show the same 4-digit code while the other side is asked: compare them if you want to
+  be sure who you are sending to. Phones only appear once a Bluetooth LE broadcast tells them someone is
+  looking: the Nearby window sends one while it is open, if Bluetooth is on (it is never turned on for
+  this). A folder's files are sent with their folder's name; a link a phone shares opens in the browser.
+  A Velocity OS computer is shown once, through Nearby's own protocol. To be found, a phone has to be
+  visible to everyone (its own sharing setting: visibility to contacts only needs its maker's servers).
 - **Who can find you:** System Settings > General > Sharing > Let others find this computer, or No One /
   Everyone in the Nearby window (`nearby.off` in `settings.conf`). With No One you can still send. You
   are shown by your full name and your computer's name (`hostnamectl --pretty`).
-- **The firewall:** ufw's default keeps both ports closed. The Nearby window says so and its
-  **Allow Nearby…** button adds `47011/udp` and `47012/tcp` (named Nearby) after an administrator's password.
-- **Trust:** nothing is encrypted and nobody signs in: anyone on the network can see a visible computer's
-  name and offer it files, and what is sent can be read on the way. Every offer is asked about, and an
+- **The firewall:** ufw's default keeps the three ports closed (mDNS, 5353/udp, it lets in). The Nearby
+  window says so and its **Allow Nearby…** button adds `47011/udp`, `47012/tcp` and `47013/tcp` (named
+  Nearby) after an administrator's password.
+- **Trust:** Nearby's own protocol (between Velocity OS computers) is not encrypted, and nobody signs in
+  with either: anyone on the network can see a visible computer's name and offer it files, and what one
+  Velocity OS computer sends another can be read on the way. Every offer is asked about, and an
   unanswered one is declined after two minutes. Use it on networks you trust; choose No One elsewhere.
 
 ### Languages
@@ -293,7 +306,7 @@ Ubuntu, `os/pkg/velocity-shell-desktop/PKGBUILD` for Arch); keep them in step.
 sudo apt install build-essential cmake ninja-build pkgconf git \
   libwayland-dev wayland-protocols libegl-dev libgles-dev \
   libfreetype-dev libfontconfig-dev libharfbuzz-dev libxkbcommon-dev libpng-dev \
-  libgdk-pixbuf-2.0-dev libglib2.0-dev libpulse-dev libasound2-dev libdrm-dev libcrypt-dev
+  libgdk-pixbuf-2.0-dev libglib2.0-dev libpulse-dev libasound2-dev libdrm-dev libcrypt-dev libssl-dev
 # to build velocity-compositor (the session's compositor; without it only the shell and apps build)
 sudo apt install libwlroots-0.19-dev libseat-dev libinput-dev libxcb1-dev \
   libpango1.0-dev libcairo2-dev libpixman-1-dev
@@ -312,7 +325,7 @@ sudo apt install libarchive13t64 librsvg2-common libpolkit-agent-1-0 libpolkit-g
   xwayland dconf-cli gsettings-desktop-schemas
 # what System Settings and the menu bar change (each pane says so when its service is missing)
 sudo apt install network-manager bluez upower power-profiles-daemon ufw accountsservice \
-  pipewire-pulse wireplumber cups
+  pipewire-pulse wireplumber cups avahi-daemon
 # the login screen
 sudo apt install greetd
 # smaller things: Quick Look's music, movies and PDFs (ffmpeg, poppler-utils), Spotlight's Copy
@@ -329,10 +342,10 @@ package from `os/debian/pkg/wlroots0.19`.
 ```bash
 sudo pacman -S --needed base-devel cmake ninja pkgconf git wayland-protocols \
   wayland libglvnd freetype2 harfbuzz fontconfig libxkbcommon libpng gdk-pixbuf2 glib2 libpulse \
-  alsa-lib libdrm libinput libxcb pango cairo pixman \
+  alsa-lib libdrm libinput libxcb pango cairo pixman openssl \
   polkit xdg-desktop-portal xdg-desktop-portal-wlr xdg-user-dirs xorg-xwayland libcanberra
 # optional, as above
-sudo pacman -S --needed greetd networkmanager bluez upower power-profiles-daemon ufw \
+sudo pacman -S --needed greetd networkmanager bluez upower power-profiles-daemon ufw avahi \
   accountsservice pipewire-pulse pacman-contrib ffmpeg poppler wl-clipboard xdg-utils flatpak
 ```
 

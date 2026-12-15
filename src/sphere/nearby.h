@@ -17,6 +17,9 @@
 //   receiver <- DONE | FAIL <why>
 // Nothing is encrypted and nobody is signed in: it is meant for a network you trust, and every offer is
 // asked about before anything is written (into Downloads).
+//
+// Phones and other computers that speak the common phone share protocol are found and sent to as well
+// (nearbyphone.h: TCP 47013, mDNS, encrypted); Peer::phone says which a peer is.
 #include "sphere/ipc.h"
 
 #include <atomic>
@@ -46,9 +49,11 @@ bool visible();
 void setVisible(bool on);
 
 struct Peer {
-    std::string id, name, device, kind, addr;
+    std::string id, name, device, kind, addr;   // kind: "laptop" | "desktop" | "phone" | "tablet"
     int port = 0;
-    double seen = 0;   // monotonic seconds
+    double seen = 0;      // monotonic seconds
+    bool phone = false;   // the phone protocol (nearbyphone.h)
+    std::string endpoint; // its endpoint id there (a Nearby computer's: phone::endpointId(id))
 };
 double monoNow();
 
@@ -90,6 +95,8 @@ enum class State { Connecting, Waiting, Moving, Done, Declined, Failed, Cancelle
 // write end, or -1) gets a byte.
 struct Transfer {
     std::atomic<State> state{State::Connecting};
+    std::string code;                  // the phone protocol: 4 digits both screens show (under `m`)
+    std::string link;                  // the phone protocol: the link that came (under `m`)
     std::atomic<uint64_t> done{0};
     uint64_t total = 0;
     std::vector<Item> items;
@@ -110,6 +117,8 @@ struct Offer {
     std::string fromId, fromName, fromDevice;
     std::vector<Item> items;   // rel, size, dir (path: empty)
     uint64_t total = 0;
+    std::string code;          // the phone protocol: 4 digits both screens show
+    std::string link;          // the phone protocol: a link (no items), opened once it has come
 };
 // reads the offer on a connection the service accepted (waits up to a few seconds); false: not one
 bool readOffer(int fd, Offer& o);
@@ -118,6 +127,29 @@ void decline(int fd);   // and closes it
 std::shared_ptr<Transfer> accept(int fd, const Offer& o, const std::string& dir, int wake);
 // where files are saved: the Downloads folder
 std::string downloadsDir();
+
+// an offer the window asks about, either protocol
+class Incoming {
+public:
+    virtual ~Incoming() = default;
+    Offer offer;
+    virtual int fd() const { return -1; }   // readable: look at gone() again
+    virtual bool gone() = 0;                 // the sender gave up before the answer
+    virtual void decline() = 0;
+    virtual std::shared_ptr<Transfer> accept(const std::string& dir, int wake) = 0;
+    void setWake(int w) { wake_ = w; }
+protected:
+    std::atomic<int> wake_{-1};
+};
+// Nearby's own protocol on fd (readOffer: a few seconds); null: not an offer
+std::unique_ptr<Incoming> incoming(int fd);
+
+// ---------------------------------------------------------------- both protocols'
+int connectTo(const Peer& p, const std::atomic<bool>& cancel);   // blocking once connected; -1
+std::string freeName(const std::string& dir, const std::string& name);   // "name.ext" -> "name 2.ext"...
+bool writeFile(int fd, const char* c, size_t n);
+bool safeRel(const std::string& rel);   // below the folder it goes in: no "/x", "..", "." or empty parts
+std::string cleanName(std::string s);   // one line, not too long
 
 // the service (velocity-nearby --serve): announces this computer while it is visible and starts a window
 // (velocity-nearby --incoming, the connection as fd 3) for every offer. Returns when another runs already.

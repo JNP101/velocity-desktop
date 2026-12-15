@@ -11,12 +11,13 @@ url='https://github.com/arizkami/lacos'
 arch=(x86_64)
 license=(GPL-3.0-only)
 depends=(alsa-lib cairo fontconfig freetype2 gdk-pixbuf2 glib2 harfbuzz libdrm libglvnd libinput libpng
-         libpulse libxcb libxkbcommon pango pixman wayland wlroots0.19 yoga
+         libpulse libxcb libxkbcommon openssl pango pixman wayland wlroots0.19 yoga
          libcanberra polkit xdg-desktop-portal xdg-desktop-portal-wlr xdg-user-dirs xorg-xwayland)
 makedepends=(cmake git ninja pkgconf plymouth wayland-protocols)   # plymouth: its spinner images, for the boot splash
 optdepends=('greetd: the Velocity OS login screen'
             'networkmanager: Wi-Fi and network settings'
-            'bluez: Bluetooth'
+            'bluez: Bluetooth (and Nearby waking phones)'
+            'avahi: Nearby with phones and other computers'
             'upower: battery'
             'power-profiles-daemon: Energy Mode'
             'ufw: Firewall'

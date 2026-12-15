@@ -1,0 +1,16 @@
+# A test partner for Nearby's phone protocol: an independent implementation of it (rquickshare's library,
+# GPL-3.0), driven from the command line. Only tools/headless/nearby-phone-test.sh uses it; nothing ships.
+[package]
+name = "nearby-peer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rqs_lib = { git = "https://github.com/Martichou/rquickshare", rev = "378d8ae969941bee4bf60ad34ac9cf8bb7005eb7", default-features = false }
+anyhow = "1"
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.dev]
+opt-level = 1

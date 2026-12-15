@@ -33,12 +33,21 @@ shot() { (cd "$W" && weston-screenshooter >/dev/null 2>&1 && mv wayland-screensh
 sleep 2.5; shot 1-found
 sleep 1.2; shot 2-asked
 sleep 3;   shot 3-done
+# (a busy machine may take longer: up to 20 s more for the files, or for an answer of no)
+same() { cmp -s "$W/send/notes.md" "$W/home/Downloads/notes.md" && cmp -s "$W/send/folder/sub/big.bin" "$W/home/Downloads/folder/sub/big.bin" &&
+         cmp -s "$W/send/folder/a.txt" "$W/home/Downloads/folder/a.txt"; }
+asked=0
+for _ in $(seq 40); do
+  if [ "${ANSWER:-1}" = decline ]; then   # the question came and went
+    if pgrep -f "$ROOT/build/velocity-nearby --incoming" >/dev/null; then asked=1; elif [ $asked = 1 ]; then break; fi
+  else same && break; fi
+  sleep 0.5
+done
 ok=0
 if [ "${ANSWER:-1}" = decline ]; then
   [ -z "$(ls -A "$W/home/Downloads")" ] && echo "declined: nothing arrived" || { echo "FAIL: files arrived"; ok=1; }
 else
-  cmp -s "$W/send/notes.md" "$W/home/Downloads/notes.md" && cmp -s "$W/send/folder/sub/big.bin" "$W/home/Downloads/folder/sub/big.bin" &&
-    cmp -s "$W/send/folder/a.txt" "$W/home/Downloads/folder/a.txt" && echo "received: the same bytes" || { echo "FAIL: not received"; ok=1; }
+  same && echo "received: the same bytes" || { echo "FAIL: not received"; ok=1; }
 fi
 echo "pictures: $OUT"
 exit $ok

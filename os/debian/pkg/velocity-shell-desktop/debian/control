@@ -29,6 +29,7 @@ Build-Depends: debhelper-compat (= 13),
                libcairo2-dev,
                libpixman-1-dev,
                libcrypt-dev,
+               libssl-dev,
                plymouth-themes
 Standards-Version: 4.7.0
 Homepage: https://github.com/arizkami/velocity-desktop
@@ -61,7 +62,8 @@ Recommends: greetd,
             ufw,
             accountsservice,
             pipewire-pulse,
-            wireplumber
+            wireplumber,
+            avahi-daemon
 Description: Velocity OS desktop: shell, compositor, apps and login screen
  The Velocity Shell Desktop: its own Wayland compositor (wlroots 0.19), the
  shell with its menu bar, Dock and Mission Control, the login screen (for

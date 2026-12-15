@@ -135,11 +135,36 @@ msgstr "ส่งใกล้ตัว…"
 msgid "file sharing remote login ssh screen sharing samba hostname nearby send files"
 msgstr "แชร์ไฟล์ แชร์ การเข้าสู่ระบบระยะไกล แชร์หน้าจอ ชื่อเครื่อง ส่งใกล้ตัว ส่งไฟล์"
 
-msgid "Computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
-msgstr "คอมพิวเตอร์ในเครือข่ายนี้จะหาเครื่องนี้เจอและส่งไฟล์มาให้ได้ โดยจะถามคุณก่อนบันทึกอะไรลงโฟลเดอร์ดาวน์โหลด"
+msgid "Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
+msgstr "โทรศัพท์และคอมพิวเตอร์ในเครือข่ายนี้จะหาเครื่องนี้เจอและส่งไฟล์มาให้ได้ โดยจะถามคุณก่อนบันทึกอะไรลงโฟลเดอร์ดาวน์โหลด"
 
 msgid "Let others find this computer"
 msgstr "ให้คนอื่นหาเครื่องนี้เจอ"
 
 msgid "Send Files Nearby…"
 msgstr "ส่งไฟล์ใกล้ตัว…"
+
+# phones and other computers (the phone share protocol)
+msgid "Waiting… Code %1"
+msgstr "กำลังรอ… รหัส %1"
+
+msgid "Code %1"
+msgstr "รหัส %1"
+
+msgid "%1 would like to share a link."
+msgstr "%1 ต้องการส่งลิงก์ให้คุณ"
+
+msgid "The link from %1 was opened."
+msgstr "เปิดลิงก์จาก %1 แล้ว"
+
+msgid "The text from %1 was copied."
+msgstr "คัดลอกข้อความจาก %1 แล้ว"
+
+msgid "Phone"
+msgstr "โทรศัพท์"
+
+msgid "Computer"
+msgstr "คอมพิวเตอร์"
+
+msgid "A file couldn't be read."
+msgstr "อ่านไฟล์ไม่ได้"

@@ -1,0 +1,20 @@
+   Compiling rqs_lib v0.11.5 (https://github.com/Martichou/rquickshare?rev=378d8ae969941bee4bf60ad34ac9cf8bb7005eb7#378d8ae9)
+error: failed to run custom build command for `rqs_lib v0.11.5 (https://github.com/Martichou/rquickshare?rev=378d8ae969941bee4bf60ad34ac9cf8bb7005eb7#378d8ae9)`
+note: To improve backtraces for build dependencies, set the CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG=true environment variable to enable debug information generation.
+
+Caused by:
+  process didn't exit successfully: `/home/arizkami/DevProject/spheredesktop/tools/headless/nearby-peer/target/debug/build/rqs_lib/33167e3ffda847cd/out/build_script_build` (exit status: 101)
+  --- stderr
+
+  thread 'main' (23485) panicked at /home/arizkami/.cargo/git/checkouts/rquickshare-488f2a8d3fc523b9/378d8ae/core_lib/build.rs:19:6:
+  called `Result::unwrap()` on an `Err` value: Custom { kind: NotFound, error: "Could not find `protoc`. If `protoc` is installed, try setting the `PROTOC` environment variable to the path of the `protoc` binary. To install it on Debian, run `apt-get install protobuf-compiler`. It is also available at https://github.com/protocolbuffers/protobuf/releases  For more information: https://docs.rs/prost-build/#sourcing-protoc" }
+  stack backtrace:
+     0: __rustc::rust_begin_unwind
+               at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+     1: core::panicking::panic_fmt
+               at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+     2: core::result::unwrap_failed
+               at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1870:5
+     3: build_script_build::main
+     4: <fn() as core::ops::function::FnOnce<()>>::call_once
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.

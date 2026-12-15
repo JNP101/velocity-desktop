@@ -3807,7 +3807,7 @@ Page SystemSettings::sharing() {
     g.rows.push_back(withIcon(link(tr("Local hostname"), [this] { rename(); }, S::machine().hostname + ".local"), "desktopcomputer", cGray));
     p.groups.push_back(g);
     {   // Nearby (src/apps/nearby): this computer found by others close by, and their files taken in after asking
-        Group n{tr("Nearby"), tr("Computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads.")};
+        Group n{tr("Nearby"), tr("Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads.")};
         n.rows.push_back(withIcon(toggle(tr("Let others find this computer"), !settings().flag("nearby.off"), [this](bool on) {
             settings().setFlag("nearby.off", !on);
             saveSettings();

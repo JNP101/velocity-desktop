@@ -24,7 +24,7 @@ short, on Ubuntu or Debian:
 sudo apt install build-essential cmake ninja-build pkgconf git \
   libwayland-dev wayland-protocols libegl-dev libgles-dev \
   libfreetype-dev libfontconfig-dev libharfbuzz-dev libxkbcommon-dev libpng-dev \
-  libgdk-pixbuf-2.0-dev libglib2.0-dev libpulse-dev libasound2-dev libdrm-dev libcrypt-dev \
+  libgdk-pixbuf-2.0-dev libglib2.0-dev libpulse-dev libasound2-dev libdrm-dev libcrypt-dev libssl-dev \
   libwlroots-0.19-dev libseat-dev libinput-dev libxcb1-dev libpango1.0-dev libcairo2-dev libpixman-1-dev \
   libyoga-dev weston
 ```
@@ -101,6 +101,7 @@ dbus-run-session -- tools/headless/comp-shot.sh out.png "build/velocity-settings
 build/velocity-vt-test     # the terminal emulator's unit tests
 tools/headless/nearby-test.sh                  # Nearby: two "computers" on this machine, a file and a folder sent
 ANSWER=decline tools/headless/nearby-test.sh   # ... and declined
+tools/headless/nearby-phone-test.sh            # the phone protocol, against rquickshare (needs cargo, protoc)
 ```
 
 - **Real disks:** never test Disk Utility or the Velocity OS installer on a real disk. Use the fake

@@ -1,6 +1,8 @@
 // Nearby: see nearby.h.
 #include "sphere/nearby.h"
 
+#include "sphere/nearbyphone.h"
+
 #include "sphere/i18n.h"
 #include "sphere/settings.h"
 #include "sphere/sysinfo.h"
@@ -62,7 +64,11 @@ static std::string machineInfo(const std::string& key) {   // /etc/machine-info 
 static std::string clean(std::string s) {   // one line, not too long
     for (char& c : s)
         if (c == '\t' || c == '\n' || c == '\r') c = ' ';
-    if (s.size() > 80) s.resize(80);
+    if (s.size() > 80) {   // (not inside a character)
+        size_t n = 80;
+        while (n > 0 && (static_cast<unsigned char>(s[n]) & 0xC0) == 0x80) n--;
+        s.resize(n);
+    }
     return s;
 }
 
@@ -309,7 +315,7 @@ static bool writeAll(int fd, const void* p, size_t n) {
     }
     return true;
 }
-static bool writeFile(int fd, const char* c, size_t n) {
+bool writeFile(int fd, const char* c, size_t n) {
     while (n) {
         ssize_t w = ::write(fd, c, n);
         if (w < 0 && errno == EINTR) continue;
@@ -348,7 +354,7 @@ static bool readLine(int fd, std::string& line, int timeoutMs, const std::atomic
     }
 }
 
-static int connectTo(const Peer& p, const std::atomic<bool>& cancel) {
+int connectTo(const Peer& p, const std::atomic<bool>& cancel) {
     int fd = socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
     if (fd < 0) return -1;
     sockaddr_in a{};
@@ -466,22 +472,28 @@ bool readOffer(int fd, Offer& o) {
         i.rel = it[1];
         i.size = strtoull(it[2].c_str(), nullptr, 10);
         i.dir = it[3] == "d";
-        // only names below the folder it goes in: no "/x", "..", "." or empty parts
-        if (i.rel.empty() || i.rel[0] == '/' || i.rel.find('\0') != std::string::npos) return false;
-        size_t pos = 0;
-        while (pos <= i.rel.size()) {
-            size_t e = i.rel.find('/', pos);
-            if (e == std::string::npos) e = i.rel.size();
-            std::string part = i.rel.substr(pos, e - pos);
-            if (part.empty() || part == "." || part == "..") return false;
-            pos = e + 1;
-        }
+        if (!safeRel(i.rel)) return false;
         o.total += i.size;
         o.items.push_back(i);
     }
     if (!readLine(fd, line, 5000) || ipcDecode(line).empty() || ipcDecode(line)[0] != "END") return false;
     return true;
 }
+
+bool safeRel(const std::string& rel) {
+    if (rel.empty() || rel[0] == '/' || rel.find('\0') != std::string::npos) return false;
+    size_t pos = 0;
+    while (pos <= rel.size()) {
+        size_t e = rel.find('/', pos);
+        if (e == std::string::npos) e = rel.size();
+        std::string part = rel.substr(pos, e - pos);
+        if (part.empty() || part == "." || part == "..") return false;
+        pos = e + 1;
+    }
+    return true;
+}
+
+std::string cleanName(std::string s) { return clean(std::move(s)); }
 
 void decline(int fd) {
     writeMsg(fd, {"DECLINE"});
@@ -497,7 +509,7 @@ std::string downloadsDir() {
 }
 
 // "name.ext" -> "name 2.ext" ... while it is there
-static std::string freeName(const std::string& dir, const std::string& name) {
+std::string freeName(const std::string& dir, const std::string& name) {
     std::error_code ec;
     if (!fs::exists(fs::symlink_status(dir + "/" + name, ec))) return name;
     std::string stem = name, ext;
@@ -585,6 +597,41 @@ std::shared_ptr<Transfer> accept(int fd, const Offer& o, const std::string& dir,
     return t;
 }
 
+namespace {
+class OwnIncoming : public Incoming {
+public:
+    explicit OwnIncoming(int fd) : fd_(fd) {}
+    ~OwnIncoming() override { if (fd_ >= 0) close(fd_); }
+    int fd() const override { return fd_; }
+    bool gone() override {
+        if (fd_ < 0) return gone_;
+        char c;
+        ssize_t n = recv(fd_, &c, 1, MSG_PEEK | MSG_DONTWAIT);
+        if (n == 0 || (n < 0 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)) gone_ = true;
+        return gone_;
+    }
+    void decline() override {
+        if (fd_ >= 0) nearby::decline(fd_);
+        fd_ = -1;
+    }
+    std::shared_ptr<Transfer> accept(const std::string& dir, int wake) override {
+        if (fd_ < 0) return nullptr;
+        auto t = nearby::accept(fd_, offer, dir, wake);
+        fd_ = -1;   // (the transfer's now)
+        return t;
+    }
+private:
+    int fd_;
+    bool gone_ = false;
+};
+} // namespace
+
+std::unique_ptr<Incoming> incoming(int fd) {
+    auto in = std::make_unique<OwnIncoming>(fd);
+    if (!readOffer(fd, in->offer)) return nullptr;
+    return in;
+}
+
 // ================================================================ the service
 int serve(const std::string& self) {
     // one per display (tests run their own on another one)
@@ -616,9 +663,30 @@ int serve(const std::string& self) {
         return 1;
     }
     int port = ntohs(a.sin_port);
+    // the phone protocol's: IPv6 as well (phones may come that way), 47013 unless it is taken
+    int psrv = socket(AF_INET6, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+    int pport = 0;
+    if (psrv >= 0) {
+        int one = 1, zero = 0;
+        setsockopt(psrv, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+        setsockopt(psrv, IPPROTO_IPV6, IPV6_V6ONLY, &zero, sizeof zero);
+        sockaddr_in6 a6{};
+        a6.sin6_family = AF_INET6;
+        a6.sin6_addr = in6addr_any;
+        a6.sin6_port = htons(phone::kPort);
+        if (bind(psrv, (sockaddr*)&a6, sizeof a6) != 0) {
+            a6.sin6_port = 0;
+            if (bind(psrv, (sockaddr*)&a6, sizeof a6) != 0) { close(psrv); psrv = -1; }
+        }
+        socklen_t l6 = sizeof a6;
+        if (psrv >= 0 && (listen(psrv, 8) != 0 || getsockname(psrv, (sockaddr*)&a6, &l6) != 0)) { close(psrv); psrv = -1; }
+        if (psrv >= 0) pport = ntohs(a6.sin6_port);
+    }
+    phone::Publisher pub;
     Beacon b;
     if (!b.open()) fprintf(stderr, "[nearby] no multicast (port %d in use?): only reachable, not found\n", kPort);
-    fprintf(stderr, "[nearby] %s (%s), port %d\n", me().name.c_str(), me().device.c_str(), port);
+    fprintf(stderr, "[nearby] %s (%s), port %d, phones %d (%s)\n", me().name.c_str(), me().device.c_str(), port, pport,
+            phone::endpointId(me().id).c_str());
 
     // it lives as long as the session: the display going away (logging out) ends it, and it says bye
     wl_display* dpy = getenv("WAYLAND_DISPLAY") ? wl_display_connect(nullptr) : nullptr;
@@ -632,16 +700,18 @@ int serve(const std::string& self) {
             if (!vis && v) lastHere = -100;
             vis = v;
             lastCheck = t;
+            if (psrv >= 0) pub.set(vis, pport);
         }
         if (vis && t - lastHere >= 2) {
             b.here(port);
             lastHere = t;
         }
-        pollfd pf[3] = {{b.fd(), POLLIN, 0}, {srv, POLLIN, 0}, {dpy ? wl_display_get_fd(dpy) : -1, POLLIN, 0}};
-        int n = poll(pf, 3, 500);
+        pollfd pf[4] = {{b.fd(), POLLIN, 0}, {srv, POLLIN, 0}, {dpy ? wl_display_get_fd(dpy) : -1, POLLIN, 0}, {psrv, POLLIN, 0}};
+        int n = poll(pf, 4, 500);
         if (n <= 0) continue;
         if (dpy && (pf[2].revents & (POLLIN | POLLHUP | POLLERR)) && wl_display_dispatch(dpy) < 0) {
             if (vis) b.bye();
+            pub.set(false, 0);
             fprintf(stderr, "[nearby] the session ended\n");
             return 0;
         }
@@ -651,15 +721,19 @@ int serve(const std::string& self) {
                     b.here(port);
                     lastHere = monoNow();
                 }
-        if (pf[1].revents & POLLIN) {
-            int c = accept4(srv, nullptr, nullptr, SOCK_CLOEXEC);
+        for (int k : {1, 3}) {
+            if (!(pf[k].revents & POLLIN)) continue;
+            int c = accept4(pf[k].fd, nullptr, nullptr, SOCK_CLOEXEC);
             if (c < 0) continue;
             if (!visible()) { close(c); continue; }
+            int flags = fcntl(c, F_GETFL);
+            fcntl(c, F_SETFL, flags & ~O_NONBLOCK);
             pid_t pid = fork();
             if (pid == 0) {   // the window that asks: the connection as fd 3
                 dup2(c, 3);   // (dup2 clears close-on-exec on 3)
                 if (c != 3) close(c);
-                execl(self.c_str(), self.c_str(), "--incoming", (char*)nullptr);
+                if (k == 3) execl(self.c_str(), self.c_str(), "--incoming", "--phone", (char*)nullptr);
+                else execl(self.c_str(), self.c_str(), "--incoming", (char*)nullptr);
                 _exit(127);
             }
             close(c);
