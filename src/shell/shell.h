@@ -812,4 +812,8 @@ private:
     std::vector<platform::InputEvent> script_;
 };
 
+// other apps' windows (menubar.cpp): one of Velocity OS's own apps; the Dock pin an app's window goes with
+bool isSphereToplevel(const platform::ForeignToplevel& t);
+std::string pinnedAliasForForeign(const std::string& appId);
+
 } // namespace shell

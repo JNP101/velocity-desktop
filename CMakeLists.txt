@@ -131,7 +131,7 @@ function(sphere_program name)
   target_link_libraries(${name} PRIVATE sphere)
   target_compile_options(${name} PRIVATE ${VELOCITY_WARNINGS})
 endfunction()
-sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp)
+sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/screens.cpp src/shell/menubar.cpp src/shell/dock.cpp src/shell/controlcenter.cpp src/shell/notifications.cpp src/shell/ipc.cpp src/shell/input.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp)
 sphere_program(velocity-files src/apps/files/main.cpp src/apps/files/ops.cpp src/apps/files/undo.cpp src/apps/files/state.cpp src/apps/files/common.cpp
                src/apps/files/quicklook.cpp src/apps/files/info.cpp src/apps/files/portal.cpp src/apps/files/network.cpp
                src/apps/files/drives.cpp src/apps/files/media.cpp src/apps/files/syntax.cpp src/apps/files/markdown.cpp src/apps/files/archive.cpp src/apps/files/prefs.cpp src/apps/files/inuse.cpp)

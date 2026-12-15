@@ -21,8 +21,6 @@ namespace shell {
 
 using namespace sphere;
 
-bool isSphereToplevel(const platform::ForeignToplevel& t);
-
 namespace {
 
 std::string lower(std::string s) {
