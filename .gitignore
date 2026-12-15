@@ -16,3 +16,6 @@ os/out/
 
 # Python bytecode
 __pycache__/
+
+# the Nearby test partner's Rust build (tools/headless/nearby-peer)
+target/
