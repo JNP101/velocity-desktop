@@ -34,6 +34,7 @@ std::string encode(const Window& w) {
     line("sort", std::to_string(w.sort));
     line("desc", w.desc ? "1" : "0");
     line("hidden", w.hidden ? "1" : "0");
+    line("sidebar", w.sidebar ? "1" : "0");
     line("size", std::to_string(w.w) + " " + std::to_string(w.h));
     line("scroll", std::to_string((int)w.scroll));
     for (auto& b : w.back) line("back", b);
@@ -56,6 +57,7 @@ bool decode(const std::string& file, Window& w) {
         else if (k == "sort") w.sort = std::clamp(atoi(v.c_str()), 0, 3);
         else if (k == "desc") w.desc = v == "1";
         else if (k == "hidden") w.hidden = v == "1";
+        else if (k == "sidebar") w.sidebar = v == "1";
         else if (k == "size") sscanf(v.c_str(), "%d %d", &w.w, &w.h);
         else if (k == "scroll") w.scroll = (float)atoi(v.c_str());
         else if (k == "back") w.back.push_back(v);

@@ -926,7 +926,7 @@ void ActivityMonitor::build(ui::Node& root, bool focused) {
     }
     if (titleW >= 70) {
         ui::Node& t = L.box().column().w(titleW).justify(YGJustifyCenter);
-        t.add(L.label(tr("Activity Monitor"), Bold, 14, kInk).shrink(1));   // labels ellipsize to the width
+        t.add(L.label(tr("Activity Monitor"), kTitleFont, 15, kInk).shrink(1));   // labels ellipsize to the width
         t.add(L.label(tr(kViewNames[view_]), Regular, 11, kInk2).shrink(1));
         tb.add(t);
     }
@@ -1116,7 +1116,7 @@ void ActivityMonitor::buildInfo(ui::Node& root) {
         });
         head.add(ic);
         ui::Node& t = L.box().column().shrink(1);
-        t.add(L.label(p ? copy.name : trf("Process %1", infoPid_), Bold, 15, kInk));
+        t.add(L.label(p ? copy.name : trf("Process %1", infoPid_), kTitleFont, 15, kInk));
         t.add(L.label(p ? trf("Process ID %1", copy.pid) : tr("This process has ended."), Regular, 11.5f, kInk2));
         head.add(t);
         card.add(head);

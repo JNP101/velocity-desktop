@@ -267,13 +267,14 @@ void popoverGlass(gfx::Renderer& r, const Rect& f, float rad) {
 
 void capsule(gfx::Renderer& r, const Rect& f, bool hot) { glassControl(r, f, f.h / 2, hot); }
 
-void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor) {
+void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor, bool roundLeft) {
     // solid through the window's corner curve (content must not show outside
     // it), then a fade; drawn wider and taller under a clip so only the
-    // top-right corner is rounded
+    // top-right corner is rounded (both, roundLeft)
     float solid = std::min(std::max(kWinR, f.h * 0.5f), f.h);
     r.pushClip({f.x, f.y, f.w, solid});
-    r.rect({f.x - kWinR, f.y, f.w + kWinR, solid + kWinR}, kWinR, bg);
+    float ext = roundLeft ? 0 : kWinR;
+    r.rect({f.x - ext, f.y, f.w + ext, solid + kWinR}, kWinR, bg);
     r.popClip();
     if (f.h > solid) r.rectGradient({f.x, f.y + solid, f.w, f.h - solid}, 0, bg, Color{bg.r, bg.g, bg.b, bg.a * floor});
 }

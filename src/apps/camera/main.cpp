@@ -622,7 +622,7 @@ void CameraApp::buildToolbar(ui::Node& root) {
     tb.onPaint([&R](const Rect&) { R.captureBackdrop(); });   // the capsules are lenses over the window
     {
         ui::Node& t = L.box().column().shrink(1).justify(YGJustifyCenter);
-        t.add(L.label(tr("Camera"), Bold, 14, kInk));
+        t.add(L.label(tr("Camera"), kTitleFont, 15, kInk));
         size_t n = photos_.size() + pending_.size();
         t.add(L.label(n ? trn("%1 photo", "%1 photos", (long long)n) : tr("No Photos"), Regular, 11, kInk2));
         tb.add(t);

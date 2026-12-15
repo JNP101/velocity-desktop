@@ -6111,15 +6111,15 @@ void SystemSettings::build(ui::Node& root, bool focused) {
         lastGroup = p.group;
         std::string hid = "set:" + std::to_string(i);
         bool sel = pane_ == (int)i, hot = hover() == hid;
-        ui::Node& row = L.box().row().h(32).pad(6, 0).gap(9).align(YGAlignCenter).hit(hid).shrink(0);
+        ui::Node& row = L.box().row().h(28).pad(6, 0).gap(9).align(YGAlignCenter).hit(hid).shrink(0);
         row.onPaint([&R, sel, hot](const Rect& f) {
-            Rect r = f.inset(0, 2);
-            if (sel) R.rect(r, 8, kAccent);
-            else if (hot) R.rect(r, 8, kHover);
+            Rect r = f.inset(0, 1);
+            if (sel) R.rect(r, 9, kAccent);
+            else if (hot) R.rect(r, 9, kHover);
         });
-        ui::Node& ic = L.box().size(22, 22);
+        ui::Node& ic = L.box().size(20, 20);
         Pane pp = p;
-        ic.onPaint([this, pp](const Rect& f) { tile(f, 5.5f, pp.tile, pp.sym, 0.19f); });   // 19 % margin
+        ic.onPaint([this, pp](const Rect& f) { tile(f, 5, pp.tile, pp.sym, 0.19f); });   // 19 % margin
         row.add(ic);
         row.add(L.label(ts().ellipsize(Regular, 13, tr(p.name), sideW - 2 * kSideInset - 18 - 12 - 22 - 9), Regular, 13, sel ? Color::white() : kInk).shrink(1));
         list.add(row);
@@ -6168,7 +6168,7 @@ void SystemSettings::build(ui::Node& root, bool focused) {
         nav.add(b);
     }
     tb.add(nav);
-    tb.add(L.label(stack_.empty() ? "" : shown(stack_.back()), Bold, 15, kInk).shrink(1));
+    tb.add(L.label(stack_.empty() ? "" : shown(stack_.back()), kTitleFont, 15, kInk).shrink(1));
 
     ui::Node& view = L.box().absolute(0, 0).wPct(100).hPct(100).column().clip().hit("content");
     ui::Node& col = L.box().column().shrink(0).pad(20, 0).padEdge(YGEdgeTop, toolbarH).padEdge(YGEdgeBottom, 24).gap(18).margin(YGEdgeTop, -scroll_);

@@ -228,7 +228,7 @@ enum Act {
     ActChooseReplace,
     ActNetwork, ActConnect, ActComputer,
     ActColumns, ActGallery, ActCopyPath, ActDeleteNow, ActDeleteNowSure, ActMoveHere, ActLibrary, ActSearchHere,
-    ActSearchHome, ActUndo, ActRedo, ActInvertSelection,
+    ActSearchHome, ActUndo, ActRedo, ActInvertSelection, ActSidebar,
     ActClashStop, ActClashSkip, ActClashKeepBoth, ActClashReplace,
     ActMakeAlias, ActShowOriginal, ActDeleteAlias, ActCompress, ActExpand, ActShareNearby,
     ActQuestion = 120,   // + a server's question's choice
@@ -268,6 +268,14 @@ public:
         sortKey_ = w.sort;
         sortDesc_ = w.desc;
         showHidden_ = w.hidden;
+        setSidebar(w.sidebar, false);
+    }
+    // the sidebar shown or hidden (View ▸ Hide Sidebar, the button beside the window's lights)
+    void setSidebar(bool on, bool animate) {
+        sideShown_ = on;
+        if (animate && !motion::reduceMotion()) sideTw_.go(on ? 1.f : 0.f, motion::kMove, motion::kQuick);
+        else sideTw_.snap(on ? 1.f : 0.f);
+        redraw();
     }
 
 protected:
@@ -332,6 +340,7 @@ protected:
             sortKey_ = w.sort;
             sortDesc_ = w.desc;
             showHidden_ = w.hidden;
+            setSidebar(w.sidebar, false);
             std::error_code ec;
             bool virt = w.path == kAppsPlace || w.path == kComputerPlace || w.path.rfind(kNetPlace, 0) == 0;
             navigate(virt || fs::is_directory(w.path, ec) ? w.path : home, false);
@@ -533,6 +542,8 @@ private:
     float scroll_ = 0, maxScroll_ = 0, areaH_ = 0, topPad_ = 0;
     bool revealPending_ = false;   // ensureVisible() before the first layout: done once the listing has a size
     float sideScroll_ = 0, sideMax_ = 0;   // the sidebar, when its places don't fit
+    bool sideShown_ = true;
+    motion::Tween sideTw_{1.f, 1.f};       // the sidebar sliding away and back
     // the overlay scroll bar: shown while scrolling (and when the pointer comes near), dragged by its
     // knob, a click on its track pages
     float barShownAt_ = -10, barGrab_ = 0, barKnobY_ = 0, barKnobH_ = 0;
@@ -1467,6 +1478,7 @@ files::state::Window Files::snapshot() const {
     w.sort = sortKey_;
     w.desc = sortDesc_;
     w.hidden = showHidden_;
+    w.sidebar = sideShown_;
     Rect win = window();
     w.w = (int)win.w;
     w.h = (int)win.h;
@@ -2142,7 +2154,8 @@ std::vector<Menu> Files::menus() {
                   item(tr("Sort by Date Modified"), "", ActSortDate, false, sortKey_ == 1),
                   item(tr("Sort by Size"), "", ActSortSize, false, sortKey_ == 2),
                   item(tr("Sort by Kind"), "", ActSortKind, false, sortKey_ == 3), sep,
-                  item(tr("Show Hidden Files"), "⇧⌘.", ActHidden, notFolder(), showHidden_)}},
+                  item(tr("Show Hidden Files"), "⇧⌘.", ActHidden, notFolder(), showHidden_), sep,
+                  item(sideShown_ ? tr("Hide Sidebar") : tr("Show Sidebar"), "⌥⌘S", ActSidebar)}},
         {tr("Go"), {item(tr("Back"), "⌘[", ActBack, back_.empty()), item(tr("Forward"), "⌘]", ActForward, fwd_.empty()),
                 item(tr("Enclosing Folder"), "⌘↑", ActUp, notFolder() || cwd_ == kNetPlace), sep,
                 item(tr("Applications"), "⇧⌘A", ActApps), item(tr("Desktop"), "⇧⌘D", ActDesktop),
@@ -2348,6 +2361,7 @@ void Files::action(int id) {
     }
     case ActUndo: undoRedo(false); break;
     case ActRedo: undoRedo(true); break;
+    case ActSidebar: setSidebar(!sideShown_, true); break;
     case ActHidden:
         showHidden_ = !showHidden_;
         reload();
@@ -2788,6 +2802,7 @@ void Files::click(const std::string& part, bool dbl) {
     }
     else if (part == "trashsel") trashSelection();
     else if (part == "empty") action(ActEmptyTrash);
+    else if (part == "sidebartoggle") action(ActSidebar);
     else if (part == "search") {
         if (!searching_) action(ActFind);
     } else if (part == "grid") {
@@ -3089,14 +3104,18 @@ void Files::drop(float x, float y, uint32_t action, const std::string&, const st
 void Files::build(ui::Node& root, bool focused) {
     auto& L = layout();
     auto& R = r();
-    const float toolbarH = 52, sideW = 214;
+    const float toolbarH = 52, kSideFull = 214;
+    // the sidebar slides out to the left when hidden; the files take its place
+    const float sideW = std::round(kSideFull * sideTw_.value());
+    if (sideTw_.running()) animate();
     const Rect W = window();
     root.row().onPaint([&R](const Rect& f) { R.rect(f, kWinR, kContent); });
     // drag strip across the whole top edge (below the buttons)
     root.add(L.box().absolute(0, 0).size(W.w, toolbarH).hit("title"));
 
     // ---- sidebar: floating panel inset from the window edge
-    ui::Node& sideOuter = L.box().w(sideW).pad(kSideInset);
+    ui::Node& sideOuter = L.box().w(kSideFull).shrink(0).margin(YGEdgeLeft, sideW - kSideFull).pad(kSideInset);
+    if (sideW < 1) sideOuter.fade(0);
     // shrinks to the window (the places scroll inside it), never past its bottom edge
     ui::Node& sidePanel = L.box().column().grow().shrink(1).padEdge(YGEdgeTop, toolbarH - kSideInset);
     bool see = seeThrough();
@@ -3119,13 +3138,13 @@ void Files::build(ui::Node& root, bool focused) {
         }
         std::string hid = "side:" + std::to_string(i);
         bool sel = p.path == cwd_, hot = hover() == hid, target = dropSide_ == (int)i;
-        ui::Node& row = L.box().row().h(32).pad(6, 0).gap(8).align(YGAlignCenter).hit(hid);
+        ui::Node& row = L.box().row().h(28).pad(6, 0).gap(8).align(YGAlignCenter).hit(hid);
         row.key("p:" + p.path + "|" + p.drive + "|" + p.label());
         row.onPaint([&R, sel, hot, target](const Rect& f) {
-            Rect r = f.inset(0, 2);
-            if (target) R.rectBorder(r, 8, Color{kAccent.r, kAccent.g, kAccent.b, 0.2f}, 2.f, kAccent);
-            else if (sel) R.rect(r, 8, fg(0.09f));
-            else if (hot) R.rect(r, 8, kHover);
+            Rect r = f.inset(0, 1);
+            if (target) R.rectBorder(r, 9, Color{kAccent.r, kAccent.g, kAccent.b, 0.2f}, 2.f, kAccent);
+            else if (sel) R.rect(r, 9, fg(0.09f));
+            else if (hot) R.rect(r, 9, kHover);
         });
         ui::Node& ic = L.box().size(18, 18);
         int icon = p.icon;
@@ -3180,16 +3199,19 @@ void Files::build(ui::Node& root, bool focused) {
     {
         float band = topPad_;
         bool bars = band > toolbarH;
-        overlay.onPaint([&R, bars, fadeTail](const Rect& f) {
+        bool roundLeft = sideW < kSideInset;   // no sidebar: the window's top-left corner is the band's too
+        overlay.onPaint([&R, bars, fadeTail, roundLeft](const Rect& f) {
             // content under the toolbar fades into the window; under the bars
             // it stays faint so their labels read
-            scrollEdge(R, {f.x, f.y, f.w, f.h + (bars ? 0 : fadeTail)}, kContent, bars ? 0.9f : 0);
+            scrollEdge(R, {f.x, f.y, f.w, f.h + (bars ? 0 : fadeTail)}, kContent, bars ? 0.9f : 0, roundLeft);
             if (bars) R.rect({f.x + 8, f.bottom() - 1, f.w - 16, 1}, 0, kLine);
             R.captureBackdrop();   // the capsules refract the files under them
         });
     }
     std::string title = placeName(cwd_);
-    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, 6).padEdge(YGEdgeRight, 12).gap(10).align(YGAlignCenter).hit("title");
+    // (clear of the lights and the sidebar button while the sidebar is away)
+    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, std::max(6.f, 84 + 44 + 10 - sideW)).padEdge(YGEdgeRight, 12)
+                       .gap(10).align(YGAlignCenter).hit("title");
     struct Btn { std::string part; int glyph; std::string sym; };
     auto capsuleOf = [&](std::vector<Btn> btns, std::vector<bool> enabled, int on = -1) {
         ui::Node& c = L.box().row().h(36).pad(3, 0).align(YGAlignCenter);
@@ -3212,7 +3234,7 @@ void Files::build(ui::Node& root, bool focused) {
     };
     bool canFile = !isVirtual() && !isTrash();
     capsuleOf({{"back", 107, "chevron.left"}, {"fwd", 108, "chevron.right"}}, {!back_.empty(), !fwd_.empty()});
-    tb.add(L.label(title, Bold, 15, kInk).shrink(1).margin(YGEdgeLeft, 2));
+    tb.add(L.label(title, kTitleFont, 15, kInk).shrink(1).margin(YGEdgeLeft, 2));
     tb.add(L.spacer());
     capsuleOf({{"viewicons", 109, "square.grid.2x2"}, {"viewlist", 110, "list.bullet"}, {"viewcolumns", -1, "rectangle.split.3x1"},
                {"viewgallery", -1, "rectangle.grid.1x2.gallery"}},
@@ -3589,6 +3611,18 @@ void Files::build(ui::Node& root, bool focused) {
         });
         root.add(box);
     }
+    // the sidebar button, beside the window's lights (over the sidebar when it shows; on top of
+    // the sidebar and the toolbar, under sheets and alerts)
+    {
+        bool hot = hover() == "sidebartoggle";
+        ui::Node& b = L.box().absolute(84, (toolbarH - 36) / 2).size(44, 36).center().hit("sidebartoggle");
+        b.onPaint([this, &R, hot](const Rect& f) {
+            capsule(R, f, hot);
+            symbol(f.inset(13, 10.5f), "sidebar.left", fg(0.92f), 0);
+        });
+        root.add(b);
+    }
+
     if ((connectShown_ = presence("connect", connect_.open)).visible) buildConnect(root);
     if ((loginShown_ = presence("login", login_.open)).visible) buildLogin(root);
     if (menu_.open) buildMenu(root);   // menus: no animation

@@ -112,8 +112,9 @@ void popoverGlass(gfx::Renderer& r, const Rect& f, float rad);
 void glassControl(gfx::Renderer& r, const Rect& f, float radius, bool hot = false);
 // scroll edge: content scrolling under a floating toolbar fades into
 // the window's colour. f is the toolbar band (top of the window: its top-right
-// corner is the window's); `floor` is how much of `bg` stays at the bottom.
-void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor = 0);
+// corner is the window's); `floor` is how much of `bg` stays at the bottom. roundLeft: the band
+// starts at the window's left edge (no sidebar), so its top-left corner is the window's too.
+void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor = 0, bool roundLeft = false);
 // switch
 void toggleSwitch(gfx::Renderer& r, const Rect& f, bool on);
 // sidebar panel. With compositor blur (`see-through`) only a light

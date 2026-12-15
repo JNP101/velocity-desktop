@@ -983,7 +983,7 @@ void Preview::buildToolbar(ui::Node& root, float areaX, bool focused) {
         ui::Node& t = L.box().column().grow().shrink(1).justify(YGJustifyCenter);
         float maxW = std::max(40.f, W.w - x0 - 300);
         std::string name = p ? preview::baseName(p->path) : tr(desc().name);
-        t.add(L.label(ts().ellipsize(Bold, 14, name, maxW), Bold, 14, focused ? kInk : kInk2));
+        t.add(L.label(ts().ellipsize(kTitleFont, 14, name, maxW), kTitleFont, 14, focused ? kInk : kInk2));
         std::string sub;
         if (pics_.size() > 1) sub = trf("%1 of %2", cur_ + 1, pics_.size());
         if (p && p->fullW > 0) sub += (sub.empty() ? "" : "  ·  ") + std::to_string(p->dispW()) + " × " + std::to_string(p->dispH());

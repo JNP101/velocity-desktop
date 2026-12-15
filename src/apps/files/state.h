@@ -11,7 +11,7 @@ namespace files::state {
 struct Window {
     std::string path;
     int view = 1, sort = 0;   // view: icons, list, columns, gallery; sort: name, date, size, kind
-    bool desc = false, hidden = false;
+    bool desc = false, hidden = false, sidebar = true;
     int w = 940, h = 560;
     float scroll = 0;
     std::vector<std::string> back, fwd, selected;

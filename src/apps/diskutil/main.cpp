@@ -811,13 +811,13 @@ void DiskUtility::buildSidebar(ui::Node& root, bool focused, float toolbarH) {
         }
         std::string hid = "side:" + std::to_string(i);
         bool sel = it.key == sel_, hot = hover() == hid;
-        ui::Node& row = L.box().row().h(30).padEdge(YGEdgeLeft, 4 + it.depth * 16).padEdge(YGEdgeRight, 6).gap(6)
+        ui::Node& row = L.box().row().h(28).padEdge(YGEdgeLeft, 4 + it.depth * 16).padEdge(YGEdgeRight, 6).gap(6)
                             .align(YGAlignCenter).hit(hid);
         row.key("i:" + it.key);
         row.onPaint([&R, sel, hot, focused](const Rect& f) {
-            Rect r = f.inset(0, 1.5f);
-            if (sel) R.rect(r, 8, focused ? Color{kAccent.r, kAccent.g, kAccent.b, 0.9f} : fg(0.12f));
-            else if (hot) R.rect(r, 8, kHover);
+            Rect r = f.inset(0, 1);
+            if (sel) R.rect(r, 9, focused ? Color{kAccent.r, kAccent.g, kAccent.b, 0.9f} : fg(0.12f));
+            else if (hot) R.rect(r, 9, kHover);
         });
         // the disclosure triangle
         ui::Node& tri = L.box().size(12, 12).hit(it.kids ? "fold:" + std::to_string(i) : "");
@@ -875,7 +875,7 @@ void DiskUtility::buildToolbar(ui::Node& tb, const Target& t) {
     auto& L = layout();
     auto& R = r();
     ui::Node& title = L.box().column().grow().shrink(1).justify(YGJustifyCenter).margin(YGEdgeRight, 6);
-    title.add(L.label(tr("Disk Utility"), Bold, 14, kInk).shrink(1));
+    title.add(L.label(tr("Disk Utility"), kTitleFont, 15, kInk).shrink(1));
     title.add(L.label(t.kind == K::Header ? "" : titleOf(t), Regular, 11, kInk2).shrink(1));
     tb.add(title);
     struct Btn { const char* hit; const char* sym; int glyph; bool en; const char* tip; };
@@ -930,7 +930,7 @@ void DiskUtility::buildMain(ui::Node& col, const Target& t) {
     });
     head.add(ic);
     ui::Node& names = L.box().column().grow().shrink(1).gap(3);
-    names.add(L.label(titleOf(t), Bold, 19, kInk).shrink(1));
+    names.add(L.label(titleOf(t), kTitleFont, 19, kInk).shrink(1));
     names.add(L.label(subtitleOf(t), Regular, 12, kInk2).shrink(1));
     head.add(names);
     u64 size = t.kind == K::Disk ? t.disk->size : t.kind == K::Volume ? t.vol->size : t.kind == K::VG ? t.vg->size
@@ -1503,7 +1503,7 @@ void DiskUtility::buildInfoSheet(ui::Node& root) {
     ui::Node& sh = L.box().absolute((W.w - sw) / 2, 54).w(sw).column().pad(20).gap(4).hit("info:card");
     pop(sh, infoP_);
     sh.onPaint([&R](const Rect& f) { popoverGlass(R, f, 22); });
-    sh.add(L.label(titleOf(t), Bold, 15, kInk));
+    sh.add(L.label(titleOf(t), kTitleFont, 15, kInk));
     sh.add(L.label(subtitleOf(t), Regular, 11.5f, kInk2).margin(YGEdgeBottom, 8));
     auto info = infoOf(t, true);
     float maxH = W.h - 190;
