@@ -419,6 +419,9 @@ and the shell doesn't ask about apps.
   - The theme is GTK's own with Velocity's accent, 8 px controls, windows round at every corner and
     popovers with a line of light along the top. Its accent is always Velocity's, whichever one you
     picked in Appearance.
+  - libadwaita apps take no GTK theme: they get the traffic lights from a `~/.config/gtk-4.0/gtk.css`
+    the session writes while you have none, and removes when you log out. A `gtk.css` of your own stays,
+    and those apps keep their own buttons.
   - Chromium-based browsers (Chrome, Brave, Edge...) show the traffic lights with their GTK look:
     Settings > Appearance > Theme > GTK. A new Chrome profile starts with it.
 - **Keys.**

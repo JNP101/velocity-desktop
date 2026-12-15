@@ -15,15 +15,26 @@ if [ -z "${VELOCITYOS_ENV_DONE:-}" ] && [ -z "${VELOCITYOS_NO_SYSTEMD:-}" ]; the
   # The portals outlive a session (they belong to the user's D-Bus, not to it): ones started for the
   # last session still hold its display and environment. xdg-desktop-portal-wlr quits with that
   # display, and the front end then offers apps no screens or windows to share (Discord's, Chrome's
-  # pickers come up empty). Stop them all: the next app that asks starts them afresh, here.
+  # pickers come up empty). So: stop them all, then start them afresh here, backends first. The start
+  # matters too: when the last session ended, its portal asked D-Bus to bring the GTK backend back on a
+  # display that was gone. That start failed, but D-Bus waits out its 2 minutes for the name all the
+  # same, and a portal started in that time (by the first app that asks) shares the wait, times out
+  # and serves no Settings for the whole session: GTK apps light, their buttons on the right, no
+  # Velocity OS theme. The backend owning its name ends that wait at once.
+  # Then the login items (XDG autostart; System Settings > General > Login Items), once per session.
+  # All of it beside the shell, which comes up meanwhile (in a process of its own: not velocity-shell's child).
   if command -v systemctl >/dev/null; then
-    systemctl --user stop xdg-desktop-portal.service xdg-desktop-portal-wlr.service \
-      xdg-desktop-portal-gtk.service 2>/dev/null || true
-  fi
-  pkill -u "$(id -u)" -x -f "$HERE/velocity-files --portal" 2>/dev/null || true
-  # Login items (XDG autostart; System Settings > General > Login Items), once per session
-  if [ -z "${VELOCITYOS_NO_AUTOSTART:-}" ] && command -v systemctl >/dev/null; then
-    systemctl --user start xdg-desktop-autostart.target 2>/dev/null || true
+    ( (
+      systemctl --user stop xdg-desktop-portal.service xdg-desktop-portal-wlr.service \
+        xdg-desktop-portal-gtk.service 2>/dev/null || true
+      pkill -u "$(id -u)" -x -f "$HERE/velocity-files --portal" 2>/dev/null || true
+      for unit in xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-desktop-portal; do
+        timeout 15 systemctl --user start "$unit.service" 2>/dev/null || true
+      done
+      if [ -z "${VELOCITYOS_NO_AUTOSTART:-}" ]; then
+        systemctl --user start xdg-desktop-autostart.target 2>/dev/null || true
+      fi
+    ) & )
   fi
 fi
 # tests: scripted input, by environment
