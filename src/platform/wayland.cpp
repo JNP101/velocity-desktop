@@ -1043,11 +1043,17 @@ void Display::run(const std::function<void()>& tick, int idleMs) {
             timeout = std::min(timeout, std::max(0, (int)((tch_.t0 + kLongPress - nowSec()) * 1000) + 1));
         int n = poll(fds.data(), fds.size(), timeout);
         if (n > 0 && (fds[0].revents & POLLIN)) {
-            if (wl_display_read_events(display_) == -1) break;
+            if (wl_display_read_events(display_) == -1) {
+                fprintf(stderr, "[wl] lost the compositor (%s): quitting\n", strerror(wl_display_get_error(display_)));
+                break;
+            }
         } else {
             wl_display_cancel_read(display_);
         }
-        if (fds[0].revents & (POLLERR | POLLHUP)) break;
+        if (fds[0].revents & (POLLERR | POLLHUP)) {
+            fprintf(stderr, "[wl] the compositor closed the connection: quitting\n");
+            break;
+        }
         if (n > 0) {
             auto ws = watches_;   // callbacks may (un)watch
             for (size_t i = 1; i < fds.size(); i++)

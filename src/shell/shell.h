@@ -475,7 +475,6 @@ public:
     void clipboardClick(const std::string& hit);
     void clipboardKey(const platform::InputEvent& e);
     void clipboardScroll(float dy);
-    ClipHistory clips_;
     bool cbOpen_ = false;
     sphere::motion::Tween cbAppear_;
     int cbSel_ = 0;
@@ -548,6 +547,7 @@ private:
     void loadScript(const std::string& s);
 
     platform::Display dpy_;
+    ClipHistory clips_;   // (after dpy_: destroyed first, while its Wayland connection is still open)
     text::TextSystem ts_;
     std::unique_ptr<ui::Layout> layout_;
     sphere::Icons icons_;
