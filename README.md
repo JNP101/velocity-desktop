@@ -416,6 +416,9 @@ and the shell doesn't ask about apps.
   Files panels.
   - The theme replaces GTK's own and your distribution's (its default, light or dark) for the session,
     and the one it replaced comes back when you log out. A theme you chose yourself stays.
+  - The theme is GTK's own with Velocity's accent, 8 px controls, windows round at every corner and
+    popovers with a line of light along the top. Its accent is always Velocity's, whichever one you
+    picked in Appearance.
   - Chromium-based browsers (Chrome, Brave, Edge...) show the traffic lights with their GTK look:
     Settings > Appearance > Theme > GTK. A new Chrome profile starts with it.
 - **Keys.**

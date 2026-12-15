@@ -1,0 +1,111 @@
+/* Velocity OS on GTK 4's own theme: Velocity's accent where GTK puts its blue, rounder controls,
+   windows rounded at every corner, and popovers with a line of light along the top edge.
+   Loaded after GTK's stylesheet, so a rule here with the same selector wins. The dark look's few
+   differences are in velocity-dark.css. */
+@define-color accent_color #525ef5;
+@define-color accent_bg_color #525ef5;
+@define-color theme_selected_bg_color #525ef5;
+@define-color theme_unfocused_selected_bg_color #525ef5;
+@define-color velocity_accent #525ef5;
+@define-color velocity_accent_hover #6671f7;
+@define-color velocity_accent_pressed #4650e4;
+@define-color velocity_accent_border #3c46cf;
+@define-color velocity_link #3f4be0;
+@define-color velocity_focus rgba(82, 94, 245, 0.5);
+
+/* ---- focus rings */
+button, notebook > header > tabs > arrow, button:focus:focus-visible, button.osd,
+entry:focus-within, spinbutton:focus-within:not(.vertical), spinbutton.vertical > text:focus-within,
+switch:focus:focus-visible, switch > slider, checkbutton:focus:focus-visible, scale:focus:focus-visible > trough,
+scale > trough > slider, row:focus:focus-visible, label:focus:focus-visible, link:focus:focus-visible,
+columnview.view:focus:focus-visible, treeview.view:focus:focus-visible, gridview > child:focus:focus-visible,
+flowbox > flowboxchild:focus:focus-visible, .boxed-list > row:focus:focus-visible,
+.navigation-sidebar > row:focus-visible:focus-within, stacksidebar row:focus:focus-visible,
+notebook:focus:focus-visible > header > tabs > tab:checked, expander-widget:focus:focus-visible > box > title,
+calendar > grid > label:focus, colorswatch:focus:focus-visible, iconview:focus:focus-visible {
+  outline-color: @velocity_focus;
+}
+
+/* ---- selection */
+.view:selected:focus, .view:selected, textview > text:selected:focus, textview > text:selected,
+iconview:selected:focus, iconview:selected, flowbox > flowboxchild:selected, gridview > child:selected,
+columnview.view > listview > row:selected, treeview.view:selected,
+list > row:selected, listview > row:selected, row:selected {
+  background-color: @velocity_accent;
+}
+.navigation-sidebar > row:selected { background-color: alpha(@velocity_accent, 0.16); color: inherit; }
+label > selection:focus-within, entry > text > selection:focus-within, textview > text > selection:focus-within,
+spinbutton:not(.vertical) > text > selection:focus-within, editablelabel > stack > text > selection:focus-within {
+  background-color: alpha(@velocity_accent, 0.3);
+}
+rubberband, .content-view > rubberband, columnview.view > rubberband, treeview.view > rubberband,
+gridview > rubberband, flowbox > rubberband {
+  border-color: @velocity_accent; background-color: alpha(@velocity_accent, 0.2);
+}
+
+/* ---- buttons: 8 px corners; the default one in the accent */
+button, notebook > header > tabs > arrow, button.osd { border-radius: 8px; }
+entry, spinbutton:not(.vertical), spinbutton.vertical > text { border-radius: 8px; }
+popover.menu modelbutton { border-radius: 7px; }
+button.suggested-action, popover.menu box.circular-buttons button.suggested-action.circular.image-button.model,
+list > row button.image-button:not(.flat).suggested-action {
+  background-image: image(@velocity_accent); border-color: @velocity_accent_border; color: white;
+}
+button.suggested-action:hover { background-image: image(@velocity_accent_hover); }
+button.suggested-action:active, button.suggested-action:checked { background-image: image(@velocity_accent_pressed); }
+button.suggested-action.flat { background-image: none; border-color: transparent; color: @velocity_accent; }
+button.suggested-action.flat:disabled { color: alpha(@velocity_accent, 0.6); }
+.osd button.suggested-action { background-image: image(alpha(@velocity_accent, 0.5)); }
+.osd button.suggested-action:hover { background-image: image(alpha(@velocity_accent, 0.7)); }
+
+/* ---- switches, checks, radios, bars */
+switch:checked { background-color: @velocity_accent; }
+check:checked, radio:checked, check:indeterminate, radio:indeterminate {
+  background-image: image(@velocity_accent); border-color: @velocity_accent_border;
+}
+check { border-radius: 5px; }
+.view.content-view.check:not(list), .view.content-view.check:checked:not(list) { background-color: @velocity_accent; }
+progressbar > trough > progress, scale > trough > highlight {
+  background-color: @velocity_accent; border-color: @velocity_accent;
+}
+progressbar > trough, progressbar > trough > progress, scale > trough, scale > trough > highlight, scale > trough > fill {
+  border-radius: 9999px;
+}
+levelbar > trough > block.high, levelbar > trough > block:not(.empty) {
+  background-color: @velocity_accent; border-color: @velocity_accent;
+}
+scrollbar > range > trough > slider:hover:active { background-color: @velocity_accent; }
+paned > separator:selected { background-image: image(@velocity_accent); }
+calendar > grid > label.day-number:checked { background-color: alpha(@velocity_accent, 0.3); }
+columnview.view.progressbar, treeview.view.progressbar { background-color: @velocity_accent; background-image: image(@velocity_accent); }
+
+/* ---- tabs, menus, links */
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @velocity_accent; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @velocity_accent; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 @velocity_accent; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 @velocity_accent; }
+menubar > item:selected { box-shadow: inset 0 -3px @velocity_accent; color: @velocity_link; }
+button.link, link, button.link:active, link:active { color: @velocity_link; }
+button.link:hover, link:hover { color: @velocity_accent_hover; }
+button.link:visited, link:visited { color: mix(@velocity_link, #7a3fe0, 0.4); }
+popover.emoji-picker emoji:focus, popover.emoji-picker emoji:hover, emoji-completion-row:focus,
+emoji-completion-row:hover { background: @velocity_accent; }
+button.emoji-section:checked { border-color: @velocity_accent; }
+
+/* ---- popovers and menus: rounder, with the edge light */
+popover.background > contents, popover.menu.background > contents {
+  border-radius: 14px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 6px 22px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+popover.menu.background > contents { padding: 6px; }
+tooltip { border-radius: 10px; }
+frame, .boxed-list { border-radius: 12px; }
+.boxed-list > row:first-child { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.boxed-list > row:last-child { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+
+/* ---- windows: every corner round (not maximised, tiled or full screen) */
+window.csd { border-radius: 14px; }
+window.csd.dialog.message { border-radius: 16px; }
+window.dialog.message .titlebar { border-top-left-radius: 15px; border-top-right-radius: 15px; }
+window.maximized, window.fullscreen, window.tiled, window.tiled-top, window.tiled-left, window.tiled-right,
+window.tiled-bottom, window.solid-csd { border-radius: 0; }

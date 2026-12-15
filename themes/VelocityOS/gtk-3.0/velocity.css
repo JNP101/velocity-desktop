@@ -1,0 +1,125 @@
+/* Velocity OS on GTK 3's Adwaita: Velocity's accent where Adwaita puts its blue, rounder controls,
+   windows rounded at every corner, and popovers with a line of light along the top edge.
+   Loaded after Adwaita, so a rule here with the same selector wins. The dark look's few
+   differences are in velocity-dark.css. */
+@define-color theme_selected_bg_color #525ef5;
+@define-color theme_unfocused_selected_bg_color #525ef5;
+@define-color accent_bg_color #525ef5;
+@define-color accent_color #525ef5;
+@define-color velocity_accent #525ef5;
+@define-color velocity_accent_hover #6671f7;
+@define-color velocity_accent_pressed #4650e4;
+@define-color velocity_accent_border #3c46cf;
+@define-color velocity_link #3f4be0;
+
+* { -gtk-secondary-caret-color: @velocity_accent; }
+
+/* ---- selection */
+.view:selected:focus, .view:selected, .view text:selected:focus, textview text:selected:focus,
+.view text:selected, textview text:selected, .view text selection:focus, .view text selection,
+textview text selection:focus, textview text selection, iconview:selected:focus, iconview:selected,
+flowbox flowboxchild:selected, label selection, entry selection, spinbutton:not(.vertical) selection,
+row:selected, row.activatable:selected:backdrop, treeview.view:selected, .gtkstyle-fallback:selected,
+menu menuitem:hover, .menu menuitem:hover, .context-menu menuitem:hover {
+  background-color: @velocity_accent;
+}
+.rubberband, rubberband, .content-view rubberband, .content-view .rubberband, treeview.view rubberband,
+flowbox rubberband { border-color: @velocity_accent; background-color: alpha(@velocity_accent, 0.2); }
+
+/* ---- entries: 8 px corners, the accent around the one being typed in */
+spinbutton:not(.vertical), entry { border-radius: 8px; }
+spinbutton:focus:not(.vertical), entry:focus { border-color: @velocity_accent; box-shadow: inset 0 0 0 1px @velocity_accent; }
+treeview entry.flat:focus, treeview entry:focus { border-color: @velocity_accent; }
+spinbutton:not(.vertical) image:active, entry image:active { color: @velocity_accent; }
+spinbutton:not(.vertical) progress, entry progress { border-color: @velocity_accent; }
+spinbutton:not(.vertical) button:dir(ltr):last-child { border-radius: 0 8px 8px 0; }
+spinbutton:not(.vertical) button:dir(rtl):first-child { border-radius: 8px 0 0 8px; }
+spinbutton.vertical button.up { border-radius: 8px 8px 0 0; }
+spinbutton.vertical button.down { border-radius: 0 0 8px 8px; }
+.linked:not(.vertical) > spinbutton:focus:not(.vertical) + spinbutton:not(.vertical),
+.linked:not(.vertical) > spinbutton:focus:not(.vertical) + button,
+.linked:not(.vertical) > entry:focus + button, .linked:not(.vertical) > entry:focus + entry {
+  border-left-color: @velocity_accent;
+}
+
+/* ---- buttons: 8 px corners; the default one in the accent */
+button, notebook > header > tabs > arrow, button.osd { border-radius: 8px; }
+modelbutton.flat, .menuitem.button.flat { border-radius: 7px; }
+button.suggested-action, .selection-mode headerbar button.suggested-action {
+  border-color: @velocity_accent_border; background-image: image(@velocity_accent); color: white;
+}
+button.suggested-action:hover { border-color: @velocity_accent_border; background-image: image(@velocity_accent_hover); }
+button.suggested-action:active, button.suggested-action:checked {
+  border-color: @velocity_accent_border; background-image: image(@velocity_accent_pressed);
+}
+button.suggested-action:backdrop { border-color: @velocity_accent; background-image: image(@velocity_accent); }
+button.suggested-action.flat, button.suggested-action.flat:backdrop {
+  border-color: transparent; background-image: none; color: @velocity_accent;
+}
+.osd button.suggested-action, .osd button.suggested-action:backdrop { background-image: image(alpha(@velocity_accent, 0.5)); }
+.osd button.suggested-action:hover { background-image: image(alpha(@velocity_accent, 0.7)); }
+
+/* ---- switches, checks, radios, bars */
+switch:checked, switch:backdrop:checked { border-color: @velocity_accent_border; background-color: @velocity_accent; }
+switch:checked > slider, switch:backdrop:checked > slider { border-color: @velocity_accent_border; }
+row:selected switch, row:selected switch > slider { border-color: @velocity_accent_border; }
+check:checked, radio:checked, check:indeterminate, radio:indeterminate,
+check:checked:backdrop, radio:checked:backdrop, check:indeterminate:backdrop, radio:indeterminate:backdrop {
+  background-image: image(@velocity_accent); border-color: @velocity_accent_border;
+}
+check { border-radius: 5px; }
+.view.content-view.check:not(list), .view.content-view.check:checked:not(list),
+.content-view:not(list) check, .content-view:not(list) check:checked { background-color: @velocity_accent; }
+progressbar progress, scale highlight { background-color: @velocity_accent; border-color: @velocity_accent; }
+progressbar progress:backdrop, scale highlight:backdrop { border-color: @velocity_accent; }
+progressbar trough, progressbar progress, scale trough, scale highlight, scale fill { border-radius: 9999px; }
+levelbar block.high, levelbar block:not(.empty) { border-color: @velocity_accent; background-color: @velocity_accent; }
+scrollbar slider:hover:active { background-color: @velocity_accent; }
+scrollbar button:active, scrollbar button:checked { color: @velocity_accent; }
+paned > separator:selected { background-image: image(@velocity_accent); }
+treeview.view.progressbar { background-color: @velocity_accent; background-image: image(@velocity_accent); }
+.entry-tag, :backdrop .entry-tag { background-color: @velocity_accent; }
+
+/* ---- tabs, menus, links */
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @velocity_accent; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @velocity_accent; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 @velocity_accent; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 @velocity_accent; }
+menubar > menuitem:hover, .menubar > menuitem:hover { box-shadow: inset 0 -3px @velocity_accent; color: @velocity_link; }
+button:link > label, button:visited > label, button:link, button:visited, *:link,
+button:link > label:active, button:visited > label:active, button:active:link, button:active:visited, *:link:active,
+infobar.info *:link, infobar.question *:link, infobar.warning *:link, infobar.error *:link {
+  color: @velocity_link;
+}
+button:link > label:hover, button:visited > label:hover, button:hover:link, button:hover:visited, *:link:hover {
+  color: @velocity_accent_hover;
+}
+button:link > label:visited, button:visited > label:visited, button:visited, *:link:visited {
+  color: mix(@velocity_link, #7a3fe0, 0.4);
+}
+button.emoji-section:checked { border-color: @velocity_accent; }
+popover.emoji-picker .emoji :hover { background: @velocity_accent; }
+
+/* ---- popovers and menus: rounder, with the edge light */
+.csd popover.background, popover.background {
+  border-radius: 14px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+menu, .menu, .context-menu { border-radius: 10px; padding: 5px 0; }
+menu menuitem, .menu menuitem, .context-menu menuitem { border-radius: 6px; margin: 0 5px; }
+tooltip { border-radius: 10px; }
+
+/* ---- windows: every corner round (not maximised, tiled or full screen) */
+decoration { border-radius: 14px; }
+.background .titlebar, .background .titlebar:backdrop { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+window.csd.background, window.csd > .background {
+  border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
+}
+messagedialog.csd decoration { border-radius: 16px; }
+.maximized decoration, .fullscreen decoration, .tiled decoration, .tiled-top decoration, .tiled-left decoration,
+.tiled-right decoration, .tiled-bottom decoration, .solid-csd decoration { border-radius: 0; }
+.maximized .titlebar, .fullscreen .titlebar, .tiled .titlebar, .tiled-top .titlebar, .tiled-left .titlebar,
+.tiled-right .titlebar, .tiled-bottom .titlebar { border-top-left-radius: 0; border-top-right-radius: 0; }
+window.csd.background.maximized, window.csd.background.fullscreen, window.csd.background.tiled,
+window.csd.background.tiled-top, window.csd.background.tiled-left, window.csd.background.tiled-right,
+window.csd.background.tiled-bottom { border-radius: 0; }

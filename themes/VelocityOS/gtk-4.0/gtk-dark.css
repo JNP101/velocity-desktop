@@ -2,3 +2,5 @@
    (gtk.css imports GTK's light one: importing it here left GTK_THEME=VelocityOS:dark apps light) */
 @import url("resource:///org/gtk/libgtk/theme/Default/gtk-dark.css");
 @import url("traffic-lights.css");
+@import url("velocity.css");
+@import url("velocity-dark.css");

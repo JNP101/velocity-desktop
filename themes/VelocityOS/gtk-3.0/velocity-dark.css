@@ -1,0 +1,7 @@
+/* Velocity OS on GTK 3's dark Adwaita: what differs from velocity.css. Links and the flat default
+   button read in a lighter accent; the popover edge light is fainter. */
+@define-color velocity_link #828bf8;
+button.suggested-action.flat, button.suggested-action.flat:backdrop { color: @velocity_link; }
+.csd popover.background, popover.background {
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.4);
+}

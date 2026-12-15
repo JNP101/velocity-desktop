@@ -1,3 +1,5 @@
 /* Velocity OS GTK 3 theme (dark): Adwaita dark + Velocity OS window controls */
 @import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
 @import url("traffic-lights.css");
+@import url("velocity.css");
+@import url("velocity-dark.css");

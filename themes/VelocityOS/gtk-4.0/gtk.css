@@ -1,3 +1,7 @@
 /* Velocity OS GTK 4 theme: GTK's own theme, light or dark as the app is (libadwaita apps keep their stylesheet) + Velocity OS windows */
 @import url("resource:///org/gtk/libgtk/theme/Default/gtk.css");
 @import url("traffic-lights.css");
+@import url("velocity.css");
+@media (prefers-color-scheme: dark) {
+  @import url("velocity-dark.css");
+}
