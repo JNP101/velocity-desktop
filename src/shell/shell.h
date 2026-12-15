@@ -81,7 +81,8 @@ struct Note {
 
 // text wrapped to maxW (words; a word longer than a line, or text without spaces such as Thai, by characters)
 std::vector<std::string> wrapLines(text::TextSystem& ts, text::Font f, float size, const std::string& s, float maxW);
-inline constexpr int kBatteryIcon = 109;   // notification icon: a battery at the level in its file ("battery:12")
+inline constexpr int kBatteryIcon = 109;     // notification icon: a battery at the level in its file ("battery:12")
+inline constexpr int kRecordingIcon = 110;   // notification icon: a screen recording (its file: the video)
 inline constexpr float kNoteLife = 4.0f;   // a banner's time on screen (seconds), unless hovered or opened up
 struct Alert {
     bool open = false;
@@ -594,6 +595,10 @@ private:
     bool batChg_ = false;
     bool batSaver_ = false;   // Low Power Mode, as last read (a change redraws the menu bar)
     float batReadAt_ = -100;
+    // a screen recording (velocity-compositor's record.cpp): the stop button and its time in the menu bar
+    bool recording_ = false;
+    float recordingAt_ = 0;
+    int recordingShown_ = -1;   // the seconds drawn
     bool readBattery();   // true: it changed
     // a charger plugged in / out (now()): the bolt springs in and a light sweeps the charge, or it shrinks away
     float batPlugAt_ = -100, batUnplugAt_ = -100;

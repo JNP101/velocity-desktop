@@ -312,3 +312,5 @@ msgstr "ค้นหาในคลิปบอร์ด"
 msgid "The clipboard is empty"
 msgstr "คลิปบอร์ดว่าง"
 
+msgid "Record Screen"
+msgstr "อัดหน้าจอ"

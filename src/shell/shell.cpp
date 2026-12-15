@@ -215,6 +215,12 @@ bool Shell::pictureThumb(const Rect& f, const std::string& path) {
 }
 
 void Shell::appIcon(const Rect& f, int procId, const std::string& file) {
+    if (procId == kRecordingIcon) {   // a screen recording: a film frame on red
+        Rect b = f.inset(f.w * 0.06f);
+        R().rect(b, b.w * 0.24f, Color::rgb(255, 69, 58));
+        symbol(b.inset(b.w * 0.2f), "video", Color::white(), -1);
+        return;
+    }
     if (procId == kBatteryIcon && file.rfind("battery:", 0) == 0) {   // a battery at its level (notifications)
         int pct = std::clamp(atoi(file.c_str() + 8), 0, 100);
         Color line = fg(0.80f);
@@ -1440,6 +1446,23 @@ void Shell::drawMenuBar() {
             symbol(f.inset(8, 3), "rectangle.on.rectangle", Color::white(), 0);
         });
         b.add(cap);
+        root.add(b);
+    }
+    // a screen recording: a stop button and how long it has run; a click stops it
+    if (recording_) {
+        int sec = std::max(0, (int)(now() - recordingAt_));
+        char t[16];
+        snprintf(t, sizeof t, sec >= 3600 ? "%d:%02d:%02d" : "%d:%02d", sec >= 3600 ? sec / 3600 : sec / 60,
+                 sec >= 3600 ? sec / 60 % 60 : sec % 60, sec % 60);
+        ui::Node& b = L.box().row().h(kMenuBarH).pad(8, 0).center().gap(5).hit("status:record");
+        ui::Node& ic = L.box().size(15, 15);
+        ic.onPaint([this, ink, dark](const Rect& f) {
+            softShadow(dark, [&](float dx, float dy, Color sc) { R().rectBorder(f.offset(dx, dy), 7.5f, Color::black(0), 1.5f, sc); });
+            R().rectBorder(f, 7.5f, Color::black(0), 1.5f, ink);
+            R().rect(f.inset(4.5f), 1.2f, ink);
+        });
+        b.add(ic);
+        b.add(label(t, Regular, 12, ink));
         root.add(b);
     }
     if (doNotDisturb()) glyph("moon.fill", 123, 13, 13, "status:focus");
@@ -3474,6 +3497,21 @@ void Shell::clientMessage(Client& c, const Msg& m) {
         uint64_t nid = notify(tr("Screenshot"), copied ? tr("Saved and copied to the clipboard") : tr("Saved to Pictures ▸ Screenshots"), 107, m[1]);
         if (Note* n = findNote(nid)) n->openFile = m[1];
         redrawAll();
+    } else if (v == "recording" && m.size() >= 2) {   // velocity-compositor: a screen recording began / was saved
+        if (m[1] == "start") {
+            recording_ = true;
+            recordingAt_ = now();
+        } else {
+            recording_ = false;
+            if (dockMenuFor_ == "status:record") dockMenuFor_.clear();
+            if (m[1] == "saved" && m.size() >= 3) {
+                uint64_t nid = notify(tr("Screen Recording"), tr("Saved to Videos ▸ Screen Recordings"), kRecordingIcon, m[2]);
+                if (Note* n = findNote(nid)) n->openFile = m[2];
+            } else if (m[1] == "failed") {
+                notify(tr("Screen Recording"), tr("The recording couldn't be saved."), kRecordingIcon, "");
+            }
+        }
+        redrawAll();
     } else if (v == "screenshot-copied") {   // velocity-compositor: Ctrl held, the picture is on the clipboard
         flashTime_ = now();
         notify(tr("Screenshot"), tr("Copied to the clipboard"), 107, "");
@@ -4282,6 +4320,10 @@ void Shell::tick() {
         if (readBattery()) redrawAll();
         batReadAt_ = now() - 4;
     } else if (now() - batReadAt_ > 5 && readBattery()) {
+        redrawAll();
+    }
+    if (recording_ && (int)(now() - recordingAt_) != recordingShown_) {   // the recording's time, each second
+        recordingShown_ = (int)(now() - recordingAt_);
         redrawAll();
     }
     if (ccOpen_ && now() >= mediaPollAt_) {   // Now Playing follows the players while Control Center is open

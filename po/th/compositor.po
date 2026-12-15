@@ -38,3 +38,9 @@ msgstr "เฉพาะจอที่สอง"
 msgctxt "screen mode"
 msgid "Mirror"
 msgstr "แสดงภาพเหมือนกัน"
+
+msgid "Record"
+msgstr "อัด"
+
+msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
+msgstr "การอัดหน้าจอ %Y-%m-%d เวลา %H.%M.%S"

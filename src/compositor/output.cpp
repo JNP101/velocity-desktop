@@ -391,6 +391,7 @@ void Server::outputsChanged() {
     updateOutputConfig();
     overviewScreensChanged();
     shotScreensChanged();
+    recordScreensChanged();
     // the pointer never stays on a screen that is gone
     if (m && cursor && !wlr_output_layout_output_at(layout, cursor->x, cursor->y)) {
         wlr_cursor_warp(cursor, nullptr, m->full.x + m->full.width / 2.0, m->full.y + m->full.height / 2.0);

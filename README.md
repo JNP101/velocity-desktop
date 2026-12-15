@@ -132,7 +132,12 @@ touched. See [Screenshots](#screenshots-1) under Development.
   copied stays on the clipboard after its app quits. Spotlight's Clipboard mode searches it. Needs
   wlr-data-control (velocity-compositor, labwc, sway).
 - **Screenshots** (Super+Shift+3 / 4 / 5) are saved to Pictures ▸ Screenshots and copied to the clipboard,
-  ready to paste. Hold Ctrl as you take one to copy it without saving a file.
+  ready to paste. Hold Ctrl as you take one to copy it without saving a file. They work over Mission
+  Control and the window switcher too.
+- **Screen recordings.** Super+Shift+5 (or Record Screen in Spotlight) and pick Record Entire Screen or
+  Record Selected Portion in the bar, then Record (or click the screen to record). The menu bar shows a
+  stop button and the time; click it, press Super+Shift+5 again or Ctrl+Super+Esc to stop. The video
+  (H.264 MP4, 30 frames a second, the pointer in it, no sound) goes to Videos ▸ Screen Recordings.
 - **Alerts and prompts.**
   - Password prompts: the shell is the polkit agent and `sudo -A` askpass.
   - Screen sharing: a "Choose what to share" sheet for portal requests.
@@ -315,7 +320,7 @@ sudo apt install build-essential cmake ninja-build pkgconf git \
   libgdk-pixbuf-2.0-dev libglib2.0-dev libpulse-dev libasound2-dev libdrm-dev libcrypt-dev libssl-dev
 # to build velocity-compositor (the session's compositor; without it only the shell and apps build)
 sudo apt install libwlroots-0.19-dev libseat-dev libinput-dev libxcb1-dev \
-  libpango1.0-dev libcairo2-dev libpixman-1-dev
+  libpango1.0-dev libcairo2-dev libpixman-1-dev libavcodec-dev libavutil-dev
 # Yoga from the system (optional: without it CMake fetches v3.2.1 from GitHub, which needs git)
 sudo apt install libyoga-dev
 # to try it in a window (scripts/run-*.sh)
@@ -348,7 +353,7 @@ package from `os/debian/pkg/wlroots0.19`.
 ```bash
 sudo pacman -S --needed base-devel cmake ninja pkgconf git wayland-protocols \
   wayland libglvnd freetype2 harfbuzz fontconfig libxkbcommon libpng gdk-pixbuf2 glib2 libpulse \
-  alsa-lib libdrm libinput libxcb pango cairo pixman openssl \
+  alsa-lib libdrm libinput libxcb pango cairo pixman openssl ffmpeg \
   polkit xdg-desktop-portal xdg-desktop-portal-wlr xdg-user-dirs xorg-xwayland libcanberra
 # optional, as above
 sudo pacman -S --needed greetd networkmanager bluez upower power-profiles-daemon ufw avahi \
@@ -413,7 +418,8 @@ and the shell doesn't ask about apps.
 - **Keys.**
   - Super: Launchpad. Alt+Space: Spotlight. F3 or Ctrl+Up: Mission Control.
   - Super+T: Terminal. Super+E: Files.
-  - Super+Shift+3 / 4 / 5: screenshots. Super+V: the clipboard's history.
+  - Super+Shift+3 / 4 / 5: screenshots (5: recordings too). Ctrl+Super+Esc: stop recording. Super+V: the
+    clipboard's history.
   - Super+Space switches the keyboard layout.
   - Trackpad: three fingers up for Mission Control, left / right to switch apps; pinch for Launchpad.
 - **Logs** go to `~/.local/state/velocityos/session.log`.

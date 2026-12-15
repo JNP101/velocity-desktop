@@ -57,6 +57,7 @@ struct Anim;
 struct Overview;
 struct Gestures;
 struct Shot;
+struct Recording;
 struct FullBar;
 struct Spaces;
 struct ScreenChooser;
@@ -402,6 +403,13 @@ struct Server {
     void shotForget(View* v);
     void shotScreensChanged();
 
+    // record.cpp: screen recordings (the screenshot bar's Record, the control fifo's "record ...")
+    Recording* rec = nullptr;
+    void recordStart(const wlr_box& box, float scale);   // layout coordinates, pixels per point
+    void recordStop();
+    void recordLine(const char* line);       // "screen", "area X Y W H", "stop", "toggle"
+    void recordScreensChanged();
+
     // screenmode.cpp: Super+P chooses how several screens are used: the main display only, mirrored,
     // extended (each its own part of the desktop) or the other screens only. Mirror is kept in
     // ~/.config/velocityos/screen-mode and applied again as screens come and go; the others are
@@ -497,7 +505,7 @@ struct Server {
     // input.cpp
     void setupInput();
     void loadBindings(const std::string& path);
-    bool runBinding(uint32_t mods, xkb_keysym_t sym, bool release);
+    bool runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool overAll = false);   // overAll: only what works over everything
     // keyboard layouts: $XDG_RUNTIME_DIR/velocity-compositor-<socket>.layout says which is active
     // (first line its index, then one "code<TAB>name" line per layout); writing "layout N" or
     // "layout next" to the .ctl FIFO next to it switches (the menu bar's input menu)

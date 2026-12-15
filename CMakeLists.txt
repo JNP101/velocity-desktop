@@ -213,9 +213,17 @@ if(WLROOTS_FOUND)
   list(APPEND SPROTO_HDRS ${SPROTO_DIR}/kde-appmenu-protocol.h ${SPROTO_DIR}/kde-appmenu-protocol.c)
   add_executable(velocity-compositor src/compositor/main.cpp src/compositor/output.cpp src/compositor/view.cpp
                  src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp
-                 src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
+                 src/compositor/record.cpp src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
   target_include_directories(velocity-compositor PRIVATE ${SPROTO_DIR} ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}/generated)
   target_link_libraries(velocity-compositor PRIVATE PkgConfig::WLROOTS m)
+  # screen recordings (record.cpp): H.264 through libavcodec; without it the Record buttons say so
+  pkg_check_modules(AVCODEC IMPORTED_TARGET libavcodec libavutil)
+  if(AVCODEC_FOUND)
+    target_compile_definitions(velocity-compositor PRIVATE VELOCITY_RECORD)
+    target_link_libraries(velocity-compositor PRIVATE PkgConfig::AVCODEC)
+  else()
+    message(WARNING "libavcodec / libavutil development files not found: velocity-compositor can't record the screen")
+  endif()
   target_compile_options(velocity-compositor PRIVATE ${VELOCITY_WARNINGS})
   install(TARGETS velocity-compositor RUNTIME DESTINATION bin)
 else()

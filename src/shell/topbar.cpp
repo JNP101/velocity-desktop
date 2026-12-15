@@ -253,6 +253,7 @@ void Shell::statusClick(const std::string& h) {
     }
     else if (h == "status:clock") ncOpen_ = !ncOpen_;
     else if (h == "status:search") openSpotlight();
+    else if (h == "status:record") compositorCtl("record stop");   // (the shell hears back when it is saved)
     else if (h.rfind("status:tray:", 0) == 0) openTrayMenu(h);
     else openStatusMenu(h);
 }

@@ -30,6 +30,8 @@ Build-Depends: debhelper-compat (= 13),
                libpixman-1-dev,
                libcrypt-dev,
                libssl-dev,
+               libavcodec-dev,
+               libavutil-dev,
                plymouth-themes
 Standards-Version: 4.7.0
 Homepage: https://github.com/arizkami/velocity-desktop

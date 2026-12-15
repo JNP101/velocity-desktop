@@ -83,6 +83,7 @@ constexpr Action kActions[] = {
     {N_("New Window"), "finder", "folder"},
     {N_("New Terminal Window"), "terminal", "terminal"},
     {N_("Take Screenshot"), "screenshot", "camera.viewfinder"},
+    {N_("Record Screen"), "record", "video"},
 };
 
 std::string utf8(uint32_t cp) {
@@ -433,6 +434,7 @@ void Shell::spotlightOpen(const SpResult& r) {
             auto dir = fs::read_symlink("/proc/self/exe", ec).parent_path();
             spawnDetached({(dir / "velocity-screenshot").string()});
         }
+        else if (r.arg == "record") compositorCtl("screenshot record");   // the bar, Record Entire Screen chosen
         break;
     default: break;
     }

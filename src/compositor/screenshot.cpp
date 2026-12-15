@@ -4,8 +4,10 @@
 //   screenshot area     (Super-Shift-4)         drag a rectangle (crosshair); Space: pick a window instead
 //   screenshot window                            hover a window (it lights up), click it
 //   screenshot          (Super-Shift-5)         a bar at the bottom: Entire Screen / Selected Window /
-//                                               Selected Portion, and Capture. The portion stays on
-//                                               screen with handles (move it, resize it) until captured.
+//                                               Selected Portion, Record Entire Screen / Record Selected
+//                                               Portion (record.cpp), and Capture or Record. The portion
+//                                               stays on screen with handles (move it, resize it) until
+//                                               captured. Super-Shift-5 while recording stops it.
 // Esc leaves. The picture is saved and put on the clipboard (image/png) too, ready to paste; Ctrl held
 // when it is taken: only the clipboard, no file.
 // Files: ~/Pictures/Screenshots/Screenshot <date> at <time>.png ($VELOCITY_SCREENSHOT_DIR for tests).
@@ -41,8 +43,11 @@ namespace {
 constexpr int kBarH = 52, kBtn = 44, kCapW = 86, kBarPad = 6, kSepW = 13, kBarShadow = 22;
 constexpr float kDim = 0.38f;
 
-enum class Mode { Screen, Window, Area };
-enum Part { pNone = -1, pClose, pScreen, pWindow, pArea, pCapture };
+enum class Mode { Screen, Window, Area, RecScreen, RecArea };   // (in the bar's order)
+enum Part { pNone = -1, pClose, pScreen, pWindow, pArea, pRecScreen, pRecArea, pCapture };
+
+bool areaMode(Mode m) { return m == Mode::Area || m == Mode::RecArea; }
+bool recMode(Mode m) { return m == Mode::RecScreen || m == Mode::RecArea; }
 
 bool noInput(wlr_scene_buffer*, double*, double*) { return false; }
 
@@ -378,9 +383,11 @@ static wlr_box partBox(const Shot* sh, int part) {
     x += kBtn - 4 + kSepW;
     if (part >= pScreen && part <= pArea) return {x + (part - pScreen) * kBtn, y, kBtn, kBtn};
     x += 3 * kBtn + kSepW;
+    if (part == pRecScreen || part == pRecArea) return {x + (part - pRecScreen) * kBtn, y, kBtn, kBtn};
+    x += 2 * kBtn + kSepW;
     return {x, y + 6, kCapW, kBtn - 12};
 }
-static int barWidth() { return kBarPad * 2 + (kBtn - 4) + kSepW + 3 * kBtn + kSepW + kCapW; }
+static int barWidth() { return kBarPad * 2 + (kBtn - 4) + kSepW + 3 * kBtn + kSepW + 2 * kBtn + kSepW + kCapW; }
 
 static int partAt(const Shot* sh, double x, double y) {
     if (!sh->bar || !inside(sh->barBox, x, y)) return pNone;
@@ -405,6 +412,24 @@ static void drawIcon(cairo_t* cr, int part, double cx, double cy) {
         return;
     }
     const double w = 22, h = 15, x = cx - w / 2, y = cy - h / 2 - 1;
+    if (part == pRecScreen || part == pRecArea) {   // the screen / the portion with a record dot
+        if (part == pRecScreen) {
+            roundRect(cr, x, y, w, h, 2.5);
+            cairo_stroke(cr);
+            cairo_move_to(cr, cx - 4, y + h + 3.5);
+            cairo_line_to(cr, cx + 4, y + h + 3.5);
+            cairo_stroke(cr);
+        } else {
+            double d[] = {2.5, 2.0};
+            cairo_set_dash(cr, d, 2, 0);
+            cairo_rectangle(cr, x + 1, y + 1, w - 2, h - 2);
+            cairo_stroke(cr);
+            cairo_set_dash(cr, nullptr, 0, 0);
+        }
+        cairo_arc(cr, cx, y + h / 2, 3.6, 0, 2 * M_PI);
+        cairo_fill(cr);
+        return;
+    }
     if (part == pScreen) {   // a display, filled
         roundRect(cr, x, y, w, h, 2.5);
         cairo_stroke_preserve(cr);
@@ -472,12 +497,12 @@ static void drawBar(Server* s, Shot* sh) {
     };
     // separators
     cairo_set_source_rgba(cr, 1, 1, 1, 0.16);
-    for (int p : {pClose, pArea}) {
+    for (int p : {pClose, pArea, pRecArea}) {
         wlr_box b = local(p);
         cairo_rectangle(cr, b.x + b.width + kSepW / 2.0 - 0.5, 12, 1, kBarH - 24);
         cairo_fill(cr);
     }
-    for (int p = pClose; p <= pArea; p++) {
+    for (int p = pClose; p <= pRecArea; p++) {
         wlr_box b = local(p);
         bool chosen = p != pClose && (int)sh->mode == p - pScreen;
         if (chosen || sh->hover == p) {
@@ -492,7 +517,7 @@ static void drawBar(Server* s, Shot* sh) {
     double k = sh->hover == pCapture ? 1.12 : 1.0;
     cairo_set_source_rgba(cr, std::min(1.0, 10 / 255.0 * k + 0.02), std::min(1.0, 132 / 255.0 * k), 1, 1);
     cairo_fill(cr);
-    PangoLayout* lay = textLayout(cr, tr("Capture"), 13, true, c.width - 12);
+    PangoLayout* lay = textLayout(cr, recMode(sh->mode) ? tr("Record") : tr("Capture"), 13, true, c.width - 12);
     int tw, th;
     pango_layout_get_pixel_size(lay, &tw, &th);
     cairo_set_source_rgba(cr, 1, 1, 1, 1);
@@ -565,7 +590,7 @@ static void refresh(Server* s) {
     Shot* sh = s->shot;
     if (!sh) return;
     const wlr_box L = layoutBox(s);
-    const bool area = sh->mode == Mode::Area && sh->hasSel && sh->sel.width > 0 && sh->sel.height > 0;
+    const bool area = areaMode(sh->mode) && sh->hasSel && sh->sel.width > 0 && sh->sel.height > 0;
     if (area) {
         const wlr_box& b = sh->sel;
         // dim around the portion
@@ -613,7 +638,7 @@ static void refresh(Server* s) {
     drawBar(s, sh);
     // the pointer
     if (sh->hover != pNone) s->setCursor("default");
-    else if (sh->mode == Mode::Area) {
+    else if (areaMode(sh->mode)) {
         uint32_t e = sh->bar && area && sh->drag == Shot::None ? selEdges(sh->sel, s->cursor->x, s->cursor->y) : 0;
         if (sh->drag == Shot::Resize) e = sh->edges;
         bool overSel = sh->bar && area && !e && inside(sh->sel, s->cursor->x, s->cursor->y);
@@ -842,6 +867,17 @@ static void captureWindow(Server* s, View* v) {
     if (windowPicture(s, v, shadow, p)) savePictures(s, {std::move(p)}, clip);
 }
 
+// recording (record.cpp): the bar goes first, so it isn't in the video
+static void recordScreen(Server* s, Output* o) {
+    destroyShot(s);
+    if (o) s->recordStart(o->full, o->out->scale);
+}
+static void recordBox(Server* s, wlr_box b) {
+    destroyShot(s);
+    Output* o = s->outputAt(b.x + b.width / 2.0, b.y + b.height / 2.0);
+    s->recordStart(b, o ? o->out->scale : s->maxScale());
+}
+
 static void capture(Server* s) {
     Shot* sh = s->shot;
     if (!sh) return;
@@ -850,6 +886,10 @@ static void capture(Server* s) {
     case Mode::Window: captureWindow(s, sh->target ? sh->target : viewAt(s, s->cursor->x, s->cursor->y)); break;
     case Mode::Area:
         if (sh->hasSel && sh->sel.width >= 2 && sh->sel.height >= 2) captureBox(s, sh->sel);
+        break;
+    case Mode::RecScreen: recordScreen(s, s->outputAt(s->cursor->x, s->cursor->y)); break;
+    case Mode::RecArea:
+        if (sh->hasSel && sh->sel.width >= 16 && sh->sel.height >= 16) recordBox(s, sh->sel);
         break;
     }
 }
@@ -864,6 +904,10 @@ static void setMode(Server* s, Mode m) {
 
 // ================================================================== Server
 void Server::screenshot(const std::string& how) {
+    if (rec && how.empty() && !shot) {   // Super-Shift-5 while recording: stop
+        recordStop();
+        return;
+    }
     if (shot) {   // again while it is up: the bar's Capture / leave
         if (how.empty()) destroyShot(this);
         return;
@@ -895,9 +939,9 @@ void Server::screenshot(const std::string& how) {
         sh->oneWindow = true;
     } else if (how == "area") {
         sh->mode = Mode::Area;
-    } else {   // the bar
+    } else {   // the bar ("record": with Record Entire Screen chosen)
         sh->bar = true;
-        sh->mode = Mode::Area;
+        sh->mode = how == "record" ? Mode::RecScreen : Mode::Area;
         sh->out = outputAt(cursor->x, cursor->y);
         if (sh->out) {
             const wlr_box& f = sh->out->full;
@@ -920,7 +964,7 @@ bool Server::shotKey(uint32_t mods, xkb_keysym_t sym, bool pressed) {
     case XKB_KEY_Escape: destroyShot(this); return true;
     case XKB_KEY_space:   // portion <-> window (Space while picking)
         if (sh->oneWindow) return true;
-        if (sh->drag == Shot::None) setMode(this, sh->mode == Mode::Window ? Mode::Area : Mode::Window);
+        if (sh->drag == Shot::None && !recMode(sh->mode)) setMode(this, sh->mode == Mode::Window ? Mode::Area : Mode::Window);
         return true;
     case XKB_KEY_Return:
     case XKB_KEY_KP_Enter:
@@ -983,7 +1027,8 @@ bool Server::shotButton(bool press) {
         switch (sh->mode) {
         case Mode::Screen: captureScreens(this, outputAt(x, y)); return true;
         case Mode::Window: captureWindow(this, viewAt(this, x, y)); return true;
-        case Mode::Area: break;
+        case Mode::RecScreen: recordScreen(this, outputAt(x, y)); return true;
+        case Mode::Area: case Mode::RecArea: break;
         }
         sh->ax = x;
         sh->ay = y;

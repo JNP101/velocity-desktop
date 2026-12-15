@@ -635,3 +635,12 @@ msgstr "%1 รายการ"
 
 msgid "%1 results"
 msgstr "%1 รายการ"
+
+msgid "Screen Recording"
+msgstr "การอัดหน้าจอ"
+
+msgid "Saved to Videos ▸ Screen Recordings"
+msgstr "บันทึกไว้ที่ วิดีโอ ▸ การอัดหน้าจอ"
+
+msgid "The recording couldn't be saved."
+msgstr "บันทึกการอัดหน้าจอไม่ได้"

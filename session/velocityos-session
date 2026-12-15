@@ -298,6 +298,7 @@ C-W-S-3 screenshot screen
 W-S-4 screenshot area
 C-W-S-4 screenshot area
 W-S-5 screenshot
+C-W-Escape record stop
 XF86AudioRaiseVolume exec $send volume-up
 XF86AudioLowerVolume exec $send volume-down
 XF86AudioMute exec $send volume-mute

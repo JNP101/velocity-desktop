@@ -512,7 +512,7 @@ void Server::loadBindings(const std::string& path) {
         for (const char* l : {"A-Tab switcher", "A-S-Tab switcher-back", "W-Tab mission-control", "A-F4 close", "W-w close", "W-m minimize",
                               "W-Up maximize", "W-Down unmaximize", "W-Left snap-left", "W-Right snap-right", "W-f fullscreen",
                               "Print screenshot screen", "W-S-3 screenshot screen", "C-W-S-3 screenshot screen",
-                              "W-S-4 screenshot area", "C-W-S-4 screenshot area", "W-S-5 screenshot",
+                              "W-S-4 screenshot area", "C-W-S-4 screenshot area", "W-S-5 screenshot", "C-W-Escape record stop",
                               "W-S-Left display-left", "W-S-Right display-right", "W-S-Up display-up",
                               "W-S-Down display-down", "C-W-S-Right display-next", "W-p screen-mode", "C-W-l lineup",
                               "C-A-Left space-prev", "C-A-Right space-next", "C-W-Left space-prev", "C-W-Right space-next",
@@ -575,6 +575,7 @@ void Server::runAction(const std::string& a, const std::string& arg) {
     else if (a == "screen-mode") screenModeChooser();
     else if (a == "lineup") setLineup(-1);
     else if (a == "screenshot") screenshot(arg);
+    else if (a == "record") recordLine(arg.c_str());
     else if (a == "next-window") cycle(false);
     else if (a == "prev-window") cycle(true);
     else if ((a == "snap-left" || a == "snap-right") && v) {
@@ -616,11 +617,14 @@ void Server::runAction(const std::string& a, const std::string& arg) {
     else if (a == "exit") wl_display_terminate(dpy);
 }
 
-bool Server::runBinding(uint32_t mods, xkb_keysym_t sym, bool release) {
+bool Server::runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool overAll) {
     xkb_keysym_t lower = xkb_keysym_to_lower(sym);
     for (const Binding& b : bindings) {
         if (b.onRelease != release || b.mods != mods) continue;
         if (b.sym != sym && xkb_keysym_to_lower(b.sym) != lower) continue;
+        // over Mission Control, the switcher and Super+P: screenshots, recordings and the media keys
+        // (volume, brightness, play...) only
+        if (overAll && b.action != "screenshot" && b.action != "record" && !(b.sym >= 0x1008FF00 && b.sym <= 0x1008FFFF)) continue;
         runAction(b.action, b.arg);
         return true;
     }
@@ -659,6 +663,14 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         if (!superKey) s->superAlone = false;
         // picking what to screenshot: the keys are its own
         if (s->shot && n > 0 && s->shotKey(mods, syms[0], true)) return;
+        // screenshots, recordings and the media keys work over Mission Control, the switcher and Super+P
+        // too (they took every key, so Super-Shift-3 / 4 / 5 did nothing there)
+        if ((s->ov || s->chooser) && !s->shot) {
+            for (int i = 0; i < n && !handled; i++) handled = s->runBinding(mods, syms[i], false, true);
+            for (int i = 0; i < nr && !handled; i++) handled = s->runBinding(mods, raw[i], false, true);
+            for (int i = 0; i < nb && !handled; i++) handled = s->runBinding(mods, base[i], false, true);
+            if (handled) return;
+        }
         // the screen-mode chooser (Super+P) too
         if (s->chooser && n > 0 && s->chooserKey(mods, nr > 0 ? raw[0] : syms[0], true)) return;
         // Mission Control / the switcher take the keys while they are up
@@ -994,6 +1006,7 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "lineup", 6)) s->lineupLine(line + 6);   // Lineup (Control Center)
             else if (!strcmp(line, "screenshot")) s->screenshot("");   // the shell: Spotlight, menus
             else if (!strncmp(line, "screenshot ", 11)) s->screenshot(line + 11);
+            else if (!strncmp(line, "record", 6)) s->recordLine(line + 6);   // the shell's stop button, tests
         }
         return 0;
     }, this);
