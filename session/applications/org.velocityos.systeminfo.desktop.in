@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=System Information
+Name[th]=ข้อมูลระบบ
+Comment=Everything about this computer's hardware, network and software
+Comment[th]=ข้อมูลทั้งหมดของฮาร์ดแวร์ เครือข่าย และซอฟต์แวร์ในเครื่องนี้
+Exec=@PREFIX@/bin/velocity-systeminfo
+Icon=@PREFIX@/share/velocityos/appicons/computer.png
+Categories=System;Monitor;
+Keywords=hardware;system report;specs;pci;usb;
+StartupNotify=true

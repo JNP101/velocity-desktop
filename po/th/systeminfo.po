@@ -1,0 +1,665 @@
+# Velocity OS: th (systeminfo). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/general.cpp:649
+msgid "System Report…"
+msgstr "รายงานระบบ…"
+
+#: src/apps/systeminfo/main.cpp:34
+#: src/apps/systeminfo/main.cpp:39
+#: src/apps/systeminfo/main.cpp:170
+msgid "System Information"
+msgstr "ข้อมูลระบบ"
+
+#: src/apps/systeminfo/main.cpp:128
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Section"
+msgstr "คัดลอกหัวข้อนี้"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Full Report"
+msgstr "คัดลอกรายงานทั้งหมด"
+
+#: src/apps/systeminfo/main.cpp:379
+msgctxt "menu"
+msgid "View"
+msgstr "มุมมอง"
+
+#: src/apps/systeminfo/report.cpp:423
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Built-in"
+msgstr "ในตัว"
+
+#: src/apps/systeminfo/report.cpp:463
+msgid "Model Name"
+msgstr "ชื่อรุ่น"
+
+#: src/apps/systeminfo/report.cpp:464
+msgid "Model Family"
+msgstr "ตระกูลรุ่น"
+
+#: src/apps/systeminfo/report.cpp:469
+#: src/apps/systeminfo/report.cpp:519
+msgid "Cores"
+msgstr "คอร์"
+
+#: src/apps/systeminfo/report.cpp:478
+#: src/apps/systeminfo/report.cpp:795
+msgid "Firmware"
+msgstr "เฟิร์มแวร์"
+
+#: src/apps/systeminfo/report.cpp:482
+msgid "Release Date"
+msgstr "วันที่ออก"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Boot Mode"
+msgstr "โหมดบูต"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Legacy BIOS"
+msgstr "BIOS แบบเก่า"
+
+#: src/apps/systeminfo/report.cpp:490
+msgid "Motherboard"
+msgstr "เมนบอร์ด"
+
+#: src/apps/systeminfo/report.cpp:499
+msgid "Identifiers"
+msgstr "รหัสประจำเครื่อง"
+
+#: src/apps/systeminfo/report.cpp:501
+msgid "Hardware UUID"
+msgstr "UUID ฮาร์ดแวร์"
+
+#: src/apps/systeminfo/report.cpp:503
+msgid "Machine ID"
+msgstr "Machine ID"
+
+#: src/apps/systeminfo/report.cpp:505
+msgid "The serial number can be read only by an administrator."
+msgstr "หมายเลขซีเรียลอ่านได้เฉพาะผู้ดูแลระบบ"
+
+#: src/apps/systeminfo/report.cpp:517
+#: src/apps/systeminfo/report.cpp:1324
+msgid "Architecture"
+msgstr "สถาปัตยกรรม"
+
+#: src/apps/systeminfo/report.cpp:518
+msgid "Processors"
+msgstr "โปรเซสเซอร์"
+
+#: src/apps/systeminfo/report.cpp:524
+msgid "Performance Threads"
+msgstr "เธรดประสิทธิภาพสูง"
+
+#: src/apps/systeminfo/report.cpp:525
+msgid "Efficiency Threads"
+msgstr "เธรดประหยัดพลังงาน"
+
+#: src/apps/systeminfo/report.cpp:529
+msgid "Maximum Speed"
+msgstr "ความเร็วสูงสุด"
+
+#: src/apps/systeminfo/report.cpp:530
+msgid "Minimum Speed"
+msgstr "ความเร็วต่ำสุด"
+
+#: src/apps/systeminfo/report.cpp:532
+msgid "Frequency Driver"
+msgstr "ไดรเวอร์ความถี่"
+
+#: src/apps/systeminfo/report.cpp:534
+msgid "Family / Model / Stepping"
+msgstr "Family / Model / Stepping"
+
+#: src/apps/systeminfo/report.cpp:535
+msgid "Microcode"
+msgstr "ไมโครโค้ด"
+
+#: src/apps/systeminfo/report.cpp:538
+msgid "Caches"
+msgstr "แคช"
+
+#: src/apps/systeminfo/report.cpp:546
+msgid "Data"
+msgstr "ข้อมูล"
+
+#: src/apps/systeminfo/report.cpp:547
+msgid "Instruction"
+msgstr "คำสั่ง"
+
+#: src/apps/systeminfo/report.cpp:550
+msgid "(shared by %1 threads)"
+msgstr "(ใช้ร่วมกัน %1 เธรด)"
+
+#: src/apps/systeminfo/report.cpp:551
+msgid "(shared by all)"
+msgstr "(ใช้ร่วมกันทั้งหมด)"
+
+#: src/apps/systeminfo/report.cpp:556
+msgid "Features"
+msgstr "ความสามารถ"
+
+#: src/apps/systeminfo/report.cpp:557
+#: src/apps/systeminfo/report.cpp:558
+#: src/apps/systeminfo/report.cpp:559
+msgid "Virtualization"
+msgstr "เวอร์ชวลไลเซชัน"
+
+#: src/apps/systeminfo/report.cpp:559
+msgid "Running in a virtual machine"
+msgstr "ทำงานอยู่ในเครื่องเสมือน"
+
+#: src/apps/systeminfo/report.cpp:565
+msgid "Instruction Sets"
+msgstr "ชุดคำสั่ง"
+
+#: src/apps/systeminfo/report.cpp:566
+msgid "Hyper-Threading"
+msgstr "Hyper-Threading"
+
+#: src/apps/systeminfo/report.cpp:576
+msgid "Usable"
+msgstr "ใช้ได้"
+
+#: src/apps/systeminfo/report.cpp:580
+msgid "%1 (%2 used)"
+msgstr "%1 (ใช้ไป %2)"
+
+#: src/apps/systeminfo/report.cpp:608
+msgid "(rated %1 MT/s)"
+msgstr "(สเปก %1 MT/s)"
+
+#: src/apps/systeminfo/report.cpp:609
+#: src/apps/systeminfo/report.cpp:877
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: src/apps/systeminfo/report.cpp:618
+msgid "Bank"
+msgstr "แบงก์"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "Slots"
+msgstr "สล็อต"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "%1 of %2 in use"
+msgstr "ใช้อยู่ %1 จาก %2"
+
+#: src/apps/systeminfo/report.cpp:626
+msgid "Maximum Supported"
+msgstr "รองรับสูงสุด"
+
+#: src/apps/systeminfo/report.cpp:628
+msgid "Error Correction"
+msgstr "การแก้ไขข้อผิดพลาด"
+
+#: src/apps/systeminfo/report.cpp:630
+msgid "The memory modules aren't listed: udev doesn't read them on this system."
+msgstr "แสดงรายการแรมไม่ได้ เพราะ udev ในระบบนี้ไม่ได้อ่านข้อมูลไว้"
+
+#: src/apps/systeminfo/report.cpp:637
+msgid "Swap Space"
+msgstr "พื้นที่สลับ"
+
+#: src/apps/systeminfo/report.cpp:643
+msgid "Compressed (zram)"
+msgstr "แบบบีบอัด (zram)"
+
+#: src/apps/systeminfo/report.cpp:645
+msgid "%1, %2 used"
+msgstr "%1, ใช้ไป %2"
+
+#: src/apps/systeminfo/report.cpp:662
+msgid "Chip"
+msgstr "ชิป"
+
+#: src/apps/systeminfo/report.cpp:663
+#: src/apps/systeminfo/report.cpp:834
+#: src/apps/systeminfo/report.cpp:894
+msgid "Driver"
+msgstr "ไดรเวอร์"
+
+#: src/apps/systeminfo/report.cpp:665
+msgid "Bus"
+msgstr "บัส"
+
+#: src/apps/systeminfo/report.cpp:667
+#: src/apps/systeminfo/report.cpp:805
+#: src/apps/systeminfo/report.cpp:837
+msgid "Link"
+msgstr "ลิงก์"
+
+#: src/apps/systeminfo/report.cpp:669
+#: src/apps/systeminfo/report.cpp:676
+#: src/apps/systeminfo/report.cpp:680
+msgid "Video Memory"
+msgstr "หน่วยความจำวิดีโอ"
+
+#: src/apps/systeminfo/report.cpp:677
+msgid "Driver Version"
+msgstr "เวอร์ชันไดรเวอร์"
+
+#: src/apps/systeminfo/report.cpp:680
+msgid "Shared with the system"
+msgstr "ใช้ร่วมกับหน่วยความจำระบบ"
+
+#: src/apps/systeminfo/report.cpp:682
+msgid "Main Graphics"
+msgstr "กราฟิกหลัก"
+
+#: src/apps/systeminfo/report.cpp:683
+msgid "Vendor ID"
+msgstr "ID ผู้ผลิต"
+
+#: src/apps/systeminfo/report.cpp:684
+msgid "Device ID"
+msgstr "ID อุปกรณ์"
+
+#: src/apps/systeminfo/report.cpp:689
+msgid "Drawing"
+msgstr "การวาดหน้าจอ"
+
+#: src/apps/systeminfo/report.cpp:693
+msgid "Reduced"
+msgstr "ลดลง"
+
+#: src/apps/systeminfo/report.cpp:714
+msgid "Refresh Rate"
+msgstr "อัตรารีเฟรช"
+
+#: src/apps/systeminfo/report.cpp:716
+msgid "Main Display"
+msgstr "จอหลัก"
+
+#: src/apps/systeminfo/report.cpp:718
+msgid "Native Resolution"
+msgstr "ความละเอียดจริงของจอ"
+
+#: src/apps/systeminfo/report.cpp:721
+msgid "%1-inch (%2 × %3 cm)"
+msgstr "%1 นิ้ว (%2 × %3 ซม.)"
+
+#: src/apps/systeminfo/report.cpp:723
+msgid "Year Made"
+msgstr "ปีที่ผลิต"
+
+#: src/apps/systeminfo/report.cpp:727
+msgid "No graphics cards were found."
+msgstr "ไม่พบการ์ดจอ"
+
+#: src/apps/systeminfo/report.cpp:757
+msgid "(%1 free)"
+msgstr "(ว่าง %1)"
+
+#: src/apps/systeminfo/report.cpp:774
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Virtual"
+msgstr "เสมือน"
+
+#: src/apps/systeminfo/report.cpp:783
+msgid "No disc"
+msgstr "ไม่มีแผ่น"
+
+#: src/apps/systeminfo/report.cpp:786
+msgid "bytes"
+msgstr "ไบต์"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Optical Drive"
+msgstr "ไดรฟ์แผ่นดิสก์"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Memory Card"
+msgstr "การ์ดหน่วยความจำ"
+
+#: src/apps/systeminfo/report.cpp:816
+msgid "No disks were found."
+msgstr "ไม่พบดิสก์"
+
+#: src/apps/systeminfo/report.cpp:832
+msgid "Slot"
+msgstr "สล็อต"
+
+#: src/apps/systeminfo/report.cpp:839
+msgid "Made For"
+msgstr "ผลิตให้"
+
+#: src/apps/systeminfo/report.cpp:844
+msgid "No PCI devices were found."
+msgstr "ไม่พบอุปกรณ์ PCI"
+
+#: src/apps/systeminfo/report.cpp:860
+msgid "Buses"
+msgstr "บัส"
+
+#: src/apps/systeminfo/report.cpp:865
+msgid "Bus %1"
+msgstr "บัส %1"
+
+#: src/apps/systeminfo/report.cpp:873
+msgid "USB Hub"
+msgstr "ฮับ USB"
+
+#: src/apps/systeminfo/report.cpp:875
+msgid "Hub"
+msgstr "ฮับ"
+
+#: src/apps/systeminfo/report.cpp:878
+msgid "Port"
+msgstr "พอร์ต"
+
+#: src/apps/systeminfo/report.cpp:881
+msgid "USB Version"
+msgstr "เวอร์ชัน USB"
+
+#: src/apps/systeminfo/report.cpp:883
+msgid "Power Needed"
+msgstr "ไฟที่ต้องใช้"
+
+#: src/apps/systeminfo/report.cpp:898
+msgid "Nothing is plugged into USB."
+msgstr "ไม่มีอะไรเสียบ USB อยู่"
+
+#: src/apps/systeminfo/report.cpp:920
+msgid "Card"
+msgstr "การ์ด"
+
+#: src/apps/systeminfo/report.cpp:926
+msgid "not connected"
+msgstr "ไม่ได้เสียบ"
+
+#: src/apps/systeminfo/report.cpp:927
+msgid "in use"
+msgstr "ใช้อยู่"
+
+#: src/apps/systeminfo/report.cpp:935
+msgid "Sound Server"
+msgstr "เซิร์ฟเวอร์เสียง"
+
+#: src/apps/systeminfo/report.cpp:937
+msgid "Default Output"
+msgstr "เอาต์พุตหลัก"
+
+#: src/apps/systeminfo/report.cpp:939
+msgid "Default Input"
+msgstr "อินพุตหลัก"
+
+#: src/apps/systeminfo/report.cpp:940
+msgid "Outputs"
+msgstr "เอาต์พุต"
+
+#: src/apps/systeminfo/report.cpp:941
+msgid "Inputs"
+msgstr "อินพุต"
+
+#: src/apps/systeminfo/report.cpp:944
+msgid "No sound cards were found."
+msgstr "ไม่พบการ์ดเสียง"
+
+#: src/apps/systeminfo/report.cpp:959
+#: src/apps/systeminfo/report.cpp:971
+msgid "Bluetooth Controller"
+msgstr "ตัวควบคุมบลูทูธ"
+
+#: src/apps/systeminfo/report.cpp:965
+msgid "Chipset"
+msgstr "ชิปเซ็ต"
+
+#: src/apps/systeminfo/report.cpp:980
+msgid "battery %1%%"
+msgstr "แบตเตอรี่ %1%%"
+
+#: src/apps/systeminfo/report.cpp:984
+msgid "This computer has no Bluetooth."
+msgstr "เครื่องนี้ไม่มีบลูทูธ"
+
+#: src/apps/systeminfo/report.cpp:994
+msgid "Charge"
+msgstr "ประจุ"
+
+#: src/apps/systeminfo/report.cpp:995
+msgid "Charged"
+msgstr "ชาร์จเต็มแล้ว"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "Not Charging"
+msgstr "ไม่ได้ชาร์จ"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "On Battery"
+msgstr "ใช้แบตเตอรี่"
+
+#: src/apps/systeminfo/report.cpp:1020
+msgid "Design Capacity"
+msgstr "ความจุตามสเปก"
+
+#: src/apps/systeminfo/report.cpp:1021
+msgid "Full Charge Capacity"
+msgstr "ความจุเมื่อชาร์จเต็ม"
+
+#: src/apps/systeminfo/report.cpp:1026
+#: src/apps/systeminfo/report.cpp:1472
+msgid "Power"
+msgstr "พลังงาน"
+
+#: src/apps/systeminfo/report.cpp:1036
+msgid "High Performance"
+msgstr "ประสิทธิภาพสูง"
+
+#: src/apps/systeminfo/report.cpp:1037
+msgid "Power Mode"
+msgstr "โหมดพลังงาน"
+
+#: src/apps/systeminfo/report.cpp:1044
+msgid "Suspend to RAM (S3)"
+msgstr "พักไว้ใน RAM (S3)"
+
+#: src/apps/systeminfo/report.cpp:1045
+msgid "Modern Standby (s2idle)"
+msgstr "Modern Standby (s2idle)"
+
+#: src/apps/systeminfo/report.cpp:1047
+msgid "Hibernation"
+msgstr "ไฮเบอร์เนต"
+
+#: src/apps/systeminfo/report.cpp:1075
+msgid "No cameras are connected."
+msgstr "ไม่มีกล้องเชื่อมต่ออยู่"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Keyboards"
+msgstr "แป้นพิมพ์"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Mice and Touchpads"
+msgstr "เมาส์และทัชแพด"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Game Controllers"
+msgstr "จอยเกม"
+
+#: src/apps/systeminfo/report.cpp:1129
+msgid "No input devices were found."
+msgstr "ไม่พบอุปกรณ์อินพุต"
+
+#: src/apps/systeminfo/report.cpp:1140
+msgid "No printers are set up."
+msgstr "ยังไม่ได้ตั้งค่าเครื่องพิมพ์"
+
+#: src/apps/systeminfo/report.cpp:1194
+msgid "IPv4 Address"
+msgstr "ที่อยู่ IPv4"
+
+#: src/apps/systeminfo/report.cpp:1196
+msgid "IPv6 Address"
+msgstr "ที่อยู่ IPv6"
+
+#: src/apps/systeminfo/report.cpp:1198
+#: src/apps/systeminfo/report.cpp:1237
+msgid "Hardware Address"
+msgstr "ที่อยู่ฮาร์ดแวร์"
+
+#: src/apps/systeminfo/report.cpp:1200
+msgid "Link Speed"
+msgstr "ความเร็วลิงก์"
+
+#: src/apps/systeminfo/report.cpp:1212
+#: src/apps/systeminfo/report.cpp:1243
+msgid "Adapter"
+msgstr "อะแดปเตอร์"
+
+#: src/apps/systeminfo/report.cpp:1221
+msgid "No network interfaces were found."
+msgstr "ไม่พบอินเทอร์เฟซเครือข่าย"
+
+#: src/apps/systeminfo/report.cpp:1230
+msgid "This computer has no Wi-Fi."
+msgstr "เครื่องนี้ไม่มี Wi-Fi"
+
+#: src/apps/systeminfo/report.cpp:1246
+msgid "Current Network"
+msgstr "เครือข่ายที่ใช้อยู่"
+
+#: src/apps/systeminfo/report.cpp:1247
+msgid "Network Name"
+msgstr "ชื่อเครือข่าย"
+
+#: src/apps/systeminfo/report.cpp:1263
+msgid "Secured"
+msgstr "มีรหัสผ่าน"
+
+#: src/apps/systeminfo/report.cpp:1264
+msgid "Known"
+msgstr "เคยเชื่อมต่อ"
+
+#: src/apps/systeminfo/report.cpp:1318
+#: src/apps/systeminfo/report.cpp:1320
+msgid "System Version"
+msgstr "เวอร์ชันระบบ"
+
+#: src/apps/systeminfo/report.cpp:1323
+msgid "Kernel Version"
+msgstr "เวอร์ชันเคอร์เนล"
+
+#: src/apps/systeminfo/report.cpp:1330
+msgid "Computer Name"
+msgstr "ชื่อเครื่อง"
+
+#: src/apps/systeminfo/report.cpp:1331
+msgid "Host Name"
+msgstr "ชื่อโฮสต์"
+
+#: src/apps/systeminfo/report.cpp:1339
+msgid "Time Since Boot"
+msgstr "เวลาตั้งแต่บูต"
+
+#: src/apps/systeminfo/report.cpp:1344
+msgid "Display Server"
+msgstr "ระบบแสดงผล"
+
+#: src/apps/systeminfo/report.cpp:1348
+msgid "Compositor"
+msgstr "คอมโพสิเตอร์"
+
+#: src/apps/systeminfo/report.cpp:1349
+msgid "Login Shell"
+msgstr "เชลล์ตอนเข้าสู่ระบบ"
+
+#: src/apps/systeminfo/report.cpp:1351
+msgid "Init System"
+msgstr "ระบบเริ่มต้น"
+
+#: src/apps/systeminfo/report.cpp:1356
+msgid "Packages"
+msgstr "แพ็กเกจ"
+
+#: src/apps/systeminfo/report.cpp:1378
+msgid "No applications were found."
+msgstr "ไม่พบแอปพลิเคชัน"
+
+#: src/apps/systeminfo/report.cpp:1396
+msgid "used by %1"
+msgstr "ใช้โดย %1"
+
+#: src/apps/systeminfo/report.cpp:1405
+msgid "No kernel modules are loaded."
+msgstr "ไม่มีโมดูลเคอร์เนลที่โหลดอยู่"
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 style"
+msgstr "%1 แบบ"
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 styles"
+msgstr "%1 แบบ"
+
+#: src/apps/systeminfo/report.cpp:1425
+msgid "Fonts couldn't be listed (fc-list is missing)."
+msgstr "แสดงรายการฟอนต์ไม่ได้ (ไม่มี fc-list)"
+
+#: src/apps/systeminfo/report.cpp:1435
+msgid "No apps open at login."
+msgstr "ไม่มีแอปที่เปิดตอนเข้าสู่ระบบ"
+
+#: src/apps/systeminfo/report.cpp:1445
+msgid "System Locale"
+msgstr "โลแคลของระบบ"
+
+#: src/apps/systeminfo/report.cpp:1448
+msgid "Set Time Automatically"
+msgstr "ตั้งเวลาอัตโนมัติ"
+
+#: src/apps/systeminfo/report.cpp:1449
+msgid "Console Keyboard"
+msgstr "แป้นพิมพ์คอนโซล"
+
+#: src/apps/systeminfo/report.cpp:1463
+msgid "Hardware Overview"
+msgstr "ภาพรวมฮาร์ดแวร์"
+
+#: src/apps/systeminfo/report.cpp:1466
+msgid "Graphics & Displays"
+msgstr "กราฟิกและจอภาพ"
+
+#: src/apps/systeminfo/report.cpp:1468
+msgid "PCI"
+msgstr "PCI"
+
+#: src/apps/systeminfo/report.cpp:1469
+msgid "USB"
+msgstr "USB"
+
+#: src/apps/systeminfo/report.cpp:1470
+msgid "Audio"
+msgstr "เสียง"
+
+#: src/apps/systeminfo/report.cpp:1473
+msgid "Cameras"
+msgstr "กล้อง"
+
+#: src/apps/systeminfo/report.cpp:1474
+msgid "Input Devices"
+msgstr "อุปกรณ์อินพุต"
+
+#: src/apps/systeminfo/report.cpp:1475
+msgid "Printers"
+msgstr "เครื่องพิมพ์"
+
+#: src/apps/systeminfo/report.cpp:1476
+msgid "Interfaces"
+msgstr "อินเทอร์เฟซ"
+
+#: src/apps/systeminfo/report.cpp:1478
+msgid "System Software"
+msgstr "ซอฟต์แวร์ระบบ"
+

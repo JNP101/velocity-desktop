@@ -31,6 +31,7 @@ const std::vector<AppDesc>& knownApps() {
         {"diskutil", N_("Disk Utility"), 14, "Disk Utility"},   // data/appicons (art/icons/DESIGN.md)
         {"forcequit", N_("Force Quit Applications"), 12, ""},   // ⌥⌘⎋, the Velocity menu: not in Launchpad
         {"about", N_("About This Computer"), 8, ""},             // the Velocity menu: not in Launchpad
+        {"systeminfo", N_("System Information"), 12, "computer"},   // ⌥ in the Velocity menu, Settings > About
         // the live medium's (os/archiso); no icon of its own yet
         {"installer", N_("Install Velocity OS"), 14, "Installer"},
         {"setup", N_("Setup Assistant"), 8, "Setup Assistant"},     // a new account's first login

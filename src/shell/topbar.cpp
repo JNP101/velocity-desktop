@@ -192,7 +192,7 @@ void Shell::shellAction(int action) {
     }
     switch (action) {
     case SAbout: openAbout(); break;
-    case SSystemInfo: startApp("settings", "about"); break;
+    case SSystemInfo: startApp("systeminfo"); break;
     case SGoLibrary: startApp("files", home + "/.local/share"); break;
     case SRestartNow: sys::sessionAction(sys::SessionAction::Restart, failed(tr("Restart"))); break;
     case SShutDownNow: sys::sessionAction(sys::SessionAction::ShutDown, failed(tr("Shut Down"))); break;

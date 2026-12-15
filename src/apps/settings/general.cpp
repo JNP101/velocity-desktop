@@ -644,6 +644,12 @@ Page SystemSettings::about() {
                                              "internaldrive.fill", cGray));
     st.rows.push_back(link(tr("Storage Settings…"), [this] { push(N_("Storage"), [this] { return storage(); }); }));
     p.groups.push_back(st);
+    // everything else: System Information (velocity-systeminfo)
+    Group more;
+    more.rows.push_back(link(tr("System Report…"), [this] {
+        withToken([](std::string token) { launch("systeminfo", {}, token); });
+    }));
+    p.groups.push_back(more);
     return p;
 }
 
