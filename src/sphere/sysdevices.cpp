@@ -145,6 +145,8 @@ void refreshPower() {
                 gPower.full = !strcmp(st, "full");
                 gPower.onAC = strcmp(st, "discharging") != 0;
                 gPower.secondsLeft = (int64_t)mins * 60;
+                gPower.health = 94;   // (the menu bar's ⌥ details)
+                gPower.cycles = 212;
             }
             fclose(f);
         }

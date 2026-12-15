@@ -334,7 +334,7 @@ void Shell::onInput(const platform::InputEvent& e) {
             if (h.rfind("menuitem:", 0) == 0) {
                 int i = std::stoi(h.substr(9));
                 int menu = menuOpen_;
-                const auto items = menu == 0 ? sphereMenu() : openMenus_[menu - 1].items;
+                const auto items = withOption(menu == 0 ? sphereMenu() : openMenus_[menu - 1].items, menuAlt_);
                 menuOpen_ = -1;
                 if (i >= 0 && i < (int)items.size()) menuAction(menu, items[i]);
             } else if (h.rfind("menubar:", 0) == 0) {

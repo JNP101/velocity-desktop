@@ -83,9 +83,13 @@ touched. See [Screenshots](#screenshots-1) under Development.
 
 `velocity-shell` draws the desktop around the windows.
 
-- **Menu bar.** The active app's menus, the Velocity menu (About, Software Update, Recent Items, Force
-  Quit, Sleep, Lock, Restart, Shut Down, Log Out), tray icons and status menus (Wi-Fi, Bluetooth,
-  Battery, Focus, input source). Its text turns dark or light to match the wallpaper under it.
+- **Menu bar.** The active app's menus, the Velocity menu (About This Computer, Software Update, Recent
+  Items, Force Quit, Sleep, Lock, Restart, Shut Down, Log Out), tray icons and status menus (Wi-Fi,
+  Bluetooth, Battery, Focus, input source). Its text turns dark or light to match the wallpaper under it.
+  - Hold Option (Alt) with a menu open for more: System Information… in place of About, and Restart,
+    Shut Down, Log Out and Empty Trash without asking; the network's IP address, router, security,
+    BSSID, channel, signal and rate in Wi-Fi, each device's address in Bluetooth, the battery's
+    condition, capacity and cycle count in Battery.
   - The battery's percentage goes beside it or inside it, or is hidden (Battery percentage, in
     System Settings > Battery and > Control Center). The charge is green while charging, red when
     low and yellow in Low Power Mode. Plugging a charger in springs a bolt in and sweeps a light
@@ -190,6 +194,7 @@ Each app is its own process, drawn by libsphere's `App` class, and talks to the 
 | **Disk Utility** | `velocity-diskutil` | Disks and volumes, First Aid, Erase, a partition editor that resizes, LUKS, LVM and ZFS. Everything goes through UDisks2 and polkit |
 | **Nearby** | `velocity-nearby` | Files straight to phones and computers close by, on the same network. The computers around show on a radar, each as a circle with its person's initials; click one, or drop files on it, to send (Share Nearby… in Files sends the selection). The other computer asks first (Decline / Accept) and saves into Downloads; the sender sees Waiting…, the progress round the circle, then Sent or Declined. Allow me to be discovered by: No One / Everyone. See [Nearby](#nearby) |
 | **Force Quit** | `velocity-forcequit` | Alt+Super+Esc: every open app, Velocity's own and others' |
+| **About This Computer** | `velocity-about` | The Velocity menu's first item: the computer drawn with your wallpaper on its screen, its model and maker, processor, graphics, memory and the release. More Info… opens System Settings ▸ General ▸ About |
 | **Package Installer** | `velocity-packages` | Opens `.deb` files (from Files, the Dock's Downloads stack, a browser, or dropped on its window) on Debian-based systems: the app's own name and icon from inside the package, its version, description, size and maintainer, whether it (or another version) is installed, and what else apt would install with it (`apt-get -s`, run as you). Install, Upgrade, Reinstall, Downgrade and Remove run `apt-get` through pkexec, with its progress in a bar and its own words under Details if it fails; Open starts the app it installed. A package for another architecture, or one whose dependencies can't be met, says so before anything runs. `VELOCITY_FAKE_APT=1` (or `fail`, `installed`, `older`, `unmet`) for testing: nothing then runs as root |
 | **Login screen** | `velocity-greeter` | A greetd greeter: clock, accounts, password, power. It fades into the session |
 

@@ -61,6 +61,9 @@ enum ShellAction {
     SGoHome, SGoDesktop, SGoDocuments, SGoDownloads, SGoApps,
     SSoftwareUpdate, SForceQuit, SSleep, SRestart, SShutDown, SLock, SEmptyTrash, SQuitShell, SHelp,
     SMissionControl, SLaunchpad,
+    // ⌥ items: the whole About in System Settings; restart, shut down, log out and empty the Trash without asking;
+    // Go ▸ Library
+    SSystemInfo, SRestartNow, SShutDownNow, SLogOutNow, SEmptyTrashNow, SGoLibrary,
     SRecent0 = 100,
 };
 
@@ -338,6 +341,7 @@ private:
     sphere::Msg forceQuitList();
     void forceQuit(const std::string& key);
     void openForceQuit();
+    void openAbout();   // About This Computer (velocity-about), or it comes forward
     // returns the note's id (the Note in history_: findNote)
     uint64_t notify(const std::string& title, const std::string& body, int icon, const std::string& file,
                     const std::string& app = "");
@@ -639,6 +643,7 @@ private:
     float trashChecked_ = -10;
     std::string dockMenuFor_;
     bool dockMenuAlt_ = false;   // a Dock menu built with ⌥ (Alt) held: its Option items (rebuilt as ⌥ changes)
+    bool menuAlt_ = false;       // the menu bar's open menu shows its Option items (⌥ held)
     float dockMenuX_ = 0, dockMenuY_ = 0;
     std::vector<MenuEntry> dockMenu_;
     std::vector<std::function<void()>> dockMenuFns_;

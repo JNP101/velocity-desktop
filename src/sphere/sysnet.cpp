@@ -162,6 +162,72 @@ void setWifiEnabled(bool on) {
 }
 
 
+// the channel a frequency (MHz) is: 2.4 GHz, 5 GHz, 6 GHz
+static int wifiChannel(int f) {
+    if (f == 2484) return 14;
+    if (f >= 2412 && f < 2484) return (f - 2407) / 5;
+    if (f >= 5955 && f <= 7115) return (f - 5950) / 5;
+    if (f >= 5000 && f < 5955) return (f - 5000) / 5;
+    return 0;
+}
+
+// what the access point asks for, from its WPA / RSN flags (NetworkManager's NM80211ApSecurityFlags)
+static std::string wifiSecurity(uint32_t flags, uint32_t wpa, uint32_t rsn) {
+    const uint32_t psk = 0x100, eap = 0x200, sae = 0x400, owe = 0x800 | 0x1000, suiteB = 0x2000;
+    if (rsn & (eap | suiteB)) return rsn & suiteB ? "WPA3 Enterprise" : "WPA2 Enterprise";
+    if (rsn & sae) return rsn & psk ? "WPA2/WPA3 Personal" : "WPA3 Personal";
+    if (rsn & psk) return wpa & psk ? "WPA/WPA2 Personal" : "WPA2 Personal";
+    if (rsn & owe) return "Enhanced Open";
+    if (wpa & eap) return "WPA Enterprise";
+    if (wpa & psk) return "WPA Personal";
+    if (flags & 1) return "WEP";
+    return "None";
+}
+
+WifiDetails wifiDetails() {
+    WifiDetails d;
+    if (fakeNet()) {
+        if (fake().current.empty() || !fake().wifiOn) return d;
+        return {true, "192.168.1.24", "192.168.1.1", "a4:2b:b0:3c:11:5e", "WPA2/WPA3 Personal", 5180, 36, 92, 866};
+    }
+    if (gWifiDevPath.empty()) return d;
+    std::string ap, ip4;
+    if (GVariant* w = props(sysbus(), NM, gWifiDevPath.c_str(), "org.freedesktop.NetworkManager.Device.Wireless")) {
+        ap = vStr(w, "ActiveAccessPoint");
+        d.txRate = (int)(vNum(w, "Bitrate") / 1000);   // (kb/s)
+        g_variant_unref(w);
+    }
+    if (ap.size() <= 1) return d;
+    if (GVariant* a = props(sysbus(), NM, ap.c_str(), "org.freedesktop.NetworkManager.AccessPoint")) {
+        d.ok = true;
+        d.bssid = vStr(a, "HwAddress");
+        d.frequency = (int)vNum(a, "Frequency");
+        d.channel = wifiChannel(d.frequency);
+        d.strength = (int)vNum(a, "Strength");
+        d.security = wifiSecurity((uint32_t)vNum(a, "Flags"), (uint32_t)vNum(a, "WpaFlags"),
+                                  (uint32_t)vNum(a, "RsnFlags"));
+        g_variant_unref(a);
+    }
+    if (GVariant* dev = props(sysbus(), NM, gWifiDevPath.c_str(), "org.freedesktop.NetworkManager.Device")) {
+        ip4 = vStr(dev, "Ip4Config");
+        g_variant_unref(dev);
+    }
+    if (ip4.size() > 1)
+        if (GVariant* c = props(sysbus(), NM, ip4.c_str(), "org.freedesktop.NetworkManager.IP4Config")) {
+            d.router = vStr(c, "Gateway");
+            if (GVariant* ad = g_variant_lookup_value(c, "AddressData", G_VARIANT_TYPE("aa{sv}"))) {
+                if (g_variant_n_children(ad) > 0) {
+                    GVariant* a0 = g_variant_get_child_value(ad, 0);
+                    d.ip = vStr(a0, "address");
+                    g_variant_unref(a0);
+                }
+                g_variant_unref(ad);
+            }
+            g_variant_unref(c);
+        }
+    return d;
+}
+
 bool wifiScanning() {
     double t = monoNow() - gScanAt;
     if (t > 15) return false;

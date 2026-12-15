@@ -94,6 +94,8 @@ protected:
     // (Quick Look: a close button alone) draws its own.
     virtual void trafficLights(ui::Node& root, bool focused);
     virtual float titleBarH() const { return 38; }
+    // false: a window of one size (no resize edges; the zoom button greyed, Zoom and Full Screen off)
+    virtual bool resizable() const { return true; }
     virtual void started(const std::vector<std::string>& args) {}
     virtual void click(const std::string& hit, bool dbl) {}
     virtual void drag(float x, float y) {}         // pointer motion with the button held
@@ -250,12 +252,13 @@ protected:
     }
     gfx::Texture themeIcon(const std::string& file) { return icons_.themeIcon(r_, file); }
     const AppDesc& desc() const { return desc_; }
+    // what the app menu, the Window menu and the window's buttons do (BaseAction)
+    void baseAction(int id);
 
 private:
     void render();
     void input(const platform::InputEvent& e);
     uint32_t edgeAt(float x, float y) const;
-    void baseAction(int id);
     void connectShell();
     void shellMessage(const Msg& m);
     void syncShell();

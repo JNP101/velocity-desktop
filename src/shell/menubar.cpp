@@ -771,7 +771,7 @@ void Shell::drawMenu() {
         return;
     }
     if (menuOpen_ < 0 || menuOpen_ >= (int)menuBarRects_.size()) return;
-    const auto& items = menuOpen_ == 0 ? sphereMenu() : openMenus_[menuOpen_ - 1].items;
+    const auto items = withOption(menuOpen_ == 0 ? sphereMenu() : openMenus_[menuOpen_ - 1].items, menuAlt_);
     drawPopupMenu(items, menuBarRects_[menuOpen_].x, kMenuBarH + 2, "menuitem:", 230);
 }
 

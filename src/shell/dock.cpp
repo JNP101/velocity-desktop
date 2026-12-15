@@ -102,7 +102,8 @@ void Shell::drawDock() {
     for (int i = 0; i < (int)dock_.size(); i++) slots.push_back({"dock:" + std::to_string(i), KPin, i});
     bool sepRun = false;
     for (auto& c : clients_) {
-        if (c.appId.empty() || c.appId == "forcequit") continue;   // Force Quit is a window of the system's
+        // Force Quit and About This Computer are windows of the system's
+        if (c.appId.empty() || c.appId == "forcequit" || c.appId == "about") continue;
         bool listed = std::any_of(dock_.begin(), dock_.end(), [&](auto& d) { return d.appId == c.appId; }) ||
                       std::any_of(slots.begin(), slots.end(), [&](auto& s) {
                           return s.kind == KRun && s.app == c.appId;

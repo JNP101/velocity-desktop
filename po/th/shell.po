@@ -181,7 +181,7 @@ msgid "%b %-d"
 msgstr "%-d %b"
 
 #: src/shell/topbar.cpp:108
-msgid "About This PC"
+msgid "About This Computer"
 msgstr "เกี่ยวกับเครื่องนี้"
 
 #: src/shell/topbar.cpp:108
@@ -644,3 +644,40 @@ msgstr "บันทึกไว้ที่ วิดีโอ ▸ การอ
 
 msgid "The recording couldn't be saved."
 msgstr "บันทึกการอัดหน้าจอไม่ได้"
+
+# the menu bar's menus with ⌥ held
+msgid "System Information…"
+msgstr "ข้อมูลระบบ…"
+
+msgid "Log Out %1"
+msgstr "ออกจากระบบ %1"
+
+msgid "Interface Name"
+msgstr "ชื่ออินเทอร์เฟซ"
+
+msgid "Address"
+msgstr "ที่อยู่"
+
+msgid "IP Address"
+msgstr "ที่อยู่ IP"
+
+msgid "Router"
+msgstr "เราเตอร์"
+
+msgid "Channel"
+msgstr "ช่องสัญญาณ"
+
+msgid "%1 (%2 GHz)"
+msgstr "%1 (%2 GHz)"
+
+msgid "Signal"
+msgstr "สัญญาณ"
+
+msgid "Transmit Rate"
+msgstr "ความเร็วส่ง"
+
+msgid "%1 Mb/s"
+msgstr "%1 Mb/s"
+
+msgid "Condition"
+msgstr "สภาพ"

@@ -521,9 +521,18 @@ void Shell::renderPart(Part p) {
     // otherwise anything that eases on frameDt_ jumps on the first frame
     frameDt_ = v.animated ? std::clamp(t - v.lastFrame, 0.001f, 0.05f) : 1 / 60.f;
     v.lastFrame = t;
-    // ⌥ pressed or let go while a Dock menu is open: it shows (or hides) its Option items
-    if (dockMenuFor_.rfind("dock:", 0) == 0 && dpy_.altHeld() != dockMenuAlt_) {
-        openDockMenu(dockMenuFor_);
+    // ⌥ pressed or let go while a menu is open: it shows (or hides) its Option items. The Dock's and the
+    // status items' menus are made again; the menu bar's are filtered as they are drawn
+    if (dpy_.altHeld() != dockMenuAlt_) {
+        if (dockMenuFor_.rfind("dock:", 0) == 0) {
+            openDockMenu(dockMenuFor_);
+            redrawAll();
+        } else if (dockMenuFor_.rfind("status:", 0) == 0) {
+            openStatusMenu(dockMenuFor_);
+        }
+    }
+    if (menuOpen_ >= 0 && dpy_.altHeld() != menuAlt_) {
+        menuAlt_ = dpy_.altHeld();
         redrawAll();
     }
     if (p == PWall && single_ && !script_.empty()) {

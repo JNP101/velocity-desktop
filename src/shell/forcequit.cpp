@@ -126,6 +126,14 @@ std::set<std::string> programNames(const std::string& appId, const std::string& 
 
 } // namespace
 
+void Shell::openAbout() {
+    menuOpen_ = -1;
+    dockMenuFor_.clear();
+    if (!clientsOf("about").empty()) activateApp("about");
+    else startApp("about");
+    redrawAll();
+}
+
 void Shell::openForceQuit() {
     menuOpen_ = -1;
     dockMenuFor_.clear();

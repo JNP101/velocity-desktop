@@ -1,0 +1,10 @@
+# Velocity OS: th (about). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "About This Computer"
+msgstr "เกี่ยวกับเครื่องนี้"
+
+msgid "More Info…"
+msgstr "ข้อมูลเพิ่มเติม…"

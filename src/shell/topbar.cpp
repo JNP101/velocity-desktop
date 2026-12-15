@@ -110,7 +110,11 @@ std::vector<std::string> wrapLines(TextSystem& ts, Font f, float size, const std
 std::vector<MenuEntry> Shell::sphereMenu() const {
     auto sep = separator();
     // made each time the menu is drawn: follows the language
-    std::vector<MenuEntry> m = {{tr("About This PC"), "", SAbout}, sep, {tr("System Settings…"), "", SSettings}};
+    // ⌥ items (optionItem) take the place of the one before them while ⌥ is held: the whole story instead
+    // of the small window, and no question before restarting, shutting down or logging out
+    std::vector<MenuEntry> m = {{tr("About This Computer"), "", SAbout},
+                                optionItem({tr("System Information…"), "", SSystemInfo}), sep,
+                                {tr("System Settings…"), "", SSettings}};
     m.push_back({tr("Software Update…"), "", SSoftwareUpdate});   // System Settings ▸ General ▸ Software Update
     m.push_back(sep);
     // Recent Items: the apps opened last (Launchpad / Dock)
@@ -130,11 +134,14 @@ std::vector<MenuEntry> Shell::sphereMenu() const {
     m.push_back(sep);
     m.push_back({tr("Sleep"), "", SSleep});
     m.push_back({tr("Restart…"), "", SRestart});
+    m.push_back(optionItem({tr("Restart"), "", SRestartNow}));
     m.push_back({tr("Shut Down…"), "", SShutDown});
+    m.push_back(optionItem({tr("Shut Down"), "", SShutDownNow}));
     m.push_back(sep);
     m.push_back({tr("Lock Screen"), "⌃⌘Q", SLock});
     const char* user = getenv("USER");
     m.push_back({trf("Log Out %1…", user ? user : ""), "⇧⌘Q", SLogOut});
+    m.push_back(optionItem({trf("Log Out %1", user ? user : ""), "⌥⇧⌘Q", SLogOutNow}));
     return m;
 }
 
@@ -143,10 +150,12 @@ std::vector<Menu> Shell::desktopMenus() const {
     auto sep = separator();
     MenuEntry empty{tr("Empty Trash…"), "⇧⌘⌫", SEmptyTrash};
     empty.disabled = !trashFull_;
+    MenuEntry emptyNow = optionItem({tr("Empty Trash"), "⌥⇧⌘⌫", SEmptyTrashNow});   // without asking
+    emptyNow.disabled = !trashFull_;
     // made again whenever the bar is drawn or a menu opens (nothing compares these labels): follows the language
     return {
         {tr("Files"), {{trf("About %1", "Velocity OS"), "", SAbout}, sep, {tr("Settings…"), "⌘,", SSettings}, sep,
-                       empty, sep,
+                       empty, emptyNow, sep,
                        {trf("Quit %1", "Velocity Shell"), "⌘Q", SQuitShell}}},
         {tr("File"), {{tr("New Files Window"), "⌘N", SNewFiles}, {tr("New Terminal"), "⌘T", SNewTerminal}}},
         {tr("Edit"), {{tr("Undo"), "⌘Z", 0, false, true}, {tr("Copy"), "⌘C", 0, false, true},
@@ -154,7 +163,8 @@ std::vector<Menu> Shell::desktopMenus() const {
         {trc("menu", "View"), {{tr("as Icons"), "⌘1", 0, false, true}, {tr("as List"), "⌘2", 0, false, true}}},
         {tr("Go"), {{tr("Home"), "⇧⌘H", SGoHome}, {tr("Desktop"), "⇧⌘D", SGoDesktop},
                     {tr("Documents"), "⇧⌘O", SGoDocuments},
-                    {tr("Downloads"), "⌥⌘L", SGoDownloads}, {tr("Applications"), "⇧⌘A", SLaunchpad}}},
+                    {tr("Downloads"), "⌥⌘L", SGoDownloads}, {tr("Applications"), "⇧⌘A", SLaunchpad},
+                    optionItem({tr("Library"), "⇧⌘L", SGoLibrary}, MenuEntry::OptOnly)}},
         {tr("Window"), {{tr("Minimize"), "⌘M", 0, false, true}, {tr("Zoom"), "", 0, false, true}, sep,
                         {"Mission Control", "F3", SMissionControl}}},
         {tr("Help"), {{trf("%1 Help", "Velocity"), "", SHelp}}},
@@ -181,7 +191,18 @@ void Shell::shellAction(int action) {
         return;
     }
     switch (action) {
-    case SAbout: startApp("settings", "about"); break;
+    case SAbout: openAbout(); break;
+    case SSystemInfo: startApp("settings", "about"); break;
+    case SGoLibrary: startApp("files", home + "/.local/share"); break;
+    case SRestartNow: sys::sessionAction(sys::SessionAction::Restart, failed(tr("Restart"))); break;
+    case SShutDownNow: sys::sessionAction(sys::SessionAction::ShutDown, failed(tr("Shut Down"))); break;
+    case SLogOutNow: sys::sessionAction(sys::SessionAction::LogOut, failed(tr("Log Out"))); break;
+    case SEmptyTrashNow:
+        if (sys::trashCount()) {
+            sys::emptyTrash();
+            trashChecked_ = -10;
+        }
+        break;
     case SSettings: startApp("settings"); break;
     case SNewFiles: startApp("files"); break;
     case SNewTerminal: startApp("terminal"); break;
@@ -371,6 +392,10 @@ void Shell::openStatusMenu(const std::string& h) {
     menuOpen_ = -1;
     ccOpen_ = false;
     ncOpen_ = false;
+    // ⌥ held: the details too (the network's addresses, the devices', the battery's condition); made again as
+    // ⌥ changes (Shell::draw)
+    const bool alt = dpy_.altHeld();
+    dockMenuAlt_ = alt;
     auto add = [&](const std::string& label, std::function<void()> fn, bool checked = false, const std::string& right =
                    "") {
         MenuEntry e{label, right, fn ? 1 : 0, false, !fn};
@@ -400,6 +425,9 @@ void Shell::openStatusMenu(const std::string& h) {
     };
     auto sep = [&] { dockMenu_.push_back(separator()); dockMenuFns_.push_back(nullptr); };
     auto settingsPane = [this](const char* pane) { return [this, pane] { startApp("settings", pane); }; };
+    auto detail = [&](const std::string& label, const std::string& value) {   // ⌥: grey, its value on the right
+        if (!value.empty()) add(label, nullptr, false, value);
+    };
 
     if (h == "status:wifi") {
         sys::refreshNetwork();
@@ -411,6 +439,11 @@ void Shell::openStatusMenu(const std::string& h) {
             info(tr("No Wi-Fi hardware found"));
         } else {
             header("Wi-Fi", w.enabled ? tr("On") : tr("Off"));
+            if (alt) {
+                detail(tr("Interface Name"), w.device);
+                for (const auto& n : sys::netDevices())
+                    if (n.iface == w.device) detail(tr("Address"), n.mac);
+            }
             add(w.enabled ? tr("Turn Wi-Fi Off") : tr("Turn Wi-Fi On"), [this, on = !w.enabled] {
                 sys::setWifiEnabled(on);
                 statusChecked_ = -10;
@@ -421,6 +454,19 @@ void Shell::openStatusMenu(const std::string& h) {
                 auto net = [&](const sys::WifiNet& n) {
                     if (n.active) {
                         addNet(n, settingsPane("wifi"));
+                        if (alt)
+                            if (sys::WifiDetails d = sys::wifiDetails(); d.ok) {
+                                detail(tr("IP Address"), d.ip);
+                                detail(tr("Router"), d.router);
+                                detail(tr("Security"), d.security == "None" ? tr("None") : d.security);
+                                detail("BSSID", d.bssid);
+                                if (d.channel)
+                                    detail(tr("Channel"), trf("%1 (%2 GHz)", d.channel,
+                                                              d.frequency >= 5925 ? "6" : d.frequency >= 4900 ? "5"
+                                                              : "2.4"));
+                                detail(tr("Signal"), std::to_string(d.strength) + "%");
+                                if (d.txRate > 0) detail(tr("Transmit Rate"), trf("%1 Mb/s", d.txRate));
+                            }
                     } else if (n.known || !n.secure) {
                         std::string ssid = n.ssid;
                         addNet(n, [this, ssid] { joinWifi(ssid); });
@@ -495,6 +541,7 @@ void Shell::openStatusMenu(const std::string& h) {
                     e.busy = busy;
                     e.keepOpen = true;
                     dockMenu_.push_back(e);
+                    std::string address = d.address;
                     dockMenuFns_.push_back([this, path, conn, name] {
                         if (btBusy_.count(path)) return;
                         btBusy_.insert(path);
@@ -508,6 +555,7 @@ void Shell::openStatusMenu(const std::string& h) {
                         });
                         redrawAll();
                     });
+                    if (alt) detail(tr("Address"), address);
                 }
             }
         }
@@ -530,6 +578,13 @@ void Shell::openStatusMenu(const std::string& h) {
             } else state = p.charging ? tr("Charging") : tr("Calculating…");
             info(state);
             info(trf("Power Source: %1", p.onAC ? tr("Power Adapter") : tr("Battery")));
+            if (alt) {   // its health, as UPower reads it from the battery
+                if (p.health >= 0) {
+                    detail(tr("Condition"), p.health >= 80 ? tr("Normal") : tr("Service Recommended"));
+                    detail(tr("Maximum Capacity"), std::to_string((int)std::lround(p.health)) + "%");
+                }
+                if (p.cycles >= 0) detail(tr("Cycle Count"), std::to_string(p.cycles));
+            }
         }
         if (!p.profiles.empty()) {
             sep();

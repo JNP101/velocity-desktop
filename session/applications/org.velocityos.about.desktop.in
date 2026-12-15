@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=About This Computer
+Name[th]=เกี่ยวกับเครื่องนี้
+Comment=What this computer is made of, and the release it runs
+Comment[th]=ข้อมูลของเครื่องนี้ และรุ่นของระบบที่ใช้อยู่
+Exec=@PREFIX@/bin/velocity-about
+Icon=@PREFIX@/share/velocityos/appicons/Settings.png
+Categories=System;
+StartupNotify=true
+NoDisplay=true

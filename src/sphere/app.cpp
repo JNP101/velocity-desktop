@@ -30,6 +30,7 @@ const std::vector<AppDesc>& knownApps() {
         {"camera", N_("Camera"), 13, "Camera"},
         {"diskutil", N_("Disk Utility"), 14, "Disk Utility"},   // data/appicons (art/icons/DESIGN.md)
         {"forcequit", N_("Force Quit Applications"), 12, ""},   // ⌥⌘⎋, the Velocity menu: not in Launchpad
+        {"about", N_("About This Computer"), 8, ""},             // the Velocity menu: not in Launchpad
         // the live medium's (os/archiso); no icon of its own yet
         {"installer", N_("Install Velocity OS"), 14, "Installer"},
         {"setup", N_("Setup Assistant"), 8, "Setup Assistant"},     // a new account's first login
@@ -425,9 +426,9 @@ void App::syncShell() {
                           {trf("Hide %1", name), "⌘H", ActHide}, {trf("Quit %1", name), "⌘Q", ActQuit}}});
     bool alt = optionHeld();
     for (auto& m : menus()) all.push_back({m.title, withOption(m.items, alt)});
-    all.push_back({tr("Window"), {{tr("Minimize"), "⌘M", ActMinimize}, {tr("Zoom"), "", ActZoom},
+    all.push_back({tr("Window"), {{tr("Minimize"), "⌘M", ActMinimize}, {tr("Zoom"), "", ActZoom, false, !resizable()},
                                   {surf_->fullscreen() ? tr("Exit Full Screen") : tr("Enter Full Screen"), "",
-                                   ActFullscreen},
+                                   ActFullscreen, false, !resizable()},
                                   separator(), {tr("Close Window"), "⌘W", ActClose}}});
     all.push_back({tr("Help"), {{trf("%1 Help", name), "", 0, false, true}}});
     Msg msg = encodeMenus(all);
@@ -462,8 +463,12 @@ void App::baseAction(int id) {
     case ActSettings: openSettings(); break;
     case ActHide:
     case ActMinimize: surf_->minimize(); break;
-    case ActZoom: surf_->toggleMaximize(); break;
-    case ActFullscreen: surf_->toggleFullscreen(); break;
+    case ActZoom:
+        if (resizable()) surf_->toggleMaximize();
+        break;
+    case ActFullscreen:
+        if (resizable()) surf_->toggleFullscreen();
+        break;
     case ActQuit:
         closing(QuitApp);
         quit();
@@ -484,9 +489,11 @@ void App::trafficLights(ui::Node& root, bool focused) {
     bool groupHot = hover_ == "close" || hover_ == "min" || hover_ == "zoom";
     const char* parts[3] = {"close", "min", "zoom"};
     for (int i = 0; i < 3; i++) {
-        ui::Node& b = layout_.box().absolute(cx + i * pitch - d / 2, cy - d / 2).size(d, d).hit(parts[i]);
-        b.onPaint([this, i, focused, groupHot](const Rect& f) {
-            r_.trafficLight(f, focused || groupHot ? i : isDark() ? 4 : 3, groupHot);
+        bool off = i == 2 && !resizable();   // a window of one size: zoom greyed, as in the back
+        ui::Node& b = layout_.box().absolute(cx + i * pitch - d / 2, cy - d / 2).size(d, d);
+        if (!off) b.hit(parts[i]);
+        b.onPaint([this, i, off, focused, groupHot](const Rect& f) {
+            r_.trafficLight(f, (focused || groupHot) && !off ? i : isDark() ? 4 : 3, groupHot && !off);
         });
         root.add(b);
     }
@@ -638,7 +645,7 @@ std::string App::hitAt(float x, float y) const {
 }
 
 uint32_t App::edgeAt(float x, float y) const {
-    if (!surf_ || surf_->maximized() || surf_->fullscreen()) return platform::EdgeNone;
+    if (!surf_ || surf_->maximized() || surf_->fullscreen() || !resizable()) return platform::EdgeNone;
     const Rect& c = win_;
     if (c.contains(x, y)) {
         // the squircle corners: a little grab area just inside them too
@@ -980,7 +987,7 @@ void App::input(const platform::InputEvent& e) {
                 std::string act = sys::gsString("org.gnome.desktop.wm.preferences", "action-double-click-titlebar",
                                                 "minimize");
                 if (act == "minimize") baseAction(ActMinimize);
-                else if (act == "toggle-maximize") surf_->toggleMaximize();
+                else if (act == "toggle-maximize" && resizable()) surf_->toggleMaximize();
             } else {
                 surf_->move();
             }

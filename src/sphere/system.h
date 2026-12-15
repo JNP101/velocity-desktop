@@ -60,6 +60,16 @@ bool wifiScanning();
 void wifiConnect(const std::string& ssid, const std::string& password, Done done);
 void wifiDisconnect();
 void wifiForget(const std::string& ssid);
+// The network Wi-Fi is on, in detail (the menu bar's Wi-Fi menu with ⌥ held): read when asked, not kept.
+// ok = false when Wi-Fi isn't connected.
+struct WifiDetails {
+    bool ok = false;
+    std::string ip, router, bssid, security;   // security: "WPA2 Personal", "WPA3 Personal", "None"...
+    int frequency = 0, channel = 0;            // MHz; its channel number
+    int strength = 0;                          // 0-100
+    int txRate = 0;                            // Mb/s, the last one sent at
+};
+WifiDetails wifiDetails();
 
 // -------------------------------------------------------------- network
 struct NetDev {
