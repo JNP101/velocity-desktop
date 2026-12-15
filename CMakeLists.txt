@@ -109,7 +109,7 @@ add_library(sphere STATIC
   src/sphere/sysinfo.cpp
   src/sphere/theme.cpp
   src/sphere/wallpaper.cpp
-  src/sphere/system.cpp
+  src/sphere/system.cpp src/sphere/sysnet.cpp src/sphere/sysdevices.cpp src/sphere/sysdisplays.cpp src/sphere/sysaudio.cpp src/sphere/sysadmin.cpp
   src/sphere/appindex.cpp
   src/sphere/permissions.cpp
   src/sphere/firewall.cpp
