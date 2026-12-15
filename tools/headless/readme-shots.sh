@@ -26,6 +26,8 @@ export XDG_DATA_HOME="$W/data" SHOT_DATA_DIRS="$W/share" VELOCITY_XDG_STRICT=1 G
 export SIZE=1440x900 VELOCITY_DISTRO=velocityos VELOCITY_FAKE_DISKS=1 VELOCITY_FAKE_DRIVES=1 VELOCITY_NO_DISKS=1
 # made-up accounts, so the account's full name (AccountsService) never shows in a picture
 export VELOCITY_FAKE_USERS=1 VELOCITY_FAKE_NAME=Velocity
+# made-up VPN connections, so this computer's own never show in Control Center
+export VELOCITY_FAKE_VPN=1
 unset VELOCITY_GRAPHICS WLR_RENDERER VELOCITY_LANG VELOCITY_APPEARANCE
 # English, with English dates and numbers, whatever this machine speaks
 unset LANGUAGE $(env | sed -n 's/^\(LC_[A-Z_]*\)=.*/\1/p')
