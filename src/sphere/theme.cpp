@@ -123,16 +123,31 @@ GlassStyle liquidGlass() {
     return g;
 }
 
+Color accentInk() {
+    if (!gDark) return kAccent;
+    return Color{kAccent.r + (1 - kAccent.r) * 0.28f, kAccent.g + (1 - kAccent.g) * 0.28f, kAccent.b + (1 - kAccent.b) * 0.28f, 1};
+}
+
 Color accentHot() {
     return Color{kAccent.r + (1 - kAccent.r) * 0.12f, kAccent.g + (1 - kAccent.g) * 0.12f, kAccent.b + (1 - kAccent.b) * 0.12f, kAccent.a};
 }
 
-// the controls' and the menus' accent: blue as it always was, any other a shade deeper for the menus' white text
+// Velocity's own accent unless the settings name another (applyGlass)
+static bool gVelocityAccent = true;
+// ... and GNOME's accent-color is the distribution's default (some make it orange) or blue
+static bool velocityNow() {
+    if (!gVelocityAccent) return false;
+    const char* IF = "org.gnome.desktop.interface";
+    std::string a = sys::gsString(IF, "accent-color", "blue");
+    return a.empty() || a == "blue" || !sys::gsUserSet(IF, "accent-color");
+}
+bool velocityAccent() { return velocityNow(); }
+
+// the controls' and the menus' accent: Velocity's, or the one chosen, a shade deeper for the menus' white text
 static void applyAccent() {
-    std::string a = sys::gsString("org.gnome.desktop.interface", "accent-color", "blue");
-    if (a.empty() || a == "blue") {
-        kAccent = Color{0.04f, 0.42f, 0.92f, 1};
-        kMenuAccent = Color::rgb(0, 100, 224);
+    if (velocityNow()) {
+        kAccent = kVelocityAccent;
+        kMenuAccent = kVelocityMenuAccent;
         return;
     }
     Color c = accentColor();
@@ -145,6 +160,7 @@ Color accentColor() {
         {"blue", Color::rgb(10, 122, 255)}, {"purple", Color::rgb(175, 82, 222)}, {"pink", Color::rgb(255, 55, 95)},
         {"red", Color::rgb(255, 59, 48)}, {"orange", Color::rgb(255, 149, 0)}, {"yellow", Color::rgb(255, 204, 0)},
         {"green", Color::rgb(52, 199, 89)}, {"teal", Color::rgb(48, 176, 199)}, {"slate", Color::rgb(142, 142, 147)}};
+    if (velocityNow()) return kVelocityAccent;   // (another desktop may have set GNOME's: then that one)
     std::string a = sys::gsString("org.gnome.desktop.interface", "accent-color", "blue");
     for (auto& [n, c] : cols)
         if (a == n) return c;
@@ -176,6 +192,8 @@ gfx::GlassTuning glassTuningFor(int style, float opacity, bool accent, bool edge
 }
 
 void applyGlass(const Settings& s) {
+    std::string acc = s.str("accent");
+    gVelocityAccent = acc.empty() || acc == "velocity";
     applyAccent();
     gfx::setGlassTuning(glassTuningFor((int)s.num("glass.style"), s.num("glass.opacity"), s.flag("glass.accent"), s.flag("glass.edges")));
 }
@@ -189,9 +207,13 @@ float glassBlurScale(const Settings& s) {
     }
 }
 
+// A dark contour outside; inside, Velocity's edge light: a hairline that catches the light along the
+// top edge and fades down the sides, so a glass panel reads as lit from above.
 void popoverBorder(gfx::Renderer& r, const Rect& f, float rad) {
     r.rectBorder(f.inset(-0.5f), rad + 0.5f, Color::black(0), 0.75f, Color::black(gDark ? 0.85f : 0.16f));
-    r.rectBorder(f.inset(0.5f), rad - 0.5f, Color::black(0), 1, Color::white(gDark ? 0.10f : 0.55f));
+    static const float dark[4] = {0.42f, 0.13f, 0.07f, 0.09f};
+    static const float light[4] = {1.0f, 0.6f, 0.4f, 0.45f};
+    r.rimGradient(f.inset(0.5f), rad - 0.5f, 1, Color::white(), gDark ? dark : light, 0.16f, 0.55f, false);
 }
 
 // controls: a clearer lens than the Dock's (less frost, no white veil)
@@ -272,8 +294,11 @@ void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough
         // the compositor blurs what is behind the window: cut through the
         // window body under the panel, then only tint it
         r.erase(f, kSideR);
-        if (gDark) r.rect(f, kSideR, Color{0.115f, 0.112f, 0.118f, focused ? 0.52f : 0.68f});
-        else r.rect(f, kSideR, Color{0.955f, 0.955f, 0.965f, focused ? 0.6f : 0.76f});
+        // a calm, near-neutral tint (the wallpaper only shows through a little), leaning to the accent
+        Color t = gDark ? Color{0.118f, 0.116f, 0.124f, focused ? 0.74f : 0.84f}
+                        : Color{0.952f, 0.952f, 0.962f, focused ? 0.78f : 0.86f};
+        float k = 0.05f;
+        r.rect(f, kSideR, Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k, t.a});
     } else if (gDark) {
         // no compositor blur: an opaque panel of the average frosted tone
         r.rectGradient(f, kSideR, Color{0.200f, 0.192f, 0.196f, 1}, Color{0.168f, 0.162f, 0.168f, 1});

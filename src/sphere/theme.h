@@ -2,6 +2,7 @@
 // Velocity OS look: dark palette, glass materials, metrics and the
 // small painters shared by the shell and the apps; icon-theme lookup.
 #include "gfx/renderer.h"
+#include "text/text.h"
 #include <map>
 #include <string>
 
@@ -14,9 +15,12 @@ class Settings;
 // "prefer-light" light, anything else as Auto has it now); VELOCITY_APPEARANCE=light|dark
 // overrides it. The colours below are set by setDark() (App does it at start and when the
 // setting changes, cross-fading from the old look).
-// kAccent and kMenuAccent follow the accent colour chosen in Appearance (applyGlass sets them)
-inline Color kAccent = Color{0.04f, 0.42f, 0.92f, 1};       // controls, selection
-inline Color kMenuAccent = Color::rgb(0, 100, 224);          // menu highlight
+// kAccent and kMenuAccent follow the accent colour chosen in Appearance (applyGlass sets them).
+// Velocity's own accent, the default: an indigo blue, a little deeper for the menus' white text.
+inline const Color kVelocityAccent = Color::rgb(82, 94, 245);
+inline const Color kVelocityMenuAccent = Color::rgb(70, 80, 228);
+inline Color kAccent = kVelocityAccent;                      // controls, selection
+inline Color kMenuAccent = kVelocityMenuAccent;              // menu highlight
 inline Color kInk = Color{0.96f, 0.96f, 0.97f, 1};            // text
 inline Color kInk2 = Color::white(0.50f);                     // secondary text
 inline Color kLine = Color::white(0.10f);                     // separators
@@ -51,13 +55,16 @@ const char* colorSchemeFor(int a);
 Color fg(float a);
 
 // ---- metrics
-// Window corner: 24 px continuous (squircle) curve, the
+// Window corner: 26 px continuous (squircle) curve, the
 // toolbar-window radius.
-constexpr float kWinR = 24;
-// sidebar: a glass panel floating 8 px inside the window.
-constexpr float kSideInset = 8, kSideR = 18;
-// Menus: 16 px corners, highlight 6 px in and concentric (16 - 6 = 10).
-constexpr float kMenuR = 16, kMenuPad = 6, kMenuHiR = kMenuR - kMenuPad;
+constexpr float kWinR = 26;
+// sidebar: a glass panel floating 8 px inside the window, concentric with its corner.
+constexpr float kSideInset = 8, kSideR = kWinR - kSideInset;
+// Menus: 18 px corners, highlight 6 px in and concentric (18 - 6 = 12).
+constexpr float kMenuR = 18, kMenuPad = 6, kMenuHiR = kMenuR - kMenuPad;
+// Titles (a window's, a page's, an alert's): Inter's display cut, bold, which sets them tighter
+// than the text around them
+constexpr text::Font kTitleFont = text::Display;
 // Menu bar: 34 px (as on Macs with a notch); its items are centred in it.
 constexpr float kMenuBarH = 34;
 
@@ -79,10 +86,15 @@ gfx::GlassTuning glassTuningFor(int style, float opacity, bool accent, bool edge
 void applyGlass(const Settings& s);
 // what the compositor's backdrop blur (behind windows' sidebars, menus) is scaled by for this glass
 float glassBlurScale(const Settings& s);
-// the accent colour (org.gnome.desktop.interface accent-color; blue when unset)
+// the accent colour: Velocity's own while settings.conf "accent" is unset or "velocity" and GNOME's
+// accent-color still has the distribution's default (or says "blue"); else the one accent-color names
 Color accentColor();
+// whether the accent is Velocity's own now
+bool velocityAccent();
 // a control in the accent colour under the pointer: a little lighter
 Color accentHot();
+// accent-coloured text and symbols on a window or sidebar: lifted a little in the dark, to stay readable
+Color accentInk();
 
 // ---- painters
 // thin dark outline + inner light hairline used by popovers

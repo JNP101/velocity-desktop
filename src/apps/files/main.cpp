@@ -3131,11 +3131,11 @@ void Files::build(ui::Node& root, bool focused) {
         int icon = p.icon;
         std::string sym = p.sym;
         bool unmounted = !p.drive.empty(), busy = unmounted && drives::mounting(p.drive);
-        ic.onPaint([this, icon, sym](const Rect& f) { symbol(f.inset(1.5f, 2), sym, Color::rgb(56, 151, 255), icon); });
+        ic.onPaint([this, icon, sym](const Rect& f) { symbol(f.inset(1.5f, 2), sym, accentInk(), icon); });
         if (unmounted) ic.fade(0.45f);   // not mounted: click to mount
         row.add(ic);
         row.add(L.label(ts().ellipsize(Regular, 13, p.label(), sideW - 2 * kSideInset - 12 - 12 - 18 - 8 - (p.eject ? 22 : 0)),
-                        Regular, 13, sel ? Color::rgb(56, 151, 255) : unmounted ? fg(0.45f) : kInk).shrink(1).grow());
+                        Regular, 13, sel ? accentInk() : unmounted ? fg(0.45f) : kInk).shrink(1).grow());
         if (busy) {   // mounting
             ui::Node& sp = L.box().size(14, 14).margin(YGEdgeRight, 4);
             sp.onPaint([this](const Rect& f) { spinner(f, fg(0.55f)); });

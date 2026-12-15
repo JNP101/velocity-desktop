@@ -37,7 +37,7 @@ struct Pal {
 
 Pal palette(bool dark) {
     Pal p;
-    const Color accent = Color::rgb(10, 132, 255);
+    const Color accent = kAccent;   // the accent chosen in Appearance
     auto hex = [](uint32_t v) { return term::Rgb{(uint8_t)(v >> 16), (uint8_t)(v >> 8), (uint8_t)v}; };
     if (dark) {
         p.win = Color::rgb(0x23, 0x23, 0x26);

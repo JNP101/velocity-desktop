@@ -755,7 +755,7 @@ void Shell::drawSpotlight() {
                 // settings, actions, calculator, clipboard: a symbol on a tile
                 Color tile = r.kind == SpResult::Calc ? Color::rgb(255, 149, 0)
                            : r.kind == SpResult::Setting ? Color::rgb(142, 142, 147)
-                           : r.kind == SpResult::Clip ? Color::rgb(52, 199, 89) : Color::rgb(10, 122, 255);
+                           : r.kind == SpResult::Clip ? Color::rgb(52, 199, 89) : kAccent;
                 Rect t = ic.inset(1);
                 R().rectGradient(t, 7, Color{std::min(1.f, tile.r * 1.15f + 0.04f), std::min(1.f, tile.g * 1.15f + 0.04f),
                                              std::min(1.f, tile.b * 1.15f + 0.04f), 1}, tile);

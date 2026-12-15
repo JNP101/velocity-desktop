@@ -3718,6 +3718,12 @@ void gsReset(const char* schema, const char* key) {
     g_settings_reset(gs(schema), key);
     g_settings_sync();
 }
+bool gsUserSet(const char* schema, const char* key) {
+    if (!gsHas(schema, key)) return false;
+    GVariant* v = g_settings_get_user_value(gs(schema), key);
+    if (v) g_variant_unref(v);
+    return v != nullptr;
+}
 std::vector<std::string> gsChoices(const char* schema, const char* key) {
     std::vector<std::string> out;
     GSettingsSchemaKey* k = gsKey(schema, key);

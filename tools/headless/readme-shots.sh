@@ -27,6 +27,10 @@ export SIZE=1440x900 VELOCITY_DISTRO=velocityos VELOCITY_FAKE_DISKS=1 VELOCITY_F
 # made-up accounts, so the account's full name (AccountsService) never shows in a picture
 export VELOCITY_FAKE_USERS=1 VELOCITY_FAKE_NAME=Velocity
 unset VELOCITY_GRAPHICS WLR_RENDERER VELOCITY_LANG VELOCITY_APPEARANCE
+# English, with English dates and numbers, whatever this machine speaks
+unset LANGUAGE $(env | sed -n 's/^\(LC_[A-Z_]*\)=.*/\1/p')
+export LANG=en_US.UTF-8
+export VELOCITY_APPEARANCE=light   # (the dark pictures say so; else Auto would follow the hour)
 SEND="$B/velocity-shell --send"
 
 # shot NAME "apps" "actions" [env...]: apps start in the scratch home; actions run before the picture

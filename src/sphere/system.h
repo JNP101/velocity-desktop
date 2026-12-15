@@ -388,6 +388,8 @@ void gsSetDouble(const char* schema, const char* key, double v);
 std::string gsString(const char* schema, const char* key, const std::string& def = "");  // s or enum
 void gsSetString(const char* schema, const char* key, const std::string& v);
 void gsReset(const char* schema, const char* key);   // back to the schema's default
+// whether the person (or an app) set the key: false while it has the schema's (or the distribution's) default
+bool gsUserSet(const char* schema, const char* key);
 std::vector<std::string> gsChoices(const char* schema, const char* key);    // enum values
 
 // -------------------------------------------------------------- session

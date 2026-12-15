@@ -202,7 +202,7 @@ void Shell::drawMissionControl() {
             ts_.drawIn(R(), Semibold, 13, {d.x, d.cy() + s / 2, d.w, 20}, tr(c.name), Color::white(0.85f), 1);
         }
         if (hot) {
-            R().rim(d.inset(-3.5f), rad + 3.5f, 3, Color::rgb(10, 132, 255), 1, 1);
+            R().rim(d.inset(-3.5f), rad + 3.5f, 3, kAccent, 1, 1);
             hovered = id;
             // the title in a capsule under the window
             std::string title = c.title.empty() ? tr(c.name) : c.title;

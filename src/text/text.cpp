@@ -358,7 +358,7 @@ bool TextSystem::loadSlots() {
     const char* fallback = "Google Sans,Noto Sans,DejaVu Sans,Noto Sans Symbols,Noto Sans Thai,sans-serif";
     struct { const char* fam; int weight; } spec[kSlots] = {
         {ui, FC_WEIGHT_REGULAR}, {ui, FC_WEIGHT_MEDIUM}, {ui, FC_WEIGHT_DEMIBOLD},
-        {ui, FC_WEIGHT_BOLD}, {display, FC_WEIGHT_DEMIBOLD}, {mono, FC_WEIGHT_REGULAR}, {mono, FC_WEIGHT_BOLD},
+        {ui, FC_WEIGHT_BOLD}, {display, FC_WEIGHT_BOLD}, {mono, FC_WEIGHT_REGULAR}, {mono, FC_WEIGHT_BOLD},
         {fallback, FC_WEIGHT_REGULAR},
         {display, FC_WEIGHT_REGULAR}, {display, FC_WEIGHT_MEDIUM}, {display, FC_WEIGHT_DEMIBOLD},
         {display, FC_WEIGHT_BOLD}};
