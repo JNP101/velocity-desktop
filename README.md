@@ -406,6 +406,10 @@ and the shell doesn't ask about apps.
 - **Other apps.** GTK 3 and GTK 4 apps get the Velocity OS GTK theme with window buttons on the left.
   velocity-compositor draws matching frames for Qt and X11 apps. The file chooser portal opens
   Files panels.
+  - The theme replaces GTK's own and your distribution's (its default, light or dark) for the session,
+    and the one it replaced comes back when you log out. A theme you chose yourself stays.
+  - Chromium-based browsers (Chrome, Brave, Edge...) show the traffic lights with their GTK look:
+    Settings > Appearance > Theme > GTK. A new Chrome profile starts with it.
 - **Keys.**
   - Super: Launchpad. Alt+Space: Spotlight. F3 or Ctrl+Up: Mission Control.
   - Super+T: Terminal. Super+E: Files.

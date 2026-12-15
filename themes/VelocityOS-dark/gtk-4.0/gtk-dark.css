@@ -1,0 +1,4 @@
+/* Velocity OS GTK 4 theme, dark, when an app also asks for the dark variant: GTK 4 does when the
+   system prefers dark (color-scheme), and with no such file here it fell back to GTK's plain theme,
+   leaving Chrome and Brave without traffic lights */
+@import url("../../VelocityOS/gtk-4.0/gtk-dark.css");

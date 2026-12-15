@@ -179,14 +179,33 @@ export VELOCITYOS_DARK
 if [ "${VELOCITYOS_WINDOW_STYLE:-velocityos}" != app ]; then
   # GTK 3 / 4 apps: the Velocity OS theme through gtk-theme (not GTK_THEME, which GTK reads only at
   # start), VelocityOS or VelocityOS-dark, which the shell switches with the appearance and GTK follows
-  # at once. Only over GTK's own theme or ours: a theme you chose yourself stays.
+  # at once. Over GTK's own theme, the distribution's (its default and that default's dark one, which
+  # other desktops switch to for dark mode) or ours; a theme you chose yourself stays. The one it
+  # replaced comes back when the session ends, so other desktops keep their look.
   if [ -d "$PREFIX/share/themes/VelocityOS-dark" ]; then
-    case "$(gs org.gnome.desktop.interface gtk-theme)" in
-      ""|Adwaita|Adwaita-dark|Default|VelocityOS|VelocityOS-dark)
-        export VELOCITYOS_GTK_THEME=VelocityOS
-        if [ "$VELOCITYOS_DARK" = 1 ]; then t=VelocityOS-dark; else t=VelocityOS; fi
-        gsettings set org.gnome.desktop.interface gtk-theme "$t" 2>/dev/null || true ;;
+    before="$(gs org.gnome.desktop.interface gtk-theme)"
+    def="$(GSETTINGS_BACKEND=memory gs org.gnome.desktop.interface gtk-theme)"
+    take=1
+    case "$before" in
+      VelocityOS|VelocityOS-dark) ;;   # (a session that did not end cleanly: the one before is still saved)
+      ""|Adwaita|Adwaita-dark|Default|"$def"|"$def-dark") printf '%s\n' "$before" > "$STATE/gtk-theme-before" ;;
+      *) take=0 ;;
     esac
+    if [ "$take" = 1 ]; then
+      export VELOCITYOS_GTK_THEME=VelocityOS
+      if [ "$VELOCITYOS_DARK" = 1 ]; then t=VelocityOS-dark; else t=VelocityOS; fi
+      gsettings set org.gnome.desktop.interface gtk-theme "$t" 2>/dev/null || true
+      give_gtk_theme_back() {
+        case "$(gs org.gnome.desktop.interface gtk-theme)" in
+          VelocityOS|VelocityOS-dark)
+            b="$(cat "$STATE/gtk-theme-before" 2>/dev/null || true)"
+            if [ -n "$b" ]; then gsettings set org.gnome.desktop.interface gtk-theme "$b" 2>/dev/null || true
+            else gsettings reset org.gnome.desktop.interface gtk-theme 2>/dev/null || true; fi ;;
+        esac
+        rm -f "$STATE/gtk-theme-before"
+      }
+      trap give_gtk_theme_back EXIT
+    fi
   elif [ -d "$PREFIX/share/themes/VelocityOS" ]; then   # (an older install: fixed for the session)
     if [ "$VELOCITYOS_DARK" = 1 ]; then export GTK_THEME=VelocityOS:dark; else export GTK_THEME=VelocityOS; fi
   fi
@@ -212,6 +231,11 @@ if [ "${VELOCITY_GTK_DIALOGS:-1}" != 0 ] && [ -f "$GTK_DIALOGS_MODULE" ]; then
   export GTK_MODULES="${GTK_MODULES:+$GTK_MODULES:}$GTK_DIALOGS_MODULE"
 fi
 export GTK_USE_PORTAL=1
+# Chromium-based browsers (Chrome, Brave, Edge...) choose their look by the desktop, and with one they
+# don't know they start in their own classic look, which leaves GTK's titlebar buttons (our traffic
+# lights) out. This older variable, which they still read, makes them start with GTK's look;
+# Settings > Appearance > Theme in the browser changes it either way.
+export GNOME_DESKTOP_SESSION_ID=this-is-deprecated
 echo "[velocityos-session] window style: GTK_THEME=${GTK_THEME:-} DCONF_PROFILE=${DCONF_PROFILE:-}"
 
 # ================================================================ velocity-compositor
