@@ -1,4 +1,5 @@
-// Files: what is done to files (open, rename, trash, paste, alias, Get Info, copies and moves, Undo) and the context menu
+// Files: what is done to files (open, rename, trash, paste, alias, Get Info, copies and moves, Undo) and the context
+// menu
 #include "window.h"
 
 namespace filesapp {
@@ -25,7 +26,8 @@ void Files::compressSelection() {
     if (isVirtual() || isTrash()) return;
     std::vector<std::string> paths;
     for (int i : sel_)
-        if (i < (int)entries_.size() && entries_[i].app < 0 && !entries_[i].path.empty()) paths.push_back(entries_[i].path);
+        if (i < (int)entries_.size() && entries_[i].app < 0 && !entries_[i].path.empty())
+            paths.push_back(entries_[i].path);
     if (paths.empty()) return;
     std::sort(paths.begin(), paths.end());
     if (inUse(paths)) return;
@@ -36,7 +38,8 @@ void Files::shareNearby() {
     if (isVirtual() || isTrash()) return;
     std::vector<std::string> paths;
     for (int i : sel_)
-        if (i < (int)entries_.size() && entries_[i].app < 0 && !entries_[i].path.empty()) paths.push_back(entries_[i].path);
+        if (i < (int)entries_.size() && entries_[i].app < 0 && !entries_[i].path.empty())
+            paths.push_back(entries_[i].path);
     if (paths.empty()) return;
     withToken([paths](std::string token) { launch("nearby", paths, token); });
 }
@@ -44,7 +47,8 @@ void Files::shareNearby() {
 void Files::expandSelection() {
     std::vector<std::string> archives;
     for (int i : sel_)
-        if (i < (int)entries_.size() && files::isArchive(entries_[i].name) && !entries_[i].dir) archives.push_back(entries_[i].path);
+        if (i < (int)entries_.size() && files::isArchive(entries_[i].name) && !entries_[i].dir)
+            archives.push_back(entries_[i].path);
     if (inUse(archives)) return;
     for (int i : sel_)
         if (i < (int)entries_.size() && files::isArchive(entries_[i].name) && !entries_[i].dir)
@@ -73,7 +77,8 @@ void Files::transferEnded(const std::shared_ptr<files::Transfer>& t) {
         dirty_ = true;   // moved out of here (the file monitor says so too, a little later)
     }
     if (!t->error.empty())
-        alert(t->kind == "expand" ? tr("The archive couldn't be expanded.") : t->kind == "compress" ? tr("The items couldn't be compressed.")
+        alert(t->kind == "expand" ? tr("The archive couldn't be expanded.") : t->kind == "compress"
+              ? tr("The items couldn't be compressed.")
               : t->move ? tr("The items couldn't be moved.") : tr("The items couldn't be copied."), t->error);
     redraw();
 }
@@ -92,7 +97,8 @@ void Files::askClash() {
         std::string msg;
         if (c.dstDir) msg = tr("Replacing it moves the folder that's there, and everything in it, to the Trash.");
         else {
-            msg = t->move ? tr("Do you want to replace it with the one you're moving?") : tr("Do you want to replace it with the one you're copying?");
+            msg = t->move ? tr("Do you want to replace it with the one you're moving?")
+                : tr("Do you want to replace it with the one you're copying?");
             if (!c.srcDir && c.srcTime != c.dstTime)
                 msg += " " + (c.srcTime > c.dstTime ? trf("The one there is older (%1).", dateOf(c.dstTime))
                                                     : trf("The one there is newer (%1).", dateOf(c.dstTime)));
@@ -152,12 +158,17 @@ void Files::buildTransfers(ui::Node& content) {
         }
         std::string where = placeName(t->dest);
         std::string title = t->kind == "expand" ? trf("Expanding “%1”", cur)
-                          : t->kind == "compress" ? (t->count == 1 && !cur.empty() ? trf("Compressing “%1”", cur) : trf("Compressing %1 items", t->count))
+                          : t->kind == "compress"
+                              ? (t->count == 1 && !cur.empty() ? trf("Compressing “%1”", cur)
+                                 : trf("Compressing %1 items", t->count))
                           : t->count == 1 && !cur.empty()
-                                ? (t->move ? trf("Moving “%1” to “%2”", cur, where) : trf("Copying “%1” to “%2”", cur, where))
-                                : (t->move ? trf("Moving %1 items to “%2”", t->count, where) : trf("Copying %1 items to “%2”", t->count, where));
+                                ? (t->move ? trf("Moving “%1” to “%2”", cur, where)
+                                   : trf("Copying “%1” to “%2”", cur, where))
+                                : (t->move ? trf("Moving %1 items to “%2”", t->count, where)
+                                   : trf("Copying %1 items to “%2”", t->count, where));
         long long done = t->bytes, total = t->total;
-        float frac = total > 0 ? (float)std::min(1.0, (double)done / total) : t->count ? (float)t->finished / t->count : 0;
+        float frac = total > 0 ? (float)std::min(1.0, (double)done / total) : t->count ? (float)t->finished / t->count
+            : 0;
         std::string detail;
         bool waiting;
         {
@@ -171,7 +182,8 @@ void Files::buildTransfers(ui::Node& content) {
                                : trf("%1 of %2 items", (int)t->finished, t->count);
             double active = now() - ts_.since - ts_.pausedFor - (paused ? now() - ts_.pausedAt : 0);
             if (paused) detail += " — " + tr("Paused");
-            else if (total > 0 && done > 0 && active > 1.5) detail += " — " + timeLeft((total - done) / (done / active));
+            else if (total > 0 && done > 0 && active > 1.5)
+                detail += " — " + timeLeft((total - done) / (done / active));
         }
         std::string key = std::to_string((uintptr_t)t.get());
         ui::Node& row = L.box().row().h(44).gap(10).align(YGAlignCenter);
@@ -284,7 +296,8 @@ void Files::openEntry(int i) {
         return;
     }
     if (isTrash()) {
-        alert(trf("“%1” is in the Trash.", e.name), tr("To use this item, first drag it out of the Trash (or use Put Back)."));
+        alert(trf("“%1” is in the Trash.", e.name),
+              tr("To use this item, first drag it out of the Trash (or use Put Back)."));
         return;
     }
     if (e.program) {
@@ -294,7 +307,8 @@ void Files::openEntry(int i) {
         return;
     }
     std::string path = e.path;
-    if (files::isArchive(e.name) && files::archivesAvailable() && !isVirtual()) {   // an archive: expanded next to itself
+    // an archive: expanded next to itself
+    if (files::isArchive(e.name) && files::archivesAvailable() && !isVirtual()) {
         if (inUse({path})) return;
         startArchive(files::expand(path, files::parentOf(path)));
         return;
@@ -541,10 +555,12 @@ void Files::getInfo() {
         if (e->dir) {
             std::error_code ec;
             size_t n = 0;
-            for (auto it = fs::directory_iterator(e->path, ec); !ec && it != fs::directory_iterator(); it.increment(ec)) n++;
+            for (auto it = fs::directory_iterator(e->path, ec); !ec && it != fs::directory_iterator(); it.increment(ec))
+                n++;
             lines.push_back(trf("Contains: %1", trn("%1 item", "%1 items", (long long)n)));
         } else {
-            lines.push_back(trf("Size: %1", humanBytes(e->size) + " (" + trn("%1 byte", "%1 bytes", (long long)e->size) + ")"));
+            lines.push_back(trf("Size: %1",
+                                humanBytes(e->size) + " (" + trn("%1 byte", "%1 bytes", (long long)e->size) + ")"));
         }
         lines.push_back(trf("Where: %1", tilde(files::parentOf(e->path))));
         if (isTrash()) {
@@ -586,7 +602,8 @@ bool Files::inUse(const std::vector<std::string>& paths) {
         msg += "• " + line + "\n";
     }
     if (uses.size() > most) msg += trf("…and %1 more.", uses.size() - most) + "\n";
-    msg += "\n" + tr("Nothing was changed. Close it in the program that is using it (or quit the program), then try again.");
+    msg += "\n" +
+        tr("Nothing was changed. Close it in the program that is using it (or quit the program), then try again.");
     alert(title, msg);
     return true;
 }
@@ -633,7 +650,8 @@ void Files::contextMenu(int item, float x, float y) {
                 it.push_back({tr("Open With"), 0, false, false, true});
                 const auto& all = apps::all();
                 for (size_t k = 0; k < openers_.size(); k++) {
-                    it.push_back({openers_[k].isDefault ? trf("%1 (default)", openers_[k].name) : openers_[k].name, ActOpenWith + (int)k});
+                    it.push_back({openers_[k].isDefault ? trf("%1 (default)", openers_[k].name) : openers_[k].name,
+                                  ActOpenWith + (int)k});
                     for (size_t a = 0; a < all.size(); a++)   // its icon
                         if (all[a].id == openers_[k].id) it.back().app = (int)a;
                     if (it.back().app < 0) sym("app");
@@ -650,7 +668,8 @@ void Files::contextMenu(int item, float x, float y) {
         sep();
         if (isTrash()) it.push_back({tr("Put Back"), ActPutBack}), sym("trash.restore");
         else if (e.app < 0 && !isComputer()) it.push_back({tr("Move to Trash"), ActTrash}), sym("trash");
-        if (e.app < 0 && !isNet() && !isComputer()) it.push_back({tr("Delete Immediately…"), ActDeleteNow, false, false, false, false,
+        if (e.app < 0 && !isNet() && !isComputer())
+            it.push_back({tr("Delete Immediately…"), ActDeleteNow, false, false, false, false,
                                                   isTrash() ? (int)MenuEntry::OptOnly : (int)MenuEntry::OptAlternate}),
                                                   sym("xmark.circle");
         sep();
@@ -691,7 +710,8 @@ void Files::contextMenu(int item, float x, float y) {
             sep();
             it.push_back({n == 1 ? trf("Copy “%1”", shortName) : trf("Copy %1 Items", n), ActCopy});
             sym("doc.on.doc");
-            it.push_back({n == 1 ? trf("Copy “%1” as Pathname", shortName) : tr("Copy as Pathname"), ActCopyPath, false, false, false, false,
+            it.push_back({n == 1 ? trf("Copy “%1” as Pathname", shortName) : tr("Copy as Pathname"), ActCopyPath, false,
+                          false, false, false,
                           MenuEntry::OptAlternate});
             sym("link");
             it.push_back({n == 1 ? trf("Cut “%1”", shortName) : trf("Cut %1 Items", n), ActCut});
@@ -701,14 +721,16 @@ void Files::contextMenu(int item, float x, float y) {
         sel_.clear();
         if (!notFolder() && !isTrash()) it.push_back({tr("New Folder"), ActNewFolder}), sym("folder.badge.plus");
         if (isTrash()) it.push_back({tr("Empty Trash"), ActEmptyTrash, entries_.empty()}), sym("trash");
-        if (!notFolder() && !isNet() && !isTrash()) it.push_back({tr("Open in Terminal"), ActTerminalHere}), sym("terminal");
+        if (!notFolder() && !isNet() && !isTrash())
+            it.push_back({tr("Open in Terminal"), ActTerminalHere}), sym("terminal");
         sep();
         it.push_back({tr("Get Info"), ActInfo});
         sym("info.circle");
         sep();
         it.push_back({canPaste ? pasteLabel : tr("Paste"), ActPaste, !canPaste});
         sym("doc.on.clipboard");
-        it.push_back({clip.size() == 1 ? tr("Move Item Here") : tr("Move Items Here"), ActMoveHere, !canPaste, false, false, false,
+        it.push_back({clip.size() == 1 ? tr("Move Item Here") : tr("Move Items Here"), ActMoveHere, !canPaste, false,
+                      false, false,
                       MenuEntry::OptAlternate});
         sym("arrow.move");
         sep();

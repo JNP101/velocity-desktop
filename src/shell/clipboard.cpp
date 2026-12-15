@@ -253,7 +253,8 @@ void Shell::drawClipboard() {
             float x = c.x + 14, y = c.y + 12, w = c.w - 28 - (hot || sel ? 22 : 0);
             std::string meta;
             if (it.image) {
-                if (gfx::Texture t = R().loadImageAsync(it.text, (int)(w * R().scale()), (int)(kThumbH * R().scale()), true);
+                if (gfx::Texture t = R()
+                    .loadImageAsync(it.text, (int)(w * R().scale()), (int)(kThumbH * R().scale()), true);
                     t && t.w > 0) {
                     float k = std::min(w / t.w, kThumbH / t.h);
                     Rect d{x, y + (kThumbH - t.h * k) / 2, t.w * k, t.h * k};
@@ -292,7 +293,8 @@ void Shell::drawClipboard() {
 
     // ---- the footer: how it works
     ts_.drawIn(R(), Regular, 11, {P.x + 12, P.bottom() - kFootH, P.w - 24, kFootH - 4},
-               items.empty() ? tr("Super+V opens this list") : tr("Return copies · Delete removes · Esc closes"), fg(0.42f), 1);
+               items.empty() ? tr("Super+V opens this list") : tr("Return copies · Delete removes · Esc closes"),
+                   fg(0.42f), 1);
     R().setOpacity(1);
 }
 

@@ -87,7 +87,8 @@ std::vector<std::string> wrap(text::TextSystem& ts, text::Font f, float size, co
 
 // ------------------------------------------------------------------------------------------- the API
 
-void App::showProgress(const std::string& title, const std::string& detail, float fraction, std::function<void()> onCancel) {
+void App::showProgress(const std::string& title, const std::string& detail, float fraction,
+                       std::function<void()> onCancel) {
     if (dlg_.open && dlg_.kind == dlg_.Text && dlg_.q.cancelled) {   // (the question it replaces goes unanswered)
         auto c = std::move(dlg_.q.cancelled);
         dlg_.q = {};
@@ -318,7 +319,8 @@ void App::buildDialog(ui::Node& root, const Presence& p) {
     ui::Node* card = nullptr;
     if (dlg_.kind == dlg_.Progress) {
         std::vector<AlertButton> btns;
-        if (dlg_.onCancel) btns.push_back({dlg_.stopping ? tr("Stopping…") : tr("Cancel"), "dlg:cancel", false, true, !dlg_.stopping});
+        if (dlg_.onCancel)
+            btns.push_back({dlg_.stopping ? tr("Stopping…") : tr("Cancel"), "dlg:cancel", false, true, !dlg_.stopping});
         card = &alertCard(dlg_.title, dlg_.detail, btns, [&](ui::Node& c, float) {
             // the bar: how far, or a stripe going back and forth
             ui::Node& bar = L.box().h(6).margin(YGEdgeTop, 10);
@@ -351,8 +353,10 @@ void App::buildDialog(ui::Node& root, const Presence& p) {
                     ts_.drawIn(r_, Regular, 13, {f.x + 8, f.y, f.w - 16, f.h}, dlg_.q.placeholder, fg(0.35f), 0);
             });
             c.add(field);
-            if (problem.find_first_not_of(' ') != std::string::npos && !(dlg_.field.text.empty() && dlg_.q.error.empty()))
-                for (auto& l : wrap(ts_, Regular, 11.5f, problem, inner)) c.add(L.label(l, Regular, 11.5f, kProblem).h(15));
+            if (problem.find_first_not_of(' ') != std::string::npos &&
+                !(dlg_.field.text.empty() && dlg_.q.error.empty()))
+                for (auto& l : wrap(ts_, Regular, 11.5f, problem, inner))
+                    c.add(L.label(l, Regular, 11.5f, kProblem).h(15));
         }, cw);
     }
     card->hit("dlg:card");

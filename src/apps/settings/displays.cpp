@@ -12,7 +12,8 @@ void SystemSettings::changeDisplay(const S::DisplayChange& c) {
     }
     if (!S::applyDisplay(c, false, &err)) alert(tr("Couldn't change the display"), err);
     else if (S::displaysApplyAtLogin())
-        alert(tr("Log out to use the new setting"), tr("Velocity OS sets up displays when you log in. The change is saved and "
+        alert(tr("Log out to use the new setting"),
+              tr("Velocity OS sets up displays when you log in. The change is saved and "
                                                        "takes effect the next time you log in."));
     redraw();
 }
@@ -31,11 +32,14 @@ Row SystemSettings::arrangement(bool forWallpaper) {
             struct Scr { const S::Monitor* m; float x, y, w, h; };
             std::vector<Scr> scr;
             for (auto& m : S::monitors())
-                if (m.active) scr.push_back({&m, (float)m.x, (float)m.y, (float)S::layoutWidth(m), (float)S::layoutHeight(m)});
+                if (m.active)
+                    scr.push_back({&m, (float)m.x, (float)m.y, (float)S::layoutWidth(m), (float)S::layoutHeight(m)});
             if (scr.empty() || f.w < 40 || f.h < 30) return;
             // the whole desktop, fitted into the box (kept still while a screen is dragged)
             float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
-            for (auto& s : scr) x0 = std::min(x0, s.x), y0 = std::min(y0, s.y), x1 = std::max(x1, s.x + s.w), y1 = std::max(y1, s.y + s.h);
+            for (auto& s : scr)
+                x0 = std::min(x0, s.x), y0 = std::min(y0, s.y), x1 = std::max(x1, s.x + s.w),
+                y1 = std::max(y1, s.y + s.h);
             if (drag_ != "arr") {
                 arrK_ = std::min({(f.w - 24) / std::max(1.f, x1 - x0), (f.h - 16) / std::max(1.f, y1 - y0), 0.16f});
                 arrOX_ = f.x + (f.w - (x1 - x0) * arrK_) / 2 - x0 * arrK_;
@@ -45,7 +49,8 @@ Row SystemSettings::arrangement(bool forWallpaper) {
             bool span = fit == WallFit::Span;
             Rect all{x0 * arrK_ + arrOX_, y0 * arrK_ + arrOY_, (x1 - x0) * arrK_, (y1 - y0) * arrK_};
             auto picture = [&](const std::string& path, const Rect& area, const Rect& clip) {
-                gfx::Texture t = path.empty() ? gfx::Texture{} : R.loadImageAsync(path, (int)(area.w * 2), (int)(area.h * 2));
+                gfx::Texture t = path.empty() ? gfx::Texture{}
+                    : R.loadImageAsync(path, (int)(area.w * 2), (int)(area.h * 2));
                 R.pushClip(clip);
                 if (t.id) {
                     float k = std::max(area.w / t.w, area.h / t.h);
@@ -63,7 +68,8 @@ Row SystemSettings::arrangement(bool forWallpaper) {
             for (auto& s : scr) {
                 bool dragged = drag_ == "arr" && s.m->connector == arrDrag_;
                 float sx = dragged ? arrX_ : s.x, sy = dragged ? arrY_ : s.y;
-                Rect r{std::round(sx * arrK_ + arrOX_), std::round(sy * arrK_ + arrOY_), std::round(s.w * arrK_), std::round(s.h * arrK_)};
+                Rect r{std::round(sx * arrK_ + arrOX_), std::round(sy * arrK_ + arrOY_), std::round(s.w * arrK_),
+                       std::round(s.h * arrK_)};
                 arrShown_.push_back({s.m->connector, r});
                 Rect in = r.inset(1.5f);
                 std::string path = resolveWallpaper(settings(), span ? "" : s.m->connector).path;
@@ -129,7 +135,8 @@ void SystemSettings::dropScreen() {
         }
     }
     int nx = (int)std::lround(bx), ny = (int)std::lround(by);
-    fprintf(stderr, "[settings] display %s dropped at %.0f,%.0f: placed at %d,%d (was %.0f,%.0f)\n", con.c_str(), px, py, nx, ny, me.x, me.y);
+    fprintf(stderr, "[settings] display %s dropped at %.0f,%.0f: placed at %d,%d (was %.0f,%.0f)\n", con.c_str(), px,
+            py, nx, ny, me.x, me.y);
     if (nx == (int)me.x && ny == (int)me.y) { redraw(); return; }
     std::vector<S::DisplayPos> pos;
     for (auto& o : others) pos.push_back({o.con, (int)o.x, (int)o.y});
@@ -137,7 +144,8 @@ void SystemSettings::dropScreen() {
     std::string err;
     if (!S::arrangeDisplays(pos, &err)) alert(tr("Couldn't arrange the displays"), err);
     else if (S::displaysApplyAtLogin())
-        alert(tr("Log out to use the new setting"), tr("Velocity OS sets up displays when you log in. The change is saved and "
+        alert(tr("Log out to use the new setting"),
+              tr("Velocity OS sets up displays when you log in. The change is saved and "
                                                        "takes effect the next time you log in."));
     redraw();
 }
@@ -148,7 +156,8 @@ Page SystemSettings::displays() {
     int active = 0;
     for (auto& mo : S::monitors()) active += mo.active;
     if (active > 1) {
-        Group a{tr("Arrangement"), canSet ? tr("Drag the displays to arrange them. The white bar marks the main display.")
+        Group a{tr("Arrangement"), canSet
+                ? tr("Drag the displays to arrange them. The white bar marks the main display.")
                                           : tr("Where the displays are.")};
         a.rows.push_back(arrangement(false));
         p.groups.push_back(a);
@@ -159,11 +168,14 @@ Page SystemSettings::displays() {
         if (active > 1) g.title = mo.builtin ? tr("Built-in Display") : mo.product;
         std::string con = mo.connector;
         g.rows.push_back(withIcon(withDetail(value(mo.builtin ? tr("Built-in Display") : mo.product, mo.connector),
-                                             mo.primary && active > 1 ? trf("%1 · Main display", mo.vendor) : mo.vendor), "display", cBlue));
+                                             mo.primary && active > 1 ? trf("%1 · Main display", mo.vendor)
+                                                 : mo.vendor), "display", cBlue));
         if (mo.builtin && S::hasBacklight() && !brightnessShown) {
             brightnessShown = true;
-            g.rows.push_back(slider(tr("Brightness"), S::brightness(), [](float v) { S::setBrightness(v); }, "sun.min", "sun.max.fill"));
-            if (!S::displaysApplyAtLogin() && !S::displaysLive())   // (GNOME's settings daemon; not in the Velocity OS session)
+            g.rows.push_back(slider(tr("Brightness"), S::brightness(), [](float v) { S::setBrightness(v); }, "sun.min",
+                                    "sun.max.fill"));
+            // (GNOME's settings daemon; not in the Velocity OS session)
+            if (!S::displaysApplyAtLogin() && !S::displaysLive())
                 g.rows.push_back(gsToggle(tr("Automatically adjust brightness"), POWER, "ambient-enabled"));
         }
         if (!canSet) {
@@ -178,7 +190,8 @@ Page SystemSettings::displays() {
             continue;
         }
         if (active > 1)
-            g.rows.push_back(popup(tr("Use as"), {tr("Main display"), tr("Extended display")}, mo.primary ? 0 : 1, [this, con](int i) {
+            g.rows.push_back(popup(tr("Use as"), {tr("Main display"), tr("Extended display")}, mo.primary ? 0 : 1,
+                                   [this, con](int i) {
                 if (i == 0) changeDisplay({con, "", 0, -1, true});
             }));
         // resolutions: unique sizes, largest first
@@ -189,7 +202,8 @@ Page SystemSettings::displays() {
         std::pair<int, int> prefSize{0, 0};
         for (auto& m : mo.modes) {
             if (m.preferred) prefSize = {m.width, m.height};
-            if (std::find(sizes.begin(), sizes.end(), std::pair{m.width, m.height}) == sizes.end()) sizes.push_back({m.width, m.height});
+            if (std::find(sizes.begin(), sizes.end(), std::pair{m.width, m.height}) == sizes.end())
+                sizes.push_back({m.width, m.height});
         }
         std::sort(sizes.begin(), sizes.end(), [](auto a, auto b) { return a.first * a.second > b.first * b.second; });
         std::vector<std::string> resNames;
@@ -208,7 +222,9 @@ Page SystemSettings::displays() {
             const S::DisplayMode* best = nullptr;
             for (auto& m : modes) {
                 if (std::pair{m.width, m.height} != sizes[i]) continue;
-                auto cost = [&](const S::DisplayMode& x) { return std::fabs(x.refresh - curRate) + (x.variable != curVar ? 1000 : 0); };
+                auto cost = [&](const S::DisplayMode& x) {
+                    return std::fabs(x.refresh - curRate) + (x.variable != curVar ? 1000 : 0);
+                };
                 if (!best || cost(m) < cost(*best)) best = &m;
             }
             if (best) changeDisplay({con, best->id});
@@ -232,7 +248,9 @@ Page SystemSettings::displays() {
             }
         }
         if (rateNames.size() > 1)
-            g.rows.push_back(popup(tr("Refresh rate"), rateNames, rateSel, [this, con, rateIds](int i) { changeDisplay({con, rateIds[i]}); }));
+            g.rows.push_back(popup(tr("Refresh rate"), rateNames, rateSel, [this, con, rateIds](int i) {
+                changeDisplay({con, rateIds[i]});
+            }));
         else if (!rateNames.empty())
             g.rows.push_back(value(tr("Refresh rate"), rateNames[0]));
         // scales the current mode supports, with the size the desktop then looks like
@@ -250,7 +268,9 @@ Page SystemSettings::displays() {
                 scNames.push_back(std::fabs(scales[i] - cur->preferredScale) < 0.01 ? trf("%1 (Default)", b) : b);
                 if (std::fabs(scales[i] - mo.scale) < 0.01) scSel = (int)i;
             }
-            Row sr = popup(tr("Scale"), scNames, scSel, [this, con, scales](int i) { changeDisplay({con, "", scales[i]}); });
+            Row sr = popup(tr("Scale"), scNames, scSel, [this, con, scales](int i) {
+                changeDisplay({con, "", scales[i]});
+            });
             g.rows.push_back(sr);
         }
         g.rows.push_back(popup(tr("Rotation"), {tr("Standard"), "90°", "180°", "270°"}, (int)(mo.transform & 3),
@@ -259,7 +279,8 @@ Page SystemSettings::displays() {
     }
     if (!brightnessShown && S::hasBacklight()) {
         Group g;
-        g.rows.push_back(slider(tr("Brightness"), S::brightness(), [](float v) { S::setBrightness(v); }, "sun.min", "sun.max.fill"));
+        g.rows.push_back(slider(tr("Brightness"), S::brightness(), [](float v) { S::setBrightness(v); }, "sun.min",
+                                "sun.max.fill"));
         p.groups.insert(p.groups.begin(), g);
     }
     if (canSet)
@@ -277,13 +298,16 @@ Page SystemSettings::displays() {
     Group n{tr("Night Shift"), tr("Shifts the colors of the display to the warmer end of the spectrum after dark.")};
     n.rows.push_back(gsToggle(tr("Night Shift"), COLOR, "night-light-enabled"));
     Row sch = toggle(tr("Sunset to sunrise"), S::gsBool(COLOR, "night-light-schedule-automatic", true),
-                     [](bool v) { S::gsSetBool(COLOR, "night-light-schedule-automatic", v); }, tr("Follows your location's sunset"));
+                     [](bool v) { S::gsSetBool(COLOR, "night-light-schedule-automatic", v); },
+                         tr("Follows your location's sunset"));
     sch.enabled = S::gsHas(COLOR, "night-light-schedule-automatic");
     n.rows.push_back(sch);
     if (S::gsHas(COLOR, "night-light-temperature")) {
         int t = S::gsInt(COLOR, "night-light-temperature", 2700);   // 1700 K (more warm) .. 4700 K (less warm)
         n.rows.push_back(slider(tr("Color temperature"), 1 - (t - 1700) / 3000.f,
-                                [](float v) { S::gsSetInt(COLOR, "night-light-temperature", (int)std::lround(4700 - v * 3000)); },
+                                [](float v) {
+                                    S::gsSetInt(COLOR, "night-light-temperature", (int)std::lround(4700 - v * 3000));
+                                },
                                 "sun.min", "sun.max.fill"));
     }
     p.groups.push_back(n);
@@ -328,16 +352,19 @@ void SystemSettings::graphicsGroup(Page& p) {
         }
     } else {
         nowV = tr("Lite");
-        if (g.why.find("too slow for blur before") != std::string::npos) nowD = tr("This graphics card was measured too slow for blur");
+        if (g.why.find("too slow for blur before") != std::string::npos)
+            nowD = tr("This graphics card was measured too slow for blur");
         else if (g.why.find("took") != std::string::npos) nowD = tr("The blur was too slow on this graphics card");
         else if (g.why == "chosen in System Settings" || g.why == "VELOCITY_GRAPHICS=lite") nowD = tr("Chosen above");
-        else if (g.why.find("software rendering") != std::string::npos) nowD = tr("No graphics acceleration (software rendering)");
+        else if (g.why.find("software rendering") != std::string::npos)
+            nowD = tr("No graphics acceleration (software rendering)");
         else if (g.why.find("not GLES2") != std::string::npos || g.why.find("this renderer") != std::string::npos)
             nowD = tr("The renderer has no blur: choose OpenGL ES below");
         else nowD = g.why;
     }
     gr.rows.push_back(withDetail(value(tr("Now"), nowV), nowD));
-    if (g.mode == "lite" && g.want == "auto" && (g.why.find("too slow") != std::string::npos || g.why.find("took") != std::string::npos))
+    if (g.mode == "lite" && g.want == "auto" &&
+        (g.why.find("too slow") != std::string::npos || g.why.find("took") != std::string::npos))
         gr.rows.push_back(button(tr("Measure the graphics card again"), tr("Measure Again"), [this] {
             S::measureGraphicsAgain();
             graphicsAt_ = now() + 0.3f;
@@ -350,7 +377,8 @@ void SystemSettings::graphicsGroup(Page& p) {
     for (size_t i = 0; i < keys.size(); i++)
         if (keys[i] == want) rs = (int)i;
     auto name = [](const std::string& k) {
-        return k == "gles2" ? std::string("OpenGL ES") : k == "vulkan" ? std::string("Vulkan") : k == "pixman" ? tr("Software") : tr("Automatic");
+        return k == "gles2" ? std::string("OpenGL ES") : k == "vulkan" ? std::string("Vulkan") : k == "pixman"
+            ? tr("Software") : tr("Automatic");
     };
     Row rr = popup(tr("Renderer"), {tr("Automatic"), "OpenGL ES", "Vulkan", tr("Software")}, rs, [this, keys](int i) {
         S::setSessionConf("WLR_RENDERER", keys[i]);
@@ -387,7 +415,8 @@ Page SystemSettings::wallpaper() {
         shown = procedural ? "" : mine;
     }
     if (screens.size() > 1 && fit != WallFit::Span) {
-        Group d{tr("Displays"), tr("Click a display to give it a wallpaper of its own, or the space around them for all displays.")};
+        Group d{tr("Displays"),
+                tr("Click a display to give it a wallpaper of its own, or the space around them for all displays.")};
         d.rows.push_back(arrangement(true));
         std::vector<std::string> names{tr("All Displays")};
         int sel = 0;
@@ -430,12 +459,14 @@ Page SystemSettings::wallpaper() {
         ui::Node& col = L.box().column().grow().shrink(1).gap(4);
         std::string name = shown.empty() ? "Golden Hour" : shown.substr(shown.rfind('/') + 1);
         col.add(L.label(name, Semibold, 13, kInk));
-        col.add(L.label(shown.empty() ? tr("Velocity OS built-in scene") : shown.substr(0, shown.rfind('/')), Regular, 11, kInk2));
+        col.add(L.label(shown.empty() ? tr("Velocity OS built-in scene") : shown.substr(0, shown.rfind('/')), Regular,
+                        11, kInk2));
         n.add(col);
     };
     g.rows.push_back(hero);
     {   // Velocity OS's own setting; GNOME's picture-options follows, so a GNOME session agrees
-        std::vector<std::string> fits = {tr("Fill Screen"), tr("Fit to Screen"), tr("Stretch to Fill Screen"), tr("Center"), tr("Tile")};
+        std::vector<std::string> fits =
+            {tr("Fill Screen"), tr("Fit to Screen"), tr("Stretch to Fill Screen"), tr("Center"), tr("Tile")};
         if (screens.size() > 1 || fit == WallFit::Span) fits.push_back(tr("Span Displays"));
         g.rows.push_back(popup(tr("Fit"), fits, (int)fit, [this](int i) {
             static const char* gnome[] = {"zoom", "scaled", "stretched", "centered", "wallpaper", "spanned"};
@@ -523,12 +554,15 @@ void SystemSettings::chooseWallpaper() {
         useWallpaper(paths[0]);
     };
     if (openFile(tr("Choose a Wallpaper"), {"image/*"}, pics,
-                 "Pictures | *.jpg *.jpeg *.png *.webp *.bmp *.gif *.tif *.tiff *.avif *.heic *.JPG *.JPEG *.PNG", take))
+                 "Pictures | *.jpg *.jpeg *.png *.webp *.bmp *.gif *.tif *.tiff *.avif *.heic *.JPG *.JPEG *.PNG",
+                 take))
         return;
-    alert(tr("No file chooser"), tr("Install xdg-desktop-portal-gtk (or zenity), or put pictures in ~/Pictures/Wallpapers."));
+    alert(tr("No file chooser"),
+          tr("Install xdg-desktop-portal-gtk (or zenity), or put pictures in ~/Pictures/Wallpapers."));
 }
 
-bool SystemSettings::openFile(const std::string& title, const std::vector<std::string>& mimes, const std::string& folder,
+bool SystemSettings::openFile(const std::string& title, const std::vector<std::string>& mimes,
+                              const std::string& folder,
                               const std::string& filter, std::function<void(std::vector<std::string>)> take) {
     if (S::pickFiles(title, mimes, folder, false, take)) return true;
     // no desktop portal: zenity, without blocking the window
@@ -539,8 +573,10 @@ bool SystemSettings::openFile(const std::string& title, const std::vector<std::s
         return o + "'";
     };
     std::string out = "/tmp/velocity-settings-pick-" + std::to_string(getpid());
-    std::string cmd = "zenity --file-selection --title=" + q(title) + (filter.empty() ? "" : " --file-filter=" + q(filter)) +
-                      " --filename=" + q(folder + "/") + " > '" + out + ".part' 2>/dev/null; mv '" + out + ".part' '" + out + "'";
+    std::string cmd = "zenity --file-selection --title=" + q(title) +
+        (filter.empty() ? "" : " --file-filter=" + q(filter)) +
+                      " --filename=" + q(folder + "/") + " > '" + out + ".part' 2>/dev/null; mv '" + out + ".part' '" +
+                          out + "'";
     if (pid_t pid = fork(); pid == 0) {   // double fork: no zombie left behind
         setsid();
         if (fork() == 0) execl("/bin/sh", "sh", "-c", cmd.c_str(), (char*)nullptr);

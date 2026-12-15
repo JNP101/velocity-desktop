@@ -32,8 +32,17 @@ std::string utf8(uint32_t c) {
     std::string o;
     if (c < 0x80) o += (char)c;
     else if (c < 0x800) { o += (char)(0xC0 | (c >> 6)); o += (char)(0x80 | (c & 0x3F)); }
-    else if (c < 0x10000) { o += (char)(0xE0 | (c >> 12)); o += (char)(0x80 | ((c >> 6) & 0x3F)); o += (char)(0x80 | (c & 0x3F)); }
-    else { o += (char)(0xF0 | (c >> 18)); o += (char)(0x80 | ((c >> 12) & 0x3F)); o += (char)(0x80 | ((c >> 6) & 0x3F)); o += (char)(0x80 | (c & 0x3F)); }
+    else if (c < 0x10000) {
+        o += (char)(0xE0 | (c >> 12));
+        o += (char)(0x80 | ((c >> 6) & 0x3F));
+        o += (char)(0x80 | (c & 0x3F));
+    }
+    else {
+        o += (char)(0xF0 | (c >> 18));
+        o += (char)(0x80 | ((c >> 12) & 0x3F));
+        o += (char)(0x80 | ((c >> 6) & 0x3F));
+        o += (char)(0x80 | (c & 0x3F));
+    }
     return o;
 }
 
@@ -242,7 +251,8 @@ void Shell::startPolkitAgent() {
             // (the dialog lasts a moment: its text is taken in the language of the moment it opens;
             // polkit's message comes translated by polkit, for the locale we registered with)
             pr.title = tr("Authentication Required");
-            pr.message = *message ? std::string(message) : tr("An application wants to make changes. Enter your password to allow this.");
+            pr.message = *message ? std::string(message)
+                : tr("An application wants to make changes. Enter your password to allow this.");
             pr.user = personName((uid_t)uid);
             pr.icon = *icon ? apps::findIcon(icon) : "";
             pr.cancel = [sh] { if (sh->polkit_) sh->polkit_->finish(false); };
@@ -325,8 +335,10 @@ void Shell::startPolkitAgent() {
     if (i18n::thai()) locale = "th_TH.UTF-8";
     else if (locale && !strncmp(locale, "th", 2)) locale = "C";
     GVariant* r = g_dbus_connection_call_sync(
-        bus, "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority", "org.freedesktop.PolicyKit1.Authority",
-        "RegisterAuthenticationAgent", g_variant_new("((sa{sv})ss)", kind, &d, locale && *locale ? locale : "C", kAgentPath),
+        bus, "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority",
+            "org.freedesktop.PolicyKit1.Authority",
+        "RegisterAuthenticationAgent",
+        g_variant_new("((sa{sv})ss)", kind, &d, locale && *locale ? locale : "C", kAgentPath),
         nullptr, G_DBUS_CALL_FLAGS_NONE, 5000, nullptr, &err);
     if (r) {
         g_variant_unref(r);
@@ -346,7 +358,8 @@ void Shell::askpass(Client& c, const std::string& prompt) {
     pr.title = tr("Administrator Password");
     std::string p = prompt;
     while (!p.empty() && (p.back() == ' ' || p.back() == ':')) p.pop_back();
-    pr.message = p.empty() || p.rfind("[sudo]", 0) == 0 ? tr("A command in Terminal needs your password to make changes.") : p + ".";
+    pr.message = p.empty() || p.rfind("[sudo]", 0) == 0
+        ? tr("A command in Terminal needs your password to make changes.") : p + ".";
     pr.user = personName(getuid());
     auto reply = [this, fd](Msg m) {
         for (auto& x : clients_)

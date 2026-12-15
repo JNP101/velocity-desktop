@@ -24,7 +24,8 @@ std::string checkName(const std::string& name);   // "" if fine, else why not
 std::string makeFolder(const std::string& dir, std::string* made);
 std::string renameTo(const std::string& path, const std::string& newName, std::string* newPath);
 // where: for each path moved, {path, where it is in the Trash now} ("" if that can't be found)
-std::string trash(const std::vector<std::string>& paths, std::vector<std::pair<std::string, std::string>>* where = nullptr);
+std::string trash(const std::vector<std::string>& paths,
+                  std::vector<std::pair<std::string, std::string>>* where = nullptr);
 std::string trashFiles();                   // ~/.local/share/Trash/files
 bool inTrash(const std::string& path);
 std::string trashOrigin(const std::string& trashed);   // where it came from, "" if unknown
@@ -68,7 +69,8 @@ struct Transfer {
     std::string dest;
     std::string kind;                        // for Undo: "move", "copy", "duplicate"
     std::string current;                     // the item being copied now (under m)
-    std::string currentTo;                   // ... where it goes (under m; "" between items): it shows its progress there
+    // ... where it goes (under m; "" between items): it shows its progress there
+    std::string currentTo;
     std::atomic<long long> itemStart{0}, itemTotal{0};   // `bytes` when it began, its size
     // done: each item {where it was, where it is now}, and what Replace put in the Trash {path, in the Trash}
     std::vector<std::pair<std::string, std::string>> items, replaced;

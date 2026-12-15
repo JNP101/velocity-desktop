@@ -241,7 +241,8 @@ void main() {
 
 GLuint cardProgram(bool external, bool derivatives) {
     std::string head = derivatives ? "#extension GL_OES_standard_derivatives : enable\n" : "";
-    head += external ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
+    head += external
+        ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
                      : "precision highp float;\n#define SAMPLER sampler2D\n";
     // the sides anti-aliased: coverage across the last pixel (fwidth: uv per pixel)
     head += derivatives ? "#define COVERAGE vec2 fw_ = max(fwidth(vUv), vec2(1e-5)); vec2 e_ = clamp(min(vUv, vec2(1.0) - vUv) / fw_ + 0.5, 0.0, 1.0); float cov = e_.x * e_.y;\n"
@@ -606,12 +607,14 @@ void Server::lineupArrange() {
                     wlr_box cb = v->contentBox(), from = v->frameBox();
                     int th = v->titleH();
                     const int pad = 24;
-                    int cw = std::min(cb.width, area.width - 2 * pad), ch = std::min(cb.height, area.height - 2 * pad - th);
+                    int cw = std::min(cb.width, area.width - 2 * pad),
+                        ch = std::min(cb.height, area.height - 2 * pad - th);
                     if (v->xdg) {   // never under the size it asks for at least
                         cw = std::max(cw, v->xdg->current.min_width);
                         ch = std::max(ch, v->xdg->current.min_height);
                     }
-                    int fx = area.x + (area.width - cw) / 2, fy = area.y + std::max(pad / 2, (area.height - ch - th) / 2);
+                    int fx = area.x + (area.width - cw) / 2,
+                        fy = area.y + std::max(pad / 2, (area.height - ch - th) / 2);
                     if (cw != cb.width || ch != cb.height) v->setContent({fx, fy + th, cw, ch});
                     v->moveTo(fx, fy);
                     if (!c && v->shown() && v->tree->node.enabled) animZoom(v, from, v->frameBox());
@@ -719,7 +722,9 @@ void Server::lineupArrange() {
 
 // ---------------------------------------------------------------- live pictures
 
-static void frameDone(wlr_surface* surf, int, int, void* d) { wlr_surface_send_frame_done(surf, static_cast<timespec*>(d)); }
+static void frameDone(wlr_surface* surf, int, int, void* d) {
+    wlr_surface_send_frame_done(surf, static_cast<timespec*>(d));
+}
 
 static int liveTick(void* d) {
     auto* s = static_cast<Server*>(d);
@@ -747,7 +752,8 @@ static int liveTick(void* d) {
 
 static bool inStrip(const Box& b, Output* o) { return b.x1 <= o->full.x + kStripW + 60; }
 
-static void drawGL(Server* s, CardGL* g, Output* o, Lineup::Out& ob, const std::vector<Card*>& cs, const wlr_box& area) {
+static void drawGL(Server* s, CardGL* g, Output* o, Lineup::Out& ob, const std::vector<Card*>& cs,
+                   const wlr_box& area) {
     float scale = o->out->scale;
     int bw = std::max(1, (int)std::ceil(area.width * scale)), bh = std::max(1, (int)std::ceil(area.height * scale));
     if (!ob.chain || ob.cw != bw || ob.ch != bh) {
@@ -883,7 +889,8 @@ static void drawLabels(Server* s) {
             l.scale = scale;
         }
         Box b = projected(c->cur, cameraFor(c->o));
-        wlr_scene_node_set_position(&l.node->node, (int)std::lround((b.x0 + b.x1) / 2 - lw / 2.0), (int)std::lround(b.y1 + 7));
+        wlr_scene_node_set_position(&l.node->node, (int)std::lround((b.x0 + b.x1) / 2 - lw / 2.0),
+                                    (int)std::lround(b.y1 + 7));
         // only once it has (nearly) arrived in the line
         double small = std::clamp((kThumbW * 1.6 - c->cur.w) / (kThumbW * 0.5), 0.0, 1.0);
         setOpacity(l.node, (float)(c->cur.alpha * small));
@@ -1002,7 +1009,8 @@ static std::string cardAt(Server* s, double x, double y) {
     if (tag && tag->kind != Kind::Layer) return "";
     if (tag) {
         auto* l = static_cast<LayerSurf*>(tag);
-        if (l->ls->current.layer != ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND && l->ls->current.layer != ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM)
+        if (l->ls->current.layer != ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND &&
+            l->ls->current.layer != ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM)
             return "";
     }
     for (Card* c : s->lu->cards) {

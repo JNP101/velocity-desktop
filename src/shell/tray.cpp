@@ -196,7 +196,8 @@ std::vector<unsigned char> loadPixels(const SniItem& it, int px, int& w, int& h,
             rgba[i * 4 + 2] = best->argb[i * 4 + 3];
             rgba[i * 4 + 3] = best->argb[i * 4 + 0];
         }
-        GdkPixbuf* src = gdk_pixbuf_new_from_data(rgba.data(), GDK_COLORSPACE_RGB, TRUE, 8, best->w, best->h, best->w * 4,
+        GdkPixbuf* src = gdk_pixbuf_new_from_data(rgba.data(), GDK_COLORSPACE_RGB, TRUE, 8, best->w, best->h,
+                                                  best->w * 4,
                                                   nullptr, nullptr);
         float k = (float)px / std::max(best->w, best->h);
         int dw = std::max(1, (int)std::lround(best->w * k)), dh = std::max(1, (int)std::lround(best->h * k));
@@ -296,7 +297,8 @@ struct Tray::Impl {
         std::string busName, path;
         if (service.empty()) return;
         if (service[0] == '/') busName = sender, path = service;
-        else if (size_t s = service.find('/'); s != std::string::npos) busName = service.substr(0, s), path = service.substr(s);
+        else if (size_t s = service.find('/'); s != std::string::npos)
+            busName = service.substr(0, s), path = service.substr(s);
         else busName = service, path = "/StatusNotifierItem";
         if (busName.empty()) return;
         std::string key = busName + path;
@@ -482,7 +484,8 @@ void Tray::start() {
         [](GDBusConnection* c, const gchar*, gpointer self) {
             auto* d = static_cast<Impl*>(self);
             d->watcher = true;
-            g_dbus_connection_emit_signal(c, nullptr, "/StatusNotifierWatcher", kWatcher, "StatusNotifierHostRegistered",
+            g_dbus_connection_emit_signal(c, nullptr, "/StatusNotifierWatcher", kWatcher,
+                                          "StatusNotifierHostRegistered",
                                           nullptr, nullptr);
             fprintf(stderr, "[shell] tray: StatusNotifierWatcher\n");
         },
@@ -559,7 +562,8 @@ void Tray::drawIcon(gfx::Renderer& r, const std::string& key, const Rect& f, Col
 void Tray::activate(const std::string& key, int x, int y) {
     SniItem* i = d_->find(key);
     if (!i) return;
-    g_dbus_connection_call(d_->bus, i->bus.c_str(), i->path.c_str(), kItemIface, "Activate", g_variant_new("(ii)", x, y),
+    g_dbus_connection_call(d_->bus, i->bus.c_str(), i->path.c_str(), kItemIface, "Activate",
+                           g_variant_new("(ii)", x, y),
                            nullptr, G_DBUS_CALL_FLAGS_NONE, 3000, nullptr, nullptr, nullptr);
 }
 
@@ -598,7 +602,8 @@ void Tray::menuEvent(const std::string& key, int id) {
     SniItem* i = d_->find(key);
     if (!i || i->menuPath.empty()) return;
     g_dbus_connection_call(d_->bus, i->bus.c_str(), i->menuPath.c_str(), "com.canonical.dbusmenu", "Event",
-                           g_variant_new("(isvu)", id, "clicked", g_variant_new_int32(0), (guint32)time(nullptr)), nullptr,
+                           g_variant_new("(isvu)", id, "clicked", g_variant_new_int32(0), (guint32)time(nullptr)),
+                               nullptr,
                            G_DBUS_CALL_FLAGS_NONE, 3000, nullptr, nullptr, nullptr);
 }
 

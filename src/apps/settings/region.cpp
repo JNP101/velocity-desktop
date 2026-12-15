@@ -35,7 +35,8 @@ Page SystemSettings::language() {
                 redraw();
                 kbd::installLocale(loc, [this](bool ok) {
                     installingLocale_ = false;
-                    if (!ok) alert(tr("Couldn't install the language"), tr("Generating the locale needs an administrator's password."));
+                    if (!ok) alert(tr("Couldn't install the language"),
+                                   tr("Generating the locale needs an administrator's password."));
                     redraw();
                 });
             });
@@ -51,8 +52,10 @@ Page SystemSettings::language() {
     r.rows.push_back(withIcon(link(tr("Region"), [this] { push(N_("Region"), [this] { return regionPicker(); }); },
                                    region.empty() ? tr("Automatic") : kbd::regionName(region)),
                               "globe.asia.australia.fill", cBlue));
-    r.rows.push_back(link(tr("Time zone"), [this] { push(N_("Time Zone"), [this] { return timezonePicker(); }); }, m.timezone));
-    r.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format", {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
+    r.rows.push_back(link(tr("Time zone"), [this] { push(N_("Time Zone"), [this] { return timezonePicker(); }); },
+                          m.timezone));
+    r.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format",
+                            {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
     time_t t = time(nullptr);
     tm now{};
     localtime_r(&t, &now);
@@ -63,12 +66,14 @@ Page SystemSettings::language() {
     if (!region.empty()) {   // the region's own formats, as apps show them
         Group f{tr("Region formats"), tr("Apps outside Velocity OS use these after you log out and back in.")};
         if (!kbd::localeInstalled(region)) {
-            Row in = button(tr("Not installed on this computer"), installingLocale_ ? tr("Installing…") : tr("Install…"), [this, region] {
+            Row in = button(tr("Not installed on this computer"),
+                            installingLocale_ ? tr("Installing…") : tr("Install…"), [this, region] {
                 installingLocale_ = true;
                 redraw();
                 kbd::installLocale(region, [this](bool ok) {
                     installingLocale_ = false;
-                    if (!ok) alert(tr("Couldn't install the region's formats"), tr("Generating the locale needs an administrator's password."));
+                    if (!ok) alert(tr("Couldn't install the region's formats"),
+                                   tr("Generating the locale needs an administrator's password."));
                     redraw();
                 });
             });
@@ -128,7 +133,9 @@ Group SystemSettings::inputSourcesGroup() {
         r = withIcon(r, "keyboard.fill", cGray);
         k.rows.push_back(r);
     }
-    k.rows.push_back(withIcon(link(tr("Add Input Source…"), [this] { push(N_("Add Input Source"), [this] { return addSourceLanguages(); }); }),
+    k.rows.push_back(withIcon(link(tr("Add Input Source…"), [this] {
+        push(N_("Add Input Source"), [this] { return addSourceLanguages(); });
+    }),
                               "plus", cBlue));
     if (xkbCount >= 2) {
         const auto& ch = kbd::switchChoices();
@@ -242,18 +249,22 @@ Page SystemSettings::dateTime() {
     tm now{};
     localtime_r(&t, &now);
     std::string when = i18n::strftime(clock12() ? tr("%b %-d, %Y at %-I:%M %p") : tr("%b %-d, %Y at %H:%M"), now);
-    Row ntp = toggle(tr("Set time and date automatically"), m.ntp, [](bool v) { S::setNtp(v); }, tr("Synchronized with network time (NTP)"));
+    Row ntp = toggle(tr("Set time and date automatically"), m.ntp, [](bool v) { S::setNtp(v); },
+                     tr("Synchronized with network time (NTP)"));
     ntp.enabled = m.canNtp;
     g.rows.push_back(ntp);
     g.rows.push_back(value(tr("Date and time"), when));
     p.groups.push_back(g);
     Group z;
-    z.rows.push_back(gsToggle(tr("Set time zone automatically"), "org.gnome.desktop.datetime", "automatic-timezone", false,
+    z.rows.push_back(gsToggle(tr("Set time zone automatically"), "org.gnome.desktop.datetime", "automatic-timezone",
+                              false,
                               tr("Uses your current location")));
-    z.rows.push_back(link(tr("Time zone"), [this] { push(N_("Time Zone"), [this] { return timezonePicker(); }); }, m.timezone));
+    z.rows.push_back(link(tr("Time zone"), [this] { push(N_("Time Zone"), [this] { return timezonePicker(); }); },
+                          m.timezone));
     p.groups.push_back(z);
     Group c{tr("Clock")};
-    c.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format", {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
+    c.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format",
+                            {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
     c.rows.push_back(gsToggle(tr("Show the day of the week"), IFACE, "clock-show-weekday"));
     c.rows.push_back(gsToggle(tr("Show the date"), IFACE, "clock-show-date"));
     c.rows.push_back(gsToggle(tr("Display the time with seconds"), IFACE, "clock-show-seconds"));

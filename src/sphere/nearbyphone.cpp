@@ -137,7 +137,8 @@ std::string digest(const EVP_MD* md, const std::string& d) {
 std::string hmac(const std::string& key, const std::string& d) {
     unsigned char out[EVP_MAX_MD_SIZE];
     unsigned n = 0;
-    HMAC(EVP_sha256(), key.data(), int(key.size()), reinterpret_cast<const unsigned char*>(d.data()), d.size(), out, &n);
+    HMAC(EVP_sha256(), key.data(), int(key.size()), reinterpret_cast<const unsigned char*>(d.data()), d.size(), out,
+         &n);
     return std::string(reinterpret_cast<char*>(out), n);
 }
 std::string hkdf(const std::string& salt, const std::string& ikm, const std::string& info, size_t len) {
@@ -145,9 +146,11 @@ std::string hkdf(const std::string& salt, const std::string& ikm, const std::str
     EVP_PKEY_CTX* c = EVP_PKEY_CTX_new_id(EVP_PKEY_HKDF, nullptr);
     size_t n = len;
     bool ok = c && EVP_PKEY_derive_init(c) > 0 && EVP_PKEY_CTX_set_hkdf_md(c, EVP_sha256()) > 0 &&
-              EVP_PKEY_CTX_set1_hkdf_salt(c, reinterpret_cast<const unsigned char*>(salt.data()), int(salt.size())) > 0 &&
+              EVP_PKEY_CTX_set1_hkdf_salt(c, reinterpret_cast<const unsigned char*>(salt.data()),
+                                          int(salt.size())) > 0 &&
               EVP_PKEY_CTX_set1_hkdf_key(c, reinterpret_cast<const unsigned char*>(ikm.data()), int(ikm.size())) > 0 &&
-              EVP_PKEY_CTX_add1_hkdf_info(c, reinterpret_cast<const unsigned char*>(info.data()), int(info.size())) > 0 &&
+              EVP_PKEY_CTX_add1_hkdf_info(c, reinterpret_cast<const unsigned char*>(info.data()),
+                                          int(info.size())) > 0 &&
               EVP_PKEY_derive(c, reinterpret_cast<unsigned char*>(out.data()), &n) > 0;
     EVP_PKEY_CTX_free(c);
     return ok ? out : std::string();
@@ -215,7 +218,8 @@ struct Key {
         if (peer) {
             EVP_PKEY_CTX* dc = EVP_PKEY_CTX_new(k, nullptr);
             size_t n = 0;
-            if (dc && EVP_PKEY_derive_init(dc) > 0 && EVP_PKEY_derive_set_peer(dc, peer) > 0 && EVP_PKEY_derive(dc, nullptr, &n) > 0) {
+            if (dc && EVP_PKEY_derive_init(dc) > 0 && EVP_PKEY_derive_set_peer(dc, peer) > 0 &&
+                EVP_PKEY_derive(dc, nullptr, &n) > 0) {
                 out.assign(n, '\0');
                 if (EVP_PKEY_derive(dc, reinterpret_cast<unsigned char*>(out.data()), &n) <= 0) out.clear();
                 else out.resize(n);
@@ -322,7 +326,8 @@ struct Conn {
         PbR h(hb);
         PbR header = h.m(1);
         std::string d2d;
-        if (!h.ok || header.u(2) != 2 || header.s(5).size() != 16 || !aes(false, decKey, header.s(5), h.s(2), d2d)) return false;
+        if (!h.ok || header.u(2) != 2 || header.s(5).size() != 16 || !aes(false, decKey, header.s(5), h.s(2), d2d))
+            return false;
         PbR m(d2d);
         if (!m.ok || int32_t(m.u(2)) != ++seqIn) return false;
         frame = m.s(1);
@@ -537,7 +542,9 @@ public:
                 continue;
             }
             std::string f;
-            if (r < 0 || !c->read(f, 5000)) return fail(t->cancel ? State::Cancelled : State::Failed, tr("The other computer stopped the transfer."));
+            if (r < 0 || !c->read(f, 5000))
+                return fail(t->cancel ? State::Cancelled : State::Failed,
+                            tr("The other computer stopped the transfer."));
             if (!handle(f, true)) {
                 std::lock_guard<std::mutex> g(t->m);
                 if (t->error.empty()) t->error = tr("The other computer stopped the transfer.");
@@ -547,7 +554,10 @@ public:
             }
         }
         for (auto& fl : files)
-            if (fl.out >= 0 && close(fl.out) != 0) { fl.out = -1; return fail(State::Failed, tr("The files couldn't be saved in Downloads.")); }
+            if (fl.out >= 0 && close(fl.out) != 0) {
+                fl.out = -1;
+                return fail(State::Failed, tr("The files couldn't be saved in Downloads."));
+            }
             else fl.out = -1;
         c->disconnect();
         if (linkId) {
@@ -700,19 +710,22 @@ std::unique_ptr<Incoming> incoming(int fd) {
     if (init.u(1) != 1 || init.s(2).size() != 32 || commitment.empty() || init.s(4) != kNextProtocol) return nullptr;
     Key key;
     if (!key.k) return nullptr;
-    std::string serverInit = PbW().u(1, 3).m(2, PbW().u(1, 1).s(2, randomBytes(32)).u(3, 100).s(4, key.genericPublic())).b;
+    std::string serverInit = PbW().u(1, 3)
+        .m(2, PbW().u(1, 1).s(2, randomBytes(32)).u(3, 100).s(4, key.genericPublic())).b;
     if (!c.sendPlain(serverInit)) return nullptr;
     std::string finish;
     if (!c.readPlain(finish, 5000)) return nullptr;
     std::string hash = digest(EVP_sha512(), finish);
-    if (hash.size() != commitment.size() || CRYPTO_memcmp(hash.data(), commitment.data(), hash.size()) != 0) return nullptr;
+    if (hash.size() != commitment.size() || CRYPTO_memcmp(hash.data(), commitment.data(), hash.size()) != 0)
+        return nullptr;
     PbR cf(finish);
     if (cf.u(1) != 4 || !c.derive(key.agree(cf.m(2).s(1)), clientInit, serverInit)) return nullptr;
     // ConnectionResponse both ways, then everything encrypted
     if (!c.readPlain(raw, 5000) || PbR(raw).m(2).u(1) != kConnectionResponse) return nullptr;
     if (!c.sendPlain(c.connectionResponse())) return nullptr;
     c.secure = true;
-    if (!c.sendSharing(sharing(kPairedKeyEncryption, 4, PbW().s(1, randomBytes(72)).s(2, randomBytes(6))))) return nullptr;
+    if (!c.sendSharing(sharing(kPairedKeyEncryption, 4, PbW().s(1, randomBytes(72)).s(2, randomBytes(6)))))
+        return nullptr;
     in->offer.code = c.code;
     // up to the introduction
     for (;;) {
@@ -751,7 +764,8 @@ std::unique_ptr<Incoming> incoming(int fd) {
             while (!parent.empty() && parent.back() == '/') parent.pop_back();
             fl.rel = !parent.empty() && safeRel(parent + "/" + name) ? parent + "/" + name : name;
             for (size_t p = fl.rel.find('/'); p != std::string::npos; p = fl.rel.find('/', p + 1))
-                if (dirs.insert(fl.rel.substr(0, p)).second) in->offer.items.push_back({fl.rel.substr(0, p), "", 0, true});
+                if (dirs.insert(fl.rel.substr(0, p)).second)
+                    in->offer.items.push_back({fl.rel.substr(0, p), "", 0, true});
             in->offer.items.push_back({fl.rel, "", fl.size, false});
             in->offer.total += fl.size;
             in->files.push_back(fl);
@@ -801,16 +815,19 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
         std::string me4 = endpointId(me().id);
         PbW req;
         req.s(1, me4).s(2, me().device).s(6, endpointInfo()).u(5, 5);   // mediums: WIFI_LAN
-        if (!c.sendPlain(offline(kConnectionRequest, 2, req))) return end(State::Failed, tr("The other computer can't be reached."));
+        if (!c.sendPlain(offline(kConnectionRequest, 2, req)))
+            return end(State::Failed, tr("The other computer can't be reached."));
         // UKEY2: the commitment is to ClientFinished as it will be sent
         Key key;
         if (!key.k) return end(State::Failed, "");
         std::string finish = PbW().u(1, 4).m(2, PbW().s(1, key.genericPublic())).b;
         PbW commit;
         commit.u(1, 100).s(2, digest(EVP_sha512(), finish));
-        std::string clientInit = PbW().u(1, 2).m(2, PbW().u(1, 1).s(2, randomBytes(32)).m(3, commit).s(4, kNextProtocol)).b;
+        std::string clientInit = PbW().u(1, 2)
+            .m(2, PbW().u(1, 1).s(2, randomBytes(32)).m(3, commit).s(4, kNextProtocol)).b;
         std::string serverInit;
-        if (!c.sendPlain(clientInit) || !c.readPlain(serverInit, 10000)) return end(State::Failed, tr("The other computer stopped the transfer."));
+        if (!c.sendPlain(clientInit) || !c.readPlain(serverInit, 10000))
+            return end(State::Failed, tr("The other computer stopped the transfer."));
         PbR si(serverInit);
         if (si.u(1) != 3) return end(State::Failed, tr("The other computer stopped the transfer."));
         PbR sinit = si.m(2);
@@ -842,7 +859,8 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
             std::string name = slash == std::string::npos ? i.rel : i.rel.substr(slash + 1);
             std::string mime = mimeOf(name);
             PbW fm;
-            fm.s(1, name).u(2, uint64_t(fileType(mime))).i(3, o.id).i(4, int64_t(i.size)).s(5, mime).i(6, Conn::randomId());
+            fm.s(1, name).u(2, uint64_t(fileType(mime))).i(3, o.id).i(4, int64_t(i.size)).s(5, mime)
+                .i(6, Conn::randomId());
             if (slash != std::string::npos) fm.s(7, i.rel.substr(0, slash));
             intro.m(1, fm);
             outs.push_back(o);
@@ -871,7 +889,9 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
                 if (!v1.m(6).u(1)) c.keepAlive(true);
                 continue;
             }
-            if (ft == kDisconnection) return end(introduced ? State::Declined : State::Failed, tr("The other computer stopped the transfer."));
+            if (ft == kDisconnection)
+                return end(introduced ? State::Declined : State::Failed,
+                           tr("The other computer stopped the transfer."));
             if (ft != kPayloadTransfer) continue;
             PbR pt = v1.m(4);
             if (pt.u(1) != 1 || pt.m(2).u(2) != kBytes) continue;
@@ -930,7 +950,11 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
         };
         for (auto& o : outs) {
             int in = ::open(o.item->path.c_str(), O_RDONLY | O_CLOEXEC);
-            if (in < 0) { c.sendSharing(sharing(kCancel)); c.disconnect(); return end(State::Failed, tr("A file couldn't be read.")); }
+            if (in < 0) {
+                c.sendSharing(sharing(kCancel));
+                c.disconnect();
+                return end(State::Failed, tr("A file couldn't be read."));
+            }
             size_t slash = o.item->rel.rfind('/');
             std::string name = slash == std::string::npos ? o.item->rel : o.item->rel.substr(slash + 1);
             uint64_t off = 0;
@@ -945,7 +969,12 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
                 if (t->cancel) { close(in); return stop(); }
                 ssize_t n = ::read(in, buf.data(), size_t(std::min<uint64_t>(kChunk, o.item->size - off)));
                 if (n < 0 && errno == EINTR) continue;
-                if (n <= 0) { close(in); c.sendSharing(sharing(kCancel)); c.disconnect(); return end(State::Failed, tr("A file couldn't be read.")); }
+                if (n <= 0) {
+                    close(in);
+                    c.sendSharing(sharing(kCancel));
+                    c.disconnect();
+                    return end(State::Failed, tr("A file couldn't be read."));
+                }
                 if (!chunk(off, 0, std::string(buf.data(), size_t(n))) || !between()) {
                     close(in);
                     return end(State::Failed, tr("The other computer stopped the transfer."));

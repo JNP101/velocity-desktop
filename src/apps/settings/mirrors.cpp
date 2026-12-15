@@ -286,7 +286,8 @@ bool serverLine(const std::string& raw, std::string& url, bool& on) {
     return url.find("://") != std::string::npos;
 }
 
-void addPac(std::vector<PacMirror>& in, std::vector<PacMirror>& out, std::set<std::string>& seen, const std::string& url,
+void addPac(std::vector<PacMirror>& in, std::vector<PacMirror>& out, std::set<std::string>& seen,
+            const std::string& url,
             bool on, const std::string& country) {
     if (!seen.insert(url).second) {   // seen: a later "in use" line still turns it on
         for (auto* list : {&in, &out})   // our own block comes first, without a country: take the file's
@@ -311,7 +312,8 @@ void readPacman() {
     std::string country;
     for (auto& l : gPacOrig) {
         std::string t = trim(l);
-        if (t.rfind("## ", 0) == 0 && t.find("Server") == std::string::npos && t != kOurBlock && t.find(':') == std::string::npos)
+        if (t.rfind("## ", 0) == 0 && t.find("Server") == std::string::npos && t != kOurBlock &&
+            t.find(':') == std::string::npos)
             country = t.substr(3);
         std::string url;
         bool on;
@@ -325,7 +327,8 @@ void readPacman() {
     std::set<std::string> cs;
     for (auto& m : gS.pac) cs.insert(m.country);
     gS.countries.assign(cs.begin(), cs.end());
-    if (std::find(gS.countries.begin(), gS.countries.end(), gS.countryName) == gS.countries.end() && !gS.countryName.empty())
+    if (std::find(gS.countries.begin(), gS.countries.end(), gS.countryName) == gS.countries.end() &&
+        !gS.countryName.empty())
         gS.countries.push_back(gS.countryName);
     if (gS.country.empty() || std::find(gS.countries.begin(), gS.countries.end(), gS.country) == gS.countries.end())
         gS.country = std::find(cs.begin(), cs.end(), gS.countryName) != cs.end() || !gS.countryName.empty()
@@ -435,7 +438,8 @@ void finished(int code) {
         int ok = (int)std::count_if(gS.probes.begin(), gS.probes.end(), [](const Probe& p) { return p.ms >= 0; });
         if (gS.probes.empty()) gS.error = N_("Couldn't test the servers (is curl installed?).");
         else if (!ok) gS.error = N_("None of the servers answered. Check the network connection.");
-        else gS.info = upd::Text(N_("%1 of %2 servers answered."), {std::to_string(ok), std::to_string(gS.probes.size())});
+        else gS.info = upd::Text(N_("%1 of %2 servers answered."),
+                                 {std::to_string(ok), std::to_string(gS.probes.size())});
         return;
     }
     if (op == Op::Fetch) {
@@ -456,7 +460,8 @@ void finished(int code) {
             gS.pac.push_back({url, country, false});
             added++;
         }
-        if (std::find(gS.countries.begin(), gS.countries.end(), country) == gS.countries.end()) gS.countries.push_back(country);
+        if (std::find(gS.countries.begin(), gS.countries.end(), country) == gS.countries.end())
+            gS.countries.push_back(country);
         std::sort(gS.countries.begin(), gS.countries.end());
         gS.country = country;
         gS.info = added ? upd::Text(N_("%1 new mirrors in %2."), {std::to_string(added), country})
@@ -465,7 +470,8 @@ void finished(int code) {
     }
     if (op == Op::Apply) {
         if (code == 126 || code == 127) {
-            gS.error = code == 126 ? N_("Authentication was cancelled.") : N_("You aren't allowed to change the system's software sources.");
+            gS.error = code == 126 ? N_("Authentication was cancelled.")
+                : N_("You aren't allowed to change the system's software sources.");
             return;
         }
         if (code != 0) {
@@ -473,7 +479,8 @@ void finished(int code) {
             std::istringstream in(out);
             for (std::string l; std::getline(in, l);)
                 if (l.rfind("E: ", 0) == 0 || l.rfind("error: ", 0) == 0 || l.rfind("install: ", 0) == 0) last = l;
-            gS.error = last.empty() ? upd::Text(N_("Couldn't save the changes (exit status %1)."), {std::to_string(code)})
+            gS.error = last.empty() ? upd::Text(N_("Couldn't save the changes (exit status %1)."),
+                                                {std::to_string(code)})
                                     : upd::Text::verbatim(last);
             return;
         }
@@ -576,7 +583,8 @@ std::vector<Preset> aptPresets() {
     std::string main = ubuntu ? "http://archive.ubuntu.com/ubuntu" : "http://deb.debian.org/debian";
     p.push_back({ubuntu ? tr("Main server") : tr("Main server (worldwide)"), main});
     if (!gS.cc.empty()) {
-        std::string local = ubuntu ? "http://" + gS.cc + ".archive.ubuntu.com/ubuntu" : "http://ftp." + gS.cc + ".debian.org/debian";
+        std::string local = ubuntu ? "http://" + gS.cc + ".archive.ubuntu.com/ubuntu"
+            : "http://ftp." + gS.cc + ".debian.org/debian";
         p.push_back({trf("Server for %1", gS.countryName), local});
     }
     if (!gS.primary.empty() &&
@@ -681,7 +689,8 @@ void addMirror(const std::string& in) {
         return;
     }
     gS.pac.insert(gS.pac.begin() + (long)pacInUse().size(), PacMirror{url, "Added", true});
-    if (std::find(gS.countries.begin(), gS.countries.end(), "Added") == gS.countries.end()) gS.countries.push_back("Added");
+    if (std::find(gS.countries.begin(), gS.countries.end(), "Added") == gS.countries.end())
+        gS.countries.push_back("Added");
 }
 
 void setCountry(const std::string& c) { gS.country = c; }
@@ -699,7 +708,8 @@ void fetchCountry() {
         return;
     }
     for (char& c : code) c = (char)toupper((unsigned char)c);
-    std::string url = "https://archlinux.org/mirrorlist/?country=" + code + "&protocol=https&ip_version=4&use_mirror_status=on";
+    std::string url = "https://archlinux.org/mirrorlist/?country=" + code +
+        "&protocol=https&ip_version=4&use_mirror_status=on";
     if (const char* f = getenv("VELOCITY_MIRROR_FAKE_FETCH"); f && *f) url = std::string("file://") + f;   // tests
     if (!run("curl -fsS --max-time 20 " + quote(url), Op::Fetch)) gS.error = N_("Couldn't start curl.");
 }
@@ -717,7 +727,8 @@ void probe() {
         add(gS.primary);
         for (auto& p : aptPresets()) add(p.uri);
         // Ubuntu's own list of mirrors near this address
-        if (gS.distro == "ubuntu") extra = "curl -fsS --max-time 6 http://mirrors.ubuntu.com/mirrors.txt 2>/dev/null | head -n 12;";
+        if (gS.distro == "ubuntu")
+            extra = "curl -fsS --max-time 6 http://mirrors.ubuntu.com/mirrors.txt 2>/dev/null | head -n 12;";
     } else {
         for (int i : pacInUse()) add(gS.pac[(size_t)i].url);
         int n = 0;
@@ -729,9 +740,12 @@ void probe() {
     std::string list;
     for (auto& c : cands) list += c + "\\n";
     std::string pacman = gS.pm == upd::Pm::Pacman ? "1" : "";
-    std::string cmd = "{ printf '" + list + "'; " + extra + " } | awk '!seen[$0]++' | head -n 30 | { while read -r u; do "
+    std::string cmd = "{ printf '" + list + "'; " + extra +
+        " } | awk '!seen[$0]++' | head -n 30 | { while read -r u; do "
                       "[ -n \"$u\" ] || continue; u=${u%/}; "
-                      "if [ -n '" + pacman + "' ]; then t=$(printf %s \"$u\" | sed -e 's/\\$repo/core/g' -e 's/\\$arch/" + archName() + "/g')/core.db; "
+                      "if [ -n '" + pacman +
+                          "' ]; then t=$(printf %s \"$u\" | sed -e 's/\\$repo/core/g' -e 's/\\$arch/" + archName() +
+                          "/g')/core.db; "
                       "else t=\"$u/dists/" + gS.codename + "/Release\"; fi; "
                       "( r=$(curl -s -o /dev/null -I -L --max-time 5 -w '%{http_code} %{time_starttransfer}' \"$t\"); echo \"P $u $r\" ) & "
                       "done; wait; }";

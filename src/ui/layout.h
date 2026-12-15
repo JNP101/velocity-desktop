@@ -37,11 +37,19 @@ public:
     Node& shrink(float v)             { YGNodeStyleSetFlexShrink(yg, v); return *this; }
     Node& wrap()                      { YGNodeStyleSetFlexWrap(yg, YGWrapWrap); return *this; }
     Node& pad(float v)                { YGNodeStyleSetPadding(yg, YGEdgeAll, v); return *this; }
-    Node& pad(float hz, float vt)     { YGNodeStyleSetPadding(yg, YGEdgeHorizontal, hz); YGNodeStyleSetPadding(yg, YGEdgeVertical, vt); return *this; }
+    Node& pad(float hz, float vt)     {
+        YGNodeStyleSetPadding(yg, YGEdgeHorizontal, hz);
+        YGNodeStyleSetPadding(yg, YGEdgeVertical, vt);
+        return *this;
+    }
     Node& padEdge(YGEdge e, float v)  { YGNodeStyleSetPadding(yg, e, v); return *this; }
     Node& margin(YGEdge e, float v)   { YGNodeStyleSetMargin(yg, e, v); return *this; }
     Node& gap(float v)                { YGNodeStyleSetGap(yg, YGGutterAll, v); return *this; }
-    Node& gap(float col, float r)     { YGNodeStyleSetGap(yg, YGGutterColumn, col); YGNodeStyleSetGap(yg, YGGutterRow, r); return *this; }
+    Node& gap(float col, float r)     {
+        YGNodeStyleSetGap(yg, YGGutterColumn, col);
+        YGNodeStyleSetGap(yg, YGGutterRow, r);
+        return *this;
+    }
     Node& align(YGAlign a)            { YGNodeStyleSetAlignItems(yg, a); return *this; }
     Node& alignSelf(YGAlign a)        { YGNodeStyleSetAlignSelf(yg, a); return *this; }
     Node& alignContent(YGAlign a)     { YGNodeStyleSetAlignContent(yg, a); return *this; }

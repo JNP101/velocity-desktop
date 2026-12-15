@@ -194,7 +194,9 @@ private:
     std::chrono::steady_clock::time_point t0_ = std::chrono::steady_clock::now();
     float introAt_ = 0;          // when the first frame was drawn
 
-    float now() const { return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0_).count() / motion::slow(); }
+    float now() const {
+        return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0_).count() / motion::slow();
+    }
     const greeter::User* who() const { return shown_ >= 0 && shown_ < (int)users_.size() ? &users_[shown_] : nullptr; }
     bool multi() const { return users_.size() > 1; }
 
@@ -255,7 +257,8 @@ int Greeter::run(int argc, char** argv) {
     else if (users_.empty()) sel_ = shown_ = -2;
     else shown_ = focus_;
     selE_.from = selE_.to = sel_ == -1 ? 0.f : 1.f;
-    fprintf(stderr, "[greeter] %zu %s; session: %s\n", users_.size(), users_.size() == 1 ? "person" : "people", cfg_.session.c_str());
+    fprintf(stderr, "[greeter] %zu %s; session: %s\n", users_.size(), users_.size() == 1 ? "person" : "people",
+            cfg_.session.c_str());
 
     const char* sock = getenv("GREETD_SOCK");
     if (sock && gd_.connect(sock)) {
@@ -357,7 +360,8 @@ void Greeter::tick() {
     if (gShot && main_) main_->surf->requestRedraw();
     // the caret blinks while there is text; Caps Lock comes and goes (no key event of ours says so)
     bool caps = dpy_.capsLock();
-    if (main_ && phase_ == Phase::Typing && sel_ != -1 && (!text_.empty() || caps != lastCaps_)) main_->surf->requestRedraw();
+    if (main_ && phase_ == Phase::Typing && sel_ != -1 && (!text_.empty() || caps != lastCaps_))
+        main_->surf->requestRedraw();
     lastCaps_ = caps;
     if (t - introAt_ < 1.0f || phase_ == Phase::Leaving) redrawAll();     // fades cover every screen
     if (phase_ == Phase::Leaving && t - leaveT0_ > 0.85f &&
@@ -508,7 +512,8 @@ void Greeter::drawPeople(gfx::Renderer& r, float W, float H, float a, float dy) 
             avatar(r, listX(i), listCy, d, &users_[i], k, sel_ == -1 && focus_ == i && !hl);
             ts_.drawIn(r, Font::Medium, 14, {listX(i) - step / 2, listCy + D / 2 + 10, step, 20},
                        ts_.ellipsize(Font::Medium, 14, users_[i].real, step - 8), Color::white(0.92f * k), 1);
-            if (sel_ == -1) hits_.push_back({"user:" + std::to_string(i), {listX(i) - D / 2, listCy - D / 2, D, D + 34}});
+            if (sel_ == -1)
+                hits_.push_back({"user:" + std::to_string(i), {listX(i) - D / 2, listCy - D / 2, D, D + 34}});
         }
     }
     // the chosen one glides from its place in the row to the middle
@@ -519,7 +524,8 @@ void Greeter::drawPeople(gfx::Renderer& r, float W, float H, float a, float dy) 
     if (sel_ == -1) hits_.push_back({"user:" + std::to_string(shown_), {cx - D / 2, cy - D / 2, D, D + 34}});
     std::string name = u ? u->real : otherName_.empty() ? tr("Other…") : otherName_;
     if (n > 1 && sel_ != -2 && e < 1)
-        ts_.drawIn(r, Font::Medium, 14, {cx - step / 2, cy + D / 2 + 10, step, 20}, ts_.ellipsize(Font::Medium, 14, name, step - 8),
+        ts_.drawIn(r, Font::Medium, 14, {cx - step / 2, cy + D / 2 + 10, step, 20},
+                   ts_.ellipsize(Font::Medium, 14, name, step - 8),
                    Color::white(0.92f * a * (1 - e)), 1);
     if (e > 0) {
         ts_.drawIn(r, Font::Semibold, 18, {W / 2 - 200, nameY + 1, 400, 24}, name, Color::black(0.2f * a * e), 1);
@@ -529,7 +535,8 @@ void Greeter::drawPeople(gfx::Renderer& r, float W, float H, float a, float dy) 
             dx = std::sin(st * 45) * 10 * std::max(0.f, 1 - st / 0.5f);
             animating_ = true;
         }
-        std::string ph = prompt_.empty() ? (sel_ == -2 && otherName_.empty() ? tr("Name") : tr("Enter Password")) : prompt_;
+        std::string ph = prompt_.empty() ? (sel_ == -2 && otherName_.empty() ? tr("Name") : tr("Enter Password"))
+            : prompt_;
         float fw = std::max(kFieldW, ts_.measure(Font::Regular, 14, ph) + 70);
         Rect f{std::round(W / 2 - fw / 2 + dx), fieldCy - kFieldH / 2 + (1 - e) * 10, fw, kFieldH};
         drawField(r, f, a * e);
@@ -615,7 +622,8 @@ void Greeter::drawPower(gfx::Renderer& r, float W, float H, float a) {
         r.glass(c, 18, glass(hv ? 0.12f : 0));
         r.rim(c, 18, 1, Color::white(0.35f), 1, 0.3f);
         icons_.symbol(r, c.inset(10), bs[i].sym, Color::white(0.92f), 0);
-        ts_.drawIn(r, Font::Medium, 12, {cx - step / 2, c.bottom() + 6, step, 16}, bs[i].label, Color::white(hv ? 0.95f : 0.78f), 1);
+        ts_.drawIn(r, Font::Medium, 12, {cx - step / 2, c.bottom() + 6, step, 16}, bs[i].label,
+                   Color::white(hv ? 0.95f : 0.78f), 1);
         r.setOpacity(1);
         hits_.push_back({bs[i].id, {cx - step / 2 + 8, c.y - 4, step - 16, 62}});
     }
@@ -638,7 +646,8 @@ void Greeter::drawStatus(gfx::Renderer& r, float W, float a) {
 
 std::string Greeter::hitAt(float x, float y) const {
     for (auto it = hits_.rbegin(); it != hits_.rend(); ++it)
-        if (x >= it->second.x && x < it->second.right() && y >= it->second.y && y < it->second.bottom()) return it->first;
+        if (x >= it->second.x && x < it->second.right() && y >= it->second.y && y < it->second.bottom())
+            return it->first;
     return "";
 }
 
@@ -711,8 +720,10 @@ void Greeter::key(const platform::InputEvent& e) {
     typedAt_ = now();
     if (sel_ == -1) {   // choosing someone: arrows, Return
         int n = (int)users_.size();
-        if (k == XKB_KEY_Left || k == XKB_KEY_Up || (k == XKB_KEY_Tab && e.shift)) focus_ = (focus_ + n - 1) % n, shown_ = focus_;
-        else if (k == XKB_KEY_Right || k == XKB_KEY_Down || k == XKB_KEY_Tab) focus_ = (focus_ + 1) % n, shown_ = focus_;
+        if (k == XKB_KEY_Left || k == XKB_KEY_Up || (k == XKB_KEY_Tab && e.shift))
+            focus_ = (focus_ + n - 1) % n, shown_ = focus_;
+        else if (k == XKB_KEY_Right || k == XKB_KEY_Down || k == XKB_KEY_Tab)
+            focus_ = (focus_ + 1) % n, shown_ = focus_;
         else if (k == XKB_KEY_Return || k == XKB_KEY_KP_Enter || k == XKB_KEY_space) choose(focus_);
         else if (e.utf32 >= 0x20 && e.utf32 != 0x7f && !e.ctrl && !e.alt) {   // typing starts with the focused person
             choose(focus_);
@@ -750,8 +761,10 @@ void Greeter::key(const platform::InputEvent& e) {
     char b[4];
     int n = c < 0x80 ? (b[0] = (char)c, 1)
           : c < 0x800 ? (b[0] = (char)(0xC0 | c >> 6), b[1] = (char)(0x80 | (c & 63)), 2)
-          : c < 0x10000 ? (b[0] = (char)(0xE0 | c >> 12), b[1] = (char)(0x80 | (c >> 6 & 63)), b[2] = (char)(0x80 | (c & 63)), 3)
-          : (b[0] = (char)(0xF0 | c >> 18), b[1] = (char)(0x80 | (c >> 12 & 63)), b[2] = (char)(0x80 | (c >> 6 & 63)), b[3] = (char)(0x80 | (c & 63)), 4);
+          : c < 0x10000 ? (b[0] = (char)(0xE0 | c >> 12), b[1] = (char)(0x80 | (c >> 6 & 63)),
+                           b[2] = (char)(0x80 | (c & 63)), 3)
+          : (b[0] = (char)(0xF0 | c >> 18), b[1] = (char)(0x80 | (c >> 12 & 63)), b[2] = (char)(0x80 | (c >> 6 & 63)),
+             b[3] = (char)(0x80 | (c & 63)), 4);
     text_.append(b, n);
     if (!message_.empty() && !conv_) message_.clear();
 }
@@ -826,7 +839,8 @@ void Greeter::replies() {
     for (auto& [kind, r] : rs) {
         if (kind == greeter::Req::Cancel) continue;   // (we have moved on already)
         if (!conv_) continue;                         // answers to a session cancelled since
-        fprintf(stderr, "[greeter] greetd: %s%s%s\n", r.type.c_str(), r.authType.empty() ? "" : " ", r.authType.c_str());
+        fprintf(stderr, "[greeter] greetd: %s%s%s\n", r.type.c_str(), r.authType.empty() ? "" : " ",
+                r.authType.c_str());
         if (r.type == "auth_message") {
             if (r.authType == "secret" || r.authType == "visible") {
                 if (havePending_ && r.authType == "secret") {
@@ -853,7 +867,8 @@ void Greeter::replies() {
                 leave();
             } else {   // authenticated: the session is set up and starts once we are gone
                 std::vector<std::string> cmd = splitWords(cfg_.session);
-                std::vector<std::string> env = {"VELOCITY_LOGIN_INTRO=1", "XDG_SESSION_TYPE=wayland", "XDG_SESSION_DESKTOP=velocityos",
+                std::vector<std::string> env =
+                    {"VELOCITY_LOGIN_INTRO=1", "XDG_SESSION_TYPE=wayland", "XDG_SESSION_DESKTOP=velocityos",
                                                 "XDG_CURRENT_DESKTOP=VelocityOS"};
                 if (!gd_.startSession(cmd, env)) failed(tr("Can't reach the login service (greetd)."));
             }

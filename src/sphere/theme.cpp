@@ -125,11 +125,13 @@ GlassStyle liquidGlass() {
 
 Color accentInk() {
     if (!gDark) return kAccent;
-    return Color{kAccent.r + (1 - kAccent.r) * 0.28f, kAccent.g + (1 - kAccent.g) * 0.28f, kAccent.b + (1 - kAccent.b) * 0.28f, 1};
+    return Color{kAccent.r + (1 - kAccent.r) * 0.28f, kAccent.g + (1 - kAccent.g) * 0.28f,
+                 kAccent.b + (1 - kAccent.b) * 0.28f, 1};
 }
 
 Color accentHot() {
-    return Color{kAccent.r + (1 - kAccent.r) * 0.12f, kAccent.g + (1 - kAccent.g) * 0.12f, kAccent.b + (1 - kAccent.b) * 0.12f, kAccent.a};
+    return Color{kAccent.r + (1 - kAccent.r) * 0.12f, kAccent.g + (1 - kAccent.g) * 0.12f,
+                 kAccent.b + (1 - kAccent.b) * 0.12f, kAccent.a};
 }
 
 // Velocity's own accent unless the settings name another (applyGlass)
@@ -174,7 +176,8 @@ gfx::GlassTuning glassTuningFor(int style, float opacity, bool accent, bool edge
         t.tint = 0.35f; t.frost = 0.3f; t.chroma = 0.7f; t.veil = 0.3f; t.saturation = 1.05f;
         break;
     case GlassRealistic:   // a thick lens: strong bending and colour fringes at the rim, bright edges
-        t.tint = 0.75f; t.frost = 0.75f; t.refract = 1.6f; t.chroma = 1.6f; t.rim = 1.35f; t.veil = 0.8f; t.saturation = 1.1f;
+        t.tint = 0.75f; t.frost = 0.75f; t.refract = 1.6f; t.chroma = 1.6f; t.rim = 1.35f; t.veil = 0.8f;
+        t.saturation = 1.1f;
         break;
     case GlassFrosted:   // milky, calm, easiest to read over busy pictures
         t.tint = 1.6f; t.frost = 1.7f; t.refract = 0.5f; t.chroma = 0.3f; t.veil = 1.6f; t.saturation = 0.95f;
@@ -195,7 +198,8 @@ void applyGlass(const Settings& s) {
     std::string acc = s.str("accent");
     gVelocityAccent = acc.empty() || acc == "velocity";
     applyAccent();
-    gfx::setGlassTuning(glassTuningFor((int)s.num("glass.style"), s.num("glass.opacity"), s.flag("glass.accent"), s.flag("glass.edges")));
+    gfx::setGlassTuning(glassTuningFor((int)s.num("glass.style"), s.num("glass.opacity"), s.flag("glass.accent"),
+                                       s.flag("glass.edges")));
 }
 
 float glassBlurScale(const Settings& s) {
@@ -299,7 +303,8 @@ void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough
         Color t = gDark ? Color{0.118f, 0.116f, 0.124f, focused ? 0.74f : 0.84f}
                         : Color{0.952f, 0.952f, 0.962f, focused ? 0.78f : 0.86f};
         float k = 0.05f;
-        r.rect(f, kSideR, Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k, t.a});
+        r.rect(f, kSideR, Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k,
+                                t.a});
     } else if (gDark) {
         // no compositor blur: an opaque panel of the average frosted tone
         r.rectGradient(f, kSideR, Color{0.200f, 0.192f, 0.196f, 1}, Color{0.168f, 0.162f, 0.168f, 1});
@@ -410,7 +415,8 @@ std::string Icons::findSymbols() {
     auto exeDir = std::filesystem::read_symlink("/proc/self/exe", ec).parent_path();
     for (auto cand : {std::filesystem::path("data/symbols"), exeDir / ".." / "data" / "symbols",
                       exeDir / ".." / "share" / "velocityos" / "symbols"})
-        if (std::filesystem::is_directory(cand, ec)) return std::filesystem::absolute(cand, ec).lexically_normal().string();
+        if (std::filesystem::is_directory(cand, ec))
+            return std::filesystem::absolute(cand, ec).lexically_normal().string();
     return {};
 }
 

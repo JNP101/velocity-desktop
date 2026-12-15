@@ -247,7 +247,8 @@ struct Server {
     wlr_scene_output_layout* sceneLayout;
     wlr_output_layout* layout;
     // stacking, bottom to top
-    wlr_scene_tree *lBackground, *lBottom, *lViews, *lAnim, *lOverview, *lTop, *lFull, *lFullBar, *lOverlay, *lPopups, *lUnmanaged, *lDrag;
+    wlr_scene_tree *lBackground, *lBottom, *lViews, *lAnim, *lOverview, *lTop, *lFull, *lFullBar, *lOverlay, *lPopups,
+        *lUnmanaged, *lDrag;
     std::list<Output*> outputs;
     std::list<View*> views;                  // front = top
     std::list<LayerSurf*> layers;
@@ -290,8 +291,10 @@ struct Server {
     const CsdRule* ruleFor(const std::string& appId) const;
 
     Hook newOutput, newXdgToplevel, newXdgPopup, newLayer, newInput, newXdgDeco, outApply, outTest, layoutChange,
-        reqActivate, reqCursor, reqSetSel, reqSetPrimary, reqStartDrag, startDrag, dragIconGone, cursorMotion, cursorMotionAbs,
-        cursorButton, cursorAxis, cursorFrame, reqShape, newVKeyboard, newVPointer, setGamma, newInhibitor, xReady, xNewSurface, newKdeDeco;
+        reqActivate, reqCursor, reqSetSel, reqSetPrimary, reqStartDrag, startDrag, dragIconGone, cursorMotion,
+            cursorMotionAbs,
+        cursorButton, cursorAxis, cursorFrame, reqShape, newVKeyboard, newVPointer, setGamma, newInhibitor, xReady,
+            xNewSurface, newKdeDeco;
     int inhibitors = 0;
 
     // blur.cpp: ext-background-effect-v1, a blurred copy of what is behind a surface
@@ -505,7 +508,8 @@ struct Server {
     // input.cpp
     void setupInput();
     void loadBindings(const std::string& path);
-    bool runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool overAll = false);   // overAll: only what works over everything
+    // overAll: only what works over everything
+    bool runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool overAll = false);
     // keyboard layouts: $XDG_RUNTIME_DIR/velocity-compositor-<socket>.layout says which is active
     // (first line its index, then one "code<TAB>name" line per layout); writing "layout N" or
     // "layout next" to the .ctl FIFO next to it switches (the menu bar's input menu)
@@ -598,7 +602,8 @@ struct SceneItem {
 // blur.cpp: what the scene draws, bottom to top, up to `stop` (rootEvenIfHidden: walk a disabled root)
 bool sceneWalk(wlr_scene_node* n, int ox, int oy, wlr_scene_node* stop, std::vector<SceneItem>& out,
                bool rootEvenIfHidden = false);
-void sceneRender(Server* s, wlr_render_pass* pass, const std::vector<SceneItem>& items, int ox, int oy, float kx, float ky);
+void sceneRender(Server* s, wlr_render_pass* pass, const std::vector<SceneItem>& items, int ox, int oy, float kx,
+                 float ky);
 // blur.cpp: leaves the backdrop-blur nodes out of `items` (a picture of a window: the blur there is
 // for where the window is now, a still once it moves); the shown ones go to `glass` if given
 void withoutBlur(std::vector<SceneItem>& items, std::vector<SceneItem>* glass = nullptr);

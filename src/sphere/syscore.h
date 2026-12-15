@@ -53,7 +53,8 @@ inline GDBusConnection* bus(GBusType t) {
         GError* e = nullptr;
         c = g_bus_get_sync(t, nullptr, &e);
         if (!c) {
-            fprintf(stderr, "[sys] no %s bus: %s\n", t == G_BUS_TYPE_SYSTEM ? "system" : "session", e ? e->message : "?");
+            fprintf(stderr, "[sys] no %s bus: %s\n", t == G_BUS_TYPE_SYSTEM ? "system" : "session",
+                    e ? e->message : "?");
             if (e) g_error_free(e);
         }
     }
@@ -93,26 +94,30 @@ inline void asyncDone(GObject* src, GAsyncResult* res, gpointer data) {
     delete a;
 }
 inline void callAsync(GDBusConnection* c, const char* dest, const char* path, const char* iface, const char* method,
-                      GVariant* args, std::function<void(bool, const std::string&, GVariant*)> done, int timeoutMs = 60000) {
+                      GVariant* args, std::function<void(bool, const std::string&, GVariant*)> done,
+                          int timeoutMs = 60000) {
     if (!c) {
         if (args) g_variant_unref(g_variant_ref_sink(args));
         if (done) done(false, "no bus", nullptr);
         return;
     }
     // interactive: let polkit ask the user (hostname, time zone...)
-    g_dbus_connection_call(c, dest, path, iface, method, args, nullptr, G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
+    g_dbus_connection_call(c, dest, path, iface, method, args, nullptr,
+                           G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
                            timeoutMs, nullptr, asyncDone, new AsyncCall{std::move(done)});
 }
 
 // all properties of an interface as a{sv}
 inline GVariant* props(GDBusConnection* c, const char* dest, const char* path, const char* iface, bool quiet = true) {
-    GVariant* r = call(c, dest, path, "org.freedesktop.DBus.Properties", "GetAll", g_variant_new("(s)", iface), "(a{sv})", quiet);
+    GVariant* r = call(c, dest, path, "org.freedesktop.DBus.Properties", "GetAll", g_variant_new("(s)", iface),
+                       "(a{sv})", quiet);
     if (!r) return nullptr;
     GVariant* d = g_variant_get_child_value(r, 0);
     g_variant_unref(r);
     return d;
 }
-inline void setProp(GDBusConnection* c, const char* dest, const char* path, const char* iface, const char* name, GVariant* v) {
+inline void setProp(GDBusConnection* c, const char* dest, const char* path, const char* iface, const char* name,
+                    GVariant* v) {
     GVariant* r = call(c, dest, path, "org.freedesktop.DBus.Properties", "Set", g_variant_new("(ssv)", iface, name, v));
     if (r) g_variant_unref(r);
 }

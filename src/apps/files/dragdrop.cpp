@@ -181,11 +181,14 @@ Files::DropTarget Files::dropTarget(float x, float y) {
     DropTarget t;
     if (gChooser.on || alert_.open || menu_.open) return t;
     std::string h = hitAt(x, y);
-    auto dragged = [&](const std::string& p) { return std::find(dragging_.begin(), dragging_.end(), p) != dragging_.end(); };
+    auto dragged = [&](const std::string& p) {
+        return std::find(dragging_.begin(), dragging_.end(), p) != dragging_.end();
+    };
     if (h.rfind("side:", 0) == 0) {
         auto pl = places();
         int i = std::stoi(h.substr(5));
-        if (i < 0 || i >= (int)pl.size() || pl[i].header || pl[i].path.empty() || pl[i].path == kAppsPlace || pl[i].path == kNetPlace || pl[i].path == kComputerPlace ||
+        if (i < 0 || i >= (int)pl.size() || pl[i].header || pl[i].path.empty() || pl[i].path == kAppsPlace ||
+            pl[i].path == kNetPlace || pl[i].path == kComputerPlace ||
             dragged(pl[i].path))   // (empty: a drive not mounted)
             return t;
         t.side = i;
@@ -215,7 +218,9 @@ platform::DropAnswer Files::dragOver(const platform::DragOffer& o) {
     DropTarget t = (uris || gnome) ? dropTarget(o.x, o.y) : DropTarget{};
     // ours, into the folder they are already in: nothing to do
     if (!t.dest.empty() && o.fromUs && !dragging_.empty() &&
-        std::all_of(dragging_.begin(), dragging_.end(), [&](const std::string& p) { return files::parentOf(p) == t.dest; }))
+        std::all_of(dragging_.begin(), dragging_.end(), [&](const std::string& p) {
+            return files::parentOf(p) == t.dest;
+        }))
         t = {};
     // things only the source may copy don't go to the Trash
     if (t.trash && !(o.sourceActions & platform::DndMove)) t = {};
@@ -232,7 +237,8 @@ platform::DropAnswer Files::dragOver(const platform::DragOffer& o) {
         a.actions = platform::DndCopy | platform::DndMove;
         // the rule: a move on the same disk, a copy onto another (known now only for our own drags;
         // other sources' items are checked at the drop)
-        a.preferred = o.fromUs && !dragging_.empty() && !sameDisk(dragging_[0], t.dest) ? platform::DndCopy : platform::DndMove;
+        a.preferred = o.fromUs && !dragging_.empty() && !sameDisk(dragging_[0], t.dest) ? platform::DndCopy
+            : platform::DndMove;
     }
     return a;
 }

@@ -95,7 +95,8 @@ private:
     // weight: fontconfig weight, opsz: optical size (variable fonts; 0 = the font's default)
     bool openFace(FaceInfo& fi, const std::string& path, int index, int weight, float opsz);
     int openCached(const char* file, int idx, int weight, const char* family, uint32_t cp);
-    // a face that has `cp`, near `weight`: Google Sans, Noto Sans Thai, or Noto Sans CJK for Han / kana / Hangul, if they have
+    // a face that has `cp`, near `weight`: Google Sans, Noto Sans Thai, or Noto Sans CJK for Han / kana / Hangul, if
+    // they have
     // it; else fontconfig's choice for that character (the user's fonts.conf decides); -1 if no font has it
     int fallbackFace(uint32_t cp, int weight);
     // the colour emoji font (for emoji presentation: a character followed by VS16), -1 if none

@@ -32,7 +32,8 @@ namespace sc {
 namespace mo = sphere::motion;
 
 wlr_buffer* cairoBuffer(cairo_surface_t* surf);   // deco.cpp
-bool viewPicture(Server* s, View* v, wlr_buffer** buf, int* bw, int* bh, wlr_box* box, wlr_buffer** glass);   // anim.cpp
+// anim.cpp
+bool viewPicture(Server* s, View* v, wlr_buffer** buf, int* bw, int* bh, wlr_box* box, wlr_buffer** glass);
 constexpr double kGlassFade = 0.16;   // the blur behind a sliding window's glass fades out (as anim.cpp's)
 
 bool View::onSpace() const { return allSpaces || space == s->space; }
@@ -376,7 +377,8 @@ static void placeSlide(Server* s) {
         double off = sp->bounce ? -sp->dir * p * W : it.incoming ? sp->dir * (1 - p) * W : -sp->dir * p * W;
         int bx = it.box.x + (int)std::lround(off);
         int x0 = std::max(bx, it.screen.x), x1 = std::min(bx + it.box.width, it.screen.x + it.screen.width);
-        int y0 = std::max(it.box.y, it.screen.y), y1 = std::min(it.box.y + it.box.height, it.screen.y + it.screen.height);
+        int y0 = std::max(it.box.y, it.screen.y),
+            y1 = std::min(it.box.y + it.box.height, it.screen.y + it.screen.height);
         if (x1 <= x0 || y1 <= y0) {
             wlr_scene_node_set_enabled(&it.node->node, false);
             continue;
@@ -429,7 +431,8 @@ static void beginSlide(Server* s, int from, int to, int dir, bool bounce) {
     placeSlide(s);
     s->showSpace();
     if (getenv("VELOCITY_ANIM_DEBUG"))
-        fprintf(stderr, "[spaces] %.3f slide %d -> %d (dir %d%s): %zu pictures\n", mo::now(), from, to, dir, bounce ? ", bounce" : "",
+        fprintf(stderr, "[spaces] %.3f slide %d -> %d (dir %d%s): %zu pictures\n", mo::now(), from, to, dir,
+                bounce ? ", bounce" : "",
                 sp->items.size());
 }
 

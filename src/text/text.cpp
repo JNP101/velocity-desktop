@@ -153,7 +153,8 @@ int TextSystem::emojiFace() {
     emojiFace_ = -1;
     int idx = 0;
     // Velocity OS's own (SphereColorEmoji, data/emoji) first
-    std::string path = findFont("SphereColorEmoji,Noto Color Emoji,Twemoji,Twitter Color Emoji,emoji", FC_WEIGHT_REGULAR, idx);
+    std::string path = findFont("SphereColorEmoji,Noto Color Emoji,Twemoji,Twitter Color Emoji,emoji",
+                                FC_WEIGHT_REGULAR, idx);
     if (!path.empty()) {
         int n = openCached(path.c_str(), idx, FC_WEIGHT_REGULAR, "emoji", 0x1F600);
         if (n >= 0 && faces_[n].color) emojiFace_ = n;
@@ -173,7 +174,8 @@ int TextSystem::fallbackFace(uint32_t cp, int weight) {
                        || (cp >= 0xFF00 && cp < 0xFFF0) ? "zh-cn" : nullptr;
     // Velocity OS's cascade: Google Sans (Thai and most other scripts), Noto Sans Thai, then
     // Noto Sans CJK for Han / kana / Hangul
-    const char* cjk = !lang ? nullptr : !strcmp(lang, "ja") ? "Noto Sans CJK JP" : !strcmp(lang, "ko") ? "Noto Sans CJK KR"
+    const char* cjk = !lang ? nullptr : !strcmp(lang, "ja") ? "Noto Sans CJK JP" : !strcmp(lang, "ko")
+        ? "Noto Sans CJK KR"
                     : !strcmp(lang, "zh-cn") ? "Noto Sans CJK SC" : nullptr;
     const bool thai = lang && !strcmp(lang, "th");
     // the person's Thai or CJK font first
@@ -181,7 +183,8 @@ int TextSystem::fallbackFace(uint32_t cp, int weight) {
                     : cjk && !gChoice.cjk.empty() ? gChoice.cjk.c_str() : nullptr;
     std::vector<const char*> cascade;
     if (own) cascade.push_back(own);
-    for (const char* fam : {cjk ? cjk : "Google Sans", thai ? "Noto Sans Thai" : "Noto Sans CJK SC", "Noto Sans CJK SC"})
+    for (const char* fam : {cjk ? cjk : "Google Sans", thai ? "Noto Sans Thai" : "Noto Sans CJK SC",
+                            "Noto Sans CJK SC"})
         cascade.push_back(fam);
     for (const char* fam : cascade) {
         FcPattern* fp = FcPatternCreate();
@@ -283,7 +286,8 @@ static void addAppFonts() {
         if (std::filesystem::is_directory(c, ec)) {
             std::string d = std::filesystem::absolute(c, ec).lexically_normal().string();
             gAppFontsDir = d;
-            if (FcConfigAppFontAddDir(nullptr, (const FcChar8*)d.c_str())) fprintf(stderr, "[text] fonts: %s\n", d.c_str());
+            if (FcConfigAppFontAddDir(nullptr, (const FcChar8*)d.c_str()))
+                fprintf(stderr, "[text] fonts: %s\n", d.c_str());
             return;
         }
 }
@@ -350,7 +354,8 @@ bool TextSystem::loadSlots() {
     // Velocity OS: Inter (variable: weight and optical size), then per character Google Sans (Thai...) and
     // Noto Sans CJK (fallbackFace); the person's own choice before them
     std::string uiL = familyFirst(gChoice.ui, "Inter Variable,Inter,Cantarell,Ubuntu,Noto Sans,DejaVu Sans,sans-serif");
-    std::string displayL = gChoice.ui.empty() ? std::string("Inter Display,Inter Variable,Inter,Cantarell,Ubuntu,Noto Sans,sans-serif") : uiL;
+    std::string displayL = gChoice.ui.empty()
+        ? std::string("Inter Display,Inter Variable,Inter,Cantarell,Ubuntu,Noto Sans,sans-serif") : uiL;
     std::string monoL = familyFirst(gChoice.mono, "JetBrains Mono,Fira Code,Ubuntu Mono,DejaVu Sans Mono,monospace");
     const char* ui = uiL.c_str();
     const char* display = displayL.c_str();
@@ -468,7 +473,8 @@ const TextSystem::ColorGlyph* TextSystem::colorGlyph(int fi, int sizeQ, uint32_t
             }
             // rows bottom-up: the image shader samples with a flipped v
             unsigned char* d = &px[((size_t)(dh - 1 - y) * dw + x) * 4];
-            for (int k = 0; k < 4; k++) d[k] = (unsigned char)std::clamp(std::lround(acc[k] / std::max(wsum, 1e-6f)), 0L, 255L);
+            for (int k = 0; k < 4; k++)
+                d[k] = (unsigned char)std::clamp(std::lround(acc[k] / std::max(wsum, 1e-6f)), 0L, 255L);
         }
     }
     glGenTextures(1, &out.tex);
@@ -566,16 +572,19 @@ const TextSystem::Shaped& TextSystem::shape(Font f, float size, std::string_view
             // Thai / CJK with a font of their own chosen: that font, even where the UI font has them
             bool ownScript = (!gChoice.thai.empty() && cp >= 0x0E00 && cp < 0x0E80) ||
                              (!gChoice.cjk.empty() && ((cp >= 0x2E80 && cp < 0xA000) || (cp >= 0xAC00 && cp < 0xD7B0) ||
-                                                        (cp >= 0xF900 && cp < 0xFB00) || (cp >= 0xFF00 && cp < 0xFFF0)));
+                                                        (cp >= 0xF900 && cp < 0xFB00) ||
+                                                            (cp >= 0xFF00 && cp < 0xFFF0)));
             if (fc == primary && cp >= 0x80 && (ownScript || !FT_Get_Char_Index(faces_[primary].face, cp))) {
                 if (int fb = fallbackFace(cp, weight); fb >= 0) fc = fb;
                 else if (faces_[kFallback].face && FT_Get_Char_Index(faces_[kFallback].face, cp)) fc = kFallback;
             }
             // combining marks stay with the run they belong to
             // (Thai: only the vowels / tone marks above and below; เ แ โ ใ ไ are letters of their own)
-            bool mark = (cp >= 0x300 && cp < 0x370) || cp == 0xE31 || (cp >= 0xE34 && cp <= 0xE3A) || (cp >= 0xE47 && cp <= 0xE4E);
+            bool mark = (cp >= 0x300 && cp < 0x370) || cp == 0xE31 || (cp >= 0xE34 && cp <= 0xE3A) ||
+                (cp >= 0xE47 && cp <= 0xE4E);
             // emoji sequences too (ZWJ families, skin tones, VS16, keycaps, flag tags): the emoji font joins them
-            mark = mark || cp == 0x200D || cp == 0xFE0F || cp == 0xFE0E || cp == 0x20E3 || (cp >= 0x1F3FB && cp <= 0x1F3FF) ||
+            mark = mark || cp == 0x200D || cp == 0xFE0F || cp == 0xFE0E || cp == 0x20E3 ||
+                (cp >= 0x1F3FB && cp <= 0x1F3FF) ||
                    (cp >= 0xE0020 && cp <= 0xE007F);
             if (runFace < 0) runFace = fc;
             else if (fc != runFace && !mark) { i = at; break; }
@@ -590,7 +599,8 @@ const TextSystem::Shaped& TextSystem::shape(Font f, float size, std::string_view
             {HB_TAG('l', 'i', 'g', 'a'), 0, 0, (unsigned)-1},
             {HB_TAG('c', 'a', 'l', 't'), 0, 0, (unsigned)-1},
             {HB_TAG('d', 'l', 'i', 'g'), 0, 0, (unsigned)-1}};
-        if ((f == Mono || f == MonoBold) && !fi.color) hb_shape(fi.hb, buf_, monoFeatures, 3);   // emoji sequences need liga
+        // emoji sequences need liga
+        if ((f == Mono || f == MonoBold) && !fi.color) hb_shape(fi.hb, buf_, monoFeatures, 3);
         else hb_shape(fi.hb, buf_, nullptr, 0);
         unsigned n = 0;
         hb_glyph_info_t* info = hb_buffer_get_glyph_infos(buf_, &n);

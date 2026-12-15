@@ -13,7 +13,9 @@ Page SystemSettings::notifications() {
     Group a{tr("Application Notifications")};
     for (auto& id : S::notificationApps()) {
         std::string i = id;
-        a.rows.push_back(toggle(S::appDisplayName(id), S::notificationsEnabled(id), [i](bool v) { S::setNotificationsEnabled(i, v); }));
+        a.rows.push_back(toggle(S::appDisplayName(id), S::notificationsEnabled(id), [i](bool v) {
+            S::setNotificationsEnabled(i, v);
+        }));
     }
     if (a.rows.empty()) a.rows.push_back(value(tr("No applications have sent notifications"), ""));
     p.groups.push_back(a);
@@ -77,14 +79,17 @@ Page SystemSettings::sound() {
         o.rows.push_back(r);
     }
     if (a.alsa.empty() && o.rows.size() <= 2) o.rows.push_back(value(tr("Output"), tr("No sound cards found (ALSA)")));
-    if (!a.ok) o.rows.push_back(value(tr("Sound server"), tr("Not running (PipeWire or PulseAudio): outputs can't be switched")));
+    if (!a.ok)
+        o.rows.push_back(value(tr("Sound server"),
+                               tr("Not running (PipeWire or PulseAudio): outputs can't be switched")));
     p.groups.push_back(o);
 
     // Audio Input: the microphones ALSA has (built-in, the mic / headset jack, USB), then the server's others
     Group i{tr("Audio Input")};
     i.subtitle = inputError;
     if (a.ok) {
-        i.rows.push_back(slider(tr("Input volume"), a.inputVolume, [](float v) { S::setInputVolume(v); }, "microphone.fill", "microphone.fill"));
+        i.rows.push_back(slider(tr("Input volume"), a.inputVolume, [](float v) { S::setInputVolume(v); },
+                                "microphone.fill", "microphone.fill"));
         i.rows.push_back(toggle(tr("Mute input"), a.inputMuted, [](bool v) { S::setInputMuted(v); }));
     }
     for (auto& d : a.alsaIn) {
@@ -196,10 +201,13 @@ Page SystemSettings::privacy() {
     Group g{tr("Privacy")};
     g.rows.push_back(withIcon(gsToggle(tr("Location Services"), "org.gnome.system.location", "enabled", false,
                                        tr("Apps may use your approximate location")), "location.fill", cBlue));
-    g.rows.push_back(withIcon(gsToggle(tr("Camera"), PRIV, "disable-camera", true, tr("Allow apps to use the camera")), "camera.fill", cGray));
-    g.rows.push_back(withIcon(gsToggle(tr("Microphone"), PRIV, "disable-microphone", true, tr("Allow apps to use the microphone")),
+    g.rows.push_back(withIcon(gsToggle(tr("Camera"), PRIV, "disable-camera", true, tr("Allow apps to use the camera")),
+                              "camera.fill", cGray));
+    g.rows.push_back(withIcon(gsToggle(tr("Microphone"), PRIV, "disable-microphone", true,
+                                       tr("Allow apps to use the microphone")),
                               "microphone.fill", cOrange));
-    g.rows.push_back(withIcon(gsToggle(tr("Recent files"), PRIV, "remember-recent-files", false, tr("Remember recently used files")),
+    g.rows.push_back(withIcon(gsToggle(tr("Recent files"), PRIV, "remember-recent-files", false,
+                                       tr("Remember recently used files")),
                               "clock.fill", cBlue));
     g.rows.push_back(withIcon(gsToggle(tr("Report technical problems"), PRIV, "report-technical-problems"),
                               "exclamationmark.bubble.fill", cGray));
@@ -212,12 +220,14 @@ Page SystemSettings::privacy() {
         int on = 0;
         for (auto& x : gs) on += x.allowed();
         std::string v = gs.empty() ? tr("None") : trf("%1 of %2", on, gs.size());
-        a.rows.push_back(withIcon(link(tr(k.label), [this, k] { push(k.label, [this, k] { return accessPage(k); }); }, v), k.symbol, accessTint(k.id)));
+        a.rows.push_back(withIcon(link(tr(k.label), [this, k] { push(k.label, [this, k] { return accessPage(k); }); },
+                                       v), k.symbol, accessTint(k.id)));
     }
     int disks = 0;
     for (auto& e : sphere::perms::load()) disks += e.kind == "disk" && e.allow;
     a.rows.push_back(withIcon(link(tr("Disks"), [this] { push(N_("Disks"), [this] { return disksPage(); }); },
-                                   settings().flag("disks.allowAll") ? tr("Always allowed") : disks ? trf("%1 allowed", disks) : tr("Ask")),
+                                   settings().flag("disks.allowAll") ? tr("Always allowed") : disks
+                                       ? trf("%1 allowed", disks) : tr("Ask")),
                               "externaldrive", cGray));
     p.groups.push_back(a);
     Group s{tr("Security")};
@@ -233,7 +243,8 @@ Page SystemSettings::privacy() {
     Group t{tr("Trash and Temporary Files")};
     t.rows.push_back(gsToggle(tr("Empty Trash automatically"), PRIV, "remove-old-trash-files"));
     t.rows.push_back(gsToggle(tr("Remove old temporary files"), PRIV, "remove-old-temp-files"));
-    t.rows.push_back(gsIntChoice(tr("Remove files older than"), PRIV, "old-files-age", {{1, days(1)}, {7, days(7)}, {14, days(14)}, {30, days(30)}}));
+    t.rows.push_back(gsIntChoice(tr("Remove files older than"), PRIV, "old-files-age",
+                                 {{1, days(1)}, {7, days(7)}, {14, days(14)}, {30, days(30)}}));
     p.groups.push_back(t);
     return p;
 }

@@ -29,7 +29,8 @@ GDBusConnection* bus() {
             auto any = [](GDBusConnection*, const gchar*, const gchar*, const gchar*, const gchar*, GVariant*, gpointer) {
                 gChanged = true;
             };
-            g_dbus_connection_signal_subscribe(b, kUD, nullptr, nullptr, nullptr, nullptr, G_DBUS_SIGNAL_FLAGS_NONE, any,
+            g_dbus_connection_signal_subscribe(b, kUD, nullptr, nullptr, nullptr, nullptr, G_DBUS_SIGNAL_FLAGS_NONE,
+                                               any,
                                                nullptr, nullptr);
         }
         return b;
@@ -155,7 +156,8 @@ std::string runOut(const std::vector<std::string>& argv, bool* ok = nullptr) {
     a.push_back(nullptr);
     gchar* out = nullptr;
     gint status = 1;
-    gboolean r = g_spawn_sync(nullptr, a.data(), nullptr, GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL), nullptr, nullptr,
+    gboolean r = g_spawn_sync(nullptr, a.data(), nullptr, GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL),
+                              nullptr, nullptr,
                               &out, nullptr, &status, nullptr);
     std::string s = out ? out : "";
     g_free(out);
@@ -199,7 +201,8 @@ void privileged(std::vector<std::string> argv, Done done) {
         std::string m = err ? err : "";
         g_free(err);
         while (!m.empty() && (m.back() == '\n' || m.back() == ' ')) m.pop_back();
-        if (!ok && g_subprocess_get_if_exited(p) && (g_subprocess_get_exit_status(p) == 126 || g_subprocess_get_exit_status(p) == 127))
+        if (!ok && g_subprocess_get_if_exited(p) &&
+            (g_subprocess_get_exit_status(p) == 126 || g_subprocess_get_exit_status(p) == 127))
             m = m.empty() ? "Not authorized." : m;
         g_object_unref(p);
         gChanged = true;
@@ -259,7 +262,8 @@ void readZfs(State& st) {
             bool group = name.find('-') != std::string::npos && name[0] != '/';   // mirror-0, raidz1-0, logs...
             if (group || name == "logs" || name == "cache" || name == "spares") {
                 p.vdevs.push_back(name + ":");
-            } else if (!p.vdevs.empty() && p.vdevs.back().back() != '\n' && ind > 4 && p.vdevs.back().find(':') != std::string::npos) {
+            } else if (!p.vdevs.empty() && p.vdevs.back().back() != '\n' && ind > 4 &&
+                       p.vdevs.back().find(':') != std::string::npos) {
                 p.vdevs.back() += " " + name;
             } else {
                 p.vdevs.push_back(name);
@@ -270,7 +274,8 @@ void readZfs(State& st) {
 }
 
 std::map<std::string, std::pair<bool, u64>> gResize;
-std::set<std::string> gFakeRepaired;   // the fake's Windows partition checks clean once repaired   // fs -> (available, mode flags)
+// the fake's Windows partition checks clean once repaired // fs -> (available, mode flags)
+std::set<std::string> gFakeRepaired;
 std::map<std::string, bool> gCheck;
 
 } // namespace
@@ -311,8 +316,10 @@ void refresh() {
     if (fake()) return;
     State st;
     GDBusConnection* b = bus();
-    GVariant* r = b ? g_dbus_connection_call_sync(b, kUD, kRoot, "org.freedesktop.DBus.ObjectManager", "GetManagedObjects",
-                                                  nullptr, G_VARIANT_TYPE("(a{oa{sa{sv}}})"), G_DBUS_CALL_FLAGS_NONE, 3000,
+    GVariant* r = b ? g_dbus_connection_call_sync(b, kUD, kRoot, "org.freedesktop.DBus.ObjectManager",
+                                                  "GetManagedObjects",
+                                                  nullptr, G_VARIANT_TYPE("(a{oa{sa{sv}}})"), G_DBUS_CALL_FLAGS_NONE,
+                                                      3000,
                                                   nullptr, nullptr)
                     : nullptr;
     if (r) {
@@ -431,7 +438,8 @@ void refresh() {
         };
         auto systemMount = [](const std::vector<std::string>& ms) {
             for (auto& m : ms)
-                if (m == "/" || m == "/usr" || m == "/var" || m == "/home" || m == "/boot" || m == "/boot/efi" || m == "/efi")
+                if (m == "/" || m == "/usr" || m == "/var" || m == "/home" || m == "/boot" || m == "/boot/efi" ||
+                    m == "/efi")
                     return true;
             return false;
         };
@@ -446,7 +454,8 @@ void refresh() {
             v.size = num(pt, "Size");
             v.partType = str(pt, "Type");
             v.partName = str(pt, "Name");
-            v.bootable = (num(pt, "Flags") & 0x80) || v.partType == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" || v.partType == "0xef";
+            v.bootable = (num(pt, "Flags") & 0x80) || v.partType == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" ||
+                v.partType == "0xef";
             v.system = systemMount(v.mounts) || systemMount(v.clearMounts);
             parts[str(pt, "Table")].push_back(v);
         }
@@ -541,7 +550,8 @@ void refresh() {
         if (!asked) {
             asked = true;
             for (const char* f : {"ext4", "btrfs", "xfs", "exfat", "vfat", "ntfs", "f2fs", "swap"}) {
-                GVariant* c = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager", "CanFormat",
+                GVariant* c = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager",
+                                                          "CanFormat",
                                                           g_variant_new("(s)", f), G_VARIANT_TYPE("((bs))"),
                                                           G_DBUS_CALL_FLAGS_NONE, 2000, nullptr, nullptr);
                 if (!c) continue;
@@ -550,7 +560,8 @@ void refresh() {
                 g_variant_get(c, "((b&s))", &yes, &util);
                 if (yes) formats.push_back(f);
                 g_variant_unref(c);
-                GVariant* rz = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager", "CanResize",
+                GVariant* rz = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager",
+                                                           "CanResize",
                                                            g_variant_new("(s)", f), G_VARIANT_TYPE("((bts))"),
                                                            G_DBUS_CALL_FLAGS_NONE, 2000, nullptr, nullptr);
                 if (rz) {
@@ -561,7 +572,8 @@ void refresh() {
                     gResize[f] = {(bool)av, mode};
                     g_variant_unref(rz);
                 }
-                GVariant* ck = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager", "CanCheck",
+                GVariant* ck = g_dbus_connection_call_sync(b, kUD, kManager, "org.freedesktop.UDisks2.Manager",
+                                                           "CanCheck",
                                                            g_variant_new("(s)", f), G_VARIANT_TYPE("((bs))"),
                                                            G_DBUS_CALL_FLAGS_NONE, 2000, nullptr, nullptr);
                 if (ck) {
@@ -607,19 +619,27 @@ Step unmountStep(const std::string& id, bool lockToo = false) {
         std::vector<Step> s;
         if (v && !v->clearMounts.empty()) {
             std::string c = v->clearId;
-            s.push_back([c](Done d) { callDone(c, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d); });
+            s.push_back([c](Done d) {
+                callDone(c, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d);
+            });
         }
         if (v && !v->mounts.empty()) {
             std::string p = v->id;
-            s.push_back([p](Done d) { callDone(p, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d); });
+            s.push_back([p](Done d) {
+                callDone(p, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d);
+            });
         }
         if (v && v->swapOn) {
             std::string p = v->id;
-            s.push_back([p](Done d) { callDone(p, "org.freedesktop.UDisks2.Swapspace", "Stop", g_variant_new("(@a{sv})", noOpts()), d); });
+            s.push_back([p](Done d) {
+                callDone(p, "org.freedesktop.UDisks2.Swapspace", "Stop", g_variant_new("(@a{sv})", noOpts()), d);
+            });
         }
         if (v && lockToo && !v->clearId.empty()) {
             std::string p = v->id;
-            s.push_back([p](Done d) { callDone(p, "org.freedesktop.UDisks2.Encrypted", "Lock", g_variant_new("(@a{sv})", noOpts()), d); });
+            s.push_back([p](Done d) {
+                callDone(p, "org.freedesktop.UDisks2.Encrypted", "Lock", g_variant_new("(@a{sv})", noOpts()), d);
+            });
         }
         chain(s, next);
     };
@@ -705,7 +725,8 @@ void unlock(const std::string& id, const std::string& pass, Done done) {
         return fakedisk::run("unlock", [id, pass](State& s) -> std::string {
             Volume* v = fvol(s, id);
             if (!v) return "No such volume.";
-            if (pass != "sphere") return "Failed to activate device: Operation not permitted";   // the fake's passphrase
+            // the fake's passphrase
+            if (pass != "sphere") return "Failed to activate device: Operation not permitted";
             v->clearId = v->id + "/clear";
             v->clearDevice = "/dev/mapper/luks-" + v->uuid;
             v->clearFs = "ext4";
@@ -743,10 +764,12 @@ void setLabel(const std::string& id, const std::string& label, Done done) {
         }, done);
     const Volume* v = findVol(id);
     std::string target = v && !v->clearId.empty() ? v->clearId : id;
-    callDone(target, "org.freedesktop.UDisks2.Filesystem", "SetLabel", g_variant_new("(s@a{sv})", label.c_str(), noOpts()), done);
+    callDone(target, "org.freedesktop.UDisks2.Filesystem", "SetLabel",
+             g_variant_new("(s@a{sv})", label.c_str(), noOpts()), done);
 }
 
-void format(const std::string& id, const std::string& fs, const std::string& label, bool encrypt, const std::string& pass,
+void format(const std::string& id, const std::string& fs, const std::string& label, bool encrypt,
+            const std::string& pass,
             Done done) {
     if (fake())
         return fakedisk::run("format", [=](State& s) -> std::string {
@@ -812,15 +835,18 @@ void eraseDisk(const std::string& diskId, const std::string& scheme, const std::
     for (auto& d : state().disks)
         if (d.id == diskId)
             for (auto& v : d.vols)
-                if (v.kind != VKind::Free && (v.mounted() || v.swapOn || !v.clearId.empty())) steps.push_back(unmountStep(v.id, true));
+                if (v.kind != VKind::Free && (v.mounted() || v.swapOn || !v.clearId.empty()))
+                    steps.push_back(unmountStep(v.id, true));
     steps.push_back([diskId, scheme](Done d) {
-        callDone(diskId, "org.freedesktop.UDisks2.Block", "Format", g_variant_new("(s@a{sv})", scheme.c_str(), noOpts()), d);
+        callDone(diskId, "org.freedesktop.UDisks2.Block", "Format",
+                 g_variant_new("(s@a{sv})", scheme.c_str(), noOpts()), d);
     });
     if (!fs.empty())
         steps.push_back([=](Done d) {
             call(diskId, "org.freedesktop.UDisks2.PartitionTable", "CreatePartitionAndFormat",
                  g_variant_new("(ttss@a{sv}s@a{sv})", (guint64)kMiB, (guint64)0, gptType(fs, scheme == "dos").c_str(),
-                               scheme == "gpt" ? label.c_str() : "", noOpts(), fs.c_str(), formatOpts(label, encrypt, pass)),
+                               scheme == "gpt" ? label.c_str() : "", noOpts(), fs.c_str(),
+                                   formatOpts(label, encrypt, pass)),
                  "(o)", [d](GVariant*, const std::string& err) { d(err.empty(), err); });
         });
     chain(steps, done);
@@ -857,7 +883,8 @@ void createPartition(const std::string& diskId, u64 offset, u64 size, const std:
     bool dos = table == "dos";
     if (fs.empty())
         call(diskId, "org.freedesktop.UDisks2.PartitionTable", "CreatePartition",
-             g_variant_new("(ttss@a{sv})", (guint64)offset, (guint64)size, gptType("ext4", dos).c_str(), "", noOpts()), "(o)",
+             g_variant_new("(ttss@a{sv})", (guint64)offset, (guint64)size, gptType("ext4", dos).c_str(), "", noOpts()),
+                 "(o)",
              [done](GVariant*, const std::string& err) { done(err.empty(), err); });
     else
         call(diskId, "org.freedesktop.UDisks2.PartitionTable", "CreatePartitionAndFormat",
@@ -878,7 +905,8 @@ void deletePartition(const std::string& id, Done done) {
         }, done);
     std::string i = id;
     chain({unmountStep(id, true),
-           [i](Done d) { callDone(i, "org.freedesktop.UDisks2.Partition", "Delete", g_variant_new("(@a{sv})", noOpts()), d); }},
+           [i](Done d) { callDone(i, "org.freedesktop.UDisks2.Partition", "Delete", g_variant_new("(@a{sv})", noOpts()),
+                                  d); }},
           done);
 }
 
@@ -904,10 +932,12 @@ void resizePartition(const std::string& id, u64 size, Done done) {
     std::string i = id, fs = v->fs;
     bool hasFs = !fs.empty() && fs != "crypto_LUKS" && fs != "LVM2_member" && fs != "zfs_member" && fs != "swap";
     Step fsStep = [i, size, shrink](Done d) {
-        callDone(i, "org.freedesktop.UDisks2.Filesystem", "Resize", g_variant_new("(t@a{sv})", (guint64)(shrink ? size : 0), noOpts()), d);
+        callDone(i, "org.freedesktop.UDisks2.Filesystem", "Resize",
+                 g_variant_new("(t@a{sv})", (guint64)(shrink ? size : 0), noOpts()), d);
     };
     Step partStep = [i, size](Done d) {
-        callDone(i, "org.freedesktop.UDisks2.Partition", "Resize", g_variant_new("(t@a{sv})", (guint64)size, noOpts()), d);
+        callDone(i, "org.freedesktop.UDisks2.Partition", "Resize", g_variant_new("(t@a{sv})", (guint64)size, noOpts()),
+                 d);
     };
     std::vector<Step> steps = {unmountStep(id)};
     if (shrink) {
@@ -928,7 +958,8 @@ void setPartitionName(const std::string& id, const std::string& name, Done done)
             v->partName = name;
             return "";
         }, done);
-    callDone(id, "org.freedesktop.UDisks2.Partition", "SetName", g_variant_new("(s@a{sv})", name.c_str(), noOpts()), done);
+    callDone(id, "org.freedesktop.UDisks2.Partition", "SetName", g_variant_new("(s@a{sv})", name.c_str(), noOpts()),
+             done);
 }
 
 void check(const std::string& id, std::function<void(bool, bool, const std::string&)> done) {
@@ -936,7 +967,8 @@ void check(const std::string& id, std::function<void(bool, bool, const std::stri
         fakedisk::run("check", [id](State& s) -> std::string { return fvol(s, id) ? "" : "No such volume."; },
                       [id, done](bool ok, const std::string& err) {
                           Volume* v = fvol(fakedisk::model(), id);
-                          done(ok, ok && v && (v->label != "Windows" || gFakeRepaired.count(id)), err);   // the fake's Windows needs repair
+                          // the fake's Windows needs repair
+                          done(ok, ok && v && (v->label != "Windows" || gFakeRepaired.count(id)), err);
                       });
         return;
     }
@@ -951,7 +983,8 @@ void check(const std::string& id, std::function<void(bool, bool, const std::stri
                  if (r) g_variant_get(r, "(b)", &clean);
                  auto finish = [done, r, clean, err](bool, const std::string&) { done(r != nullptr, clean, err); };
                  if (wasMounted && clean)   // put it back as it was
-                     call(target, "org.freedesktop.UDisks2.Filesystem", "Mount", g_variant_new("(@a{sv})", noOpts()), "(s)",
+                     call(target, "org.freedesktop.UDisks2.Filesystem", "Mount", g_variant_new("(@a{sv})", noOpts()),
+                          "(s)",
                           [finish](GVariant*, const std::string& e) { finish(e.empty(), e); });
                  else
                      finish(true, "");
@@ -996,10 +1029,13 @@ void eject(const std::string& diskId, Done done) {
         if (d.id == diskId) {
             drive = d.driveId;
             for (auto& v : d.vols)
-                if (v.kind != VKind::Free && (v.mounted() || !v.clearId.empty())) steps.push_back(unmountStep(v.id, true));
+                if (v.kind != VKind::Free && (v.mounted() || !v.clearId.empty()))
+                    steps.push_back(unmountStep(v.id, true));
         }
     if (!drive.empty())
-        steps.push_back([drive](Done d) { callDone(drive, "org.freedesktop.UDisks2.Drive", "Eject", g_variant_new("(@a{sv})", noOpts()), d); });
+        steps.push_back([drive](Done d) {
+            callDone(drive, "org.freedesktop.UDisks2.Drive", "Eject", g_variant_new("(@a{sv})", noOpts()), d);
+        });
     chain(steps, done);
 }
 
@@ -1011,10 +1047,13 @@ void powerOff(const std::string& diskId, Done done) {
         if (d.id == diskId) {
             drive = d.driveId;
             for (auto& v : d.vols)
-                if (v.kind != VKind::Free && (v.mounted() || !v.clearId.empty())) steps.push_back(unmountStep(v.id, true));
+                if (v.kind != VKind::Free && (v.mounted() || !v.clearId.empty()))
+                    steps.push_back(unmountStep(v.id, true));
         }
     if (!drive.empty())
-        steps.push_back([drive](Done d) { callDone(drive, "org.freedesktop.UDisks2.Drive", "PowerOff", g_variant_new("(@a{sv})", noOpts()), d); });
+        steps.push_back([drive](Done d) {
+            callDone(drive, "org.freedesktop.UDisks2.Drive", "PowerOff", g_variant_new("(@a{sv})", noOpts()), d);
+        });
     chain(steps, done);
 }
 
@@ -1023,7 +1062,8 @@ bool canResize(const std::string& fs, bool shrink) {
     if (fs.empty()) return true;   // no filesystem: just the partition
     auto it = gResize.find(fs);
     if (it == gResize.end() || !it->second.first) return false;
-    u64 m = it->second.second;   // UDisksPartitionTypeInfo flags: 2 offline shrink, 4 offline grow, 8 online shrink, 16 online grow
+    // UDisksPartitionTypeInfo flags: 2 offline shrink, 4 offline grow, 8 online shrink, 16 online grow
+    u64 m = it->second.second;
     return shrink ? (m & (2 | 8)) : (m & (4 | 16));
 }
 
@@ -1081,7 +1121,8 @@ void deleteVG(const std::string& vgId, Done done) {
             for (auto& l : g.lvs)
                 if (!l.mounts.empty()) {
                     std::string b = l.blockId;
-                    steps.push_back([b](Done d) { callDone(b, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d); });
+                    steps.push_back([b](Done d) { callDone(b, "org.freedesktop.UDisks2.Filesystem", "Unmount",
+                                                           g_variant_new("(@a{sv})", noOpts()), d); });
                 }
     steps.push_back([vgId](Done d) {
         callDone(vgId, "org.freedesktop.UDisks2.VolumeGroup", "Delete", g_variant_new("(b@a{sv})", TRUE, noOpts()), d);
@@ -1095,7 +1136,9 @@ void createLV(const std::string& vgId, const std::string& name, u64 size, const 
             for (auto& g : s.vgs)
                 if (g.id == vgId) {
                     u64 sz = (size + g.extent - 1) / g.extent * g.extent;
-                    if (sz > g.free) return "Insufficient free space: the volume group has " + std::to_string(g.free / kMiB) + " MiB free.";
+                    if (sz > g.free)
+                        return "Insufficient free space: the volume group has " + std::to_string(g.free / kMiB) +
+                        " MiB free.";
                     for (auto& l : g.lvs)
                         if (l.name == name) return "A logical volume with that name already exists.";
                     LV l;
@@ -1161,9 +1204,12 @@ void deleteLV(const std::string& lvId, Done done) {
         for (auto& l : g.lvs)
             if (l.id == lvId && !l.mounts.empty()) {
                 std::string b = l.blockId;
-                steps.push_back([b](Done d) { callDone(b, "org.freedesktop.UDisks2.Filesystem", "Unmount", g_variant_new("(@a{sv})", noOpts()), d); });
+                steps.push_back([b](Done d) { callDone(b, "org.freedesktop.UDisks2.Filesystem", "Unmount",
+                                                       g_variant_new("(@a{sv})", noOpts()), d); });
             }
-    steps.push_back([lvId](Done d) { callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Delete", g_variant_new("(@a{sv})", noOpts()), d); });
+    steps.push_back([lvId](Done d) {
+        callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Delete", g_variant_new("(@a{sv})", noOpts()), d);
+    });
     chain(steps, done);
 }
 
@@ -1186,7 +1232,8 @@ void resizeLV(const std::string& lvId, u64 size, Done done) {
     GVariantBuilder b;
     g_variant_builder_init(&b, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&b, "{sv}", "resize_fsys", g_variant_new_boolean(TRUE));
-    callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Resize", g_variant_new("(t@a{sv})", (guint64)size, g_variant_builder_end(&b)), done);
+    callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Resize",
+             g_variant_new("(t@a{sv})", (guint64)size, g_variant_builder_end(&b)), done);
 }
 
 void activateLV(const std::string& lvId, bool on, Done done) {
@@ -1205,7 +1252,8 @@ void activateLV(const std::string& lvId, bool on, Done done) {
         call(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Activate", g_variant_new("(@a{sv})", noOpts()), "(o)",
              [done](GVariant*, const std::string& err) { done(err.empty(), err); });
     else
-        callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Deactivate", g_variant_new("(@a{sv})", noOpts()), done);
+        callDone(lvId, "org.freedesktop.UDisks2.LogicalVolume", "Deactivate", g_variant_new("(@a{sv})", noOpts()),
+                 done);
 }
 
 // ===================================================================== ZFS
@@ -1234,7 +1282,9 @@ void createDataset(const std::string& name, Done done) {
             d.used = d.refer = 96 * 1024;
             d.avail = p->free;
             p->datasets.push_back(d);
-            std::sort(p->datasets.begin(), p->datasets.end(), [](const Dataset& a, const Dataset& b) { return a.name < b.name; });
+            std::sort(p->datasets.begin(), p->datasets.end(), [](const Dataset& a, const Dataset& b) {
+                return a.name < b.name;
+            });
             return "";
         }, done);
     privileged({"zfs", "create", name}, done);
@@ -1247,7 +1297,9 @@ void destroyDataset(const std::string& name, Done done) {
             if (!p) return "no such pool";
             auto& v = p->datasets;
             size_t n = v.size();
-            v.erase(std::remove_if(v.begin(), v.end(), [&](const Dataset& d) { return d.name == name || d.name.rfind(name + "/", 0) == 0; }),
+            v.erase(std::remove_if(v.begin(), v.end(), [&](const Dataset& d) {
+                return d.name == name || d.name.rfind(name + "/", 0) == 0;
+            }),
                     v.end());
             return n == v.size() ? "dataset does not exist" : "";
         }, done);

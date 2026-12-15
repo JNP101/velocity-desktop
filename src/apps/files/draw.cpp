@@ -57,7 +57,8 @@ void Files::build(ui::Node& root, bool focused) {
         ic.onPaint([this, icon, sym](const Rect& f) { symbol(f.inset(1.5f, 2), sym, accentInk(), icon); });
         if (unmounted) ic.fade(0.45f);   // not mounted: click to mount
         row.add(ic);
-        row.add(L.label(ts().ellipsize(Regular, 13, p.label(), sideW - 2 * kSideInset - 12 - 12 - 18 - 8 - (p.eject ? 22 : 0)),
+        row.add(L.label(ts().ellipsize(Regular, 13, p.label(),
+                                       sideW - 2 * kSideInset - 12 - 12 - 18 - 8 - (p.eject ? 22 : 0)),
                         Regular, 13, sel ? accentInk() : unmounted ? fg(0.45f) : kInk).shrink(1).grow());
         if (busy) {   // mounting
             ui::Node& sp = L.box().size(14, 14).margin(YGEdgeRight, 4);
@@ -95,7 +96,8 @@ void Files::build(ui::Node& root, bool focused) {
     const float headH = 28;
     bool saveBar = gChooser.on && gChooser.save;
     bool scopeBar = deepSearch();
-    topPad_ = toolbarH + (saveBar ? 44 : 0) + (isTrash() ? 34 : 0) + (scopeBar ? 34 : 0) + (view_ == ViewList ? headH : 0);
+    topPad_ = toolbarH + (saveBar ? 44 : 0) + (isTrash() ? 34 : 0) + (scopeBar ? 34 : 0) +
+        (view_ == ViewList ? headH : 0);
     ui::Node& stack = L.box().grow().shrink(1);
     ui::Node& overlay = L.box().absolute(0, 0).wPct(100).h(topPad_).column();
     // the fade runs a little past the toolbar (over the margin above the first row)
@@ -114,7 +116,8 @@ void Files::build(ui::Node& root, bool focused) {
     }
     std::string title = placeName(cwd_);
     // (clear of the lights and the sidebar button while the sidebar is away)
-    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, std::max(6.f, 84 + 44 + 10 - sideW)).padEdge(YGEdgeRight, 12)
+    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, std::max(6.f, 84 + 44 + 10 - sideW))
+        .padEdge(YGEdgeRight, 12)
                        .gap(10).align(YGAlignCenter).hit("title");
     struct Btn { std::string part; int glyph; std::string sym; };
     auto capsuleOf = [&](std::vector<Btn> btns, std::vector<bool> enabled, int on = -1) {
@@ -140,7 +143,8 @@ void Files::build(ui::Node& root, bool focused) {
     capsuleOf({{"back", 107, "chevron.left"}, {"fwd", 108, "chevron.right"}}, {!back_.empty(), !fwd_.empty()});
     tb.add(L.label(title, kTitleFont, 15, kInk).shrink(1).margin(YGEdgeLeft, 2));
     tb.add(L.spacer());
-    capsuleOf({{"viewicons", 109, "square.grid.2x2"}, {"viewlist", 110, "list.bullet"}, {"viewcolumns", -1, "rectangle.split.3x1"},
+    capsuleOf({{"viewicons", 109, "square.grid.2x2"}, {"viewlist", 110, "list.bullet"},
+               {"viewcolumns", -1, "rectangle.split.3x1"},
                {"viewgallery", -1, "rectangle.grid.1x2.gallery"}},
               {true, true, true, true}, view_);
     capsuleOf({{"newfolder", 105, "folder.badge.plus"}, {"trashsel", 127, "trash"}, {"more", 129, "ellipsis.circle"}},
@@ -151,7 +155,8 @@ void Files::build(ui::Node& root, bool focused) {
         bool active = searching_;
         sf.onPaint([this, &R, active](const Rect& f) {
             capsule(R, f);
-            if (active) R.rectBorder(f.inset(-1.5f), 19.5f, Color::black(0), 2.f, Color{kAccent.r, kAccent.g, kAccent.b, 0.7f});
+            if (active)
+                R.rectBorder(f.inset(-1.5f), 19.5f, Color::black(0), 2.f, Color{kAccent.r, kAccent.g, kAccent.b, 0.7f});
             symbol({f.x + 10, f.cy() - 6.5f, 13, 13}, "magnifyingglass", fg(0.6f), 103);
         });
         sf.add(L.box().w(16));
@@ -206,7 +211,8 @@ void Files::build(ui::Node& root, bool focused) {
                 if (on) R.rect(f, f.h / 2, fg(0.13f));
                 else if (hot) R.rect(f, f.h / 2, fg(0.07f));
             });
-            c.add(L.label(ts().ellipsize(on ? Semibold : Regular, 12.5f, label, 220), on ? Semibold : Regular, 12.5f, kInk));
+            c.add(L.label(ts().ellipsize(on ? Semibold : Regular, 12.5f, label, 220), on ? Semibold : Regular, 12.5f,
+                          kInk));
             bar.add(c);
         };
         chip(trf("“%1”", placeName(cwd_)), "scope:here", searchScope_ == 0 || atHome);
@@ -247,7 +253,8 @@ void Files::build(ui::Node& root, bool focused) {
     };
     ui::Node* scrollee = nullptr;   // what scroll_ moves (its height against the area's)
     if (view_ == ViewIcons) {
-        inner = &L.box().row().wrap().pad(14, 10).padEdge(YGEdgeTop, topPad_ + 10).gap(4, 6).align(YGAlignFlexStart).alignContent(YGAlignFlexStart);
+        inner = &L.box().row().wrap().pad(14, 10).padEdge(YGEdgeTop, topPad_ + 10).gap(4, 6).align(YGAlignFlexStart)
+            .alignContent(YGAlignFlexStart);
         for (size_t i = 0; i < entries_.size(); i++) {
             const FileEntry fe = entries_[i];
             bool sel = sel_.count((int)i) > 0;
@@ -258,7 +265,8 @@ void Files::build(ui::Node& root, bool focused) {
             bool trash = isTrash();
             bool hid = faded(fe);
             const float copying = copyProgress(fe.path);
-            ic.onPaint([this, &R, sel, target, fe, trash, hid, copying](const Rect& f) {   // a copy: it may slide out after it went
+            // a copy: it may slide out after it went
+            ic.onPaint([this, &R, sel, target, fe, trash, hid, copying](const Rect& f) {
                 if (target) R.rectBorder(f.inset(-4), 10, Color{kAccent.r, kAccent.g, kAccent.b, 0.22f}, 2.f, kAccent);
                 else if (sel) R.rect(f.inset(-3), 9, fg(0.12f));
                 if (copying >= 0) {   // still arriving: faded, with a bar of how far it has got across its foot
@@ -285,7 +293,9 @@ void Files::build(ui::Node& root, bool focused) {
             } else {
                 std::string name = ts().ellipsize(Regular, 12, fe.name, 92);
                 float tw = ts().measure(Regular, 12, name);
-                ui::Node& lbl = L.label(name, Regular, 12, sel ? Color::white() : !enabled(fe) ? fg(0.3f) : hid || notMounted(fe) || copying >= 0 ? fg(0.42f) : kInk, 1)
+                ui::Node& lbl = L.label(name, Regular, 12,
+                                        sel ? Color::white() : !enabled(fe) ? fg(0.3f) : hid || notMounted(fe) ||
+                                        copying >= 0 ? fg(0.42f) : kInk, 1)
                                     .w(tw + 10).h(18).margin(YGEdgeTop, 5);
                 lbl.onPaint([&R, sel](const Rect& f) { if (sel) R.rect(f, 5, kAccent); });
                 cell.add(lbl);
@@ -315,7 +325,9 @@ void Files::build(ui::Node& root, bool focused) {
             row.onPaint([&R, sel, odd, on, target](const Rect& f) {
                 if (sel) R.rect(f, 6, on ? kAccent : fg(0.16f));
                 else if (odd) R.rect(f, 6, fg(0.035f));
-                if (target) R.rectBorder(f, 6, Color{kAccent.r, kAccent.g, kAccent.b, sel ? 0.f : 0.18f}, 2.f, sel ? Color::white(0.9f) : kAccent);
+                if (target)
+                    R.rectBorder(f, 6, Color{kAccent.r, kAccent.g, kAccent.b, sel ? 0.f : 0.18f}, 2.f,
+                                 sel ? Color::white(0.9f) : kAccent);
             });
             ui::Node& ic = L.box().size(17, 17);
             bool trash = isTrash(), hid = faded(fe);
@@ -325,7 +337,9 @@ void Files::build(ui::Node& root, bool focused) {
             row.add(ic);
             Color c2 = sel && on ? Color::white(0.85f) : kInk2;
             if ((int)i == renaming_) row.add(nameField((int)i, 13, 0, 0).grow().shrink(1));
-            else row.add(L.label(fe.name, Regular, 13, sel && on ? Color::white() : !enabled(fe) ? fg(0.3f) : hid || notMounted(fe) || copying >= 0 ? fg(0.42f) : kInk).grow().shrink(1));
+            else row.add(L.label(fe.name, Regular, 13,
+                                 sel && on ? Color::white() : !enabled(fe) ? fg(0.3f) : hid || notMounted(fe) ||
+                                 copying >= 0 ? fg(0.42f) : kInk).grow().shrink(1));
             if (copying >= 0) {   // still arriving: how far, as a ring after its name
                 ui::Node& pr = L.box().size(14, 14);
                 Color pc = sel && on ? Color::white() : kAccent;
@@ -335,11 +349,14 @@ void Files::build(ui::Node& root, bool focused) {
             }
             std::string kind = kindOf(fe);
             std::string date = fe.app >= 0 ? "--" : dateOf(fe.mtime);
-            std::string size = fe.size && fe.type.rfind("x-sphere/", 0) == 0 && fe.type != "x-sphere/share" ? humanBytes(fe.size)
-                               : fe.dir || fe.broken || fe.app >= 0 || fe.type.rfind("x-sphere/", 0) == 0 ? "--" : humanBytes(fe.size);
+            std::string size = fe.size && fe.type.rfind("x-sphere/", 0) == 0 && fe.type != "x-sphere/share"
+                ? humanBytes(fe.size)
+                               : fe.dir || fe.broken || fe.app >= 0 || fe.type.rfind("x-sphere/", 0) == 0 ? "--"
+                                   : humanBytes(fe.size);
             row.add(L.label(ts().ellipsize(Regular, 12, date, colDate), Regular, 12, c2).w(colDate));
             row.add(L.label(ts().ellipsize(Regular, 12, size, colSize), Regular, 12, c2, 2).w(colSize));
-            row.add(L.label(ts().ellipsize(Regular, 12, kind, colKind), Regular, 12, c2).w(colKind).margin(YGEdgeLeft, 14));
+            row.add(L.label(ts().ellipsize(Regular, 12, kind, colKind), Regular, 12, c2).w(colKind)
+                    .margin(YGEdgeLeft, 14));
             inner->add(row);
         }
     } else if (view_ == ViewColumns) {
@@ -356,7 +373,8 @@ void Files::build(ui::Node& root, bool focused) {
     area.add(*inner);
     if (entries_.empty() && isNet() && query_.text.empty()) {
         // the Network: still looking, nothing found, or the server said no; Connect to Server either way
-        ui::Node& empty = L.box().absolute(0, 0).wPct(100).hPct(100).padEdge(YGEdgeTop, topPad_).column().center().gap(6);
+        ui::Node& empty = L.box().absolute(0, 0).wPct(100).hPct(100).padEdge(YGEdgeTop, topPad_).column().center()
+            .gap(6);
         bool server = cwd_ != kNetPlace;
         std::string msg = netLoading_ ? (server ? tr("Looking for shared folders…") : tr("Looking for computers…"))
                         : !netError_.empty() ? tr("Couldn't list what this server shares")
@@ -382,14 +400,16 @@ void Files::build(ui::Node& root, bool focused) {
         area.add(empty);
     } else if (entries_.empty()) {
         ui::Node& empty = L.box().absolute(0, 0).wPct(100).hPct(100).padEdge(YGEdgeTop, topPad_).center();
-        std::string msg = !query_.text.empty() ? tr("No Results") : isTrash() ? tr("The Trash is empty") : tr("This folder is empty");
+        std::string msg = !query_.text.empty() ? tr("No Results") : isTrash() ? tr("The Trash is empty")
+            : tr("This folder is empty");
         empty.add(L.label(msg, Medium, 13, fg(0.35f)));
         area.add(empty);
     }
     area.onPaintAfter([this, scrollee, &R](const Rect& f) {
         areaW_ = f.w;
         areaRect_ = f;
-        if (view_ == ViewGallery) maxScroll_ = std::max(0.f, 28 + entries_.size() * 80.f - 8 - f.w);   // the strip, sideways
+        // the strip, sideways
+        if (view_ == ViewGallery) maxScroll_ = std::max(0.f, 28 + entries_.size() * 80.f - 8 - f.w);
         else if (view_ == ViewColumns) maxScroll_ = std::max(0.f, scrollee->frame.h - (f.h - topPad_));
         else maxScroll_ = std::max(0.f, scrollee->frame.h - f.h);
         scroll_ = std::clamp(scroll_, 0.f, maxScroll_);
@@ -407,8 +427,10 @@ void Files::build(ui::Node& root, bool focused) {
             r().rectBorder({f.x + 4, f.y + topPad_ + 2, f.w - 8, f.h - topPad_ - 6}, 10, Color::black(0), 3.f,
                            Color{kAccent.r, kAccent.g, kAccent.b, 0.8f});
     });
-    if (maxScroll_ > 0 && (view_ == ViewIcons || view_ == ViewList)) {   // the scroll bar, over the right edge (only when there is something to scroll)
-        ui::Node& bar = L.box().floating().pin(YGEdgeRight, 0).pin(YGEdgeTop, topPad_ + 2).pin(YGEdgeBottom, 2).w(16).hit("vscroll");
+    // the scroll bar, over the right edge (only when there is something to scroll)
+    if (maxScroll_ > 0 && (view_ == ViewIcons || view_ == ViewList)) {
+        ui::Node& bar = L.box().floating().pin(YGEdgeRight, 0).pin(YGEdgeTop, topPad_ + 2).pin(YGEdgeBottom, 2).w(16)
+            .hit("vscroll");
         bar.onPaint([this, &R](const Rect& f) {
             barTrack_ = f.inset(0, 3);
             float total = areaH_ + maxScroll_;
@@ -427,7 +449,8 @@ void Files::build(ui::Node& root, bool focused) {
         area.add(bar);
     }
     if (view_ == ViewList) {
-        ui::Node& head = L.box().row().h(headH).padEdge(YGEdgeLeft, 18).padEdge(YGEdgeRight, 18).gap(8).align(YGAlignCenter);
+        ui::Node& head = L.box().row().h(headH).padEdge(YGEdgeLeft, 18).padEdge(YGEdgeRight, 18).gap(8)
+            .align(YGAlignCenter);
         head.add(L.box().w(17));
         auto col = [&](const std::string& name, int k, float w, int align) {
             bool on = sortKey_ == k;
@@ -440,7 +463,9 @@ void Files::build(ui::Node& root, bool focused) {
             if (on) {
                 ui::Node& ch = L.box().size(9, 9);
                 bool desc = sortDesc_;
-                ch.onPaint([this, desc](const Rect& f) { symbol(f, desc ? "chevron.up" : "chevron.down", kInk2, desc ? 104 : 102); });
+                ch.onPaint([this, desc](const Rect& f) {
+                    symbol(f, desc ? "chevron.up" : "chevron.down", kInk2, desc ? 104 : 102);
+                });
                 c.add(ch);
             }
             return &c;
@@ -459,7 +484,9 @@ void Files::build(ui::Node& root, bool focused) {
     status.onPaint([&R](const Rect& f) { R.rect({f.x, f.y, f.w, 1}, 0, kLine); });
     std::string st;
     bool rows = std::any_of(transfers_.begin(), transfers_.end(),
-                            [&](const std::shared_ptr<files::Transfer>& t) { return now() - shownT_[t.get()].since > 0.4f; });
+                            [&](const std::shared_ptr<files::Transfer>& t) {
+                                return now() - shownT_[t.get()].since > 0.4f;
+                            });
     if (!transfers_.empty() && !rows) {
         int n = 0;
         bool move = true;
@@ -475,7 +502,8 @@ void Files::build(ui::Node& root, bool focused) {
         std::string avail = humanBytes(freeBytes_);
         if (sel_.empty()) st = hasFree_ ? trnf(N_("%1 item, %2 available"), N_("%1 items, %2 available"), n, avail)
                                         : trn("%1 item", "%1 items", n);
-        else st = hasFree_ ? trf("%1 of %2 selected, %3 available", sel_.size(), n, avail) : trf("%1 of %2 selected", sel_.size(), n);
+        else st = hasFree_ ? trf("%1 of %2 selected, %3 available", sel_.size(), n, avail)
+            : trf("%1 of %2 selected", sel_.size(), n);
         if (isComputer() && sel_.size() == 1 && entries_[*sel_.begin()].avail >= 0) {
             const FileEntry& e = entries_[*sel_.begin()];
             st = trf("“%1”: %2 available of %3", e.name, humanBytes(e.avail), humanBytes(e.size));
@@ -505,7 +533,8 @@ void Files::build(ui::Node& root, bool focused) {
         box.onPaint([this, &R](const Rect&) {
             const Rect& f = areaRect_;
             float top = f.y + topPad_;
-            float y0 = std::max(std::min(band_.y0, band_.y1) - scroll_, top - 2), y1 = std::max(band_.y0, band_.y1) - scroll_;
+            float y0 = std::max(std::min(band_.y0, band_.y1) - scroll_, top - 2),
+                y1 = std::max(band_.y0, band_.y1) - scroll_;
             Rect b{std::min(band_.x0, band_.x1), y0, std::abs(band_.x1 - band_.x0), std::max(0.f, y1 - y0)};
             R.pushClip({f.x, top, f.w, f.bottom() - top});
             // grey, so it shows over selected (blue) items too
@@ -597,7 +626,9 @@ ui::Node& Files::buildColumns(bool focused, const NameField& nameField, ui::Node
         row.key(entryKey(fe));
         row.onPaint([&R, sel, on, target](const Rect& f) {
             if (sel) R.rect(f, 6, on ? kAccent : fg(0.16f));
-            if (target) R.rectBorder(f, 6, Color{kAccent.r, kAccent.g, kAccent.b, sel ? 0.f : 0.18f}, 2.f, sel ? Color::white(0.9f) : kAccent);
+            if (target)
+                R.rectBorder(f, 6, Color{kAccent.r, kAccent.g, kAccent.b, sel ? 0.f : 0.18f}, 2.f,
+                             sel ? Color::white(0.9f) : kAccent);
         });
         bool hidden = faded(fe);
         ui::Node& ic = L.box().size(16, 16);
@@ -605,12 +636,15 @@ ui::Node& Files::buildColumns(bool focused, const NameField& nameField, ui::Node
         if (hidden) ic.fade(0.45f);
         row.add(ic);
         if ((int)i == renaming_) row.add(nameField((int)i, 13, 0, 0).grow().shrink(1));
-        else row.add(L.label(fe.name, Regular, 13, sel && on ? Color::white() : !enabled(fe) ? fg(0.3f) : hidden ? fg(0.42f) : kInk)
+        else row.add(L.label(fe.name, Regular, 13,
+                             sel && on ? Color::white() : !enabled(fe) ? fg(0.3f) : hidden ? fg(0.42f) : kInk)
                          .grow().shrink(1));
         if (fe.dir) {
             ui::Node& ch = L.box().size(8, 10);
             bool white = sel && on;
-            ch.onPaint([this, white](const Rect& f) { symbol(f, "chevron.right", white ? Color::white(0.9f) : fg(0.4f), 108); });
+            ch.onPaint([this, white](const Rect& f) {
+                symbol(f, "chevron.right", white ? Color::white(0.9f) : fg(0.4f), 108);
+            });
             row.add(ch);
         }
         list.add(row);
@@ -652,7 +686,8 @@ ui::Node& Files::buildGallery(bool focused, ui::Node*& scrollee) {
     auto& R = r();
     bool trash = isTrash();
     ui::Node& inner = L.box().absolute(0, 0).wPct(100).hPct(100).column().padEdge(YGEdgeTop, topPad_);
-    int cur = lead_ >= 0 && lead_ < (int)entries_.size() ? lead_ : !sel_.empty() ? *sel_.begin() : entries_.empty() ? -1 : 0;
+    int cur = lead_ >= 0 && lead_ < (int)entries_.size() ? lead_ : !sel_.empty() ? *sel_.begin() : entries_.empty()
+        ? -1 : 0;
     ui::Node& stage = L.box().column().grow().shrink(1).align(YGAlignCenter).pad(24, 14).gap(3);
     if (cur >= 0) {
         const FileEntry fe = entries_[cur];
@@ -667,7 +702,8 @@ ui::Node& Files::buildGallery(bool focused, ui::Node*& scrollee) {
         stage.add(L.label(fe.name, Semibold, 15, kInk, 1).h(20).alignSelf(YGAlignStretch));
         std::string kind = kindOf(fe);
         std::string size = fe.avail >= 0 ? " — " + trf("%1 available of %2", humanBytes(fe.avail), humanBytes(fe.size))
-                           : fe.dir || fe.app >= 0 || fe.type.rfind("x-sphere/", 0) == 0 ? "" : " — " + humanBytes(fe.size);
+                           : fe.dir || fe.app >= 0 || fe.type.rfind("x-sphere/", 0) == 0 ? ""
+                               : " — " + humanBytes(fe.size);
         std::string date = fe.mtime ? " — " + dateOf(fe.mtime) : "";
         stage.add(L.label(kind + size + date, Regular, 12, kInk2, 1).h(16).alignSelf(YGAlignStretch));
     }
@@ -684,7 +720,8 @@ ui::Node& Files::buildGallery(bool focused, ui::Node*& scrollee) {
         cell.key(entryKey(fe));
         bool hidden = faded(fe);
         cell.onPaint([this, &R, fe, sel, on, target, trash, hidden](const Rect& f) {
-            if (sel) R.rectBorder(f, 10, Color{kAccent.r, kAccent.g, kAccent.b, on ? 0.18f : 0.f}, 2.5f, on ? kAccent : fg(0.3f));
+            if (sel) R.rectBorder(f, 10, Color{kAccent.r, kAccent.g, kAccent.b, on ? 0.18f : 0.f}, 2.5f,
+                                  on ? kAccent : fg(0.3f));
             else if (target) R.rectBorder(f, 10, Color{kAccent.r, kAccent.g, kAccent.b, 0.18f}, 2.f, kAccent);
             float op = R.opacity();
             if (hidden) R.setOpacity(op * 0.45f);
@@ -722,7 +759,9 @@ void Files::buildMenu(ui::Node& root) {
     for (auto& c : menu_.items)   // all of them: the menu keeps its width as ⌥ comes and goes
         if (!c.sep) w = std::max(w, ts().measure(c.header ? Semibold : Regular, c.header ? 11 : 13, c.label));
     for (size_t i : shown) h += menu_.items[i].sep ? sepH : itemH;
-    bool icons = std::any_of(menu_.items.begin(), menu_.items.end(), [](const CItem& c) { return !c.sym.empty() || c.app >= 0; });
+    bool icons = std::any_of(menu_.items.begin(), menu_.items.end(), [](const CItem& c) {
+        return !c.sym.empty() || c.app >= 0;
+    });
     w = std::max(w + 52 + (icons ? 24 : 0), 180.f);
     float x = std::clamp(menu_.x - W.x, 8.f, W.w - w - 8);
     float y = menu_.y - W.y;

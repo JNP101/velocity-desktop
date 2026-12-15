@@ -81,7 +81,8 @@ std::string artFile(const std::string& url) {
     if (asked.insert(url).second) {
         g_mkdir_with_parents(dir.c_str(), 0700);
         // the URL and path go in as arguments, never into the command text
-        spawnDetached({"sh", "-c", "curl -sfL --max-time 8 -o \"$1.part\" \"$2\" && mv \"$1.part\" \"$1\"", "sh", path, url});
+        spawnDetached({"sh", "-c", "curl -sfL --max-time 8 -o \"$1.part\" \"$2\" && mv \"$1.part\" \"$1\"", "sh", path,
+                       url});
     }
     return "";
 }
@@ -96,8 +97,10 @@ bool Shell::refreshMedia() {
     Media best;
     int bestScore = 0;
     GDBusConnection* c = sessionBus();
-    GVariant* names = c ? g_dbus_connection_call_sync(c, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
-                                                      "ListNames", nullptr, G_VARIANT_TYPE("(as)"), G_DBUS_CALL_FLAGS_NONE,
+    GVariant* names = c ? g_dbus_connection_call_sync(c, "org.freedesktop.DBus", "/org/freedesktop/DBus",
+                                                      "org.freedesktop.DBus",
+                                                      "ListNames", nullptr, G_VARIANT_TYPE("(as)"),
+                                                      G_DBUS_CALL_FLAGS_NONE,
                                                       300, nullptr, nullptr)
                         : nullptr;
     int count = 0;
@@ -107,7 +110,8 @@ bool Shell::refreshMedia() {
         const gchar* n = nullptr;
         while (g_variant_iter_next(it, "&s", &n)) {
             std::string bus = n;
-            if (bus.rfind(kPrefix, 0) != 0 || bus == std::string(kPrefix) + "playerctld") continue;   // playerctld only mirrors
+            // playerctld only mirrors
+            if (bus.rfind(kPrefix, 0) != 0 || bus == std::string(kPrefix) + "playerctld") continue;
             GVariant* pl = getAll(bus, "org.mpris.MediaPlayer2.Player");
             if (!pl) continue;
             Media m;
@@ -170,7 +174,8 @@ bool Shell::refreshMedia() {
 void Shell::mediaControl(const char* method) {
     GDBusConnection* c = sessionBus();
     if (!c || ccMedia_.bus.empty()) return;
-    GVariant* r = g_dbus_connection_call_sync(c, ccMedia_.bus.c_str(), kPath, "org.mpris.MediaPlayer2.Player", method, nullptr,
+    GVariant* r = g_dbus_connection_call_sync(c, ccMedia_.bus.c_str(), kPath, "org.mpris.MediaPlayer2.Player", method,
+                                              nullptr,
                                               nullptr, G_DBUS_CALL_FLAGS_NO_AUTO_START, 500, nullptr, nullptr);
     if (r) g_variant_unref(r);
     if (!strcmp(method, "PlayPause")) ccMedia_.playing = !ccMedia_.playing;   // at once; the next poll confirms

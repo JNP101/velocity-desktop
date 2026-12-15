@@ -41,7 +41,8 @@ namespace {
 constexpr int kFps = 30;
 
 int64_t nowUs() {
-    return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+    return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch())
+        .count();
 }
 
 std::string selfDir() {
@@ -66,7 +67,8 @@ void tellShell(std::vector<std::string> args) {
         posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
         posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
         pid_t pid;
-        if (posix_spawnp(&pid, argv[0], &fa, nullptr, (char* const*)argv.data(), environ) == 0) waitpid(pid, nullptr, 0);
+        if (posix_spawnp(&pid, argv[0], &fa, nullptr, (char* const*)argv.data(), environ) == 0)
+            waitpid(pid, nullptr, 0);
         posix_spawn_file_actions_destroy(&fa);
     }).detach();
 }
@@ -180,7 +182,8 @@ private:
     };
     template <class F> static void forNals(const uint8_t* d, int n, F&& f) {
         int i = 0, start = -1;
-        auto code = [&](int at) { return at + 2 < n && d[at] == 0 && d[at + 1] == 0 && (d[at + 2] == 1 || (at + 3 < n && d[at + 2] == 0 && d[at + 3] == 1)); };
+        auto code = [&](int at) { return at + 2 < n && d[at] == 0 && d[at + 1] == 0 &&
+            (d[at + 2] == 1 || (at + 3 < n && d[at + 2] == 0 && d[at + 3] == 1)); };
         while (i < n) {
             if (code(i)) {
                 int len = d[i + 2] == 1 ? 3 : 4;
@@ -217,10 +220,12 @@ private:
         } else {
             avcc.u8(1).u8(sps_[1]).u8(sps_[2]).u8(sps_[3]).u8(0xFF).u8(0xE1).u16((uint32_t)sps_.size()).raw(sps_);
             avcc.u8(1).u16((uint32_t)pps_.size()).raw(pps_);
-            if (sps_[1] != 66 && sps_[1] != 77 && sps_[1] != 88) avcc.u8(0xFD).u8(0xF8).u8(0xF8).u8(0);   // 4:2:0, 8 bits
+            // 4:2:0, 8 bits
+            if (sps_[1] != 66 && sps_[1] != 77 && sps_[1] != 88) avcc.u8(0xFD).u8(0xF8).u8(0xF8).u8(0);
         }
         Box avc1;
-        avc1.zero(6).u16(1).zero(16).u16(w).u16(h).u32(0x480000).u32(0x480000).u32(0).u16(1).zero(32).u16(0x18).u16(0xFFFF);
+        avc1.zero(6).u16(1).zero(16).u16(w).u16(h).u32(0x480000).u32(0x480000).u32(0).u16(1).zero(32).u16(0x18)
+            .u16(0xFFFF);
         avc1.raw(avcc.wrap("avcC"));
         Box colr;   // BT.709, limited range
         colr.str("nclx").u16(1).u16(1).u16(1).u8(0);
@@ -248,7 +253,8 @@ private:
         co64.full(0, 0).u32((uint32_t)n);
         for (uint64_t o : offsets_) co64.u64(o);
         Box stbl;
-        stbl.raw(stsd.wrap("stsd")).raw(stts.wrap("stts")).raw(stss.wrap("stss")).raw(stsc.wrap("stsc")).raw(stsz.wrap("stsz")).raw(co64.wrap("co64"));
+        stbl.raw(stsd.wrap("stsd")).raw(stts.wrap("stts")).raw(stss.wrap("stss")).raw(stsc.wrap("stsc"))
+            .raw(stsz.wrap("stsz")).raw(co64.wrap("co64"));
 
         Box vmhd, url, dref, dinf, minf;
         vmhd.full(0, 1).zero(8);
@@ -261,7 +267,8 @@ private:
         hdlr.full(0, 0).u32(0).str("vide").zero(12).str("VideoHandler").u8(0);
         mdia.raw(mdhd.wrap("mdhd")).raw(hdlr.wrap("hdlr")).raw(minf.wrap("minf"));
         Box tkhd, trak;
-        tkhd.full(0, 3).u32(0).u32(0).u32(1).u32(0).u32(ms).zero(8).u16(0).u16(0).u16(0).u16(0).matrix().u32((uint32_t)w << 16).u32((uint32_t)h << 16);
+        tkhd.full(0, 3).u32(0).u32(0).u32(1).u32(0).u32(ms).zero(8).u16(0).u16(0).u16(0).u16(0).matrix()
+            .u32((uint32_t)w << 16).u32((uint32_t)h << 16);
         trak.raw(tkhd.wrap("tkhd")).raw(mdia.wrap("mdia"));
         Box mvhd, moovB;
         mvhd.full(0, 0).u32(0).u32(0).u32(1000).u32(ms).u32(0x10000).u16(0x100).zero(10).matrix().zero(24).u32(2);
@@ -480,11 +487,14 @@ static void drawPointer(Server* s, Recording* r, wlr_render_pass* pass, float kx
             dropCursor(r);
             r->curKey = key;
             wlr_xcursor_manager_load(s->xcursor, k);
-            wlr_xcursor* xc = wlr_xcursor_manager_get_xcursor(s->xcursor, s->cursorXName.empty() ? "default" : s->cursorXName.c_str(), k);
+            wlr_xcursor* xc = wlr_xcursor_manager_get_xcursor(s->xcursor,
+                                                              s->cursorXName.empty() ? "default"
+                                                              : s->cursorXName.c_str(), k);
             if (!xc) xc = wlr_xcursor_manager_get_xcursor(s->xcursor, "default", k);
             if (xc && xc->image_count > 0) {
                 wlr_xcursor_image* img = xc->images[0];
-                r->curTex = wlr_texture_from_pixels(s->renderer, DRM_FORMAT_ARGB8888, img->width * 4, img->width, img->height, img->buffer);
+                r->curTex = wlr_texture_from_pixels(s->renderer, DRM_FORMAT_ARGB8888, img->width * 4, img->width,
+                                                    img->height, img->buffer);
                 r->curW = (double)img->width / k;
                 r->curH = (double)img->height / k;
                 r->curHx = (double)img->hotspot_x / k;
@@ -499,7 +509,8 @@ static void drawPointer(Server* s, Recording* r, wlr_render_pass* pass, float kx
     if (x + w < 0 || y + h < 0 || x > r->box.width || y > r->box.height) return;
     wlr_render_texture_options o{};
     o.texture = tex;
-    o.dst_box = {(int)std::lround(x * kx), (int)std::lround(y * ky), (int)std::lround(w * kx), (int)std::lround(h * ky)};
+    o.dst_box = {(int)std::lround(x * kx), (int)std::lround(y * ky), (int)std::lround(w * kx),
+                 (int)std::lround(h * ky)};
     o.filter_mode = WLR_SCALE_FILTER_BILINEAR;
     wlr_render_pass_add_texture(pass, &o);
 }
@@ -564,7 +575,8 @@ void Server::recordStart(const wlr_box& box, float scale) {
     wlr_box c;
     if (!wlr_box_intersection(&c, &box, &L) || c.width < 16 || c.height < 16) return;
     const wlr_drm_format* fmt = argbFormat(this);
-    int bw = std::min(7680, (int)std::lround(c.width * scale)) & ~1, bh = std::min(4320, (int)std::lround(c.height * scale)) & ~1;
+    int bw = std::min(7680, (int)std::lround(c.width * scale)) & ~1,
+        bh = std::min(4320, (int)std::lround(c.height * scale)) & ~1;
     wlr_buffer* buf = fmt ? wlr_allocator_create_buffer(allocator, bw, bh, fmt) : nullptr;
     if (!buf) {
         fprintf(stderr, "[compositor] recording: no buffer for %dx%d\n", bw, bh);
@@ -588,7 +600,8 @@ void Server::recordStart(const wlr_box& box, float scale) {
     r->buf = buf;
     r->tree = wlr_scene_tree_create(&scene->tree);
     // a portion: a thin outline just outside it, so you see what is recorded
-    wlr_box full = outputAt(c.x + c.width / 2.0, c.y + c.height / 2.0) ? outputAt(c.x + c.width / 2.0, c.y + c.height / 2.0)->full : L;
+    wlr_box full = outputAt(c.x + c.width / 2.0, c.y + c.height / 2.0)
+        ? outputAt(c.x + c.width / 2.0, c.y + c.height / 2.0)->full : L;
     if (c.x > full.x || c.y > full.y || c.width < full.width || c.height < full.height) {
         const float edge[4] = {1, 1, 1, 0.75f};
         wlr_box e[4] = {{c.x - 1, c.y - 1, c.width + 2, 1}, {c.x - 1, c.y + c.height, c.width + 2, 1},
@@ -603,7 +616,8 @@ void Server::recordStart(const wlr_box& box, float scale) {
     r->t0 = nowUs();
     r->timer = wl_event_loop_add_timer(loop, recordTick, this);
     wl_event_source_timer_update(r->timer, 1);
-    fprintf(stderr, "[compositor] recording %dx%d+%d+%d at %.2fx (%dx%d) to %s\n", c.width, c.height, c.x, c.y, scale, bw, bh, path.c_str());
+    fprintf(stderr, "[compositor] recording %dx%d+%d+%d at %.2fx (%dx%d) to %s\n", c.width, c.height, c.x, c.y, scale,
+            bw, bh, path.c_str());
     tellShell({"recording", "start"});
 }
 
@@ -615,7 +629,8 @@ void Server::recordStop() {
     wlr_scene_node_destroy(&r->tree->node);
     dropCursor(r);
     wlr_buffer_drop(r->buf);
-    fprintf(stderr, "[compositor] recording stopped: %d frames, %d skipped, %.1f s\n", r->frames, r->skipped, (nowUs() - r->t0) / 1e6);
+    fprintf(stderr, "[compositor] recording stopped: %d frames, %d skipped, %.1f s\n", r->frames, r->skipped,
+            (nowUs() - r->t0) / 1e6);
     r->enc->finish();   // the file is finished on its thread, then the shell is told
     delete r;
     for (Output* o : outputs) wlr_output_schedule_frame(o->out);
@@ -642,7 +657,8 @@ void Server::recordScreensChanged() {
     wlr_box L{};
     wlr_output_layout_get_box(layout, nullptr, &L);
     wlr_box c;
-    if (!wlr_box_intersection(&c, &rec->box, &L) || c.width != rec->box.width || c.height != rec->box.height) recordStop();
+    if (!wlr_box_intersection(&c, &rec->box, &L) || c.width != rec->box.width || c.height != rec->box.height)
+        recordStop();
 }
 
 } // namespace sc

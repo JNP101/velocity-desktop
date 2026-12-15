@@ -62,7 +62,8 @@ bool run(const std::vector<std::string>& argv) {
     a.push_back(nullptr);
     gint status = 1;
     GError* e = nullptr;
-    bool ok = g_spawn_sync(nullptr, a.data(), nullptr, (GSpawnFlags)(G_SPAWN_SEARCH_PATH | G_SPAWN_STDOUT_TO_DEV_NULL | G_SPAWN_STDERR_TO_DEV_NULL),
+    bool ok = g_spawn_sync(nullptr, a.data(), nullptr,
+                           (GSpawnFlags)(G_SPAWN_SEARCH_PATH | G_SPAWN_STDOUT_TO_DEV_NULL | G_SPAWN_STDERR_TO_DEV_NULL),
                            nullptr, nullptr, nullptr, nullptr, &status, &e);
     if (e) g_error_free(e);
     return ok && g_spawn_check_wait_status(status, nullptr);
@@ -81,14 +82,16 @@ std::shared_ptr<Render> renderAsync(const FileEntry& e, bool pdf) {
         std::string tmp = out + ".part";
         bool ok;
         if (pdf) {   // page 1, 1400 px wide; pdftoppm adds the extension itself
-            ok = run({"pdftoppm", "-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "1400", "-scale-to-y", "-1", path, tmp}) &&
+            ok = run({"pdftoppm", "-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "1400", "-scale-to-y",
+                      "-1", path, tmp}) &&
                  rename((tmp + ".png").c_str(), out.c_str()) == 0;
         } else {      // a frame a little way in (the first is often black)
             ok = run({"ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", path, "-frames:v", "1", "-vf",
                       "scale='min(1600,iw)':-2", "-f", "image2", "-c:v", "png", tmp}) &&
                  rename(tmp.c_str(), out.c_str()) == 0;
             if (!ok)   // shorter than a second
-                ok = run({"ffmpeg", "-loglevel", "error", "-y", "-i", path, "-frames:v", "1", "-f", "image2", "-c:v", "png", tmp}) &&
+                ok = run({"ffmpeg", "-loglevel", "error", "-y", "-i", path, "-frames:v", "1", "-f", "image2", "-c:v",
+                          "png", tmp}) &&
                      rename(tmp.c_str(), out.c_str()) == 0;
         }
         if (ok) r->png = out;
@@ -106,8 +109,10 @@ bool isPicture(const FileEntry& e) { return e.type.rfind("image/", 0) == 0 && e.
 // valid UTF-8 at the start): Makefile, .gitignore, a .conf or source file with no known type
 bool showsAsText(const FileEntry& e) {
     if (isText(e)) return true;
-    if (e.dir || e.app >= 0 || e.size > 2 * 1024 * 1024 || isPicture(e) || isVideo(e) || isAudio(e) || isPdf(e)) return false;
-    if (e.type.rfind("application/", 0) == 0 && e.type != "application/octet-stream" && e.type != "application/x-zerosize" &&
+    if (e.dir || e.app >= 0 || e.size > 2 * 1024 * 1024 || isPicture(e) || isVideo(e) || isAudio(e) || isPdf(e))
+        return false;
+    if (e.type.rfind("application/", 0) == 0 && e.type != "application/octet-stream" &&
+        e.type != "application/x-zerosize" &&
         !syntax::detect(e.path, "", e.type))
         return false;   // a known kind of document (zip, office...)
     std::ifstream in(e.path, std::ios::binary);
@@ -147,8 +152,10 @@ int cells(const std::string& s, size_t a, size_t b) {
     for (size_t i = a; i < b && i < s.size();) {
         unsigned char c = (unsigned char)s[i];
         size_t len = c < 0x80 ? 1 : c < 0xE0 ? 2 : c < 0xF0 ? 3 : 4;
-        uint32_t cp = len == 3 && i + 2 < s.size() ? ((c & 0x0F) << 12) | (((unsigned char)s[i + 1] & 0x3F) << 6) | ((unsigned char)s[i + 2] & 0x3F) : 0;
-        bool mark = cp == 0x0E31 || (cp >= 0x0E34 && cp <= 0x0E3A) || (cp >= 0x0E47 && cp <= 0x0E4E) || (cp >= 0x0300 && cp <= 0x036F);
+        uint32_t cp = len == 3 && i + 2 < s.size()
+            ? ((c & 0x0F) << 12) | (((unsigned char)s[i + 1] & 0x3F) << 6) | ((unsigned char)s[i + 2] & 0x3F) : 0;
+        bool mark = cp == 0x0E31 || (cp >= 0x0E34 && cp <= 0x0E3A) || (cp >= 0x0E47 && cp <= 0x0E4E) ||
+            (cp >= 0x0300 && cp <= 0x036F);
         if (!mark) n++;
         i += len;
     }
@@ -370,7 +377,8 @@ private:
             std::string path = cur_.path, cover = cacheFor(cur_.path, cur_.mtime, "cover");
             std::thread([p, path, cover] {
                 p->info = media::probe(path);
-                if (p->info.cover && (access(cover.c_str(), R_OK) == 0 || media::coverArt(path, cover))) p->cover = cover;
+                if (p->info.cover && (access(cover.c_str(), R_OK) == 0 || media::coverArt(path, cover)))
+                    p->cover = cover;
                 p->done = true;
             }).detach();
         }
@@ -477,14 +485,16 @@ private:
     // The text as laid out for a width: rows of runs (a piece of text in one font and colour, at x from
     // the left of the text), and shapes under them (code blocks, quote bars, rules, table lines...).
     enum { DecoCode = 1, DecoBadge = 2, DecoStrike = 4 };
-    struct Run { std::string text; text::Font font = Regular; float size = 13, x = 0, w = 0; Color color{}; int deco = 0; };
+    struct Run { std::string text; text::Font font = Regular; float size = 13, x = 0,
+                w = 0; Color color{}; int deco = 0; };
     struct Row { float y = 0, lh = 20; int number = -1; std::vector<Run> runs; };   // number: the gutter's (code)
     enum ShapeKind { ShapeFill, ShapeBorder, ShapeSymbol, ShapeCheck };
     struct Shape { ShapeKind kind = ShapeFill; Rect r; float radius = 0; Color c{}; std::string sym; bool on = false; };
     void layoutRows(float width, float cw);
     void layoutCode(float width, float cw, bool plain);
     void layoutMarkdown(float width, float cw);
-    std::vector<std::vector<Run>> wrapRuns(const md::Spans& spans, float width, text::Font font, float size, Color color);
+    std::vector<std::vector<Run>> wrapRuns(const md::Spans& spans, float width, text::Font font, float size,
+                                           Color color);
     std::vector<Row> rows_;
     std::vector<Shape> shapes_;
     float rowsW_ = -1, docH_ = 0, column_ = 0;   // column_: the Markdown's width (centred)
@@ -588,7 +598,8 @@ void QuickLook::build(ui::Node& root, bool focused) {
         buildText(area, W);
     } else if (waiting) {
         area.center();
-        area.add(L.label(isPdf(cur_) ? tr("Rendering the document…") : tr("Loading the movie…"), Regular, 13, fg(0.45f)));
+        area.add(L.label(isPdf(cur_) ? tr("Rendering the document…") : tr("Loading the movie…"), Regular, 13,
+                         fg(0.45f)));
     } else {
         buildGeneric(area);
     }
@@ -628,7 +639,9 @@ void QuickLook::build(ui::Node& root, bool focused) {
         R.captureBackdrop();   // the glass button refracts what is under it
     });
     std::string title = ts().ellipsize(Semibold, 13, placeName(cur_.path), std::max(60.f, W.w - 2 * side - 16));
-    ui::Node& t = L.label(title, Semibold, 13, overPicture ? Color::white(focused ? 0.95f : 0.55f) : focused ? kInk : kInk2, 1).grow().shrink(1);
+    ui::Node& t = L.label(title, Semibold, 13,
+                          overPicture ? Color::white(focused ? 0.95f : 0.55f) : focused ? kInk : kInk2, 1).grow()
+        .shrink(1);
     top.add(t);
     if (!openLabel.empty()) {
         bool hot = hover() == "open";
@@ -668,7 +681,8 @@ void QuickLook::buildGeneric(ui::Node& area) {
     if (cur_.dir) {
         std::error_code ec;
         size_t n = 0;
-        for (auto it = std::filesystem::directory_iterator(cur_.path, ec); !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) n++;
+        for (auto it = std::filesystem::directory_iterator(cur_.path, ec); !ec &&
+             it != std::filesystem::directory_iterator(); it.increment(ec)) n++;
         kind += " – " + trn("%1 item", "%1 items", (long long)n);
     } else {
         kind += " – " + humanBytes(cur_.size);
@@ -705,7 +719,8 @@ std::vector<GridRow> gridRows(const std::string& s, int cols, bool code) {
             if (n + w > avail && n > 0) break;
             n += w;
             i += len;
-            if (c == ' ' || c == ',' || c == ';' || c == '(' || c == '[' || c == '{' || c == '/' || c == '-' || c == '.') {
+            if (c == ' ' || c == ',' || c == ';' || c == '(' || c == '[' || c == '{' || c == '/' || c == '-' ||
+                c == '.') {
                 lastBreak = i;
                 nAtBreak = n;
             }
@@ -814,7 +829,8 @@ void QuickLook::layoutCode(float width, float cw, bool plain) {
 }
 
 // spans set in lines no wider than width: at spaces, else (Thai, long words) where wrapText would
-std::vector<std::vector<QuickLook::Run>> QuickLook::wrapRuns(const md::Spans& spans, float width, text::Font font, float size, Color color) {
+std::vector<std::vector<QuickLook::Run>> QuickLook::wrapRuns(const md::Spans& spans, float width, text::Font font,
+                                                             float size, Color color) {
     std::vector<std::vector<Run>> lines(1);
     float x = 0;
     auto trimEnd = [&] {   // a line doesn't end in spaces
@@ -893,7 +909,8 @@ std::vector<std::vector<QuickLook::Run>> QuickLook::wrapRuns(const md::Spans& sp
                 std::string piece = tok;
                 if (x + ww > width) {   // too long for what is left: as much as fits here, the rest after
                     auto parts = wrapText(proto.font, proto.size, word, std::max(8.f, width - x - pad));
-                    if (parts.empty() || parts[0].empty() || (x > 0 && ts().measure(proto.font, proto.size, parts[0]) + pad > width - x)) {
+                    if (parts.empty() || parts[0].empty() ||
+                        (x > 0 && ts().measure(proto.font, proto.size, parts[0]) + pad > width - x)) {
                         newLine();
                         continue;
                     }
@@ -904,8 +921,10 @@ std::vector<std::vector<QuickLook::Run>> QuickLook::wrapRuns(const md::Spans& sp
                 }
                 float pw = ts().measure(proto.font, proto.size, piece) + pad;
                 auto& l = lines.back();
-                if (!l.empty() && l.back().font == proto.font && l.back().size == proto.size && l.back().deco == proto.deco &&
-                    !(proto.deco & (DecoCode | DecoBadge)) && l.back().color.r == proto.color.r && l.back().color.b == proto.color.b) {
+                if (!l.empty() && l.back().font == proto.font && l.back().size == proto.size &&
+                    l.back().deco == proto.deco &&
+                    !(proto.deco & (DecoCode | DecoBadge)) && l.back().color.r == proto.color.r &&
+                        l.back().color.b == proto.color.b) {
                     l.back().text += piece;   // more of the same run
                     l.back().w = ts().measure(proto.font, proto.size, l.back().text);
                 } else {
@@ -957,8 +976,10 @@ void QuickLook::layoutMarkdown(float width, float cw) {
         else if (b.kind == md::Quote && prev && prev->kind == md::Quote && prev->quoteRun == b.quoteRun) gap = 8;
         else if (prev && prev->kind == md::Heading) gap = 8;
         // a quote (a callout's tint reaches 6 px out) apart from what is around it
-        if (prev && ((b.kind == md::Quote) != (prev->kind == md::Quote) || (b.kind == md::Quote && prev->quoteRun != b.quoteRun)))
-            gap = std::max(gap, (b.kind == md::Quote && b.callout) || (prev->kind == md::Quote && prev->callout) ? 22.f : 14.f);
+        if (prev && ((b.kind == md::Quote) != (prev->kind == md::Quote) ||
+                     (b.kind == md::Quote && prev->quoteRun != b.quoteRun)))
+            gap = std::max(gap, (b.kind == md::Quote && b.callout) || (prev->kind == md::Quote && prev->callout) ? 22.f
+                           : 14.f);
         y += gap;
         switch (b.kind) {
         case md::Para: put(wrapRuns(b.spans, W, Regular, 13.5f, ink), 0, 21); break;
@@ -1063,7 +1084,8 @@ void QuickLook::layoutMarkdown(float width, float cw) {
             for (size_t ri = 0; ri < b.rows.size(); ri++)
                 for (size_t c = 0; c < cols; c++) {
                     float w = 0;
-                    for (const auto& sp : b.rows[ri][c]) w += ts().measure((sp.style & md::Bold) || ri == 0 ? Semibold : Regular, 13, sp.text);
+                    for (const auto& sp : b.rows[ri][c])
+                        w += ts().measure((sp.style & md::Bold) || ri == 0 ? Semibold : Regular, 13, sp.text);
                     want[c] = std::max(want[c], std::min(w, 420.f) + 2 * cellPad + 2);
                 }
             float sum = 0;
@@ -1082,7 +1104,8 @@ void QuickLook::layoutMarkdown(float width, float cw) {
                 std::vector<std::vector<std::vector<Run>>> cells;
                 size_t n = 1;
                 for (size_t c = 0; c < cols; c++) {
-                    cells.push_back(wrapRuns(b.rows[ri][c], colW[c] - 2 * cellPad, ri == 0 ? Semibold : Regular, 13, ri == 0 ? fg(0.95f) : ink));
+                    cells.push_back(wrapRuns(b.rows[ri][c], colW[c] - 2 * cellPad, ri == 0 ? Semibold : Regular, 13,
+                                             ri == 0 ? fg(0.95f) : ink));
                     n = std::max(n, cells.back().size());
                 }
                 float rowTop = y, rowH = n * lh + 12;
@@ -1127,7 +1150,8 @@ void QuickLook::layoutMarkdown(float width, float cw) {
             t.a = 0.08f;
             shapes_.insert(shapes_.begin(), {ShapeFill, {0, q.y0 - 6, W, q.y1 - q.y0 + 12}, 6, t});
         }
-        shapes_.push_back({ShapeFill, {0, q.y0 - (q.c ? 6 : 0), 3, q.y1 - q.y0 + (q.c ? 12 : 0)}, 1.5f, q.c ? calloutColor(q.c) : fg(0.2f)});
+        shapes_.push_back({ShapeFill, {0, q.y0 - (q.c ? 6 : 0), 3, q.y1 - q.y0 + (q.c ? 12 : 0)}, 1.5f,
+                           q.c ? calloutColor(q.c) : fg(0.2f)});
     }
 }
 
@@ -1175,7 +1199,9 @@ void QuickLook::buildText(ui::Node& area, const Rect& W) {
             }
         }
         // the first row in view
-        auto it = std::upper_bound(rows_.begin(), rows_.end(), f.y - y0, [](float v, const Row& r) { return v < r.y + r.lh; });
+        auto it = std::upper_bound(rows_.begin(), rows_.end(), f.y - y0, [](float v, const Row& r) {
+            return v < r.y + r.lh;
+        });
         if (md) it = rows_.begin();   // (a code block's language tag sits out of order: few rows anyway)
         for (; it != rows_.end(); ++it) {
             const Row& row = *it;
@@ -1186,7 +1212,8 @@ void QuickLook::buildText(ui::Node& area, const Rect& W) {
             }
             if (y + row.lh < f.y) continue;
             if (row.number >= 0)
-                ts().drawIn(R, Mono, fs - 1, {f.x + pad, y, gutter - 18, row.lh}, std::to_string(row.number + 1), fg(0.3f), 2);
+                ts().drawIn(R, Mono, fs - 1, {f.x + pad, y, gutter - 18, row.lh}, std::to_string(row.number + 1),
+                            fg(0.3f), 2);
             for (const Run& run : row.runs) {
                 Rect b{x0 + run.x, y, run.w, row.lh};
                 if (run.deco & DecoCode) {
@@ -1238,7 +1265,8 @@ void QuickLook::buildText(ui::Node& area, const Rect& W) {
     ui::Node& foot = L.box().absolute((W.w - iw) / 2, W.h - 30).size(iw, 20).center();
     bool atEnd = scroll_ >= maxScroll_ - 1;
     foot.onPaint([&R, atEnd](const Rect& f) {
-        R.rect(f, f.h / 2, isDark() ? Color{0.17f, 0.17f, 0.18f, atEnd ? 0.96f : 0.9f} : Color{1, 1, 1, atEnd ? 0.97f : 0.92f});
+        R.rect(f, f.h / 2, isDark() ? Color{0.17f, 0.17f, 0.18f, atEnd ? 0.96f : 0.9f}
+               : Color{1, 1, 1, atEnd ? 0.97f : 0.92f});
         R.rectBorder(f, f.h / 2, Color::black(0), 1.f, fg(0.08f));
     });
     foot.add(L.label(info, Medium, 11, fg(0.55f)));
@@ -1278,7 +1306,8 @@ void QuickLook::buildMusic(ui::Node& area) {
     col.add(L.box().h(10));
     if (player_) {
         col.add(mediaControls(false, colW));
-        if (player_->silent()) col.add(L.label(tr("No sound output"), Regular, 11, fg(0.45f)).h(16).margin(YGEdgeLeft, 4));
+        if (player_->silent())
+            col.add(L.label(tr("No sound output"), Regular, 11, fg(0.45f)).h(16).margin(YGEdgeLeft, 4));
     }
     area.add(col);
 }
@@ -1308,7 +1337,8 @@ void QuickLook::buildVideo(ui::Node&, ui::Node& area, const Rect&) {
 ui::Node& QuickLook::mediaControls(bool overVideo, float width) {
     auto& L = layout();
     auto& R = r();
-    ui::Node& row = L.box().row().size(width, overVideo ? 44 : 34).align(YGAlignCenter).gap(10).pad(overVideo ? 10 : 0, 0);
+    ui::Node& row = L.box().row().size(width, overVideo ? 44 : 34).align(YGAlignCenter).gap(10)
+        .pad(overVideo ? 10 : 0, 0);
     if (overVideo)
         row.onPaint([&R](const Rect& f) {
             bool st = R.seeThrough();
@@ -1344,7 +1374,8 @@ ui::Node& QuickLook::mediaControls(bool overVideo, float width) {
         barRect_ = f;
         Rect track{f.x, f.cy() - 2, f.w, 4};
         R.rect(track, 2, overVideo ? Color::white(0.28f) : fg(0.14f));
-        R.rect({track.x, track.y, std::max(4.f, track.w * frac), track.h}, 2, overVideo ? Color::white(0.92f) : kAccent);
+        R.rect({track.x, track.y, std::max(4.f, track.w * frac), track.h}, 2,
+               overVideo ? Color::white(0.92f) : kAccent);
         if (hotBar) {
             float x = track.x + track.w * frac;
             R.rect({x - 6, f.cy() - 6, 12, 12}, 6, Color::white());
@@ -1352,7 +1383,8 @@ ui::Node& QuickLook::mediaControls(bool overVideo, float width) {
         }
     });
     row.add(bar);
-    row.add(L.label(dur > 0 ? "-" + media::clock(std::max(0.0, dur - pos)) : "--:--", Regular, 11, dim).w(dur >= 3600 ? 56 : 42).shrink(0));
+    row.add(L.label(dur > 0 ? "-" + media::clock(std::max(0.0, dur - pos)) : "--:--", Regular, 11, dim)
+            .w(dur >= 3600 ? 56 : 42).shrink(0));
     return row;
 }
 

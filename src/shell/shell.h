@@ -272,8 +272,12 @@ private:
     gfx::Texture padPicture(const std::string& path, int px, bool async);
     float menuWidth(const std::vector<MenuEntry>& entries, float minW);
     void drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float y, const std::string& prefix, float minW);
-    void symbol(const Rect& box, const std::string& name, Color c, int fallback) { icons_.symbol(R(), box, name, c, fallback); }
-    void symbolScaled(const Rect& box, const std::string& name, Color c, int fallback) { icons_.symbolScaled(R(), box, name, c, fallback); }
+    void symbol(const Rect& box, const std::string& name, Color c, int fallback) {
+        icons_.symbol(R(), box, name, c, fallback);
+    }
+    void symbolScaled(const Rect& box, const std::string& name, Color c, int fallback) {
+        icons_.symbolScaled(R(), box, name, c, fallback);
+    }
     void appIcon(const Rect& f, int procId, const std::string& file);
     // a file's icon in f (dockpop.cpp): a picture's thumbnail, the icon set's document of its kind, the
     // icon theme's, a folder; told by the name (nothing is read but a picture's pixels, on a thread)
@@ -365,7 +369,9 @@ private:
     std::string autoWrote_;             // the color-scheme Auto wrote last (another value: set elsewhere)
     void sendPointerPrefs();
     void sendWindowPrefs();
-    void sendGlassBlur();      // the Appearance glass's blur strength, to velocity-compositor   // the trackpad's, the mouse's settings and the gestures, to velocity-compositor
+    // the Appearance glass's blur strength, to velocity-compositor // the trackpad's, the mouse's settings and the
+    // gestures, to velocity-compositor
+    void sendGlassBlur();
 
     // top bar (topbar.cpp)
     std::vector<MenuEntry> sphereMenu() const;
@@ -668,7 +674,12 @@ private:
     void drawWindowPicker();
     // Downloads as a List stack: newest first, zooming out of the icon
     // theme: the icon set's file for its kind ("file pdf", "archive"); icon: the icon theme's, else
-    struct DlEntry { std::string path, name, icon; bool dir = false, image = false; std::string theme; bool link = false; };
+    struct DlEntry {
+        std::string path, name, icon;
+        bool dir = false, image = false;
+        std::string theme;
+        bool link = false;
+    };
     bool dlOpen_ = false;
     std::vector<DlEntry> dlItems_;
     size_t dlTotal_ = 0;
@@ -760,7 +771,8 @@ private:
     void showLayoutHud(int from, int to);
     void drawLayoutHud();
     float flashTime_ = -10;   // screenshot flash
-    struct { float at = -10; int kind = 0; float level = 0, shown = -1; bool muted = false; } hud_;   // kind 0 sound, 1 display
+    // kind 0 sound, 1 display
+    struct { float at = -10; int kind = 0; float level = 0, shown = -1; bool muted = false; } hud_;
     static constexpr float kHudHold = 1.5f;
     sphere::motion::Tween ccTw_, lpTw_, mcTw_, ncTw_, alertTw_, authTw_;
     float tweenTo(sphere::motion::Tween& tw, bool open, float durIn, float durOut) {

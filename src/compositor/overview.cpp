@@ -281,7 +281,8 @@ static void layoutMission(Server* s, Overview* o) {
             float x = ax + (aw - total) / 2, yc = ay + yPad + r * (ch + gap) + ch / 2;
             for (size_t j = a; j < b; j++) {
                 float w2 = ww(j) * ks[j - a], h2 = wh(j) * ks[j - a];
-                mine[j]->slot = {(int)std::lround(x), (int)std::lround(yc - h2 / 2), (int)std::lround(w2), (int)std::lround(h2)};
+                mine[j]->slot = {(int)std::lround(x), (int)std::lround(yc - h2 / 2), (int)std::lround(w2),
+                                 (int)std::lround(h2)};
                 x += w2 + gap;
             }
         }
@@ -406,7 +407,8 @@ static void drawDesk(Server* s, Overview* o, int idx) {
     roundRect(cr, px, py, pw, ph, r);
     cairo_clip(cr);
     if (!d.px.empty()) {
-        cairo_surface_t* img = cairo_image_surface_create_for_data((unsigned char*)d.px.data(), CAIRO_FORMAT_ARGB32, d.pw, d.ph, d.pw * 4);
+        cairo_surface_t* img = cairo_image_surface_create_for_data((unsigned char*)d.px.data(), CAIRO_FORMAT_ARGB32,
+                                                                   d.pw, d.ph, d.pw * 4);
         cairo_translate(cr, px, py);
         cairo_scale(cr, pw / d.pw, ph / d.ph);
         cairo_set_source_surface(cr, img, 0, 0);
@@ -1120,7 +1122,8 @@ bool Server::overviewKey(uint32_t mods, xkb_keysym_t sym, bool pressed) {
         if (isModifierKey(sym)) return false;
         switch (sym) {
         case XKB_KEY_Tab: stepSwitcher(this, (mods & WLR_MODIFIER_SHIFT) ? -1 : 1); break;
-        case XKB_KEY_ISO_Left_Tab: case XKB_KEY_Left: case XKB_KEY_Up: case XKB_KEY_grave: stepSwitcher(this, -1); break;
+        case XKB_KEY_ISO_Left_Tab: case XKB_KEY_Left: case XKB_KEY_Up: case XKB_KEY_grave: stepSwitcher(this, -1);
+            break;
         case XKB_KEY_Right: case XKB_KEY_Down: stepSwitcher(this, 1); break;
         case XKB_KEY_Escape: commitSwitcher(this, false); break;
         case XKB_KEY_Return: case XKB_KEY_KP_Enter: case XKB_KEY_space: commitSwitcher(this, true); break;
@@ -1177,7 +1180,10 @@ bool Server::overviewKey(uint32_t mods, xkb_keysym_t sym, bool pressed) {
         break;
     case XKB_KEY_Tab: case XKB_KEY_ISO_Left_Tab:
         if (mods & WLR_MODIFIER_LOGO) closeMission(this, nullptr);
-        else if (n) setHover(this, o, o->hoverFor < 0 ? 0 : ((o->hoverFor + ((mods & WLR_MODIFIER_SHIFT) || sym == XKB_KEY_ISO_Left_Tab ? -1 : 1)) % n + n) % n);
+        else if (n)
+            setHover(this, o, o->hoverFor < 0 ? 0
+                     : ((o->hoverFor + ((mods & WLR_MODIFIER_SHIFT) || sym == XKB_KEY_ISO_Left_Tab ? -1 : 1)) % n +
+                        n) % n);
         break;
     case XKB_KEY_Up:
         if (mods & WLR_MODIFIER_CTRL) closeMission(this, nullptr);
@@ -1249,7 +1255,8 @@ bool Server::overviewMotion() {
             // over the bar it shrinks to half a tile, held where it was grabbed: the tile shows it lights up
             double tileH = o->desks.empty() ? 80 : o->desks[0].pic.height;
             double k = drop != -1 ? std::min(1.0, tileH * 0.5 / std::max(1, t.slot.height)) : 1.0;
-            int w = std::max(8, (int)std::lround(t.slot.width * k)), h = std::max(8, (int)std::lround(t.slot.height * k));
+            int w = std::max(8, (int)std::lround(t.slot.width * k)),
+                h = std::max(8, (int)std::lround(t.slot.height * k));
             t.at = {(int)std::lround(x - o->grabX * w), (int)std::lround(y - o->grabY * h), w, h};
             if (t.node) {
                 wlr_scene_node_set_position(&t.node->node, t.at.x, t.at.y);

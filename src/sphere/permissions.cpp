@@ -49,7 +49,8 @@ void save(const std::vector<Entry>& all) {
         std::ofstream f(tmp, std::ios::trunc);
         f << "# Velocity OS: what you allowed (System Settings > Privacy & Security)\n";
         for (auto& e : all)
-            f << clean(e.kind) << '\t' << clean(e.id) << '\t' << (e.allow ? "allow" : "deny") << '\t' << clean(e.label) << '\n';
+            f << clean(e.kind) << '\t' << clean(e.id) << '\t' << (e.allow ? "allow" : "deny") << '\t' <<
+                clean(e.label) << '\n';
         if (!f) return;
     }
     rename(tmp.c_str(), p.c_str());

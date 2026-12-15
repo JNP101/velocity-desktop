@@ -220,12 +220,16 @@ void CameraApp::rescan() {
     devSig_ = cam::deviceSignature();
     devices_ = cam::listDevices();
     if (testGone_)
-        devices_.erase(std::remove_if(devices_.begin(), devices_.end(), [](auto& d) { return d.test(); }), devices_.end());
+        devices_.erase(std::remove_if(devices_.begin(), devices_.end(), [](auto& d) { return d.test(); }),
+                       devices_.end());
     // a camera that was pulled out may still be listed for a moment: not until it has really gone
     vanished_.erase(std::remove_if(vanished_.begin(), vanished_.end(),
-                                   [&](auto& p) { return std::none_of(devices_.begin(), devices_.end(), [&](auto& d) { return d.path == p; }); }),
+                                   [&](auto& p) { return std::none_of(devices_.begin(), devices_.end(),
+                                                                      [&](auto& d) { return d.path == p; }); }),
                     vanished_.end());
-    auto usable = [&](const cam::Device& d) { return std::find(vanished_.begin(), vanished_.end(), d.path) == vanished_.end(); };
+    auto usable = [&](const cam::Device& d) {
+        return std::find(vanished_.begin(), vanished_.end(), d.path) == vanished_.end();
+    };
     using cam::State;
     bool running = state_ == State::Streaming || state_ == State::Opening || state_ == State::Stalled;
     if (running && current()) {
@@ -235,7 +239,8 @@ void CameraApp::rescan() {
     const cam::Device* pick = nullptr;
     if (const cam::Device* c = current(); c && usable(*c)) pick = c;
     for (auto& d : devices_)
-        if (!pick && usable(d) && std::none_of(old.begin(), old.end(), [&](auto& o) { return o.path == d.path; })) pick = &d;
+        if (!pick && usable(d) && std::none_of(old.begin(), old.end(), [&](auto& o) { return o.path == d.path; }))
+            pick = &d;
     for (auto& d : devices_)
         if (!pick && usable(d)) pick = &d;
     if (pick) startDevice(*pick);
@@ -402,7 +407,8 @@ void CameraApp::click(const std::string& part, bool dbl) {
         size_t i = std::stoul(part.substr(13));
         if (i < photos_.size()) {
             selected_ = photos_[i];
-            openMenu(mouseX(), mouseY(), {{tr("Open"), ActOpen}, {"", 0, false, true}, {tr("Show in Files"), ActShowInFiles},
+            openMenu(mouseX(), mouseY(),
+                     {{tr("Open"), ActOpen}, {"", 0, false, true}, {tr("Show in Files"), ActShowInFiles},
                                           {"", 0, false, true}, {tr("Move to Trash"), ActTrash}});
         }
     } else if (part.rfind("photo:", 0) == 0) {
@@ -417,7 +423,8 @@ void CameraApp::click(const std::string& part, bool dbl) {
     } else if (part == "devices") {
         std::vector<CItem> items;
         for (size_t i = 0; i < devices_.size(); i++)
-            items.push_back({deviceName(devices_[i]), ActDevice + (int)i, false, false, devices_[i].path == devPath_ && state_ != cam::State::Off});
+            items.push_back({deviceName(devices_[i]), ActDevice + (int)i, false, false,
+                             devices_[i].path == devPath_ && state_ != cam::State::Off});
         if (items.empty()) items.push_back({tr("No Camera Connected"), 0, true});
         items.push_back({"", 0, false, true});
         items.push_back({tr("Mirror"), ActMirror, false, false, mirror_});
@@ -434,7 +441,8 @@ bool CameraApp::key(const platform::InputEvent& e) {
     bool cmd = e.ctrl || e.super;
     uint32_t k = e.latin ? e.latin : e.keysym;
     if (alert_.open) {
-        if (e.keysym == XKB_KEY_Escape || e.keysym == XKB_KEY_Return || e.keysym == XKB_KEY_KP_Enter) alert_.open = false;
+        if (e.keysym == XKB_KEY_Escape || e.keysym == XKB_KEY_Return || e.keysym == XKB_KEY_KP_Enter)
+            alert_.open = false;
         redraw();
         return true;
     }
@@ -465,7 +473,8 @@ bool CameraApp::key(const platform::InputEvent& e) {
         i = e.keysym == XKB_KEY_Left ? std::max(0L, i - 1) : std::min((long)photos_.size() - 1, i + 1);
         selected_ = photos_[i];
         // keep it in view
-        stripScroll_ = std::clamp(stripScroll_, i * (kThumbW + kThumbGap) - (window().w - 24 - kThumbW), i * (kThumbW + kThumbGap));
+        stripScroll_ = std::clamp(stripScroll_, i * (kThumbW + kThumbGap) - (window().w - 24 - kThumbW),
+                                  i * (kThumbW + kThumbGap));
         stripScroll_ = std::clamp(stripScroll_, 0.f, stripMax_);
         redraw();
         return true;
@@ -491,7 +500,8 @@ std::vector<Menu> CameraApp::menus() {
     };
     bool any = !target().empty();
     std::vector<MenuEntry> file = {item(tr("Take Photo"), "⌘T", ActTake, !live()), separator(),
-                                   item(tr("Open"), "⌘O", ActOpen, !any), item(tr("Show in Files"), "", ActShowInFiles, !any),
+                                   item(tr("Open"), "⌘O", ActOpen, !any),
+                                       item(tr("Show in Files"), "", ActShowInFiles, !any),
                                    item(tr("Move to Trash"), "⌘⌫", ActTrash, !any), separator(),
                                    item(tr("Show Photos Folder"), "", ActShowFolder)};
     std::vector<MenuEntry> view = {item(tr("Mirror"), "", ActMirror, false, mirror_),
@@ -499,7 +509,8 @@ std::vector<Menu> CameraApp::menus() {
     // the cameras: a menu of their own, as FaceTime's Video menu ("Camera" is already the app's name)
     std::vector<MenuEntry> video;
     for (size_t i = 0; i < devices_.size(); i++)
-        video.push_back(item(deviceName(devices_[i]), "", ActDevice + (int)i, false, devices_[i].path == devPath_ && state_ != cam::State::Off));
+        video.push_back(item(deviceName(devices_[i]), "", ActDevice + (int)i, false,
+                             devices_[i].path == devPath_ && state_ != cam::State::Off));
     if (video.empty()) video.push_back(item(tr("No Camera Connected"), "", 0, true));
     return {{tr("File"), file}, {trc("menu", "View"), view}, {tr("Video"), video}};
 }
@@ -618,7 +629,8 @@ void CameraApp::build(ui::Node& root, bool) {
 void CameraApp::buildToolbar(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
-    ui::Node& tb = L.box().row().h(kToolbarH).padEdge(YGEdgeLeft, 84).padEdge(YGEdgeRight, 12).gap(10).align(YGAlignCenter).hit("title");
+    ui::Node& tb = L.box().row().h(kToolbarH).padEdge(YGEdgeLeft, 84).padEdge(YGEdgeRight, 12).gap(10)
+        .align(YGAlignCenter).hit("title");
     tb.onPaint([&R](const Rect&) { R.captureBackdrop(); });   // the capsules are lenses over the window
     {
         ui::Node& t = L.box().column().shrink(1).justify(YGJustifyCenter);
@@ -699,7 +711,8 @@ void CameraApp::buildStateView(ui::Node& card) {
         sym = "video";
         title = tr("No Camera Connected");
         hint = lostName_.empty() ? tr("Connect a camera to your computer. It appears here as soon as it is plugged in.")
-                                 : trf("“%1” was disconnected. Connect a camera to your computer to continue.", lostName_);
+                                 : trf("“%1” was disconnected. Connect a camera to your computer to continue.",
+                                       lostName_);
     } else {
         sym = "exclamationmark.triangle.fill";
         glyph = 106;
@@ -714,7 +727,8 @@ void CameraApp::buildStateView(ui::Node& card) {
             sym = "lock.fill";
             glyph = 131;
             title = tr("Camera Access Denied");
-            hint = trf("You don't have permission to use “%1”. An administrator can add you to the “video” group.", name);
+            hint = trf("You don't have permission to use “%1”. An administrator can add you to the “video” group.",
+                       name);
             break;
         case State::PrivacyOff:
             sym = "hand.raised.fill";
@@ -745,7 +759,8 @@ void CameraApp::buildStateView(ui::Node& card) {
     box.add(ic);
     box.add(L.label(title, Semibold, 17, Color::white(0.92f), 1));
     if (!hint.empty())
-        for (auto& l : wrap(hint, Regular, 12.5f, 420)) box.add(L.label(l, Regular, 12.5f, Color::white(0.6f), 1).h(17));
+        for (auto& l : wrap(hint, Regular, 12.5f, 420))
+            box.add(L.label(l, Regular, 12.5f, Color::white(0.6f), 1).h(17));
     if (!button.empty()) {
         box.add(L.box().h(8));
         glassButton(box, button, buttonHit);
@@ -901,7 +916,8 @@ void CameraApp::buildAlert(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
     const Rect W = window();
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha)
+        .inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     ui::Node& card = alertCard(alert_.title, alert_.msg, {{tr("OK"), "alert:ok", true}});
     card.zoom(alertShown_.zoom);

@@ -71,7 +71,8 @@ void updateConstraints(Source* s) {
         if (s->swapchain) wlr_swapchain_destroy(s->swapchain);
         s->swapchain = wlr_swapchain_create(s->srv->allocator, w, h, &o->swapchain->format);
     }
-    if (s->swapchain) wlr_ext_image_capture_source_v1_set_constraints_from_swapchain(&s->base, s->swapchain, o->renderer);
+    if (s->swapchain)
+        wlr_ext_image_capture_source_v1_set_constraints_from_swapchain(&s->base, s->swapchain, o->renderer);
 }
 
 void srcStart(wlr_ext_image_capture_source_v1* b, bool withCursors) {
@@ -182,7 +183,8 @@ void mgrDestroy(wl_client*, wl_resource* r) { wl_resource_destroy(r); }
 const struct ext_output_image_capture_source_manager_v1_interface kMgrImpl = {mgrCreateSource, mgrDestroy};
 
 void mgrBind(wl_client* client, void* data, uint32_t version, uint32_t id) {
-    wl_resource* r = wl_resource_create(client, &ext_output_image_capture_source_manager_v1_interface, (int)version, id);
+    wl_resource* r = wl_resource_create(client, &ext_output_image_capture_source_manager_v1_interface, (int)version,
+                                        id);
     if (!r) {
         wl_client_post_no_memory(client);
         return;
@@ -231,7 +233,8 @@ void winConstraints(WinSource* w) {
     if (!fmt) return;
     if (w->swapchain) wlr_swapchain_destroy(w->swapchain);
     w->swapchain = wlr_swapchain_create(w->srv->allocator, bw, bh, fmt);
-    if (w->swapchain) wlr_ext_image_capture_source_v1_set_constraints_from_swapchain(&w->base, w->swapchain, w->srv->renderer);
+    if (w->swapchain)
+        wlr_ext_image_capture_source_v1_set_constraints_from_swapchain(&w->base, w->swapchain, w->srv->renderer);
 }
 
 void winFrame(WinSource* w) {
@@ -363,7 +366,8 @@ void tlCreateSource(wl_client* client, wl_resource* mgr, uint32_t id, wl_resourc
 const struct ext_foreign_toplevel_image_capture_source_manager_v1_interface kTlMgrImpl = {tlCreateSource, mgrDestroy};
 
 void tlMgrBind(wl_client* client, void* data, uint32_t version, uint32_t id) {
-    wl_resource* r = wl_resource_create(client, &ext_foreign_toplevel_image_capture_source_manager_v1_interface, (int)version, id);
+    wl_resource* r = wl_resource_create(client, &ext_foreign_toplevel_image_capture_source_manager_v1_interface,
+                                        (int)version, id);
     if (!r) {
         wl_client_post_no_memory(client);
         return;

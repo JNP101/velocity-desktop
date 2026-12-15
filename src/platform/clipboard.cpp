@@ -21,7 +21,8 @@ static void offer_action(void* d, wl_data_offer* o, uint32_t a) { DPY(d)->offerA
 static const wl_data_offer_listener kOffer = {offer_offer, offer_source_actions, offer_action};
 
 static void dd_data_offer(void* d, wl_data_device*, wl_data_offer* o) { DPY(d)->dataOffer(o); }
-static void dd_enter(void* d, wl_data_device*, uint32_t serial, wl_surface* s, wl_fixed_t x, wl_fixed_t y, wl_data_offer* o) {
+static void dd_enter(void* d, wl_data_device*, uint32_t serial, wl_surface* s, wl_fixed_t x, wl_fixed_t y,
+                     wl_data_offer* o) {
     DPY(d)->dndEnter(serial, s, (float)wl_fixed_to_double(x), (float)wl_fixed_to_double(y), o);
 }
 static void dd_leave(void* d, wl_data_device*) { DPY(d)->dndLeave(); }
@@ -38,7 +39,8 @@ static void src_cancelled(void* d, wl_data_source* s) { DPY(d)->sourceCancelled(
 static void src_dnd_drop(void* d, wl_data_source* s) { DPY(d)->sourceDropped(s); }
 static void src_dnd_finished(void* d, wl_data_source* s) { DPY(d)->sourceFinished(s); }
 static void src_action(void* d, wl_data_source* s, uint32_t a) { DPY(d)->sourceAction(s, a); }
-static const wl_data_source_listener kSource = {src_target, src_send, src_cancelled, src_dnd_drop, src_dnd_finished, src_action};
+static const wl_data_source_listener kSource =
+    {src_target, src_send, src_cancelled, src_dnd_drop, src_dnd_finished, src_action};
 
 static const char* kTextMimes[] = {"text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "TEXT", "STRING"};
 
@@ -341,7 +343,8 @@ void Display::dndDrop() {
     Surface* s = dndSurface_;
     Offer* of = o ? offerOf(o) : nullptr;
     if (!o || !of || !s || !s->onDrop || dndAnswer_.mime.empty()) return;   // the leave that follows tidies up
-    uint32_t action = wl_data_offer_get_version(o) >= WL_DATA_OFFER_ACTION_SINCE_VERSION ? of->action : (uint32_t)DndCopy;
+    uint32_t action = wl_data_offer_get_version(o) >= WL_DATA_OFFER_ACTION_SINCE_VERSION ? of->action
+        : (uint32_t)DndCopy;
     if (!(action & (DndCopy | DndMove))) return;
     of->busy = true;
     dndOffer_ = nullptr;   // the leave that follows the drop must not take it: it is read now

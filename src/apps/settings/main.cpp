@@ -60,7 +60,8 @@ void SystemSettings::go(const std::vector<std::string>& words) {
     int p = paneIndex("general");
     std::string sub;
     if (!args.empty()) {
-        static const char* subs[] = {"about", "storage", "datetime", "login", "defaultapps", "boot", "language", "sharing", "softwareupdate", "mirrors"};
+        static const char* subs[] = {"about", "storage", "datetime", "login", "defaultapps", "boot", "language",
+                                     "sharing", "softwareupdate", "mirrors"};
         for (const char* s : subs)
             if (args[0] == s) sub = s;
         if (int i = paneIndex(args[0]); sub.empty() && i >= 0) p = i;
@@ -71,7 +72,8 @@ void SystemSettings::go(const std::vector<std::string>& words) {
     } else if (sub == "softwareupdate") {
         push(N_("Software Update"), [this] { return softwareUpdate(); });
         upd::check(false);
-        installWhenListed_ = args.size() > 1 && args[1] == "install";   // softwareupdate install: start installing (tests, faked)
+        // softwareupdate install: start installing (tests, faked)
+        installWhenListed_ = args.size() > 1 && args[1] == "install";
     } else if (sub == "mirrors") {
         push(N_("Software Update"), [this] { return softwareUpdate(); });
         upd::check(false);
@@ -375,7 +377,8 @@ void SystemSettings::drag(float x, float y) {
 bool SystemSettings::key(const platform::InputEvent& e) {
     if (sheet_.open) {
         if (e.keysym == XKB_KEY_Escape) sheet_.open = false;
-        else if (e.keysym == XKB_KEY_Return || e.keysym == XKB_KEY_KP_Enter) click(sheet_.risky ? "sheet:cancel" : "sheet:ok", false);
+        else if (e.keysym == XKB_KEY_Return || e.keysym == XKB_KEY_KP_Enter)
+            click(sheet_.risky ? "sheet:cancel" : "sheet:ok", false);
         redraw();
         return true;
     }
@@ -456,7 +459,8 @@ void SystemSettings::tick() {
     if (graphicsAt_ > 0) animate();
     std::string k = panes()[pane_].key;
     // (while Wi-Fi looks for networks: often, so the list fills and the spinner stops when it is done)
-    float every = k == "sound" ? 1.f : k == "wifi" && S::wifiScanning() ? 0.7f : k == "wifi" || k == "bluetooth" ? 2.5f : 5.f;
+    float every = k == "sound" ? 1.f : k == "wifi" && S::wifiScanning() ? 0.7f : k == "wifi" || k == "bluetooth" ? 2.5f
+        : 5.f;
     if (drag_.empty() && !popup_.open && t - lastRefresh_ > every) {
         refreshArea();
         redraw();
@@ -545,7 +549,8 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         if (a == "--screenshot" || a == "--script") own = true;
-        if (a == "--scale" || a == "--screenshot" || a == "--frames" || a == "--script" || a == "--icons" || a == "--blur") i++;
+        if (a == "--scale" || a == "--screenshot" || a == "--frames" || a == "--script" || a == "--icons" ||
+            a == "--blur") i++;
         else if (a.rfind("--", 0) != 0) words.push_back(a);
     }
     int links = -1;

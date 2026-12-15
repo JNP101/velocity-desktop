@@ -8,7 +8,8 @@
 
 namespace sphere::apps {
 
-enum Category { Productivity = 1, Creativity, Utilities, Developer, Entertainment, Social, Games, Other, CategoryCount };
+enum Category { Productivity = 1, Creativity, Utilities, Developer, Entertainment, Social, Games, Other,
+               CategoryCount };
 const char* categoryName(int c);   // English: show it with tr()
 
 struct App {

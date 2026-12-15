@@ -1,5 +1,6 @@
 // velocity-terminal: a real terminal. Tabs in the title bar (shells and coding agents from the ⌄
-// menu), each a program on a PTY drawn by our own VT emulator (vt.h) on a card: selection and copy / paste, scrollback, mouse reporting, cursor shapes, the bell.
+// menu), each a program on a PTY drawn by our own VT emulator (vt.h) on a card: selection and copy / paste, scrollback,
+// mouse reporting, cursor shapes, the bell.
 #include "prefs.h"
 #include "pty.h"
 #include "sphere/app.h"
@@ -78,8 +79,17 @@ term::Rgb toRgb(Color c) {
 void appendUtf8(std::string& s, char32_t c) {
     if (c < 0x80) s += (char)c;
     else if (c < 0x800) { s += (char)(0xC0 | (c >> 6)); s += (char)(0x80 | (c & 0x3F)); }
-    else if (c < 0x10000) { s += (char)(0xE0 | (c >> 12)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
-    else { s += (char)(0xF0 | (c >> 18)); s += (char)(0x80 | ((c >> 12) & 0x3F)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
+    else if (c < 0x10000) {
+        s += (char)(0xE0 | (c >> 12));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
+    else {
+        s += (char)(0xF0 | (c >> 18));
+        s += (char)(0x80 | ((c >> 12) & 0x3F));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
 }
 
 std::string baseName(const std::string& p) { return p.substr(p.rfind('/') + 1); }
@@ -143,7 +153,8 @@ bool drawBoxChar(gfx::Renderer& R, char32_t c, const Rect& cell, Color col) {
     if (w.round) {
         // a quarter of a rounded rectangle's outline, cut to the cell
         float hx = w.r ? 1 : -1, vy = w.d ? 1 : -1;
-        Rect big{hx > 0 ? cx - t1 / 2 : cx + t1 / 2 - 2 * cw, vy > 0 ? cy - t1 / 2 : cy + t1 / 2 - 2 * lh, 2 * cw, 2 * lh};
+        Rect big{hx > 0 ? cx - t1 / 2 : cx + t1 / 2 - 2 * cw, vy > 0 ? cy - t1 / 2 : cy + t1 / 2 - 2 * lh, 2 * cw,
+                 2 * lh};
         R.pushClip(cell);
         R.rectBorder(big, std::min(cw, lh) * 0.55f, Color::black(0), t1, col);
         R.popClip();
@@ -161,7 +172,8 @@ bool drawBoxChar(gfx::Renderer& R, char32_t c, const Rect& cell, Color col) {
     };
     const uint8_t ws[4] = {w.u, w.d, w.l, w.r};
     float join = 0;   // how far segments reach past the centre: the thickest crossing one
-    for (int i = 0; i < 4; i++) join = std::max(join, ws[i] == 2 ? t2 / 2 : ws[i] == 3 ? t1 * 1.5f : ws[i] ? t1 / 2 : 0.f);
+    for (int i = 0; i < 4; i++)
+        join = std::max(join, ws[i] == 2 ? t2 / 2 : ws[i] == 3 ? t1 * 1.5f : ws[i] ? t1 / 2 : 0.f);
     for (int i = 0; i < 4; i++) {
         if (!ws[i]) continue;
         if (ws[i] == 3) {
@@ -250,7 +262,8 @@ protected:
 private:
     // tabs
     Tab* active() { return cur_ >= 0 && cur_ < (int)tabs_.size() ? tabs_[cur_].get() : nullptr; }
-    bool newTab(const std::vector<std::string>& argv, const std::string& argv0, const std::string& label, std::string cwd = "");
+    bool newTab(const std::vector<std::string>& argv, const std::string& argv0, const std::string& label,
+                std::string cwd = "");
     void newShellTab(const std::string& shell, const std::string& cwd = "");
     void newAgentTab(const Agent& a);
     void closeTab(int i);
@@ -370,10 +383,12 @@ void TerminalApp::started(const std::vector<std::string>& args) {
     if (tabs_.empty()) quit();
 }
 
-bool TerminalApp::newTab(const std::vector<std::string>& argv, const std::string& argv0, const std::string& label, std::string cwd) {
+bool TerminalApp::newTab(const std::vector<std::string>& argv, const std::string& argv0, const std::string& label,
+                         std::string cwd) {
     if (cwd.empty()) cwd = currentCwd();
     auto t = std::make_unique<Tab>();
-    t->vt = std::make_unique<term::Terminal>(cols_, rows_, (size_t)std::clamp(terminalPrefs().num("scrollback"), 100, 1000000));
+    t->vt = std::make_unique<term::Terminal>(cols_, rows_,
+                                             (size_t)std::clamp(terminalPrefs().num("scrollback"), 100, 1000000));
     {
         std::string c = terminalPrefs().str("cursor");
         t->vt->setCursorDefault(c == "underline" ? term::CursorShape::Underline : c == "bar" ? term::CursorShape::Beam
@@ -458,7 +473,8 @@ void TerminalApp::readPty(Tab* t) {
     }
     // reading back in the scrollback: what is shown stays put
     int64_t top = t->vt->screenTop();
-    if (t->scroll > 0) t->scroll = (int)std::min<int64_t>(t->scroll + (top - t->lastTop), (int64_t)t->vt->historySize());
+    if (t->scroll > 0)
+        t->scroll = (int)std::min<int64_t>(t->scroll + (top - t->lastTop), (int64_t)t->vt->historySize());
     t->lastTop = top;
     if (t->vt->takeBell() && t != active() && bellDot_) t->bell = true;
     if (t == active()) updateTitle();
@@ -718,7 +734,8 @@ bool TerminalApp::pointer(const platform::InputEvent& e) {
     // left: 1 click places, 2 a word, 3 the line; Shift extends
     CellPos p = cellAt(e.x, e.y);
     float tnow = now();
-    if (tnow - lastClickT_ < 0.4f && p.line == lastClickCell_.line && std::abs(p.col - lastClickCell_.col) <= 1) clicks_ = clicks_ % 3 + 1;
+    if (tnow - lastClickT_ < 0.4f && p.line == lastClickCell_.line && std::abs(p.col - lastClickCell_.col) <= 1)
+        clicks_ = clicks_ % 3 + 1;
     else clicks_ = 1;
     lastClickT_ = tnow;
     lastClickCell_ = p;
@@ -840,7 +857,8 @@ std::vector<Menu> TerminalApp::menus() {
     return {{tr("Shell"), shell},
             {tr("Edit"), {copy, {tr("Paste"), "⌘V", ActPaste}, {tr("Select All"), "⌘A", ActSelectAll}, separator(),
                           {tr("Clear Scrollback"), "⌘K", ActClearScroll}}},
-            {trc("menu", "View"), {{tr("Show Next Tab"), "⌘]", ActNextTab}, {tr("Show Previous Tab"), "⌘[", ActPrevTab}, separator(),
+            {trc("menu", "View"), {{tr("Show Next Tab"), "⌘]", ActNextTab}, {tr("Show Previous Tab"), "⌘[", ActPrevTab},
+                                   separator(),
                                    {tr("Reset Terminal"), "", ActReset}}}};
 }
 
@@ -922,7 +940,8 @@ void TerminalApp::click(const std::string& hit, bool dbl) {
         if (!agents_.empty()) {
             items.push_back({"", "", 0, false, true});
             items.push_back({tr("Agents"), "", 0, true});
-            for (size_t i = 0; i < agents_.size(); i++) items.push_back({agents_[i].first->name, "", ActAgent + (int)i});
+            for (size_t i = 0; i < agents_.size(); i++)
+                items.push_back({agents_[i].first->name, "", ActAgent + (int)i});
         }
         // under the button, inside the window
         float x = std::min(chevX_ - 4, window().w - 240 - 8);
@@ -1117,7 +1136,8 @@ void TerminalApp::buildPopup(ui::Node& root) {
                 return;
             }
             float lh = ts().lineHeight(Regular, 13);
-            ts().draw(R, Regular, 13, f.x + 10, std::round(f.cy() - lh / 2), copy.label, copy.disabled ? P.text2.alpha(0.6f) : P.text);
+            ts().draw(R, Regular, 13, f.x + 10, std::round(f.cy() - lh / 2), copy.label,
+                      copy.disabled ? P.text2.alpha(0.6f) : P.text);
             if (!copy.trailing.empty()) {
                 float tw = ts().measure(Regular, 12, copy.trailing);
                 float l2 = ts().lineHeight(Regular, 12);
@@ -1186,7 +1206,8 @@ void TerminalApp::drawGrid(const Rect& g, bool focused) {
             if (!cc[c].bgSet) { c++; continue; }
             int e = c + 1;
             Color b = cc[c].bg;
-            while (e < n && cc[e].bgSet && cc[e].bg.r == b.r && cc[e].bg.g == b.g && cc[e].bg.b == b.b && cc[e].bg.a == b.a) e++;
+            while (e < n && cc[e].bgSet && cc[e].bg.r == b.r && cc[e].bg.g == b.g && cc[e].bg.b == b.b &&
+                   cc[e].bg.a == b.a) e++;
             R.rect({g.x + c * cw, y, (e - c) * cw, lh}, 0, b);
             c = e;
         }
@@ -1216,8 +1237,10 @@ void TerminalApp::drawGrid(const Rect& g, bool focused) {
                     const term::Cell& d = line.cells[e];
                     bool same = d.ch >= 0x20 && d.ch < 0x7f && d.width == 1 && !(d.attrs & term::AttrHidden) &&
                                 ((d.attrs & term::AttrBold) != 0) == (font == MonoBold) &&
-                                (d.attrs & (term::AttrUnderline | term::AttrDoubleUnderline | term::AttrStrike)) == deco &&
-                                cc[e].fg.r == col.r && cc[e].fg.g == col.g && cc[e].fg.b == col.b && cc[e].fg.a == col.a;
+                                (d.attrs & (term::AttrUnderline | term::AttrDoubleUnderline |
+                                            term::AttrStrike)) == deco &&
+                                cc[e].fg.r == col.r && cc[e].fg.g == col.g && cc[e].fg.b == col.b &&
+                                    cc[e].fg.a == col.a;
                     if (!same) break;
                     run += (char)d.ch;
                     e++;

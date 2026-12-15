@@ -42,7 +42,8 @@ void DiskUtility::doMount() {
     case K::Pool:
     case K::Dataset: {
         std::string n = t.ds->name;
-        runSimple(sel_, [n, on](dk::Done d) { dk::mountDataset(n, !on, d); }, tr("The dataset couldn't be mounted or unmounted."));
+        runSimple(sel_, [n, on](dk::Done d) { dk::mountDataset(n, !on, d); },
+                  tr("The dataset couldn't be mounted or unmounted."));
         break;
     }
     case K::Disk: {   // unmount all its volumes
@@ -144,7 +145,8 @@ void DiskUtility::doErase() {
                       : tr("Erasing this volume deletes all the data on it, and can't be undone. Choose a name and format.");
     Field nm;
     nm.label = tr("Name");
-    std::string def = whole ? tr("Untitled") : (t.kind == K::Volume && !t.vol->label.empty() ? t.vol->label : tr("Untitled"));
+    std::string def = whole ? tr("Untitled")
+        : (t.kind == K::Volume && !t.vol->label.empty() ? t.vol->label : tr("Untitled"));
     nm.text.set(def, 0, def.size());
     s.fields.push_back(nm);
     Field f;
@@ -182,7 +184,8 @@ void DiskUtility::doErase() {
             if (s.fields[3].text.text.size() < 4) return tr("Choose a passphrase of at least 4 characters.");
             if (s.fields[3].text.text != s.fields[4].text.text) return tr("The passphrases don't match.");
         }
-        if (std::string(f.fs) == "vfat" && s.fields[0].text.text.size() > 11) return tr("An MS-DOS (FAT) name has at most 11 characters.");
+        if (std::string(f.fs) == "vfat" && s.fields[0].text.text.size() > 11)
+            return tr("An MS-DOS (FAT) name has at most 11 characters.");
         return "";
     };
     std::string id = whole ? t.disk->id : t.kind == K::LV ? t.lv->blockId : t.vol->id;
@@ -364,7 +367,9 @@ void DiskUtility::doAdd() {
             s.status = tr("Creating the logical volume…");
             s.steps = {{1, trf("Creating “%1” (%2)", name, sizeStr(z))}};
             if (!fs.empty()) s.steps.push_back({0, trf("Formatting as %1", fsName(fs))});
-            dk::createLV(vg, name, z, fs, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The logical volume is ready.")); });
+            dk::createLV(vg, name, z, fs, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The logical volume is ready."));
+            });
         };
         openSheet(std::move(s));
         return;
@@ -382,14 +387,17 @@ void DiskUtility::doAdd() {
         s.ok = tr("Create");
         s.validate = [](Sheet& s) -> std::string {
             const std::string& n = s.fields[0].text.text;
-            if (n.empty() || n.find_first_of("/@ ") != std::string::npos) return tr("The name can't be empty or have / @ or spaces in it.");
+            if (n.empty() || n.find_first_of("/@ ") != std::string::npos)
+                return tr("The name can't be empty or have / @ or spaces in it.");
             return "";
         };
         s.done = [this, parent](Sheet& s) {
             std::string full = parent + "/" + s.fields[0].text.text;
             s.busy = true;
             s.steps = {{1, trf("Creating “%1”", full)}};
-            dk::createDataset(full, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The dataset is ready.")); });
+            dk::createDataset(full, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The dataset is ready."));
+            });
         };
         openSheet(std::move(s));
     }
@@ -410,7 +418,9 @@ void DiskUtility::doDelete() {
         s.done = [this, id, name](Sheet& s) {
             s.busy = true;
             s.steps = {{1, trf("Deleting “%1”", name)}};
-            dk::deletePartition(id, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The partition was deleted.")); });
+            dk::deletePartition(id, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The partition was deleted."));
+            });
         };
         break;
     }
@@ -421,18 +431,23 @@ void DiskUtility::doDelete() {
         s.done = [this, id, name](Sheet& s) {
             s.busy = true;
             s.steps = {{1, trf("Deleting “%1”", name)}};
-            dk::deleteLV(id, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The logical volume was deleted.")); });
+            dk::deleteLV(id, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The logical volume was deleted."));
+            });
         };
         break;
     }
     case K::VG: {
         s.title = trf("Delete the volume group “%1”?", name);
-        s.message = trf("Its %1 logical volumes and everything on them will be lost, and its partitions freed.", std::to_string(t.vg->lvs.size()));
+        s.message = trf("Its %1 logical volumes and everything on them will be lost, and its partitions freed.",
+                        std::to_string(t.vg->lvs.size()));
         std::string id = t.vg->id;
         s.done = [this, id, name](Sheet& s) {
             s.busy = true;
             s.steps = {{1, trf("Deleting “%1”", name)}};
-            dk::deleteVG(id, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The volume group was deleted.")); });
+            dk::deleteVG(id, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The volume group was deleted."));
+            });
         };
         break;
     }
@@ -444,7 +459,9 @@ void DiskUtility::doDelete() {
         s.done = [this, full](Sheet& s) {
             s.busy = true;
             s.steps = {{1, trf("Destroying “%1”", full)}};
-            dk::destroyDataset(full, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The dataset was destroyed.")); });
+            dk::destroyDataset(full, [this](bool ok, const std::string& err) {
+                finish(sheet_, ok, err, tr("The dataset was destroyed."));
+            });
         };
         break;
     }
@@ -459,7 +476,8 @@ void DiskUtility::doResizeLV() {
     const dk::LV& l = *t.lv;
     Sheet s;
     s.title = trf("Resize “%1”", l.name);
-    s.message = trf("Now %1; up to %2 (what is free in the volume group). Its filesystem is resized with it.", sizeStr(l.size),
+    s.message = trf("Now %1; up to %2 (what is free in the volume group). Its filesystem is resized with it.",
+                    sizeStr(l.size),
                     sizeStr(l.size + t.vg->free));
     Field z;
     z.label = tr("New Size");
@@ -511,13 +529,16 @@ void DiskUtility::doSnapshot() {
     s.ok = tr("Take Snapshot");
     s.validate = [](Sheet& s) -> std::string {
         const std::string& n = s.fields[0].text.text;
-        return n.empty() || n.find_first_of("/@ ") != std::string::npos ? tr("The name can't be empty or have / @ or spaces in it.") : "";
+        return n.empty() || n.find_first_of("/@ ") != std::string::npos
+            ? tr("The name can't be empty or have / @ or spaces in it.") : "";
     };
     s.done = [this, n](Sheet& s) {
         std::string snap = s.fields[0].text.text;
         s.busy = true;
         s.steps = {{1, n + "@" + snap}};
-        dk::snapshotDataset(n, snap, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The snapshot was taken.")); });
+        dk::snapshotDataset(n, snap, [this](bool ok, const std::string& err) {
+            finish(sheet_, ok, err, tr("The snapshot was taken."));
+        });
     };
     openSheet(std::move(s));
 }
@@ -533,7 +554,9 @@ void DiskUtility::doScrub() {
     s.done = [this, p](Sheet& s) {
         s.busy = true;
         s.steps = {{1, trf("Starting a scrub of “%1”", p)}};
-        dk::scrubPool(p, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The scrub is running.")); });
+        dk::scrubPool(p, [this](bool ok, const std::string& err) {
+            finish(sheet_, ok, err, tr("The scrub is running."));
+        });
     };
     openSheet(std::move(s));
 }
@@ -549,10 +572,13 @@ void DiskUtility::doNewVG() {
         for (auto& v : d.vols)
             if (v.kind == dk::VKind::Partition && !v.system && !v.mounted() && !v.swapOn && v.fs != "LVM2_member" &&
                 v.fs != "zfs_member" && v.clearId.empty())
-                cands.push_back({v.id, v.device.substr(v.device.rfind('/') + 1) + " — " + (v.name().empty() ? tr("Untitled") : v.name()) +
+                cands.push_back({v.id,
+                                 v.device.substr(v.device.rfind('/') + 1) + " — " +
+                                 (v.name().empty() ? tr("Untitled") : v.name()) +
                                            " (" + sizeStr(v.size) + ", " + fsName(v.fs, v.fsVersion) + ")"});
     if (cands.empty())
-        return alert(tr("No partition is free for a volume group."), tr("Make a partition first (Partition…), or unmount one."));
+        return alert(tr("No partition is free for a volume group."),
+                     tr("Make a partition first (Partition…), or unmount one."));
     Sheet s;
     s.title = tr("New Volume Group");
     s.message = tr("The partitions you choose become LVM physical volumes: what is on them now is erased.");
@@ -585,7 +611,9 @@ void DiskUtility::doNewVG() {
         std::string name = s.fields[0].text.text;
         s.busy = true;
         s.steps = {{1, trf("Creating “%1” on %2 partitions", name, std::to_string(ids.size()))}};
-        dk::createVG(name, ids, [this](bool ok, const std::string& err) { finish(sheet_, ok, err, tr("The volume group is ready.")); });
+        dk::createVG(name, ids, [this](bool ok, const std::string& err) {
+            finish(sheet_, ok, err, tr("The volume group is ready."));
+        });
     };
     openSheet(std::move(s));
 }

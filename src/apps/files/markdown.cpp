@@ -137,7 +137,8 @@ std::vector<std::string> cellsOf(const std::string& s) {
 // <h2 ...>: 2
 int htmlHeading(const std::string& s) {
     std::string t = lower(trim(s));
-    if (t.size() > 3 && t[0] == '<' && t[1] == 'h' && t[2] >= '1' && t[2] <= '6' && (t[3] == '>' || t[3] == ' ')) return t[2] - '0';
+    if (t.size() > 3 && t[0] == '<' && t[1] == 'h' && t[2] >= '1' && t[2] <= '6' && (t[3] == '>' || t[3] == ' '))
+        return t[2] - '0';
     return 0;
 }
 
@@ -196,7 +197,8 @@ void add(Spans& out, std::string t, int style) {
         t = c;
         if (t.empty()) return;
     }
-    if (!out.empty() && out.back().style == style && !(style & (Badge | Code)) && out.back().text != "\n") out.back().text += t;
+    if (!out.empty() && out.back().style == style && !(style & (Badge | Code)) && out.back().text != "\n")
+        out.back().text += t;
     else out.push_back({t, style});
 }
 
@@ -241,7 +243,8 @@ void parseInline(const std::string& s, int base, Spans& out) {
             i += n;
             continue;
         }
-        if ((c == '*' || c == '_') && i + 1 < s.size() && s[i + 1] == c && (c == '*' || i == 0 || !std::isalnum((unsigned char)s[i - 1]))) {
+        if ((c == '*' || c == '_') && i + 1 < s.size() && s[i + 1] == c &&
+            (c == '*' || i == 0 || !std::isalnum((unsigned char)s[i - 1]))) {
             size_t e = s.find(std::string(2, c), i + 2);
             if (e != npos && e > i + 2) {
                 flush();
@@ -306,7 +309,8 @@ void parseInline(const std::string& s, int base, Spans& out) {
                 if (!tag.empty() && (std::isalpha((unsigned char)tag[0]) || tag[0] == '/' || tag[0] == '!')) {
                     flush();
                     bool close = tag[0] == '/';
-                    std::string name = lower(tag.substr(close ? 1 : 0, tag.find_first_of(" />", close ? 1 : 0) - (close ? 1 : 0)));
+                    std::string name =
+                        lower(tag.substr(close ? 1 : 0, tag.find_first_of(" />", close ? 1 : 0) - (close ? 1 : 0)));
                     if (name == "img") {
                         std::string alt = attr(tag, "alt");
                         if (!alt.empty()) add(out, alt, Badge | (style & Link));
@@ -343,7 +347,8 @@ void parseInline(const std::string& s, int base, Spans& out) {
                 }
             }
         }
-        if (!(style & Link) && (s.compare(i, 8, "https://") == 0 || s.compare(i, 7, "http://") == 0)) {   // a bare address
+        // a bare address
+        if (!(style & Link) && (s.compare(i, 8, "https://") == 0 || s.compare(i, 7, "http://") == 0)) {
             size_t e = i;
             while (e < s.size() && !std::isspace((unsigned char)s[e]) && s[e] != ')' && s[e] != '>' && s[e] != '<') e++;
             while (e > i && std::strchr(".,;:!?'\"", s[e - 1])) e--;
@@ -504,7 +509,8 @@ std::vector<Block> parse(const std::vector<std::string>& lines) {
             std::string text = rt, hText, marker, itemRest;
             int ii, task;
             if (atxHeading(rt, hText)) text = "**" + hText + "**";
-            else if (listItem(rest, ii, marker, task, itemRest)) text = (task == 1 ? "☑ " : task == 0 ? "☐ " : marker + " ") + itemRest;
+            else if (listItem(rest, ii, marker, task, itemRest))
+                text = (task == 1 ? "☑ " : task == 0 ? "☐ " : marker + " ") + itemRest;
             if (open >= 0 && out[open].kind == Quote && text == rt) {
                 join(text);
             } else {
@@ -527,7 +533,8 @@ std::vector<Block> parse(const std::vector<std::string>& lines) {
             open = -1;
             continue;
         }
-        if (open >= 0 && out[open].kind == Para && openLines == 1 && ind < 4 && t.size() >= 2 && t.find_first_not_of('-') == npos) {
+        if (open >= 0 && out[open].kind == Para && openLines == 1 && ind < 4 && t.size() >= 2 &&
+            t.find_first_not_of('-') == npos) {
             out[open].kind = Heading;
             out[open].level = 2;
             open = -1;
@@ -614,7 +621,8 @@ std::vector<Block> parse(const std::vector<std::string>& lines) {
             b.kind = CodeBlock;
             b.line = (int)i;
             size_t j = i;
-            for (; j < n && (blank(lines[j]) || indentOf(lines[j]) >= 4); j++) b.code.push_back(blank(lines[j]) ? "" : lines[j].substr(4));
+            for (; j < n && (blank(lines[j]) || indentOf(lines[j]) >= 4); j++)
+                b.code.push_back(blank(lines[j]) ? "" : lines[j].substr(4));
             while (!b.code.empty() && b.code.back().empty()) b.code.pop_back();
             push(std::move(b));
             i = j - 1;

@@ -23,7 +23,8 @@ struct Drive {
 // Unmounted drives that hold a filesystem (refreshed now and then; cheap to call per frame).
 const std::vector<Drive>& unmounted();
 // Mounts it; done(ok, path, readOnly, err) on the UI thread.
-void mount(const Drive& d, std::function<void(bool ok, const std::string& path, bool readOnly, const std::string& err)> done);
+void mount(const Drive& d,
+           std::function<void(bool ok, const std::string& path, bool readOnly, const std::string& err)> done);
 bool mounting(const std::string& id);   // a mount of it is under way
 
 // VELOCITY_FAKE_DRIVES: the fakes mounted (name, path), and taking one away again

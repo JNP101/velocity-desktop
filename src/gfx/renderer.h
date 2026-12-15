@@ -163,11 +163,14 @@ public:
     // Draws only the alpha of `tex` filled with `c` (monochrome symbols/SVGs).
     void mask(const Rect& r, GLuint tex, Color c);
     // Photo wallpaper instead of the procedural one ("" = procedural).
-    void setWallpaperImage(const std::string& path) { if (path != wallPath_ || wallFailed_) { wallPath_ = path; wallFailed_ = false; wallDirty_ = true; } }
+    void setWallpaperImage(const std::string& path) { if (path != wallPath_ ||
+                                                          wallFailed_) { wallPath_ = path; wallFailed_ =
+        false; wallDirty_ = true; } }
     // How the photo fills the screen. Span: one picture across every screen; `span` is the whole
     // desktop's box in this screen's coordinates (logical px), so each screen shows its own part.
     void setWallpaperFit(WallFit fit, Rect span = {}) {
-        if (fit == wallFit_ && span.x == wallSpan_.x && span.y == wallSpan_.y && span.w == wallSpan_.w && span.h == wallSpan_.h) return;
+        if (fit == wallFit_ && span.x == wallSpan_.x && span.y == wallSpan_.y && span.w == wallSpan_.w &&
+            span.h == wallSpan_.h) return;
         wallFit_ = fit;
         wallSpan_ = span;
         wallDirty_ = true;

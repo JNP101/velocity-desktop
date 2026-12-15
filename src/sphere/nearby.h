@@ -105,7 +105,9 @@ struct Transfer {
     std::mutex m;
     int wake = -1;
     std::atomic<bool> cancel{false};
-    float fraction() const { return total ? float(double(done.load()) / double(total)) : (state == State::Done ? 1.f : 0.f); }
+    float fraction() const {
+        return total ? float(double(done.load()) / double(total)) : (state == State::Done ? 1.f : 0.f);
+    }
     void poke();
 };
 

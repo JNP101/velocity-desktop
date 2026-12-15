@@ -144,7 +144,8 @@ static const ShadowImage& shadowImage(float scale, bool active) {
 
 // the three lights, first centre at (x0, cy); hover >= 0: the pointer is over them (glyphs shown).
 // full: a full-screen window's: no minimising (yellow off), the green one leaves full screen.
-static void drawLights(cairo_t* cr, bool on, int hover, int pressed, double x0, double cy, bool dark, bool full = false) {
+static void drawLights(cairo_t* cr, bool on, int hover, int pressed, double x0, double cy, bool dark,
+                       bool full = false) {
     const uint32_t colors[3] = {0xff5f57, 0xfebc2e, 0x28c840};
     double r = kLightD / 2;
     bool glyphs = hover >= 0 || pressed >= 0;
@@ -182,9 +183,11 @@ static void drawLights(cairo_t* cr, bool on, int hover, int pressed, double x0, 
             cairo_stroke(cr);
         } else if (full) {   // leave full screen: two triangles pointing at each other
             double t = 3.4, g = 0.7;
-            cairo_move_to(cr, cx - g, cy - g); cairo_line_to(cr, cx - g - t, cy - g); cairo_line_to(cr, cx - g, cy - g - t);
+            cairo_move_to(cr, cx - g, cy - g); cairo_line_to(cr, cx - g - t, cy - g);
+            cairo_line_to(cr, cx - g, cy - g - t);
             cairo_close_path(cr);
-            cairo_move_to(cr, cx + g, cy + g); cairo_line_to(cr, cx + g + t, cy + g); cairo_line_to(cr, cx + g, cy + g + t);
+            cairo_move_to(cr, cx + g, cy + g); cairo_line_to(cr, cx + g + t, cy + g);
+            cairo_line_to(cr, cx + g, cy + g + t);
             cairo_close_path(cr);
             cairo_fill(cr);
         } else {   // full screen: two triangles pointing apart
@@ -246,7 +249,8 @@ static bool ruleApplies(const View* v, const CsdRule* r) {
     if (v->xdg) {
         if (v->xdg->parent) return false;
         const wlr_xdg_toplevel_state& c = v->xdg->current;
-        if (c.min_width > 0 && c.min_width == c.max_width && c.min_height > 0 && c.min_height == c.max_height) return false;
+        if (c.min_width > 0 && c.min_width == c.max_width && c.min_height > 0 && c.min_height == c.max_height)
+            return false;
     } else if (v->xw) {
         const wlr_xwayland_surface* x = v->xw;
         if (x->parent || x->modal) return false;
@@ -308,7 +312,8 @@ static void updateOverlay(Deco* d) {
     d->overPressed = d->pressed;
     d->overScale = sc;
     int w = x1 - x0, h = y1 - y0;
-    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(w * sc), (int)std::ceil(h * sc));
+    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(w * sc),
+                                                       (int)std::ceil(h * sc));
     cairo_t* cr = cairo_create(surf);
     cairo_scale(cr, sc, sc);
     cairo_translate(cr, -x0, -y0);
@@ -463,7 +468,8 @@ void Deco::update() {
     float sc = v->lastOutput ? v->lastOutput->out->scale : v->s->maxScale();
     std::string t = v->title();
     int h = g.height + kTitleH;
-    bool barDirty = g.width != w || sc != scale || t != title || barActive != active || barHover != hover || barPressed != pressed;
+    bool barDirty = g.width != w || sc != scale || t != title || barActive != active || barHover != hover ||
+        barPressed != pressed;
     bool shadowDirty = g.width != w || h != fh || sc != scale || shadowActive != active || shadowMax != v->maximized;
     w = g.width;
     fh = h;
@@ -530,7 +536,8 @@ void Server::loadRules() {
             r.appId = tok;
             while ((tok = strtok_r(nullptr, " \t\r\n", &save))) {
                 double a, b, c, e;
-                if (sscanf(tok, "cover=%lf,%lf,%lf,%lf", &a, &b, &c, &e) == 4) r.covers.push_back({(int)a, (int)b, (int)c, (int)e});
+                if (sscanf(tok, "cover=%lf,%lf,%lf,%lf", &a, &b, &c, &e) == 4)
+                    r.covers.push_back({(int)a, (int)b, (int)c, (int)e});
                 else if (sscanf(tok, "lights=%lf,%lf", &a, &b) == 2) { r.lightX = a; r.lightY = b; }
                 else if (sscanf(tok, "sample=%lf,%lf", &a, &b) == 2) { r.sampleX = (int)a; r.sampleY = (int)b; }
                 else if (!strncmp(tok, "bg=#", 4)) { r.bg = (uint32_t)strtoul(tok + 4, nullptr, 16); r.hasBg = true; }
@@ -654,7 +661,8 @@ static void drawFullBar(Server* s, FullBar* f) {
     f->drawnHover = f->hover;
     f->drawnPressed = f->pressed;
     int h = kTitleH + kFullShadow;
-    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(w * sc), (int)std::ceil(h * sc));
+    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(w * sc),
+                                                       (int)std::ceil(h * sc));
     cairo_t* cr = cairo_create(surf);
     cairo_scale(cr, sc, sc);
     bool dark = s->dark;

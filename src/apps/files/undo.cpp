@@ -177,7 +177,8 @@ std::string apply(Step& s, bool back, std::vector<std::string>& select) {
                 else if (errno == ENOTEMPTY || errno == EEXIST) note(trashOne(i.b, i.c));   // something was put in it
                 else note(strerror(errno));
             } else {
-                std::string e = i.c.empty() ? (mkdir(i.b.c_str(), 0755) == 0 ? "" : std::string(strerror(errno))) : putBackTo(i.c, i.b);
+                std::string e = i.c.empty() ? (mkdir(i.b.c_str(), 0755) == 0 ? "" : std::string(strerror(errno)))
+                    : putBackTo(i.c, i.b);
                 note(e);
                 if (e.empty()) select.push_back(i.b);
             }

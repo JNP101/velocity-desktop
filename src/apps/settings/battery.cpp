@@ -80,7 +80,8 @@ Row SystemSettings::barChart(BarChart c) {
             // the grid: dashed lines, the labels right of them
             for (auto& [g, label] : c.grid) {
                 float y = std::round(bars.bottom() - bars.h * g) - 0.5f;
-                for (float x = pr.x; x < pr.right(); x += 6) R.rect({x, y, std::min(3.f, pr.right() - x), 1}, 0, fg(g == 0 ? 0.16f : 0.09f));
+                for (float x = pr.x; x < pr.right(); x += 6)
+                    R.rect({x, y, std::min(3.f, pr.right() - x), 1}, 0, fg(g == 0 ? 0.16f : 0.09f));
                 ts().drawIn(R, Regular, 10, {pr.right() + 6, y - 7, axisW - 6, 14}, label, fg(0.42f), 0);
             }
             float slot = count ? pr.w / count : pr.w;
@@ -90,8 +91,10 @@ Row SystemSettings::barChart(BarChart c) {
                 float x = pr.x + slot * i + gapW / 2;
                 if (bandH && i < c.band.size() && c.band[i]) {
                     bool prev = i > 0 && c.band[i - 1], next = i + 1 < count && c.band[i + 1];
-                    float bx = pr.x + slot * i - (prev ? 0.5f : -gapW / 2), bx2 = pr.x + slot * (i + 1) + (next ? 0.5f : -gapW / 2);
-                    R.rect({bx, pr.bottom() - bandH, bx2 - bx, bandH}, (prev || next) ? 0 : 2, Color{cGreen.r, cGreen.g, cGreen.b, 0.85f});
+                    float bx = pr.x + slot * i - (prev ? 0.5f : -gapW / 2),
+                        bx2 = pr.x + slot * (i + 1) + (next ? 0.5f : -gapW / 2);
+                    R.rect({bx, pr.bottom() - bandH, bx2 - bx, bandH}, (prev || next) ? 0 : 2,
+                           Color{cGreen.r, cGreen.g, cGreen.b, 0.85f});
                     if (!prev) R.rect({bx, pr.bottom() - bandH, 2, bandH}, 1, cGreen);
                 }
                 float v = c.v[i];
@@ -105,14 +108,16 @@ Row SystemSettings::barChart(BarChart c) {
                 top.a *= k; bot.a *= k;
                 R.rectGradient({x, bars.bottom() - h, bw, h}, rad, top, bot);
                 if (c.valueOnTop && i < c.top.size())
-                    ts().drawIn(R, Medium, 10.5f, {x - 12, bars.bottom() - h - 16, bw + 24, 14}, c.top[i], fg(lit || hot < 0 ? 0.7f : 0.4f), 1);
+                    ts().drawIn(R, Medium, 10.5f, {x - 12, bars.bottom() - h - 16, bw + 24, 14}, c.top[i],
+                                fg(lit || hot < 0 ? 0.7f : 0.4f), 1);
             }
             // the times (or days) under the bars
             for (auto& [i, label] : c.ticks) {
                 float cx = pr.x + slot * (i + 0.5f);
                 bool strong = (size_t)i < c.strong.size() && c.strong[i];
                 float lw = ts().measure(Regular, 10.5f, label) + 4, lx = std::clamp(cx - lw / 2, f.x, pr.right() - lw);
-                ts().drawIn(R, strong ? Semibold : Regular, 10.5f, {lx, pr.bottom() + 6, lw, 14}, label, strong ? kInk : fg(0.45f), 1);
+                ts().drawIn(R, strong ? Semibold : Regular, 10.5f, {lx, pr.bottom() + 6, lw, 14}, label,
+                            strong ? kInk : fg(0.45f), 1);
             }
             // the pointer's bar: a line down to it and its tooltip above the chart
             if (hot >= 0 && (size_t)hot < count && (size_t)hot < c.tip.size() && !c.tip[hot].empty()) {
@@ -175,7 +180,9 @@ void SystemSettings::batteryUsage(Page& page) {
     }
     // the level at time t (the sample before it), -1 when there is none or it is too old (asleep)
     auto levelAt = [&](int64_t t, int* state) -> float {
-        auto it = std::upper_bound(charge.begin(), charge.end(), t, [](int64_t x, const S::PowerSample& s) { return x < s.time; });
+        auto it = std::upper_bound(charge.begin(), charge.end(), t, [](int64_t x, const S::PowerSample& s) {
+            return x < s.time;
+        });
         if (it == charge.begin()) return -1;
         --it;
         if (it->state == 2 && t - it->time > kHold) return -1;
@@ -245,7 +252,8 @@ void SystemSettings::batteryUsage(Page& page) {
             top = std::max(top, w);
             pw.v.push_back(w);
             pw.col.push_back(cBlue);
-            pw.tip.push_back(w < 0 ? "" : clockAt(b0) + "–" + clockAt(b0 + q) + "  " + trf("%1 W", (int)std::lround(w)));
+            pw.tip.push_back(w < 0 ? ""
+                             : clockAt(b0) + "–" + clockAt(b0 + q) + "  " + trf("%1 W", (int)std::lround(w)));
             if (b0 % (6 * 3600) == localMidnight(b0) % (6 * 3600)) pw.ticks.push_back({i, clockAt(b0)});
         }
         float niceTop = top <= 10 ? 10 : top <= 20 ? 20 : top <= 30 ? 30 : std::ceil(top / 20) * 20;
@@ -257,7 +265,8 @@ void SystemSettings::batteryUsage(Page& page) {
                 const auto& c = charge[i - 1];
                 bool today = localMidnight(c.time) == localMidnight(now);
                 std::string when = today ? trf("Today at %1", clockAt(c.time))
-                                 : localMidnight(c.time) == localMidnight(now - 86400) ? trf("Yesterday at %1", clockAt(c.time))
+                                 : localMidnight(c.time) == localMidnight(now - 86400)
+                                     ? trf("Yesterday at %1", clockAt(c.time))
                                  : clockAt(c.time, "%a %H:%M");
                 g.rows.push_back(withIcon(value(trf("Last charged to %1", pct(c.value)), when), "bolt.fill", cGreen));
                 break;
@@ -296,7 +305,8 @@ void SystemSettings::batteryUsage(Page& page) {
         float used;
         int64_t onBatt;
         tally(a, b, used, onBatt);
-        bool any = std::any_of(charge.begin(), charge.end(), [&](const S::PowerSample& s) { return s.time >= a && s.time < b; }) || onBatt > 0;
+        bool any = std::any_of(charge.begin(), charge.end(),
+                               [&](const S::PowerSample& s) { return s.time >= a && s.time < b; }) || onBatt > 0;
         int i = 6 - d;
         time_t tt = (time_t)a;
         std::tm lt{};
@@ -345,9 +355,11 @@ Page SystemSettings::batteryPage() {
         float level = pw.percent;
         bool charging = pw.charging, onAC = pw.onAC, full = pw.full;
         std::string left = duration(pw.secondsLeft);
-        std::string state = charging ? (pw.secondsLeft > 0 ? trf("Charging · %1 until full", span(pw.secondsLeft)) : tr("Charging"))
+        std::string state = charging
+            ? (pw.secondsLeft > 0 ? trf("Charging · %1 until full", span(pw.secondsLeft)) : tr("Charging"))
                           : full || onAC ? tr("Power Adapter · Fully charged")
-                          : pw.secondsLeft > 0 ? trf("On battery · %1 remaining", span(pw.secondsLeft)) : tr("On battery");
+                          : pw.secondsLeft > 0 ? trf("On battery · %1 remaining", span(pw.secondsLeft))
+                              : tr("On battery");
         if (onAC && !charging && !full) state = tr("Power Adapter · Not charging");
         hero.custom = [this, level, charging, onAC, state](ui::Node& n) {
             auto& L = layout();
@@ -394,7 +406,9 @@ Page SystemSettings::batteryPage() {
         }
         auto profs = pw.profiles;
         Group e;
-        e.rows.push_back(withDetail(popup(tr("Energy Mode"), opts, sel, [profs](int i) { S::setPowerProfile(profs[i]); }),
+        e.rows.push_back(withDetail(popup(tr("Energy Mode"), opts, sel, [profs](int i) {
+            S::setPowerProfile(profs[i]);
+        }),
                                     tr("Low Power saves energy; High Power may run the fans louder")));
         p.groups.push_back(e);
     }
@@ -402,14 +416,16 @@ Page SystemSettings::batteryPage() {
     o.rows.push_back(batteryPercentRow(tr("Battery percentage in the menu bar")));
     o.rows.push_back(gsToggle(tr("Slightly dim the display when idle"), POWER, "idle-dim"));
     const std::vector<std::pair<std::string, std::string>> idle = {
-        {"suspend", tr("Sleep")}, {"hibernate", tr("Hibernate")}, {"blank", tr("Turn Display Off")}, {"nothing", tr("Do Nothing")}};
+        {"suspend", tr("Sleep")}, {"hibernate", tr("Hibernate")}, {"blank", tr("Turn Display Off")},
+        {"nothing", tr("Do Nothing")}};
     o.rows.push_back(gsEnum(tr("When idle on battery"), POWER, "sleep-inactive-battery-type", idle));
     o.rows.push_back(gsIntChoice(tr("Sleep on battery after"), POWER, "sleep-inactive-battery-timeout",
                                  {{300, minutes(5)}, {600, minutes(10)}, {900, minutes(15)}, {1200, minutes(20)},
                                   {1800, minutes(30)}, {3600, hours(1)}}));
     o.rows.push_back(gsEnum(tr("When idle on power adapter"), POWER, "sleep-inactive-ac-type", idle));
     o.rows.push_back(gsEnum(tr("Power button"), POWER, "power-button-action",
-                            {{"suspend", tr("Sleep")}, {"hibernate", tr("Hibernate")}, {"interactive", tr("Ask")}, {"nothing", tr("Do Nothing")}}));
+                            {{"suspend", tr("Sleep")}, {"hibernate", tr("Hibernate")}, {"interactive", tr("Ask")},
+                             {"nothing", tr("Do Nothing")}}));
     p.groups.push_back(o);
     return p;
 }

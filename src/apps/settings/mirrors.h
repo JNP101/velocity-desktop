@@ -82,7 +82,8 @@ void setEntryEnabled(int index, bool on);
 std::vector<int> pacInUse();          // indices into pac, in order
 void setMirrorEnabled(const std::string& url, bool on);
 void moveTo(const std::string& url, int pos);   // into use, at pos in the order
-void addMirror(const std::string& url);   // "https://host/archlinux/$repo/os/$arch" (completed if only the base is given)
+// "https://host/archlinux/$repo/os/$arch" (completed if only the base is given)
+void addMirror(const std::string& url);
 void setCountry(const std::string& c);
 void fetchCountry();                  // archlinux.org's current list for `country`
 

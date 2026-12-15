@@ -27,7 +27,8 @@ struct Volume {
     std::string device;       // /dev/sda1
     int number = 0;           // partition number
     std::string label;        // the filesystem's name
-    std::string fs;           // IdType: ext4 ntfs vfat exfat btrfs xfs swap crypto_LUKS LVM2_member zfs_member ... ("" = none)
+    // IdType: ext4 ntfs vfat exfat btrfs xfs swap crypto_LUKS LVM2_member zfs_member ... ("" = none)
+    std::string fs;
     std::string fsVersion, uuid;
     std::string partType;     // GPT type GUID / MBR type ("0x83")
     std::string partName;     // GPT partition name

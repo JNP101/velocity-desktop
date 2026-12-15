@@ -84,7 +84,8 @@ bool Greetd::read(std::vector<std::pair<Req, Reply>>& out) {
         memcpy(&len, in_.data(), 4);
         if (in_.size() < 4 + (size_t)len) break;
         Reply r;
-        if (!parseReply(in_.substr(4, len), r)) r.type = "error", r.errorType = "error", r.description = "bad reply from greetd";
+        if (!parseReply(in_.substr(4, len), r))
+            r.type = "error", r.errorType = "error", r.description = "bad reply from greetd";
         Req kind = sent_.empty() ? Req::Cancel : sent_.front();
         if (!sent_.empty()) sent_.pop_front();
         out.push_back({kind, r});
@@ -127,8 +128,17 @@ struct Parser {
     static void utf8(std::string& o, uint32_t cp) {
         if (cp < 0x80) o += (char)cp;
         else if (cp < 0x800) { o += (char)(0xC0 | cp >> 6); o += (char)(0x80 | (cp & 63)); }
-        else if (cp < 0x10000) { o += (char)(0xE0 | cp >> 12); o += (char)(0x80 | (cp >> 6 & 63)); o += (char)(0x80 | (cp & 63)); }
-        else { o += (char)(0xF0 | cp >> 18); o += (char)(0x80 | (cp >> 12 & 63)); o += (char)(0x80 | (cp >> 6 & 63)); o += (char)(0x80 | (cp & 63)); }
+        else if (cp < 0x10000) {
+            o += (char)(0xE0 | cp >> 12);
+            o += (char)(0x80 | (cp >> 6 & 63));
+            o += (char)(0x80 | (cp & 63));
+        }
+        else {
+            o += (char)(0xF0 | cp >> 18);
+            o += (char)(0x80 | (cp >> 12 & 63));
+            o += (char)(0x80 | (cp >> 6 & 63));
+            o += (char)(0x80 | (cp & 63));
+        }
     }
     bool hex4(uint32_t& v) {
         if (i + 4 > s.size()) return false;

@@ -102,20 +102,26 @@ static void applyPrefs(Server* s, wlr_input_device* dev) {
         libinput_device_config_tap_set_enabled(li, p.tap ? LIBINPUT_CONFIG_TAP_ENABLED : LIBINPUT_CONFIG_TAP_DISABLED);
         libinput_device_config_tap_set_drag_enabled(li, LIBINPUT_CONFIG_DRAG_ENABLED);
         if (libinput_device_config_dwt_is_available(li))
-            libinput_device_config_dwt_set_enabled(li, p.dwt ? LIBINPUT_CONFIG_DWT_ENABLED : LIBINPUT_CONFIG_DWT_DISABLED);
+            libinput_device_config_dwt_set_enabled(li,
+                                                   p.dwt ? LIBINPUT_CONFIG_DWT_ENABLED : LIBINPUT_CONFIG_DWT_DISABLED);
         uint32_t methods = libinput_device_config_click_get_methods(li);
         libinput_config_click_method cm = libinput_device_config_click_get_default_method(li);
-        if (p.click == "fingers" && (methods & LIBINPUT_CONFIG_CLICK_METHOD_CLICKFINGER)) cm = LIBINPUT_CONFIG_CLICK_METHOD_CLICKFINGER;
-        else if (p.click == "areas" && (methods & LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS)) cm = LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS;
+        if (p.click == "fingers" && (methods & LIBINPUT_CONFIG_CLICK_METHOD_CLICKFINGER))
+            cm = LIBINPUT_CONFIG_CLICK_METHOD_CLICKFINGER;
+        else if (p.click == "areas" && (methods & LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS))
+            cm = LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS;
         if (methods) libinput_device_config_click_set_method(li, cm);
         uint32_t sm = libinput_device_config_scroll_get_methods(li);
         libinput_config_scroll_method want = LIBINPUT_CONFIG_SCROLL_NO_SCROLL;
-        if ((p.scroll == "twofinger" || p.scroll == "both") && (sm & LIBINPUT_CONFIG_SCROLL_2FG)) want = LIBINPUT_CONFIG_SCROLL_2FG;
-        else if ((p.scroll == "edge" || p.scroll == "both") && (sm & LIBINPUT_CONFIG_SCROLL_EDGE)) want = LIBINPUT_CONFIG_SCROLL_EDGE;
+        if ((p.scroll == "twofinger" || p.scroll == "both") && (sm & LIBINPUT_CONFIG_SCROLL_2FG))
+            want = LIBINPUT_CONFIG_SCROLL_2FG;
+        else if ((p.scroll == "edge" || p.scroll == "both") && (sm & LIBINPUT_CONFIG_SCROLL_EDGE))
+            want = LIBINPUT_CONFIG_SCROLL_EDGE;
         if (sm) libinput_device_config_scroll_set_method(li, want);
         uint32_t ev = libinput_device_config_send_events_get_modes(li);
         libinput_config_send_events_mode mode = LIBINPUT_CONFIG_SEND_EVENTS_ENABLED;
-        if (p.events == "disabled" && (ev & LIBINPUT_CONFIG_SEND_EVENTS_DISABLED)) mode = LIBINPUT_CONFIG_SEND_EVENTS_DISABLED;
+        if (p.events == "disabled" && (ev & LIBINPUT_CONFIG_SEND_EVENTS_DISABLED))
+            mode = LIBINPUT_CONFIG_SEND_EVENTS_DISABLED;
         else if (p.events == "external" && (ev & LIBINPUT_CONFIG_SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE))
             mode = LIBINPUT_CONFIG_SEND_EVENTS_DISABLED_ON_EXTERNAL_MOUSE;
         libinput_device_config_send_events_set_mode(li, mode);
@@ -127,8 +133,10 @@ static void applyPrefs(Server* s, wlr_input_device* dev) {
         if (!pad) {
             uint32_t profs = libinput_device_config_accel_get_profiles(li);
             libinput_config_accel_profile ap = libinput_device_config_accel_get_default_profile(li);
-            if (p.accel == "flat" && (profs & LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT)) ap = LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT;
-            else if (p.accel == "adaptive" && (profs & LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE)) ap = LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE;
+            if (p.accel == "flat" && (profs & LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT))
+                ap = LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT;
+            else if (p.accel == "adaptive" && (profs & LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE))
+                ap = LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE;
             libinput_device_config_accel_set_profile(li, ap);
         }
     }
@@ -189,7 +197,8 @@ void Server::setPointerPrefs(const char* line) {
     if (getenv("VELOCITY_CTL_DEBUG"))
         fprintf(stderr, "[compositor] pointer: tap %d natural %d speed %.2f click %s scroll %s dwt %d events %s | mouse natural %d "
                         "speed %.2f left %d accel %s | gestures mission %d apps %d launchpad %d | %zu devices\n",
-                p.tap, p.natural, p.speed, p.click.c_str(), p.scroll.c_str(), p.dwt, p.events.c_str(), p.mouseNatural, p.mouseSpeed,
+                p.tap, p.natural, p.speed, p.click.c_str(), p.scroll.c_str(), p.dwt, p.events.c_str(), p.mouseNatural,
+                    p.mouseSpeed,
                 p.leftHanded, p.accel.c_str(), p.gMission, p.gApps, p.gLaunchpad, gest->devices.size());
 }
 
@@ -198,7 +207,9 @@ void Server::setPointerPrefs(const char* line) {
 // the desktop takes gestures only when nothing else holds the pointer
 static bool desktopFree(Server* s) { return !s->shot && !s->seat->drag && s->mode == CursorMode::Passthrough; }
 
-static void launchpad(Server* s, bool open) { s->spawn(shellPath() + " --send launchpad " + (open ? "open" : "close")); }
+static void launchpad(Server* s, bool open) {
+    s->spawn(shellPath() + " --send launchpad " + (open ? "open" : "close"));
+}
 
 void Server::gestureSwipeBegin(uint32_t t, uint32_t fingers) {
     Gestures* g = gest;
@@ -295,7 +306,8 @@ void Server::gesturePinchBegin(uint32_t t, uint32_t fingers) {
 
 void Server::gesturePinchUpdate(uint32_t t, double dx, double dy, double scale, double rotation) {
     Gestures* g = gest;
-    if (g->kind == Gestures::Client) wlr_pointer_gestures_v1_send_pinch_update(pointerGestures, seat, t, dx, dy, scale, rotation);
+    if (g->kind == Gestures::Client)
+        wlr_pointer_gestures_v1_send_pinch_update(pointerGestures, seat, t, dx, dy, scale, rotation);
     else if (g->kind == Gestures::Pinch) g->scale = scale;
 }
 
@@ -359,7 +371,8 @@ void Server::gestureLine(const char* line) {
     uint32_t t = nowMs();
     bool swipe = !strcmp(kind, "swipe");
     bool cancel = strstr(line, "cancel") != nullptr;
-    if (!strcmp(what, "begin")) swipe ? gestureSwipeBegin(t, n >= 3 ? (uint32_t)a : 3) : gesturePinchBegin(t, n >= 3 ? (uint32_t)a : 4);
+    if (!strcmp(what, "begin"))
+        swipe ? gestureSwipeBegin(t, n >= 3 ? (uint32_t)a : 3) : gesturePinchBegin(t, n >= 3 ? (uint32_t)a : 4);
     else if (!strcmp(what, "update")) swipe ? gestureSwipeUpdate(t, 3, a, b) : gesturePinchUpdate(t, 0, 0, a, 0);
     else if (!strcmp(what, "end")) swipe ? gestureSwipeEnd(t, cancel) : gesturePinchEnd(t, cancel);
 }

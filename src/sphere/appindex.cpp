@@ -128,7 +128,8 @@ static ThemeDirs scanTheme(const std::string& name, const std::vector<std::strin
                 // application icons first; categories/devices/places as a fallback for
                 // entries that name a generic icon (preferences-system-network)
                 int ctxScore = ctx == "apps" || ctx == "applications" ? 10000
-                             : ctx == "categories" || ctx == "devices" || ctx == "places" || ctx == "legacy" ? 5000 : -1;
+                             : ctx == "categories" || ctx == "devices" || ctx == "places" || ctx == "legacy" ? 5000
+                                 : -1;
                 if (ctxScore < 0) continue;
                 found.push_back({ctxScore + sizeScore(size), d2.path().string()});
             }
@@ -269,20 +270,31 @@ void rescan() {
     // thaiName is the name only (shown: Activity Monitor, Launchpad); thaiSearch more words to find it by
     struct Own { const char* appId; const char* name; const char* theme; const char* search; const char* thaiName;
                  const char* thaiSearch = ""; };
-    for (const Own& o : {Own{"files", "Files", "Files", "files finder file manager folders", "ตัวจัดการไฟล์", "ไฟล์ โฟลเดอร์"},
+    for (const Own& o : {Own{"files", "Files", "Files", "files finder file manager folders", "ตัวจัดการไฟล์",
+                             "ไฟล์ โฟลเดอร์"},
                          Own{"terminal", "Terminal", "Terminal", "terminal shell console command line", "เทอร์มินัล"},
-                         Own{"settings", "System Settings", "Settings", "system settings preferences control", "การตั้งค่าระบบ"},
-                         Own{"activity", "Activity Monitor", "Activity Monitor", "activity monitor task manager processes cpu memory system monitor top kill", "ตัวตรวจสอบกิจกรรม"},
-                         Own{"preview", "Preview", "Preview", "preview image viewer pictures photos png jpeg", "ดูตัวอย่าง", "รูปภาพ"},
-                         Own{"calculator", "Calculator", "Calculator", "calculator calc math arithmetic", "เครื่องคิดเลข"},
-                         Own{"camera", "Camera", "Camera", "camera webcam photo booth selfie video", "กล้อง", "ถ่ายรูป"},
-                         Own{"diskutil", "Disk Utility", "Disk Utility", "disk utility partition format erase mount drive ntfs lvm zfs gparted", "ยูทิลิตี้ดิสก์",
+                         Own{"settings", "System Settings", "Settings", "system settings preferences control",
+                             "การตั้งค่าระบบ"},
+                         Own{"activity", "Activity Monitor", "Activity Monitor",
+                             "activity monitor task manager processes cpu memory system monitor top kill",
+                             "ตัวตรวจสอบกิจกรรม"},
+                         Own{"preview", "Preview", "Preview", "preview image viewer pictures photos png jpeg",
+                             "ดูตัวอย่าง", "รูปภาพ"},
+                         Own{"calculator", "Calculator", "Calculator", "calculator calc math arithmetic",
+                             "เครื่องคิดเลข"},
+                         Own{"camera", "Camera", "Camera", "camera webcam photo booth selfie video", "กล้อง",
+                             "ถ่ายรูป"},
+                         Own{"diskutil", "Disk Utility", "Disk Utility",
+                             "disk utility partition format erase mount drive ntfs lvm zfs gparted", "ยูทิลิตี้ดิสก์",
                              "ดิสก์ พาร์ทิชัน ฟอร์แมต ไดรฟ์"},
-                         Own{"nearby", "Nearby", "Nearby", "nearby send share files transfer wireless network", "ส่งใกล้ตัว",
+                         Own{"nearby", "Nearby", "Nearby", "nearby send share files transfer wireless network",
+                             "ส่งใกล้ตัว",
                              "ส่งไฟล์ แชร์"},
-                         Own{"mission-control", "Mission Control", "", "mission control windows expose overview spaces", nullptr},
+                         Own{"mission-control", "Mission Control", "", "mission control windows expose overview spaces",
+                             nullptr},
                          // the live medium's installer (os/archiso, os/debian), only there
-                         Own{"installer", "Install Velocity OS", "Installer", "install installer setup disk arch", "ติดตั้ง Velocity OS",
+                         Own{"installer", "Install Velocity OS", "Installer", "install installer setup disk arch",
+                             "ติดตั้ง Velocity OS",
                              "ติดตั้ง"}}) {
         if (std::string(o.appId) == "installer" && !std::filesystem::exists("/run/archiso/bootmnt") &&
             !std::filesystem::exists("/run/live/medium/live/filesystem.squashfs") &&   // (the Debian edition's)
@@ -352,7 +364,8 @@ void rescan() {
         }
         const char* exe = g_app_info_get_executable(info);
         if (exe) a.exec = fs::path(exe).filename().string();
-        a.search = lower(a.name + " " + a.generic + " " + a.search + " " + (exe ? fs::path(exe).filename().string() : "") +
+        a.search = lower(a.name + " " + a.generic + " " + a.search + " " +
+                         (exe ? fs::path(exe).filename().string() : "") +
                          " " + sid);
         a.category = categoryFrom(cats, a.name);
         a.iconPath = iconFor(info, res);
@@ -430,7 +443,8 @@ bool openUri(const std::string& uri, const std::string& token) {
 // ----------------------------------------------------------------- recent
 static std::string recentPath() {
     const char* xc = getenv("XDG_CONFIG_HOME");
-    std::string dir = (xc && *xc ? std::string(xc) : sysinfo::homeDir() + "/.config") + "/velocityos";   // next to settings.conf
+    // next to settings.conf
+    std::string dir = (xc && *xc ? std::string(xc) : sysinfo::homeDir() + "/.config") + "/velocityos";
     return dir + "/recent-apps";
 }
 

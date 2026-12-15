@@ -123,10 +123,12 @@ Output::Output(Server* srv, wlr_output* o) : s(srv), out(o) {
             worst = std::max(worst, all);
             if (all > 6) {
                 slow++;
-                fprintf(stderr, "[frame] %s %.1f ms (anims %.1f, blur %.1f, commit %.1f)\n", out->name, all, ms(t0, t1), ms(t1, t2), ms(t2, t3));
+                fprintf(stderr, "[frame] %s %.1f ms (anims %.1f, blur %.1f, commit %.1f)\n", out->name, all, ms(t0, t1),
+                        ms(t1, t2), ms(t2, t3));
             }
             if (frames % 300 == 0) {
-                fprintf(stderr, "[frame] %d frames: mean %.2f ms, worst %.1f ms, %d over 6 ms\n", frames, sum / frames, worst, slow);
+                fprintf(stderr, "[frame] %d frames: mean %.2f ms, worst %.1f ms, %d over 6 ms\n", frames, sum / frames,
+                        worst, slow);
             }
         }
         timespec now;
@@ -162,16 +164,20 @@ bool Output::configure(bool enable) {
             int width = 0;
             if (mode) wlr_output_state_set_mode(&st, mode), width = mode->width;
             else if (saved && p.w) wlr_output_state_set_custom_mode(&st, p.w, p.h, p.hz * 1000), width = p.w;
-            else if (wlr_output_mode* m = wlr_output_preferred_mode(o)) wlr_output_state_set_mode(&st, m), width = m->width;
+            else if (wlr_output_mode* m = wlr_output_preferred_mode(o))
+                wlr_output_state_set_mode(&st, m), width = m->width;
             // headless tests: VELOCITY_HEADLESS_SIZE=1440x900 (outputs without modes take any size; a size in
             // displays.conf wins)
             if (const char* hs = getenv("VELOCITY_HEADLESS_SIZE"); hs && wl_list_empty(&o->modes) && !(saved && p.w)) {
                 int w = 0, h = 0;
-                if (sscanf(hs, "%dx%d", &w, &h) == 2 && w > 0 && h > 0) wlr_output_state_set_custom_mode(&st, w, h, 0), width = w;
+                if (sscanf(hs, "%dx%d", &w, &h) == 2 && w > 0 && h > 0)
+                    wlr_output_state_set_custom_mode(&st, w, h, 0), width = w;
             }
             float sc = saved && p.scale > 0 ? (float)p.scale : autoScale(o, width, builtin);
             wlr_output_state_set_scale(&st, sc);
-            wlr_output_state_set_transform(&st, saved && p.transform >= 0 ? (wl_output_transform)p.transform : WL_OUTPUT_TRANSFORM_NORMAL);
+            wlr_output_state_set_transform(&st,
+                                           saved && p.transform >= 0 ? (wl_output_transform)p.transform
+                                           : WL_OUTPUT_TRANSFORM_NORMAL);
         }
         bool ok = wlr_output_commit_state(o, &st);
         wlr_output_state_finish(&st);
@@ -186,7 +192,8 @@ bool Output::configure(bool enable) {
 // scene output when the screen leaves the layout, so a screen turned back on gets a new one.
 void Output::place(bool hasPos, int x, int y) {
     bool fresh = wlr_output_layout_get(s->layout, out) == nullptr;
-    wlr_output_layout_output* lo = hasPos ? wlr_output_layout_add(s->layout, out, x, y) : wlr_output_layout_add_auto(s->layout, out);
+    wlr_output_layout_output* lo = hasPos ? wlr_output_layout_add(s->layout, out, x, y)
+        : wlr_output_layout_add_auto(s->layout, out);
     if (!lo || !fresh) return;
     if (!so) {
         so = wlr_scene_output_create(s->scene, out);

@@ -82,7 +82,8 @@ struct Vpn {
     bool needsPassword = false;     // asks for one when it connects and none is saved
 };
 const std::vector<Vpn>& vpns();
-struct VpnPlugin { std::string name, service, label; };   // "openvpn", "org.freedesktop.NetworkManager.openvpn", "OpenVPN"
+// "openvpn", "org.freedesktop.NetworkManager.openvpn", "OpenVPN"
+struct VpnPlugin { std::string name, service, label; };
 std::vector<VpnPlugin> vpnPlugins();                         // installed ones
 void vpnConnect(const std::string& path, Done done);
 void vpnDisconnect(const std::string& path, Done done);
@@ -323,7 +324,8 @@ extern const char* const kUserAdminAction;
 // a valid account name ("" = fine, else why not): lowercase letters, digits, - and _, not taken
 std::string checkLogin(const std::string& login);
 std::string suggestLogin(const std::string& fullName);
-void createUser(const std::string& login, const std::string& fullName, bool admin, const std::string& password, Done done);
+void createUser(const std::string& login, const std::string& fullName, bool admin, const std::string& password,
+                Done done);
 void deleteUser(const User& u, bool removeHome, Done done);
 void setUserName(const User& u, const std::string& fullName, Done done);
 void setUserAdmin(const User& u, bool admin, Done done);

@@ -111,7 +111,9 @@ private:
     float caretT0_ = 0, t0_ = 0, scroll_ = 0, maxScroll_ = 0, pageAt_ = 0;
     std::shared_ptr<Rect> mapRect_ = std::make_shared<Rect>();
 
-    void text(Font f, float size, float x, float y, const std::string& s, Color c) { ts().draw(r(), f, size, x, y, s, c); }
+    void text(Font f, float size, float x, float y, const std::string& s, Color c) {
+        ts().draw(r(), f, size, x, y, s, c);
+    }
     void centred(Font f, float size, float cx, float y, const std::string& s, Color c) {
         text(f, size, cx - ts().measure(f, size, s) / 2, y, s, c);
     }
@@ -196,14 +198,17 @@ private:
     void buildTime(ui::Node& root, const Rect& C);
     void buildLook(ui::Node& root, const Rect& C);
     void buildWelcome(ui::Node& root, const Rect& C);
-    void pill(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary, bool enabled = true);
+    void pill(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary,
+              bool enabled = true);
     void field(ui::Node& root, const Rect& f, TextEdit& t, const std::string& hit, const std::string& placeholder);
-    void choiceRow(ui::Node& root, const Rect& f, const std::string& hit, const std::string& label, const std::string& sub,
+    void choiceRow(ui::Node& root, const Rect& f, const std::string& hit, const std::string& label,
+                   const std::string& sub,
                    bool on, bool check);
 };
 
 // ---------------------------------------------------------------- pieces
-void Setup::pill(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary, bool enabled) {
+void Setup::pill(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary,
+                 bool enabled) {
     bool hot = enabled && hover() == hit;
     ui::Node& b = node(root, f, enabled ? hit : "");
     b.onPaint([this, label, primary, enabled, hot](const Rect& r0) {
@@ -232,7 +237,8 @@ void Setup::field(ui::Node& root, const Rect& f, TextEdit& t, const std::string&
     if (active) animate();
 }
 
-void Setup::choiceRow(ui::Node& root, const Rect& f, const std::string& hit, const std::string& label, const std::string& sub,
+void Setup::choiceRow(ui::Node& root, const Rect& f, const std::string& hit, const std::string& label,
+                      const std::string& sub,
                       bool on, bool check) {
     bool hot = hover() == hit;
     ui::Node& n = node(root, f, hit);
@@ -281,7 +287,8 @@ void Setup::buildHello(ui::Node& root, const Rect& W) {
         std::string w = h.word;
         float tw = ts().measure(Display, size, w);
         float y = f.cy() - size * 0.75f + rise;
-        R.shadow({f.cx() - tw / 2, y + size * 0.3f, tw, size * 0.6f}, 40, 48, Color::black(0.26f * a));   // legible on a light wallpaper
+        // legible on a light wallpaper
+        R.shadow({f.cx() - tw / 2, y + size * 0.3f, tw, size * 0.6f}, 40, 48, Color::black(0.26f * a));
         ts().draw(R, Display, size, f.cx() - tw / 2, y, w, Color::white(a));
     });
     animate();
@@ -318,12 +325,14 @@ void Setup::buildStatusBar(ui::Node& root, const Rect& W) {
         int signal = 100;
         for (auto& n : wf.nets)
             if (n.active) signal = n.strength;
-        items.push_back({!wf.enabled ? "wifi.slash" : wf.current.empty() ? "wifi.exclamationmark" : sys::wifiSymbol(signal), "", 18, 15});
+        items.push_back({!wf.enabled ? "wifi.slash" : wf.current.empty() ? "wifi.exclamationmark"
+                         : sys::wifiSymbol(signal), "", 18, 15});
     }
     int bat = sysinfo::batteryPercent();
     if (bat >= 0) {
         const char* lv = bat >= 88 ? "100" : bat >= 63 ? "75" : bat >= 38 ? "50" : bat >= 13 ? "25" : "0";
-        items.push_back({sysinfo::batteryCharging() ? "battery.100percent.bolt" : std::string("battery.") + lv + "percent",
+        items.push_back({sysinfo::batteryCharging() ? "battery.100percent.bolt"
+                         : std::string("battery.") + lv + "percent",
                          std::to_string(bat) + "%", 27, 13});
     }
     time_t t = time(nullptr);
@@ -395,7 +404,8 @@ Rect Setup::buildCard(ui::Node& root, const Rect& W, const std::string& sym, Col
         if (!light) R.rect({ic.x, ic.y, ic.w, ic.h / 2}, 17, Color::white(0.10f));
         symbol(ic.inset(sym.rfind("logo.", 0) == 0 ? 13 : 17), sym, light ? Color::rgb(12, 12, 14) : Color::white(), 0);
         centred(Bold, 26, f.cx(), ic.bottom() + 20, title, fg(0.94f));
-        for (size_t i = 0; i < lines.size(); i++) centred(Regular, 14, f.cx(), ic.bottom() + 60 + i * 20, lines[i], fg(0.62f));
+        for (size_t i = 0; i < lines.size(); i++)
+            centred(Regular, 14, f.cx(), ic.bottom() + 60 + i * 20, lines[i], fg(0.62f));
     });
     float subH = lines.size() * 20.f;
     // the buttons
@@ -455,7 +465,8 @@ void Setup::build(ui::Node& root, bool focused) {
         break;
     case PKeyboard:
         C = buildCard(root, W, "keyboard.fill", Color::rgb(142, 142, 147), tr("Written and Spoken Languages"),
-                      tr("The keyboard layouts you type with. Switch between them with Super+Space."), !layouts_.empty());
+                      tr("The keyboard layouts you type with. Switch between them with Super+Space."),
+                          !layouts_.empty());
         buildKeyboard(root, C);
         break;
     case PTime:
@@ -469,7 +480,8 @@ void Setup::build(ui::Node& root, bool focused) {
         buildLook(root, C);
         break;
     case PWelcome:
-        C = buildCard(root, W, "logo.velocity", isDark() ? Color::white() : Color::rgb(12, 12, 14), tr("Welcome to Velocity OS"),
+        C = buildCard(root, W, "logo.velocity", isDark() ? Color::white() : Color::rgb(12, 12, 14),
+                      tr("Welcome to Velocity OS"),
                       tr("Your computer is ready. Everything you chose is in System Settings, if you change your mind."),
                       true, tr("Get Started"));
         buildWelcome(root, C);
@@ -499,7 +511,8 @@ void Setup::buildRegion(ui::Node& root, const Rect& C) {
         *clip = f;
         R.rect(f, 12, fg(0.04f));
     });
-    int first = std::max(0, (int)(scroll_ / rowH) - 1), last = std::min((int)rs.size(), (int)((scroll_ + L.h) / rowH) + 1);
+    int first = std::max(0, (int)(scroll_ / rowH) - 1),
+        last = std::min((int)rs.size(), (int)((scroll_ + L.h) / rowH) + 1);
     for (int i = first; i < last; i++) {
         const kbd::Region* rg = rs[i];
         std::string hid = "rg:" + rg->locale;
@@ -509,7 +522,8 @@ void Setup::buildRegion(ui::Node& root, const Rect& C) {
             R.pushClip(clip->inset(1));
             if (on) R.rect(f, 8, kAccent);
             else if (hot) R.rect(f, 8, fg(0.06f));
-            text(Regular, 14, f.x + 12, f.cy() - 9, ts().ellipsize(Regular, 14, rg->name, f.w - 24), on ? Color::white() : fg(0.9f));
+            text(Regular, 14, f.x + 12, f.cy() - 9, ts().ellipsize(Regular, 14, rg->name, f.w - 24),
+                 on ? Color::white() : fg(0.9f));
             R.popClip();
         });
     }
@@ -521,7 +535,8 @@ void Setup::buildAccess(ui::Node& root, const Rect& C) {
     bool contrast = sys::gsBool("org.gnome.desktop.a11y.interface", "high-contrast", false);
     bool big = sys::gsDouble(IFACE, "text-scaling-factor", 1) > 1.05;
     T rows[] = {{"a11y:motion", "hare.fill", tr("Reduce motion"), tr("Fewer moving effects on the screen."), !anim},
-                {"a11y:contrast", "circle.lefthalf.filled", tr("Increase contrast"), tr("Stronger edges and colors."), contrast},
+                {"a11y:contrast", "circle.lefthalf.filled", tr("Increase contrast"), tr("Stronger edges and colors."),
+                 contrast},
                 {"a11y:text", "textformat.size", tr("Larger text"), tr("Text a quarter bigger everywhere."), big}};
     float w = std::min(500.f, C.w), x = C.cx() - w / 2, y = C.y;
     for (auto& t : rows) {
@@ -573,7 +588,8 @@ void Setup::buildKeyboard(ui::Node& root, const Rect& C) {
         if (y + 46 > C.bottom()) break;
         bool on = std::find(layouts_.begin(), layouts_.end(), id) != layouts_.end();
         bool first = !layouts_.empty() && layouts_[0] == id;
-        choiceRow(root, {x, y, w, 44}, "kb:" + id, kbd::layoutName(id), first ? tr("Used when you log in") : "", on, true);
+        choiceRow(root, {x, y, w, 44}, "kb:" + id, kbd::layoutName(id), first ? tr("Used when you log in") : "", on,
+                  true);
         y += 52;
     }
 }
@@ -668,7 +684,8 @@ void Setup::buildLook(ui::Node& root, const Rect& C) {
                 R.rect({win.x, win.y, win.w * 0.3f, win.h}, 8, lt ? Color::rgb(226, 228, 234) : Color::rgb(54, 54, 60));
                 for (int i = 0; i < 3; i++)
                     R.rect({win.x + 6 + i * 7.f, win.y + 6, 4.5f, 4.5f}, 2.25f,
-                           i == 0 ? Color::rgb(255, 95, 87) : i == 1 ? Color::rgb(254, 188, 46) : Color::rgb(40, 200, 64));
+                           i == 0 ? Color::rgb(255, 95, 87) : i == 1 ? Color::rgb(254, 188, 46)
+                               : Color::rgb(40, 200, 64));
                 for (int i = 0; i < 3; i++)
                     R.rect({win.x + win.w * 0.36f, win.y + 18 + i * 10.f, win.w * (0.5f - i * 0.08f), 4}, 2,
                            lt ? Color::black(0.12f) : Color::white(0.16f));
@@ -714,12 +731,14 @@ void Setup::click(const std::string& hit, bool dbl) {
     else if (hit.rfind("rg:", 0) == 0) {
         region_ = hit.substr(3);
         if (dbl) go(page_ + 1);
-    } else if (hit == "a11y:motion") sys::gsSetBool(IFACE, "enable-animations", !sys::gsBool(IFACE, "enable-animations", true));
+    } else if (hit == "a11y:motion")
+        sys::gsSetBool(IFACE, "enable-animations", !sys::gsBool(IFACE, "enable-animations", true));
     else if (hit == "a11y:contrast") {
         const char* s = "org.gnome.desktop.a11y.interface";
         sys::gsSetBool(s, "high-contrast", !sys::gsBool(s, "high-contrast", false));
     } else if (hit == "a11y:text")
-        sys::gsSetDouble(IFACE, "text-scaling-factor", sys::gsDouble(IFACE, "text-scaling-factor", 1) > 1.05 ? 1.0 : 1.25);
+        sys::gsSetDouble(IFACE, "text-scaling-factor",
+                         sys::gsDouble(IFACE, "text-scaling-factor", 1) > 1.05 ? 1.0 : 1.25);
     else if (hit.rfind("kb:", 0) == 0) {
         std::string id = hit.substr(3);
         auto it = std::find(layouts_.begin(), layouts_.end(), id);

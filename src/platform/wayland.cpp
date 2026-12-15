@@ -92,7 +92,8 @@ static const wl_pointer_listener kPointer = {ptr_enter, ptr_leave, ptr_motion, p
                                              ptr_frame, ptr_axis_source, ptr_axis_stop,
                                              ptr_axis_discrete, ptr_axis_v120, ptr_axis_dir};
 
-static void tch_down(void* d, wl_touch*, uint32_t serial, uint32_t, wl_surface* s, int32_t id, wl_fixed_t x, wl_fixed_t y) {
+static void tch_down(void* d, wl_touch*, uint32_t serial, uint32_t, wl_surface* s, int32_t id, wl_fixed_t x,
+                     wl_fixed_t y) {
     DPY(d)->touchDown(serial, s, id, wl_fixed_to_double(x), wl_fixed_to_double(y));
 }
 static void tch_up(void* d, wl_touch*, uint32_t serial, uint32_t, int32_t id) { DPY(d)->touchUp(serial, id); }
@@ -103,13 +104,16 @@ static void tch_frame(void*, wl_touch*) {}
 static void tch_cancel(void* d, wl_touch*) { DPY(d)->touchCancel(); }
 static void tch_shape(void*, wl_touch*, int32_t, wl_fixed_t, wl_fixed_t) {}
 static void tch_orientation(void*, wl_touch*, int32_t, wl_fixed_t) {}
-static const wl_touch_listener kTouch = {tch_down, tch_up, tch_motion, tch_frame, tch_cancel, tch_shape, tch_orientation};
+static const wl_touch_listener kTouch =
+    {tch_down, tch_up, tch_motion, tch_frame, tch_cancel, tch_shape, tch_orientation};
 
 static void kb_keymap(void* d, wl_keyboard*, uint32_t fmt, int32_t fd, uint32_t size) {
     if (fmt == WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1) DPY(d)->keymap(fd, size);
     else close(fd);
 }
-static void kb_enter(void* d, wl_keyboard*, uint32_t serial, wl_surface* s, wl_array*) { DPY(d)->keyboardEnter(s, serial); }
+static void kb_enter(void* d, wl_keyboard*, uint32_t serial, wl_surface* s, wl_array*) {
+    DPY(d)->keyboardEnter(s, serial);
+}
 static void kb_leave(void* d, wl_keyboard*, uint32_t, wl_surface* s) { DPY(d)->keyboardLeave(s); }
 static void kb_key(void* d, wl_keyboard*, uint32_t serial, uint32_t, uint32_t key, uint32_t state) {
     DPY(d)->key(serial, key, state == WL_KEYBOARD_KEY_STATE_PRESSED);
@@ -125,7 +129,8 @@ static void seat_name(void*, wl_seat*, const char*) {}
 static const wl_seat_listener kSeat = {seat_caps, seat_name};
 
 static int gOutputScale = 1;
-static void out_geometry(void*, wl_output*, int32_t, int32_t, int32_t, int32_t, int32_t, const char*, const char*, int32_t) {}
+static void out_geometry(void*, wl_output*, int32_t, int32_t, int32_t, int32_t, int32_t, const char*, const char*,
+                         int32_t) {}
 static void out_mode(void* d, wl_output* o, uint32_t flags, int32_t w, int32_t h, int32_t) {
     if (!(flags & WL_OUTPUT_MODE_CURRENT)) return;
     if (platform::OutputInfo* i = DPY(d)->outputInfo(o)) i->width = w, i->height = h;
@@ -201,10 +206,12 @@ void Display::bindGlobal(wl_registry* r, uint32_t name, const char* iface, uint3
         wl_seat_add_listener(seat_, &kSeat, this);
         makeDataDevice();
     } else if (!strcmp(iface, wl_data_device_manager_interface.name)) {
-        dataMgr_ = (wl_data_device_manager*)wl_registry_bind(r, name, &wl_data_device_manager_interface, std::min(ver, 3u));
+        dataMgr_ = (wl_data_device_manager*)wl_registry_bind(r, name, &wl_data_device_manager_interface,
+                                                             std::min(ver, 3u));
         makeDataDevice();
     } else if (!strcmp(iface, zwlr_layer_shell_v1_interface.name)) {
-        layerShell_ = (zwlr_layer_shell_v1*)wl_registry_bind(r, name, &zwlr_layer_shell_v1_interface, std::min(ver, 4u));
+        layerShell_ = (zwlr_layer_shell_v1*)wl_registry_bind(r, name, &zwlr_layer_shell_v1_interface,
+                                                             std::min(ver, 4u));
     } else if (!strcmp(iface, wl_subcompositor_interface.name)) {
         subcompositor_ = (wl_subcompositor*)wl_registry_bind(r, name, &wl_subcompositor_interface, 1);
     } else if (!strcmp(iface, weston_desktop_shell_interface.name) && wantWestonShell_) {
@@ -215,7 +222,8 @@ void Display::bindGlobal(wl_registry* r, uint32_t name, const char* iface, uint3
     } else if (!strcmp(iface, xdg_activation_v1_interface.name)) {
         activation_ = (xdg_activation_v1*)wl_registry_bind(r, name, &xdg_activation_v1_interface, 1);
     } else if (!strcmp(iface, ext_background_effect_manager_v1_interface.name)) {
-        blurMgr_ = (ext_background_effect_manager_v1*)wl_registry_bind(r, name, &ext_background_effect_manager_v1_interface, 1);
+        blurMgr_ = (ext_background_effect_manager_v1*)wl_registry_bind(r, name,
+                                                                       &ext_background_effect_manager_v1_interface, 1);
         ext_background_effect_manager_v1_add_listener(blurMgr_, &kBlurMgr, this);
     } else if (!strcmp(iface, "zwlr_foreign_toplevel_manager_v1")) {
         bindForeignToplevels(r, name, ver);
@@ -233,7 +241,8 @@ void Display::bindGlobal(wl_registry* r, uint32_t name, const char* iface, uint3
         if (!output_) output_ = o;
         if (xdgOutputs_) watchXdgOutput(outputs_.back());
     } else if (!strcmp(iface, zxdg_output_manager_v1_interface.name)) {
-        xdgOutputs_ = (zxdg_output_manager_v1*)wl_registry_bind(r, name, &zxdg_output_manager_v1_interface, std::min(ver, 3u));
+        xdgOutputs_ = (zxdg_output_manager_v1*)wl_registry_bind(r, name, &zxdg_output_manager_v1_interface,
+                                                                std::min(ver, 3u));
         for (auto& i : outputs_) watchXdgOutput(i);
     }
 }
@@ -918,7 +927,8 @@ void Display::activate(Surface* s, const std::string& token) {
 // --------------------------------------------------------------------- loop
 void Display::watch(int fd, std::function<void()> cb) { watches_.push_back({fd, std::move(cb)}); }
 void Display::unwatch(int fd) {
-    watches_.erase(std::remove_if(watches_.begin(), watches_.end(), [&](auto& w) { return w.fd == fd; }), watches_.end());
+    watches_.erase(std::remove_if(watches_.begin(), watches_.end(), [&](auto& w) { return w.fd == fd; }),
+                   watches_.end());
 }
 
 // ---------------------------------------------------------- weston shell

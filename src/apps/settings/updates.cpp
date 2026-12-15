@@ -185,7 +185,8 @@ std::string pacmanListCmd(bool refresh) {
 // fetching the package lists asks for the password
 bool refreshAsks() {
     if (fake()) return false;
-    return gS.pm == Pm::Apt || (gS.pm == Pm::Pacman && !exists("/usr/bin/checkupdates") && !exists("/usr/bin/fakeroot"));
+    return gS.pm == Pm::Apt || (gS.pm == Pm::Pacman && !exists("/usr/bin/checkupdates") &&
+                                !exists("/usr/bin/fakeroot"));
 }
 
 std::string listCmd(bool refresh) {
@@ -238,7 +239,8 @@ void installLine(const std::string& l) {
         if (b == std::string::npos) return;
         size_t c = l.find(':', b + 1);
         // PKG's ":arch": PERCENT is the next field that is a number
-        while (!dl && c != std::string::npos && l.substr(b + 1, c - b - 1).find_first_not_of("0123456789.") != std::string::npos) {
+        while (!dl && c != std::string::npos &&
+               l.substr(b + 1, c - b - 1).find_first_not_of("0123456789.") != std::string::npos) {
             b = c;
             c = l.find(':', b + 1);
         }
@@ -252,8 +254,10 @@ void installLine(const std::string& l) {
         }
         // apt's "Unpacking cups-bsd (amd64)": its verb in words of the language, the package as it is
         static const std::pair<const char*, const char*> verbs[] = {
-            {"Preparing to configure ", N_("Preparing to configure %1")}, {"Preparing to remove ", N_("Preparing to remove %1")},
-            {"Preparing ", N_("Preparing %1")}, {"Unpacking ", N_("Unpacking %1")}, {"Configuring ", N_("Configuring %1")},
+            {"Preparing to configure ", N_("Preparing to configure %1")},
+            {"Preparing to remove ", N_("Preparing to remove %1")},
+            {"Preparing ", N_("Preparing %1")}, {"Unpacking ", N_("Unpacking %1")},
+            {"Configuring ", N_("Configuring %1")},
             {"Installing ", N_("Installing %1")}, {"Installed ", N_("Installed %1")}, {"Removing ", N_("Removing %1")},
             {"Removed ", N_("Removed %1")}, {"Running ", N_("Running %1")}};
         for (auto& [en, pattern] : verbs)
@@ -294,7 +298,8 @@ Text errorFor(int code) {
     if (code == 126) return N_("Authentication was cancelled.");
     if (code == 127) return N_("You aren't allowed to install software, or pkexec isn't available.");
     for (auto it = gS.log.rbegin(); it != gS.log.rend(); ++it)
-        if (it->rfind("E: ", 0) == 0 || it->rfind("error: ", 0) == 0) return Text::verbatim(it->substr(it->find(' ') + 1));
+        if (it->rfind("E: ", 0) == 0 || it->rfind("error: ", 0) == 0)
+            return Text::verbatim(it->substr(it->find(' ') + 1));
     return Text(N_("The package manager stopped with an error (exit status %1)."), {std::to_string(code)});
 }
 

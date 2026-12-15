@@ -92,13 +92,15 @@ std::string keyGlyphs(const std::vector<std::string>& mods, std::string key) {
     for (auto& m : mods) {
         std::string l = m;
         for (char& c : l) c = (char)tolower((unsigned char)c);
-        o += l == "control" || l == "primary" || l == "ctrl" ? "⌃" : l == "shift" ? "⇧" : l == "alt" || l == "mod1" ? "⌥"
+        o += l == "control" || l == "primary" || l == "ctrl" ? "⌃" : l == "shift" ? "⇧" : l == "alt" || l == "mod1"
+            ? "⌥"
            : l == "super" || l == "meta" ? "⌘" : "";
     }
     static const std::map<std::string, std::string> names = {
         {"Return", "↩"}, {"Delete", "⌦"}, {"BackSpace", "⌫"}, {"Escape", "⎋"}, {"Tab", "⇥"}, {"Left", "←"},
         {"Right", "→"}, {"Up", "↑"}, {"Down", "↓"}, {"plus", "+"}, {"minus", "-"}, {"equal", "="}, {"comma", ","},
-        {"period", "."}, {"slash", "/"}, {"space", "Space"}, {"Page_Up", "⇞"}, {"Page_Down", "⇟"}, {"Home", "↖"}, {"End", "↘"}};
+        {"period", "."}, {"slash", "/"}, {"space", "Space"}, {"Page_Up", "⇞"}, {"Page_Down", "⇟"}, {"Home", "↖"},
+        {"End", "↘"}};
     if (auto it = names.find(key); it != names.end()) key = it->second;
     else if (key.size() == 1 && ((unsigned char)key[0] < 0x20 || key[0] == 0x7f)) {
         // Chrome names some keys by the character they type: Shift+Esc, Ctrl+Shift+Delete
@@ -129,7 +131,8 @@ GVariant* callSync(GDBusConnection* bus, const std::string& name, const std::str
                    const char* method, GVariant* args, const char* type) {
     GError* e = nullptr;
     GVariant* r = g_dbus_connection_call_sync(bus, name.c_str(), path.c_str(), iface, method, args,
-                                              type ? G_VARIANT_TYPE(type) : nullptr, G_DBUS_CALL_FLAGS_NO_AUTO_START, 600,
+                                              type ? G_VARIANT_TYPE(type) : nullptr, G_DBUS_CALL_FLAGS_NO_AUTO_START,
+                                                  600,
                                               nullptr, &e);
     if (e) g_error_free(e);
     return r;
@@ -285,7 +288,8 @@ void readMenubar(GDBusConnection* bus, Probe& p) {
 // <path>/window/N: GtkApplicationWindow's "win." actions. Which one belongs to
 // the active toplevel isn't known on Wayland; the newest window is used.
 std::string newestWindow(GDBusConnection* bus, const Probe& p) {
-    GVariant* r = callSync(bus, p.bus, p.path + "/window", "org.freedesktop.DBus.Introspectable", "Introspect", nullptr, "(s)");
+    GVariant* r = callSync(bus, p.bus, p.path + "/window", "org.freedesktop.DBus.Introspectable", "Introspect", nullptr,
+                           "(s)");
     if (!r) return "";
     const char* xml;
     g_variant_get(r, "(&s)", &xml);
@@ -361,7 +365,8 @@ void dmItems(GVariant* node, std::vector<GtkItem>& out, int depth) {
 
 GVariant* dmLayout(GDBusConnection* bus, const std::string& name, const std::string& path) {
     const gchar* none[] = {nullptr};
-    GVariant* r = callSync(bus, name, path, "com.canonical.dbusmenu", "GetLayout", g_variant_new("(ii^as)", 0, -1, none),
+    GVariant* r = callSync(bus, name, path, "com.canonical.dbusmenu", "GetLayout",
+                           g_variant_new("(ii^as)", 0, -1, none),
                            "(u(ia{sv}av))");
     if (!r) return nullptr;
     GVariant* layout = g_variant_get_child_value(r, 1);
@@ -370,7 +375,8 @@ GVariant* dmLayout(GDBusConnection* bus, const std::string& name, const std::str
 }
 
 void dmAboutToShow(GDBusConnection* bus, const std::string& name, const std::string& path, gint32 id) {
-    if (GVariant* r = callSync(bus, name, path, "com.canonical.dbusmenu", "AboutToShow", g_variant_new("(i)", id), nullptr))
+    if (GVariant* r = callSync(bus, name, path, "com.canonical.dbusmenu", "AboutToShow", g_variant_new("(i)", id),
+                               nullptr))
         g_variant_unref(r);
 }
 
@@ -436,12 +442,17 @@ std::string menuRole(const std::string& title) {
         while (!t.empty() && t.back() == ' ') t.pop_back();
     }
     static const std::pair<const char*, std::initializer_list<const char*>> kNames[] = {
-        {"file", {"file", "ไฟล์", "แฟ้ม", "datei", "fichier", "archivo", "arquivo", "file", "ファイル", "文件", "檔案", "파일", "файл"}},
-        {"edit", {"edit", "แก้ไข", "bearbeiten", "édition", "edition", "editar", "modifica", "編集", "编辑", "編輯", "편집", "правка"}},
-        {"view", {"view", "มุมมอง", "ansicht", "affichage", "ver", "exibir", "visualizza", "表示", "查看", "檢視", "보기", "вид"}},
+        {"file", {"file", "ไฟล์", "แฟ้ม", "datei", "fichier", "archivo", "arquivo", "file", "ファイル", "文件", "檔案", "파일",
+                  "файл"}},
+        {"edit", {"edit", "แก้ไข", "bearbeiten", "édition", "edition", "editar", "modifica", "編集", "编辑", "編輯", "편집",
+                  "правка"}},
+        {"view", {"view", "มุมมอง", "ansicht", "affichage", "ver", "exibir", "visualizza", "表示", "查看", "檢視", "보기",
+                  "вид"}},
         {"go", {"go", "ไป", "gehe zu", "aller", "ir", "vai", "移動", "转到", "前往", "이동", "перейти"}},
-        {"window", {"window", "หน้าต่าง", "fenster", "fenêtre", "fenetre", "ventana", "janela", "finestra", "ウインドウ", "ウィンドウ", "窗口", "視窗", "창", "окно"}},
-        {"help", {"help", "วิธีใช้", "ช่วยเหลือ", "ความช่วยเหลือ", "hilfe", "aide", "ayuda", "ajuda", "aiuto", "ヘルプ", "帮助", "說明", "도움말", "справка"}},
+        {"window", {"window", "หน้าต่าง", "fenster", "fenêtre", "fenetre", "ventana", "janela", "finestra", "ウインドウ",
+                    "ウィンドウ", "窗口", "視窗", "창", "окно"}},
+        {"help", {"help", "วิธีใช้", "ช่วยเหลือ", "ความช่วยเหลือ", "hilfe", "aide", "ayuda", "ajuda", "aiuto", "ヘルプ",
+                  "帮助", "說明", "도움말", "справка"}},
     };
     for (auto& [role, names] : kNames)
         for (const char* n : names)
@@ -530,7 +541,8 @@ bool sameApp(const std::set<std::string>& proc, const std::set<std::string>& app
             // "brave" / "brave-browser", "google-chrome" / "google-chrome-stable"
             const std::string& s = a.size() < p.size() ? a : p;
             const std::string& l = a.size() < p.size() ? p : a;
-            if (s.size() >= 4 && l.compare(0, s.size(), s) == 0 && (l[s.size()] == '-' || l[s.size()] == '.')) return true;
+            if (s.size() >= 4 && l.compare(0, s.size(), s) == 0 && (l[s.size()] == '-' || l[s.size()] == '.'))
+                return true;
         }
     return false;
 }
@@ -557,7 +569,8 @@ std::string gappByProcess(GDBusConnection* bus, const std::set<std::string>& key
         if (sameApp(processKeys(atoi(n.c_str())), keys)) pids.insert(atoi(n.c_str()));
     }
     if (pids.empty()) return "";
-    GVariant* r = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames", nullptr, "(as)");
+    GVariant* r = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames",
+                           nullptr, "(as)");
     if (!r) return "";
     GVariantIter* it;
     const char* name;
@@ -583,7 +596,8 @@ bool chromiumApp(const std::string& desktopId) {
         g_free(full);
         if (!ec) {
             auto dir = real.parent_path();
-            yes = std::filesystem::exists(dir / "chrome_100_percent.pak", ec) || std::filesystem::exists(dir / "resources" / "app.asar", ec);
+            yes = std::filesystem::exists(dir / "chrome_100_percent.pak", ec) ||
+                std::filesystem::exists(dir / "resources" / "app.asar", ec);
         }
     }
     g_object_unref(di);
@@ -610,7 +624,8 @@ Probe runProbe(const ProbeIn& in) {
     // 1. a GApplication named after the app id, or owned by the app's processes
     std::string gname;
     if (g_dbus_is_name(in.appId.c_str())) {
-        GVariant* r = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameHasOwner",
+        GVariant* r = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                               "NameHasOwner",
                                g_variant_new("(s)", in.appId.c_str()), "(b)");
         gboolean owned = false;
         if (r) { g_variant_get(r, "(b)", &owned); g_variant_unref(r); }
@@ -649,7 +664,8 @@ void dmEvent(const Probe& p, int id) {
         return;
     }
     g_dbus_connection_call(bus, p.dmBus.c_str(), p.dmPath.c_str(), "com.canonical.dbusmenu", "Event",
-                           g_variant_new("(isvu)", id, "clicked", g_variant_new_int32(0), (guint32)(g_get_real_time() / 1000)),
+                           g_variant_new("(isvu)", id, "clicked", g_variant_new_int32(0),
+                                         (guint32)(g_get_real_time() / 1000)),
                            nullptr, G_DBUS_CALL_FLAGS_NONE, 2000, nullptr, nullptr, nullptr);
     g_object_unref(bus);
 }
@@ -664,7 +680,8 @@ void activate(const Probe& p, const std::string& action, VarPtr target) {
     if (target) g_variant_builder_add(&params, "v", target.get());
     g_variant_builder_init(&pd, G_VARIANT_TYPE("a{sv}"));
     g_dbus_connection_call(bus, p.bus.c_str(), path.c_str(), "org.gtk.Actions", "Activate",
-                           g_variant_new("(sava{sv})", action.c_str() + 4, &params, &pd), nullptr, G_DBUS_CALL_FLAGS_NONE,
+                           g_variant_new("(sava{sv})", action.c_str() + 4, &params, &pd), nullptr,
+                               G_DBUS_CALL_FLAGS_NONE,
                            2000, nullptr, nullptr, nullptr);
     g_object_unref(bus);
 }
@@ -692,7 +709,8 @@ struct AppMenus::Impl {
     std::chrono::steady_clock::time_point waylandChecked;
     void readWaylandMenus();
     void forget(const std::string& sender) {
-        regs.erase(std::remove_if(regs.begin(), regs.end(), [&](const Reg& r) { return r.sender == sender; }), regs.end());
+        regs.erase(std::remove_if(regs.begin(), regs.end(), [&](const Reg& r) { return r.sender == sender; }),
+                   regs.end());
         auto w = watches.find(sender);
         if (w == watches.end()) return;
         if (w->second.name) g_bus_unwatch_name(w->second.name);
@@ -735,7 +753,8 @@ void AppMenus::Impl::readWaylandMenus() {
         // the unique name: dbusmenu's change signals come from it
         r.sender = service;
         if (service[0] != ':') {
-            GVariant* o = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "GetNameOwner",
+            GVariant* o = callSync(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                                   "GetNameOwner",
                                    g_variant_new("(s)", service.c_str()), "(s)");
             if (!o) continue;   // not on the bus (yet): the next change of the file brings it
             const char* u;
@@ -813,7 +832,8 @@ void AppMenus::startRegistrar() {
                     Impl::Watch w;
                     w.name = g_bus_watch_name_on_connection(
                         c, sender, G_BUS_NAME_WATCHER_FLAGS_NONE, nullptr,
-                        [](GDBusConnection*, const gchar* name, gpointer ud) { static_cast<Impl*>(ud)->forget(name); }, d, nullptr);
+                        [](GDBusConnection*, const gchar* name, gpointer ud) { static_cast<Impl*>(ud)->forget(name); },
+                            d, nullptr);
                     w.signals = g_dbus_connection_signal_subscribe(
                         c, sender, "com.canonical.dbusmenu", nullptr, nullptr, nullptr, G_DBUS_SIGNAL_FLAGS_NONE,
                         [](GDBusConnection*, const gchar* snd, const gchar*, const gchar*, const gchar*, GVariant*, gpointer ud) {
@@ -823,7 +843,8 @@ void AppMenus::startRegistrar() {
                     d->watches[sender] = w;
                 }
                 d->regsChanged = true;
-                g_dbus_connection_emit_signal(c, nullptr, "/com/canonical/AppMenu/Registrar", "com.canonical.AppMenu.Registrar",
+                g_dbus_connection_emit_signal(c, nullptr, "/com/canonical/AppMenu/Registrar",
+                                              "com.canonical.AppMenu.Registrar",
                                               "WindowRegistered", g_variant_new("(uso)", win, sender, path), nullptr);
                 g_dbus_method_invocation_return_value(inv, nullptr);
             } else if (!strcmp(method, "UnregisterWindow")) {
@@ -833,7 +854,8 @@ void AppMenus::startRegistrar() {
                                              [&](const Reg& r) { return r.sender == sender && r.window == win; }),
                               d->regs.end());
                 d->regsChanged = true;
-                g_dbus_connection_emit_signal(c, nullptr, "/com/canonical/AppMenu/Registrar", "com.canonical.AppMenu.Registrar",
+                g_dbus_connection_emit_signal(c, nullptr, "/com/canonical/AppMenu/Registrar",
+                                              "com.canonical.AppMenu.Registrar",
                                               "WindowUnregistered", g_variant_new("(u)", win), nullptr);
                 g_dbus_method_invocation_return_value(inv, nullptr);
             } else if (!strcmp(method, "GetMenuForWindow")) {
@@ -841,10 +863,13 @@ void AppMenus::startRegistrar() {
                 g_variant_get(params, "(u)", &win);
                 for (auto it = d->regs.rbegin(); it != d->regs.rend(); ++it)
                     if (it->window == win) {
-                        g_dbus_method_invocation_return_value(inv, g_variant_new("(so)", it->sender.c_str(), it->path.c_str()));
+                        g_dbus_method_invocation_return_value(inv,
+                                                              g_variant_new("(so)", it->sender.c_str(),
+                            it->path.c_str()));
                         return;
                     }
-                g_dbus_method_invocation_return_dbus_error(inv, "com.canonical.AppMenu.Registrar.Error.NotFound", "no menu for this window");
+                g_dbus_method_invocation_return_dbus_error(inv, "com.canonical.AppMenu.Registrar.Error.NotFound",
+                                                           "no menu for this window");
             }
         },
         nullptr, nullptr, {}};
@@ -854,7 +879,8 @@ void AppMenus::startRegistrar() {
             Impl* d = static_cast<Impl*>(ud);
             d->conn = G_DBUS_CONNECTION(g_object_ref(c));
             GDBusNodeInfo* node = g_dbus_node_info_new_for_xml(kRegistrarXml, nullptr);
-            d->objId = g_dbus_connection_register_object(c, "/com/canonical/AppMenu/Registrar", node->interfaces[0], &vt, d,
+            d->objId = g_dbus_connection_register_object(c, "/com/canonical/AppMenu/Registrar", node->interfaces[0],
+                                                         &vt, d,
                                                          nullptr, nullptr);
             g_dbus_node_info_unref(node);
         },
@@ -896,8 +922,10 @@ AppMenus::Info AppMenus::info(const std::string& appId) {
         if (id.size() > 8 && id.compare(id.size() - 8, 8, ".desktop") == 0) id.resize(id.size() - 8);
         int score = 0;
         if (id == want) score = 4;
-        else if (id.find('_') != std::string::npos && id.substr(id.find('_') + 1) == want) score = 3;   // snap: firefox_firefox
-        else if (id.substr(id.rfind('.') == std::string::npos ? 0 : id.rfind('.') + 1) == tail && !tail.empty()) score = 2;
+        // snap: firefox_firefox
+        else if (id.find('_') != std::string::npos && id.substr(id.find('_') + 1) == want) score = 3;
+        else if (id.substr(id.rfind('.') == std::string::npos ? 0 : id.rfind('.') + 1) == tail && !tail.empty())
+            score = 2;
         else if (lower(a.name) == want) score = 1;
         if (score > bestScore) { bestScore = score; best = &a; }
     }
@@ -966,7 +994,8 @@ bool AppMenus::poll() {
     if (!d_->current.empty() && now - d_->lastProbe > std::chrono::milliseconds(350)) {
         auto pit = d_->probes.find(d_->current);
         bool dirty = d_->regsChanged ||
-                     (pit != d_->probes.end() && !pit->second.dmBus.empty() && d_->dirtySenders.count(pit->second.dmBus));
+                     (pit != d_->probes.end() && !pit->second.dmBus.empty() &&
+                      d_->dirtySenders.count(pit->second.dmBus));
         if (dirty) {
             d_->regsChanged = false;
             d_->dirtySenders.clear();
@@ -977,7 +1006,8 @@ bool AppMenus::poll() {
     return !got.empty();
 }
 
-std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel& act, std::vector<std::function<void()>>& fns) {
+std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel& act,
+                                  std::vector<std::function<void()>>& fns) {
     fns.clear();
     Info inf = info(act.appId);
     const std::string appId = act.appId;
@@ -988,7 +1018,8 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
     const Probe& p = pit != d_->probes.end() ? pit->second : kNone;
     auto probe = std::make_shared<Probe>(p);   // what the menu items act on (survives a re-probe)
 
-    auto item = [&](std::vector<MenuEntry>& v, const std::string& label, std::function<void()> fn, bool checked = false) {
+    auto item = [&](std::vector<MenuEntry>& v, const std::string& label, std::function<void()> fn, bool checked =
+                    false) {
         MenuEntry e{label, "", 0, false, !fn};
         e.checked = checked;
         if (fn) {
@@ -1042,7 +1073,8 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
     if (!gtkAction(app.items, about, "app.about") && !dmItem(app.items, about, dmFind({"about"})))
         item(app.items, about, nullptr);
     sep(app.items);
-    if (!gtkAction(app.items, tr("Settings…"), "app.preferences") && !gtkAction(app.items, tr("Settings…"), "app.settings"))
+    if (!gtkAction(app.items, tr("Settings…"), "app.preferences") &&
+        !gtkAction(app.items, tr("Settings…"), "app.settings"))
         dmItem(app.items, tr("Settings…"), dmFind({"preferences", "settings", "configure", "options"}));
     sep(app.items);
     item(app.items, trf("Hide %1", inf.name), [D, windowsOf] {
@@ -1078,7 +1110,8 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
             }
             if (gi.dbusId >= 0) {   // dbusmenu
                 int id = gi.dbusId;
-                item(m.items, gi.label, gi.enabled ? std::function<void()>([probe, id] { dmEvent(*probe, id); }) : nullptr,
+                item(m.items, gi.label,
+                     gi.enabled ? std::function<void()>([probe, id] { dmEvent(*probe, id); }) : nullptr,
                      gi.toggle == 1);
                 m.items.back().shortcut = gi.shortcut;
                 continue;
@@ -1088,7 +1121,8 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
             if (auto t = p.toggles.find(gi.action); t != p.toggles.end()) checked = t->second;
             std::string action = gi.action;
             VarPtr target = gi.target;
-            item(m.items, gi.label, h != 0 ? std::function<void()>([probe, action, target] { activate(*probe, action, target); }) : nullptr,
+            item(m.items, gi.label, h != 0
+                 ? std::function<void()>([probe, action, target] { activate(*probe, action, target); }) : nullptr,
                  checked);
             m.items.back().shortcut = gi.shortcut;
         }
@@ -1141,7 +1175,8 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
             if (menuRole(gm.title) == t) return true;
         return false;
     };
-    auto keyItem = [&](std::vector<MenuEntry>& v, const std::string& label, const std::string& accel, const std::string& combo) {
+    auto keyItem =
+        [&](std::vector<MenuEntry>& v, const std::string& label, const std::string& accel, const std::string& combo) {
         item(v, label, [combo] { compositorCtl("key " + combo); });
         v.back().shortcut = accelText(accel);
     };
@@ -1182,7 +1217,9 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
     // ---- Window
     Menu w{tr("Window")};
     item(w.items, tr("Minimize"), [D, win] { D->toplevelSetMinimized(win, true); });
-    item(w.items, act.maximized ? tr("Unzoom") : tr("Zoom"), [D, win, mx = act.maximized] { D->toplevelSetMaximized(win, !mx); });
+    item(w.items, act.maximized ? tr("Unzoom") : tr("Zoom"), [D, win, mx = act.maximized] {
+        D->toplevelSetMaximized(win, !mx);
+    });
     if (!view)   // it belongs in View
         item(w.items, act.fullscreen ? tr("Exit Full Screen") : tr("Enter Full Screen"),
              [D, win, fs = act.fullscreen] { D->toplevelSetFullscreen(win, !fs); });

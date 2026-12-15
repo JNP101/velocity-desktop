@@ -18,32 +18,43 @@ std::vector<Menu> Files::menus() {
         return m;
     };
     files::undo::Step undoStep, redoStep;
-    bool canUndo = !gChooser.on && files::undo::peek(false, undoStep), canRedo = !gChooser.on && files::undo::peek(true, redoStep);
-    std::string pasteLabel = !canPaste ? tr("Paste") : clip.size() == 1 ? tr("Paste Item") : trf("Paste %1 Items", clip.size());
+    bool canUndo = !gChooser.on && files::undo::peek(false, undoStep),
+        canRedo = !gChooser.on && files::undo::peek(true, redoStep);
+    std::string pasteLabel = !canPaste ? tr("Paste") : clip.size() == 1 ? tr("Paste Item")
+        : trf("Paste %1 Items", clip.size());
     return {
         {tr("File"), {item(tr("New Window"), "⌘N", ActNewWindow), item(tr("New Folder"), "⇧⌘N", ActNewFolder, !canFile),
-                  item(tr("Open"), "⌘O", ActOpen, n == 0), item(tr("New Terminal at Folder"), "", ActTerminalHere, notFolder()), sep,
+                  item(tr("Open"), "⌘O", ActOpen, n == 0),
+                      item(tr("New Terminal at Folder"), "", ActTerminalHere, notFolder()), sep,
                   item(tr("Get Info"), "⌘I", ActInfo), item(tr("Quick Look"), "Space", ActQuickLook, n == 0),
                   item(tr("Rename"), "↩", ActRename, n != 1 || !canFile),
                   item(tr("Duplicate"), "⌘D", ActDuplicate, n == 0 || !canFile),
                   item(tr("Make Alias"), "⌘L", ActMakeAlias, n == 0 || !canFile || isVirtual()),
-                  item(n > 1 ? trf("Compress %1 Items", n) : tr("Compress"), "", ActCompress, n == 0 || !canFile || isVirtual()),
+                  item(n > 1 ? trf("Compress %1 Items", n) : tr("Compress"), "", ActCompress,
+                       n == 0 || !canFile || isVirtual()),
                   item(tr("Share Nearby…"), "", ActShareNearby, n == 0 || isVirtual() || isTrash()),
                   item(tr("Show Original"), "⌘R", ActShowOriginal, n != 1 || !entries_[*sel_.begin()].link), sep,
-                  isTrash() ? item(tr("Put Back"), "", ActPutBack, n == 0) : item(tr("Move to Trash"), "⌘⌫", ActTrash, n == 0 || !canFile),
+                  isTrash() ? item(tr("Put Back"), "", ActPutBack, n == 0)
+                      : item(tr("Move to Trash"), "⌘⌫", ActTrash, n == 0 || !canFile),
                   optionItem(item(tr("Delete Immediately…"), "⌥⌘⌫", ActDeleteNow, n == 0 || isVirtual())),
                   item(tr("Empty Trash…"), "⇧⌘⌫", ActEmptyTrash, files::trashCount() == 0), sep,
                   item(tr("Close Window"), "⌘W", ActClose)}},
         {tr("Edit"), {item(canUndo ? files::undo::label(undoStep, false) : tr("Undo"), "⌘Z", ActUndo, !canUndo),
                   item(canRedo ? files::undo::label(redoStep, true) : tr("Redo"), "⇧⌘Z", ActRedo, !canRedo), sep,
-                  item(tr("Cut"), "⌘X", ActCut, n == 0 || !canFile), item(tr("Copy"), "⌘C", ActCopy, n == 0 || notFolder()),
-                  optionItem(item(n == 1 ? trf("Copy “%1” as Pathname", ts().ellipsize(Regular, 13, entries_[*sel_.begin()].name, 200))
+                  item(tr("Cut"), "⌘X", ActCut, n == 0 || !canFile),
+                      item(tr("Copy"), "⌘C", ActCopy, n == 0 || notFolder()),
+                  optionItem(item(n == 1
+                                  ? trf("Copy “%1” as Pathname",
+                                        ts().ellipsize(Regular, 13, entries_[*sel_.begin()].name, 200))
                                          : tr("Copy as Pathname"), "⌥⌘C", ActCopyPath, isVirtual())),
                   item(pasteLabel, "⌘V", ActPaste, !canPaste),
-                  optionItem(item(clip.size() == 1 ? tr("Move Item Here") : tr("Move Items Here"), "⌥⌘V", ActMoveHere, !canPaste)),
-                  item(tr("Select All"), "⌘A", ActSelectAll), item(tr("Invert Selection"), "⇧⌘I", ActInvertSelection, entries_.empty()),
+                  optionItem(item(clip.size() == 1 ? tr("Move Item Here") : tr("Move Items Here"), "⌥⌘V", ActMoveHere,
+                                  !canPaste)),
+                  item(tr("Select All"), "⌘A", ActSelectAll),
+                      item(tr("Invert Selection"), "⇧⌘I", ActInvertSelection, entries_.empty()),
                   sep, item(tr("Find"), "⌘F", ActFind)}},
-        {trc("menu", "View"), {item(tr("as Icons"), "⌘1", ActIcons, false, view_ == ViewIcons), item(tr("as List"), "⌘2", ActList, false, view_ == ViewList),
+        {trc("menu", "View"), {item(tr("as Icons"), "⌘1", ActIcons, false, view_ == ViewIcons),
+                               item(tr("as List"), "⌘2", ActList, false, view_ == ViewList),
                   item(tr("as Columns"), "⌘3", ActColumns, false, view_ == ViewColumns),
                   item(tr("as Gallery"), "⌘4", ActGallery, false, view_ == ViewGallery), sep,
                   item(tr("Sort by Name"), "", ActSortName, false, sortKey_ == 0),
@@ -56,9 +67,11 @@ std::vector<Menu> Files::menus() {
                 item(tr("Enclosing Folder"), "⌘↑", ActUp, notFolder() || cwd_ == kNetPlace), sep,
                 item(tr("Applications"), "⇧⌘A", ActApps), item(tr("Desktop"), "⇧⌘D", ActDesktop),
                 item(tr("Documents"), "⇧⌘O", ActDocuments), item(tr("Downloads"), "⌥⌘L", ActDownloads),
-                item(tr("Home"), "⇧⌘H", ActHome), optionItem(item(tr("Library"), "⇧⌘L", ActLibrary), MenuEntry::OptOnly),
+                item(tr("Home"), "⇧⌘H", ActHome),
+                    optionItem(item(tr("Library"), "⇧⌘L", ActLibrary), MenuEntry::OptOnly),
                 item(tr("Pictures"), "", ActPictures), item(tr("Trash"), "", ActGoTrash), sep,
-                item(tr("This Computer"), "⇧⌘C", ActComputer), item(tr("Network"), "⇧⌘K", ActNetwork), item(tr("Connect to Server…"), "⌘K", ActConnect)}},
+                item(tr("This Computer"), "⇧⌘C", ActComputer), item(tr("Network"), "⇧⌘K", ActNetwork),
+                    item(tr("Connect to Server…"), "⌘K", ActConnect)}},
     };
 }
 
@@ -208,8 +221,10 @@ void Files::action(int id) {
             deleting_.clear();
             break;
         }
-        std::string what = deleting_.size() == 1 ? trf("Are you sure you want to delete “%1”?", files::baseName(deleting_[0]))
-                                                 : trf("Are you sure you want to delete these %1 items?", deleting_.size());
+        std::string what = deleting_.size() == 1
+            ? trf("Are you sure you want to delete “%1”?", files::baseName(deleting_[0]))
+                                                 : trf("Are you sure you want to delete these %1 items?",
+                                                       deleting_.size());
         alert(what, deleting_.size() == 1 ? tr("This item will be deleted immediately. You can't undo this action.")
                                           : tr("These items will be deleted immediately. You can't undo this action."),
               {{N_("Cancel"), 0}, {N_("Delete"), ActDeleteNowSure}});
@@ -228,7 +243,8 @@ void Files::action(int id) {
             // deleted from a Trash (<trash>/files/x): its note (<trash>/info/x.trashinfo) goes too
             fs::path fp(p);
             std::string trash = fp.parent_path().parent_path().filename().string();   // Trash, .Trash-1000, .Trash/1000
-            bool inTrash = trash == "Trash" || trash.rfind(".Trash", 0) == 0 || fp.parent_path().parent_path().parent_path().filename() == ".Trash";
+            bool inTrash = trash == "Trash" || trash.rfind(".Trash", 0) == 0 ||
+                fp.parent_path().parent_path().parent_path().filename() == ".Trash";
             if (!ec && inTrash && fp.parent_path().filename() == "files")
                 fs::remove(fp.parent_path().parent_path() / "info" / (fp.filename().string() + ".trashinfo"), ec);
         }
@@ -331,7 +347,10 @@ bool Files::key(const platform::InputEvent& e) {
         redraw();
         return true;
     }
-    auto isLetter = [&](char c) { uint32_t k = e.latin ? e.latin : e.keysym; return k == (uint32_t)c || k == (uint32_t)(c - 32); };
+    auto isLetter = [&](char c) {
+        uint32_t k = e.latin ? e.latin : e.keysym;
+        return k == (uint32_t)c || k == (uint32_t)(c - 32);
+    };
     // the keys a text field takes even with ⌘: select all, the clipboard, deleting and moving by words
     bool textCmd = isLetter('a') || isLetter('c') || isLetter('x') || isLetter('v') || e.keysym == XKB_KEY_BackSpace ||
                    e.keysym == XKB_KEY_Left || e.keysym == XKB_KEY_Right;
@@ -382,7 +401,8 @@ bool Files::key(const platform::InputEvent& e) {
         case XKB_KEY_O: action(ActDocuments); return true;
         case XKB_KEY_Down: action(ActOpen); return true;
         case XKB_KEY_Up: action(ActUp); return true;
-        case XKB_KEY_BackSpace: case XKB_KEY_Delete: action(e.alt ? ActDeleteNow : e.shift ? ActEmptyTrash : ActTrash); return true;
+        case XKB_KEY_BackSpace: case XKB_KEY_Delete: action(e.alt ? ActDeleteNow : e.shift ? ActEmptyTrash : ActTrash);
+            return true;
         case XKB_KEY_d: action(ActDuplicate); return true;
         case XKB_KEY_D: action(ActDesktop); return true;
         case XKB_KEY_c: case XKB_KEY_C: action(e.alt ? ActCopyPath : e.shift ? ActComputer : ActCopy); return true;
@@ -472,7 +492,8 @@ bool Files::key(const platform::InputEvent& e) {
         break;
     case XKB_KEY_BackSpace: if (e.alt || e.shift) {} return true;
     case XKB_KEY_Delete:
-    case XKB_KEY_KP_Delete:   // Delete: to the Trash; Shift+Delete (and Delete in the Trash): gone for good, after asking
+    // Delete: to the Trash; Shift+Delete (and Delete in the Trash): gone for good, after asking
+    case XKB_KEY_KP_Delete:
         if (gChooser.on) return true;   // (not in an Open / Save panel)
         action(e.shift || isTrash() ? ActDeleteNow : ActTrash);
         return true;
@@ -685,7 +706,8 @@ void Files::click(const std::string& part, bool dbl) {
         menu_.x = mouseX();
         menu_.y = mouseY() - 8;
         for (size_t k = 0; k < gChooser.filters.size(); k++)
-            menu_.items.push_back({gChooser.filters[k].name, ActFilter + (int)k, false, false, false, (int)k == gChooser.filter});
+            menu_.items.push_back({gChooser.filters[k].name, ActFilter + (int)k, false, false, false,
+                                   (int)k == gChooser.filter});
     }
     else if (part.rfind("tpause:", 0) == 0 || part.rfind("tstop:", 0) == 0) {   // a copy's Pause / Resume and Stop
         bool stop = part[1] == 's';

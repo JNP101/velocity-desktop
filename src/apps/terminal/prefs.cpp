@@ -32,14 +32,16 @@ protected:
                                 popupRow(tr("Line spacing"), "spacing", {tr("Compact"), tr("Normal"), tr("Relaxed")},
                                          {"compact", "normal", "relaxed"})}});
         text.groups.push_back({tr("Cursor"), tr("A program may ask for a cursor of its own while it runs."),
-                               {popupRow(tr("Shape"), "cursor", {tr("Block"), tr("Underline"), tr("Bar")}, {"block", "underline", "bar"}),
+                               {popupRow(tr("Shape"), "cursor", {tr("Block"), tr("Underline"), tr("Bar")},
+                                         {"block", "underline", "bar"}),
                                 switchRow(tr("Blink"), "cursorBlink")}});
 
         Pane look{tr("Appearance"), "circle.lefthalf.filled", {}};
         look.groups.push_back({tr("Window"), "",
                                {popupRow(tr("Colors"), "appearance", {tr("Follow the System"), tr("Light"), tr("Dark")},
                                          {"system", "light", "dark"}),
-                                switchRow(tr("Glass background"), "glass", tr("The desktop shows through behind the text, blurred."))}});
+                                switchRow(tr("Glass background"), "glass",
+                                          tr("The desktop shows through behind the text, blurred."))}});
         look.groups.push_back({tr("Tabs"), "",
                                {switchRow(tr("Mark tabs that ring the bell"), "bellDot",
                                           tr("A dot on a tab in the background when its program rings the bell."))}});
@@ -52,12 +54,14 @@ protected:
         }
         shell.groups.push_back({tr("New Tabs"), "",
                                 {popupRow(tr("Shell"), "shell", shellNames, shellPaths),
-                                 popupRow(tr("Open in"), "newTabDir", {tr("The Same Folder"), tr("Home")}, {"same", "home"})}});
+                                 popupRow(tr("Open in"), "newTabDir", {tr("The Same Folder"), tr("Home")},
+                                          {"same", "home"})}});
         shell.groups.push_back({tr("Scrollback"), "",
                                 {popupRow(tr("Lines kept"), "scrollback", {"1,000", "10,000", "50,000", "100,000"},
                                           {"1000", "10000", "50000", "100000"})}});
         shell.groups.push_back({tr("When the Shell Exits"), "",
-                                {popupRow(tr("The tab"), "onExit", {tr("Closes"), tr("Stays Open")}, {"close", "keep"})}});
+                                {popupRow(tr("The tab"), "onExit", {tr("Closes"), tr("Stays Open")},
+                                          {"close", "keep"})}});
         shell.groups.push_back({tr("Other Terminals"), "",
                                 {switchRow(tr("Open kitty or Console instead, when installed"), "useOther",
                                            tr("Off: Velocity's own terminal always opens."))}});

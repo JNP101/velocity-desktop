@@ -48,13 +48,16 @@ bool gsHas(const char* schema, const char* key) {
     if (k) g_settings_schema_key_unref(k);
     return k != nullptr;
 }
-bool gsBool(const char* schema, const char* key, bool def) { return gsHas(schema, key) ? g_settings_get_boolean(gs(schema), key) : def; }
+bool gsBool(const char* schema, const char* key, bool def) {
+    return gsHas(schema, key) ? g_settings_get_boolean(gs(schema), key) : def;
+}
 void gsWatch(const char* schema, std::function<void()> fn) {
     GSettings* s = gs(schema);
     if (!s) return;
     using Fn = std::function<void()>;
     g_signal_connect_data(
-        s, "changed", G_CALLBACK(+[](GSettings*, const char*, gpointer d) { (*static_cast<Fn*>(d))(); }), new Fn(std::move(fn)),
+        s, "changed", G_CALLBACK(+[](GSettings*, const char*, gpointer d) { (*static_cast<Fn*>(d))(); }),
+            new Fn(std::move(fn)),
         [](gpointer d, GClosure*) { delete static_cast<Fn*>(d); }, (GConnectFlags)0);
 }
 void gsSetBool(const char* schema, const char* key, bool v) {
@@ -80,7 +83,9 @@ void gsSetInt(const char* schema, const char* key, int v) {
     g_settings_schema_key_unref(k);
     g_settings_sync();
 }
-double gsDouble(const char* schema, const char* key, double def) { return gsHas(schema, key) ? g_settings_get_double(gs(schema), key) : def; }
+double gsDouble(const char* schema, const char* key, double def) {
+    return gsHas(schema, key) ? g_settings_get_double(gs(schema), key) : def;
+}
 void gsSetDouble(const char* schema, const char* key, double v) {
     if (!gsHas(schema, key)) return;
     g_settings_set_double(gs(schema), key, v);
@@ -135,7 +140,8 @@ static GSettings* appNotif(const std::string& id) {
     if (auto it = cache.find(id); it != cache.end()) return it->second;
     GSettings* s = nullptr;
     if (GSettingsSchemaSource* src = g_settings_schema_source_get_default())
-        if (GSettingsSchema* sc = g_settings_schema_source_lookup(src, "org.gnome.desktop.notifications.application", TRUE)) {
+        if (GSettingsSchema* sc = g_settings_schema_source_lookup(src, "org.gnome.desktop.notifications.application",
+                                                                  TRUE)) {
             g_settings_schema_unref(sc);
             std::string path = "/org/gnome/desktop/notifications/application/" + id + "/";
             s = g_settings_new_with_path("org.gnome.desktop.notifications.application", path.c_str());
@@ -149,7 +155,9 @@ std::vector<std::string> notificationApps() {
     gchar** v = g_settings_get_strv(gs("org.gnome.desktop.notifications"), "application-children");
     for (gchar** p = v; p && *p; p++) out.push_back(*p);
     g_strfreev(v);
-    std::sort(out.begin(), out.end(), [](const std::string& a, const std::string& b) { return appDisplayName(a) < appDisplayName(b); });
+    std::sort(out.begin(), out.end(), [](const std::string& a, const std::string& b) {
+        return appDisplayName(a) < appDisplayName(b);
+    });
     return out;
 }
 std::string appDisplayName(const std::string& id) {
@@ -238,7 +246,8 @@ std::vector<std::string> wallpaperChoices() {
             }
         } else {
             std::vector<fs::path> files;
-            for (auto& e : fs::directory_iterator(dir, fs::directory_options::skip_permission_denied, ec)) files.push_back(e.path());
+            for (auto& e : fs::directory_iterator(dir, fs::directory_options::skip_permission_denied, ec))
+                files.push_back(e.path());
             std::sort(files.begin(), files.end());
             for (auto& f : files) {
                 add(f);
@@ -256,7 +265,8 @@ struct Pick {
     std::function<void(std::vector<std::string>)> done;
     guint sub = 0;
 };
-void pickResponse(GDBusConnection* c, const gchar*, const gchar*, const gchar*, const gchar*, GVariant* params, gpointer data) {
+void pickResponse(GDBusConnection* c, const gchar*, const gchar*, const gchar*, const gchar*, GVariant* params,
+                  gpointer data) {
     auto* p = static_cast<Pick*>(data);
     guint32 code = 2;
     GVariant* results = nullptr;
@@ -295,8 +305,10 @@ bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTyp
         if (ch == '.') ch = '_';
     std::string handle = "/org/freedesktop/portal/desktop/request/" + sender + "/" + token;
     auto* p = new Pick{std::move(done)};
-    p->sub = g_dbus_connection_signal_subscribe(c, "org.freedesktop.portal.Desktop", "org.freedesktop.portal.Request", "Response",
-                                                handle.c_str(), nullptr, G_DBUS_SIGNAL_FLAGS_NO_MATCH_RULE, pickResponse, p, nullptr);
+    p->sub = g_dbus_connection_signal_subscribe(c, "org.freedesktop.portal.Desktop", "org.freedesktop.portal.Request",
+                                                "Response",
+                                                handle.c_str(), nullptr, G_DBUS_SIGNAL_FLAGS_NO_MATCH_RULE,
+                                                    pickResponse, p, nullptr);
     GVariantBuilder opts;
     g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&opts, "{sv}", "handle_token", g_variant_new_string(token.c_str()));
@@ -316,7 +328,8 @@ bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTyp
     GError* e = nullptr;
     GVariant* r = g_dbus_connection_call_sync(c, "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
                                               "org.freedesktop.portal.FileChooser", "OpenFile",
-                                              g_variant_new("(ss@a{sv})", "", title.c_str(), g_variant_builder_end(&opts)),
+                                              g_variant_new("(ss@a{sv})", "", title.c_str(),
+                                                            g_variant_builder_end(&opts)),
                                               G_VARIANT_TYPE("(o)"), G_DBUS_CALL_FLAGS_NONE, 10000, nullptr, &e);
     if (!r) {
         fprintf(stderr, "[sys] file chooser: %s\n", e ? e->message : "?");
@@ -352,7 +365,8 @@ void refreshStatus() {
         // a connection added or removed (a VPN from System Settings): the VPN list again
         static std::vector<std::string> known;
         if (!fakeVpn())
-            if (GVariant* st = props(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings")) {
+            if (GVariant* st = props(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings",
+                                     "org.freedesktop.NetworkManager.Settings")) {
                 GVariant* cs = g_variant_lookup_value(st, "Connections", G_VARIANT_TYPE("ao"));
                 auto now = paths(cs);
                 if (cs) g_variant_unref(cs);

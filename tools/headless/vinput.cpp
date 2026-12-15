@@ -20,11 +20,14 @@ static zwlr_virtual_pointer_manager_v1* gPtrMgr;
 static zwp_virtual_keyboard_manager_v1* gKbMgr;
 
 static void global(void*, wl_registry* r, uint32_t name, const char* iface, uint32_t) {
-    if (!strcmp(iface, wl_seat_interface.name) && !gSeat) gSeat = (wl_seat*)wl_registry_bind(r, name, &wl_seat_interface, 1);
+    if (!strcmp(iface, wl_seat_interface.name) && !gSeat)
+        gSeat = (wl_seat*)wl_registry_bind(r, name, &wl_seat_interface, 1);
     else if (!strcmp(iface, zwlr_virtual_pointer_manager_v1_interface.name))
-        gPtrMgr = (zwlr_virtual_pointer_manager_v1*)wl_registry_bind(r, name, &zwlr_virtual_pointer_manager_v1_interface, 1);
+        gPtrMgr = (zwlr_virtual_pointer_manager_v1*)wl_registry_bind(r, name,
+                                                                     &zwlr_virtual_pointer_manager_v1_interface, 1);
     else if (!strcmp(iface, zwp_virtual_keyboard_manager_v1_interface.name))
-        gKbMgr = (zwp_virtual_keyboard_manager_v1*)wl_registry_bind(r, name, &zwp_virtual_keyboard_manager_v1_interface, 1);
+        gKbMgr = (zwp_virtual_keyboard_manager_v1*)wl_registry_bind(r, name, &zwp_virtual_keyboard_manager_v1_interface,
+                                                                    1);
 }
 static void globalRemove(void*, wl_registry*, uint32_t) {}
 
@@ -36,7 +39,8 @@ static uint32_t now() {
 
 int main(int argc, char** argv) {
     if (argc < 3) {
-        fprintf(stderr, "usage: velocity-vinput WxH move X Y | click [left|right] | down | up | key super+t | wait MS ...\n");
+        fprintf(stderr,
+                "usage: velocity-vinput WxH move X Y | click [left|right] | down | up | key super+t | wait MS ...\n");
         return 2;
     }
     int W = 0, H = 0;

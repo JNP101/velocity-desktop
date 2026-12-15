@@ -211,13 +211,16 @@ void SystemSettings::build(ui::Node& root, bool focused) {
     side.onPaint([&R, focused, see](const Rect& f) { sidebarPanel(R, f, focused, see); });
     // the list scrolls below the traffic lights, clipped to the panel's lower corners
     ui::Node& area = L.box().column().grow().shrink(1).clip();
-    ui::Node& list = L.box().column().shrink(0).margin(YGEdgeTop, -sideScroll_).padEdge(YGEdgeLeft, 9).padEdge(YGEdgeRight, 9);
-    ui::Node& search = L.box().row().h(28).pad(9, 0).gap(6).align(YGAlignCenter).margin(YGEdgeBottom, 10).shrink(0).hit("side:search");
+    ui::Node& list = L.box().column().shrink(0).margin(YGEdgeTop, -sideScroll_).padEdge(YGEdgeLeft, 9)
+        .padEdge(YGEdgeRight, 9);
+    ui::Node& search = L.box().row().h(28).pad(9, 0).gap(6).align(YGAlignCenter).margin(YGEdgeBottom, 10).shrink(0)
+        .hit("side:search");
     bool active = searching_ && focused;
     search.onPaint([&R, active](const Rect& f) {
         R.rect(f, f.h / 2, fg(0.08f));
         R.rectBorder(f, f.h / 2, Color::black(0), 0.5f, fg(0.08f));
-        if (active) R.rectBorder(f.inset(-2), f.h / 2 + 2, Color::black(0), 2.5f, Color{kAccent.r, kAccent.g, kAccent.b, 0.6f});
+        if (active)
+            R.rectBorder(f.inset(-2), f.h / 2 + 2, Color::black(0), 2.5f, Color{kAccent.r, kAccent.g, kAccent.b, 0.6f});
     });
     ui::Node& mag = L.box().size(12, 12);
     mag.onPaint([this](const Rect& f) { symbol(f, "magnifyingglass", fg(0.45f), 103); });
@@ -232,10 +235,12 @@ void SystemSettings::build(ui::Node& root, bool focused) {
             // the field's text, selection and caret (no box of its own: the capsule is the box)
             float xa = f.x + ts().measure(Regular, 13, query_.text.substr(0, query_.a()));
             float xb = f.x + ts().measure(Regular, 13, query_.text.substr(0, query_.b()));
-            if (active && xb > xa) r().rect({xa, f.y + 2, xb - xa, f.h - 4}, 2, Color{kAccent.r, kAccent.g, kAccent.b, 0.4f});
+            if (active && xb > xa)
+                r().rect({xa, f.y + 2, xb - xa, f.h - 4}, 2, Color{kAccent.r, kAccent.g, kAccent.b, 0.4f});
             ts().drawIn(r(), Regular, 13, f, query_.text, kInk, 0);
             float xc = f.x + ts().measure(Regular, 13, query_.text.substr(0, query_.caret));
-            if (active && xb <= xa && std::fmod(now() - t0, 1.f) < 0.55f) r().rect({xc, f.y + 2, 1.5f, f.h - 4}, 0, kInk);
+            if (active && xb <= xa && std::fmod(now() - t0, 1.f) < 0.55f)
+                r().rect({xc, f.y + 2, 1.5f, f.h - 4}, 0, kInk);
         });
         search.add(q);
         if (!query_.text.empty()) {   // ⓧ: clears it
@@ -257,7 +262,8 @@ void SystemSettings::build(ui::Node& root, bool focused) {
     std::string avatar = me ? me->icon : "";
     std::string acctHit = "set:" + std::to_string(paneIndex("users"));
     bool filtering = !query_.text.empty();
-    ui::Node& acct = L.box().row().h(50).pad(6, 0).gap(10).align(YGAlignCenter).margin(YGEdgeBottom, 8).hit(acctHit).shrink(0);
+    ui::Node& acct = L.box().row().h(50).pad(6, 0).gap(10).align(YGAlignCenter).margin(YGEdgeBottom, 8).hit(acctHit)
+        .shrink(0);
     bool acctHot = hover() == acctHit;
     acct.onPaint([&R, acctHot](const Rect& f) { if (acctHot) R.rect(f, 8, kHover); });
     ui::Node& av = L.box().size(38, 38);
@@ -301,12 +307,14 @@ void SystemSettings::build(ui::Node& root, bool focused) {
         Pane pp = p;
         ic.onPaint([this, pp](const Rect& f) { tile(f, 5, pp.tile, pp.sym, 0.19f); });   // 19 % margin
         row.add(ic);
-        row.add(L.label(ts().ellipsize(Regular, 13, tr(p.name), sideW - 2 * kSideInset - 18 - 12 - 22 - 9), Regular, 13, sel ? Color::white() : kInk).shrink(1));
+        row.add(L.label(ts().ellipsize(Regular, 13, tr(p.name), sideW - 2 * kSideInset - 18 - 12 - 22 - 9), Regular, 13,
+                        sel ? Color::white() : kInk).shrink(1));
         list.add(row);
         for (int t : subsFound[(int)i]) {   // a page in it, indented under it
             std::string th = "topic:" + std::to_string(t);
             bool shot = hover() == th;
-            ui::Node& sr = L.box().row().h(26).padEdge(YGEdgeLeft, 37).padEdge(YGEdgeRight, 6).align(YGAlignCenter).hit(th).shrink(0);
+            ui::Node& sr = L.box().row().h(26).padEdge(YGEdgeLeft, 37).padEdge(YGEdgeRight, 6).align(YGAlignCenter)
+                .hit(th).shrink(0);
             sr.onPaint([&R, shot](const Rect& f) { if (shot) R.rect(f.inset(0, 1), 7, kHover); });
             sr.add(L.label(tr(topics()[t].title), Regular, 12.5f, kInk2).shrink(1));
             list.add(sr);
@@ -328,7 +336,8 @@ void SystemSettings::build(ui::Node& root, bool focused) {
     // the page fills the pane to the top and scrolls under a floating
     // glass toolbar
     ui::Node& content = L.box().grow().shrink(1);
-    ui::Node& tb = L.box().absolute(0, 0).wPct(100).row().h(toolbarH).padEdge(YGEdgeLeft, 6).gap(10).align(YGAlignCenter).hit("title");
+    ui::Node& tb = L.box().absolute(0, 0).wPct(100).row().h(toolbarH).padEdge(YGEdgeLeft, 6).gap(10)
+        .align(YGAlignCenter).hit("title");
     tb.onPaint([&R](const Rect& f) {
         scrollEdge(R, {f.x, f.y, f.w, f.h + 8}, kGrouped);
         R.captureBackdrop();   // the capsule refracts the page under it
@@ -351,7 +360,8 @@ void SystemSettings::build(ui::Node& root, bool focused) {
     tb.add(L.label(stack_.empty() ? "" : shown(stack_.back()), kTitleFont, 15, kInk).shrink(1));
 
     ui::Node& view = L.box().absolute(0, 0).wPct(100).hPct(100).column().clip().hit("content");
-    ui::Node& col = L.box().column().shrink(0).pad(20, 0).padEdge(YGEdgeTop, toolbarH).padEdge(YGEdgeBottom, 24).gap(18).margin(YGEdgeTop, -scroll_);
+    ui::Node& col = L.box().column().shrink(0).pad(20, 0).padEdge(YGEdgeTop, toolbarH).padEdge(YGEdgeBottom, 24)
+        .gap(18).margin(YGEdgeTop, -scroll_);
     float groupW = contentW - 40;
 
     if (!page.heroTitle.empty() || !page.heroIcon.empty()) {
@@ -366,7 +376,8 @@ void SystemSettings::build(ui::Node& root, bool focused) {
                 bool arch = hs == "logo.arch";
                 Color top = arch ? Color::rgb(64, 178, 234) : Color::rgb(244, 112, 62);
                 Color bottom = arch ? Color::rgb(16, 124, 182) : Color::rgb(206, 64, 18);
-                R.shadow(f.offset(0, 6), f.w / 2, 18, arch ? Color::rgb(16, 110, 170, 0.45f) : Color::rgb(200, 70, 20, 0.45f));
+                R.shadow(f.offset(0, 6), f.w / 2, 18,
+                         arch ? Color::rgb(16, 110, 170, 0.45f) : Color::rgb(200, 70, 20, 0.45f));
                 R.rectGradient(f, f.w / 2, top, bottom);
                 R.rectBorder(f, f.w / 2, Color::black(0), 1, Color::white(0.25f));
                 symbol(f.inset(f.w * (arch ? 0.2f : 0.19f)), hs, Color::white(0.96f), -1);
@@ -520,9 +531,12 @@ void SystemSettings::buildSheet(ui::Node& root) {
                     do {
                         do k--; while (k > 0 && ((unsigned char)word[k] & 0xC0) == 0x80);
                     } while (k > 0 && (!fits(word.substr(0, k)) ||
-                                       (k + 2 < word.size() && (unsigned char)word[k] == 0xE0 && (unsigned char)word[k + 1] == 0xB8 &&
-                                        ((unsigned char)word[k + 2] == 0xB1 || ((unsigned char)word[k + 2] >= 0xB4 && (unsigned char)word[k + 2] <= 0xBA))) ||
-                                       (k + 2 < word.size() && (unsigned char)word[k] == 0xE0 && (unsigned char)word[k + 1] == 0xB9 &&
+                                       (k + 2 < word.size() && (unsigned char)word[k] == 0xE0 &&
+                                        (unsigned char)word[k + 1] == 0xB8 &&
+                                        ((unsigned char)word[k + 2] == 0xB1 ||
+                                         ((unsigned char)word[k + 2] >= 0xB4 && (unsigned char)word[k + 2] <= 0xBA))) ||
+                                       (k + 2 < word.size() && (unsigned char)word[k] == 0xE0 &&
+                                        (unsigned char)word[k + 1] == 0xB9 &&
                                         (unsigned char)word[k + 2] >= 0x87 && (unsigned char)word[k + 2] <= 0x8E)));
                     if (k == 0) break;
                     sh.add(L.label(word.substr(0, k), f, size, c));

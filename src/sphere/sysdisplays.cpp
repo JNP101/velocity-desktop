@@ -163,7 +163,8 @@ static std::string displaysConfPath() {
 }
 // main: the main display (menu bar and Dock on velocity-compositor); pos "X,Y" and enabled are kept as
 // written by hand (velocity-displays reads them)
-struct OutputConf { std::string mode, modeline; double scale = 0; int transform = -1; bool main = false; std::string pos, enabled; };
+struct OutputConf { std::string mode,
+                   modeline; double scale = 0; int transform = -1; bool main = false; std::string pos, enabled; };
 // modes we made up for built-in panels (the GPU's panel fitter scales them), id -> Weston modeline
 static std::map<std::string, std::string> gSynthModes;
 
@@ -173,14 +174,16 @@ static std::string cvtReducedModeline(int w, int h, int hz) {
     const double minVblankUs = 460;
     const int hBlank = 160, hSync = 32, hFront = 48, vFront = 3, vBackMin = 6;
     double ar = (double)w / h;
-    int vSync = std::fabs(ar - 4.0 / 3) < 0.01 ? 4 : std::fabs(ar - 16.0 / 9) < 0.01 ? 5 : std::fabs(ar - 16.0 / 10) < 0.01 ? 6 : 10;
+    int vSync = std::fabs(ar - 4.0 / 3) < 0.01 ? 4 : std::fabs(ar - 16.0 / 9) < 0.01 ? 5
+        : std::fabs(ar - 16.0 / 10) < 0.01 ? 6 : 10;
     double hPeriodUs = (1e6 / hz - minVblankUs) / h;
     int vbi = (int)std::ceil(minVblankUs / hPeriodUs);
     int vBlank = std::max(vbi, vFront + vSync + vBackMin);
     int hTotal = w + hBlank, vTotal = h + vBlank;
     double clock = std::floor(hz * (double)hTotal * vTotal / 1e6 / 0.25) * 0.25;
     char b[160];
-    snprintf(b, sizeof b, "%.2f %d %d %d %d %d %d %d %d +hsync -vsync", clock, w, w + hFront, w + hFront + hSync, hTotal, h,
+    snprintf(b, sizeof b, "%.2f %d %d %d %d %d %d %d %d +hsync -vsync", clock, w, w + hFront, w + hFront + hSync,
+             hTotal, h,
              h + vFront, h + vFront + vSync, vTotal);
     return b;
 }
@@ -265,7 +268,8 @@ static std::string displaysTool() {
     char exe[4096];
     ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
     std::string dir = n > 0 ? std::filesystem::path(std::string(exe, n)).parent_path().string() : "";
-    return !dir.empty() && access((dir + "/velocity-displays").c_str(), X_OK) == 0 ? dir + "/velocity-displays" : "velocity-displays";
+    return !dir.empty() && access((dir + "/velocity-displays").c_str(), X_OK) == 0 ? dir + "/velocity-displays"
+        : "velocity-displays";
 }
 struct LiveMode { int w = 0, h = 0; double refresh = 0; bool preferred = false, current = false; };
 struct LivePlace {
@@ -284,7 +288,8 @@ static std::map<std::string, LivePlace> livePlaces() {
     gchar* text = nullptr;
     gint status = 0;
     const gchar* argv[] = {tool.c_str(), "list", nullptr};
-    if (!g_spawn_sync(nullptr, (gchar**)argv, nullptr, (GSpawnFlags)(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL), nullptr,
+    if (!g_spawn_sync(nullptr, (gchar**)argv, nullptr, (GSpawnFlags)(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL),
+                      nullptr,
                       nullptr, &text, nullptr, &status, nullptr))
         return out;
     std::istringstream in(text ? text : "");
@@ -336,7 +341,8 @@ static void refreshSessionMonitors() {
             mo.connector = std::string(tn ? tn : "Unknown") + "-" + std::to_string(c->connector_type_id);
             mo.builtin = c->connector_type == DRM_MODE_CONNECTOR_eDP || c->connector_type == DRM_MODE_CONNECTOR_LVDS ||
                          c->connector_type == DRM_MODE_CONNECTOR_DSI;
-            edidNames("/sys/class/drm/card" + std::to_string(card) + "-" + mo.connector + "/edid", mo.vendor, mo.product);
+            edidNames("/sys/class/drm/card" + std::to_string(card) + "-" + mo.connector + "/edid", mo.vendor,
+                      mo.product);
             if (mo.product.empty()) mo.product = mo.builtin ? "Built-in Display" : mo.connector;
             // what the CRTC shows now
             drmModeModeInfo now{};
@@ -362,7 +368,8 @@ static void refreshSessionMonitors() {
                 dm.height = m.vdisplay;
                 dm.refresh = m.htotal && m.vtotal ? m.clock * 1000.0 / (m.htotal * (double)m.vtotal) : m.vrefresh;
                 if (m.flags & DRM_MODE_FLAG_INTERLACE) dm.refresh *= 2;
-                dm.id = std::to_string(m.hdisplay) + "x" + std::to_string(m.vdisplay) + "@" + std::to_string(m.vrefresh);
+                dm.id = std::to_string(m.hdisplay) + "x" + std::to_string(m.vdisplay) + "@" +
+                    std::to_string(m.vrefresh);
                 bool dup = false;
                 for (auto& o : mo.modes) dup |= o.id == dm.id;
                 if (dup) continue;
@@ -375,11 +382,15 @@ static void refreshSessionMonitors() {
             // sizes of the same shape (the panel fitter scales them up to the panel)
             if (mo.builtin && !mo.modes.empty()) {
                 const DisplayMode nat = *std::max_element(mo.modes.begin(), mo.modes.end(), [](auto& a, auto& b) {
-                    return a.width * a.height != b.width * b.height ? a.width * a.height < b.width * b.height : a.refresh < b.refresh;
+                    return a.width * a.height != b.width * b.height ? a.width * a.height < b.width * b.height
+                        : a.refresh < b.refresh;
                 });
-                static const int common[][2] = {{3840, 2400}, {3840, 2160}, {3200, 2000}, {3200, 1800}, {3000, 2000}, {2880, 1800},
-                                                {2560, 1600}, {2560, 1440}, {2304, 1440}, {2256, 1504}, {2048, 1280}, {1920, 1280},
-                                                {1920, 1200}, {1920, 1080}, {1680, 1050}, {1600, 1000}, {1600, 900}, {1440, 960},
+                static const int common[][2] =
+                    {{3840, 2400}, {3840, 2160}, {3200, 2000}, {3200, 1800}, {3000, 2000}, {2880, 1800},
+                                                {2560, 1600}, {2560, 1440}, {2304, 1440}, {2256, 1504}, {2048, 1280},
+                                                {1920, 1280},
+                                                {1920, 1200}, {1920, 1080}, {1680, 1050}, {1600, 1000}, {1600, 900},
+                                                {1440, 960},
                                                 {1440, 900}, {1366, 768}, {1280, 800}, {1280, 720}};
                 double natAr = (double)nat.width / nat.height;
                 std::vector<int> rates = {(int)std::lround(nat.refresh)};
@@ -405,7 +416,10 @@ static void refreshSessionMonitors() {
             for (auto& dm : mo.modes) if (!want.mode.empty() && dm.id == want.mode) cur = &dm;
             if (!cur && haveNow)
                 for (auto& dm : mo.modes)
-                    if (dm.width == now.hdisplay && dm.height == now.vdisplay && (int)std::lround(dm.refresh) == (int)now.vrefresh) { cur = &dm; break; }
+                    if (dm.width == now.hdisplay && dm.height == now.vdisplay && (int)std::lround(dm.refresh) == (int)now.vrefresh) {
+                        cur = &dm;
+                        break;
+                    }
             if (!cur)
                 for (auto& dm : mo.modes) if (dm.preferred) { cur = &dm; break; }
             if (!cur) cur = &mo.modes[0];
@@ -440,8 +454,10 @@ static void refreshSessionMonitors() {
             dm.width = lm.w;
             dm.height = lm.h;
             dm.refresh = lm.refresh;
-            dm.id = std::to_string(lm.w) + "x" + std::to_string(lm.h) + "@" + std::to_string((int)std::lround(lm.refresh));
-            if (std::any_of(mo.modes.begin(), mo.modes.end(), [&](const DisplayMode& o) { return o.id == dm.id; })) continue;
+            dm.id = std::to_string(lm.w) + "x" + std::to_string(lm.h) + "@" +
+                std::to_string((int)std::lround(lm.refresh));
+            if (std::any_of(mo.modes.begin(), mo.modes.end(), [&](const DisplayMode& o) { return o.id == dm.id; }))
+                continue;
             dm.preferred = lm.preferred;
             dm.current = lm.current;
             dm.scales = sessionScales(dm.width);
@@ -466,8 +482,11 @@ static void refreshSessionMonitors() {
         mo.active = true;
         gMonitors.push_back(mo);
     }
-    if (!live.empty()) {   // the compositor drives these: a connector it doesn't list isn't ours (nested), one it turned off is off
-        gMonitors.erase(std::remove_if(gMonitors.begin(), gMonitors.end(), [&](const Monitor& m) { return !live.count(m.connector); }),
+    // the compositor drives these: a connector it doesn't list isn't ours (nested), one it turned off is off
+    if (!live.empty()) {
+        gMonitors.erase(std::remove_if(gMonitors.begin(), gMonitors.end(), [&](const Monitor& m) {
+            return !live.count(m.connector);
+        }),
                         gMonitors.end());
         for (auto& m : gMonitors) m.active = live[m.connector].on;
     }
@@ -486,7 +505,8 @@ static void refreshSessionMonitors() {
     }
     bool found = false;
     for (auto& mo : gMonitors) found |= mo.connector == mainCon && mo.active;
-    for (size_t i = 0; i < gMonitors.size(); i++) gMonitors[i].primary = found ? gMonitors[i].connector == mainCon : i == 0;
+    for (size_t i = 0; i < gMonitors.size(); i++)
+        gMonitors[i].primary = found ? gMonitors[i].connector == mainCon : i == 0;
     // where they are: what the compositor has now (live), else as velocity-displays places them (saved
     // pos= first, then the main display, then the others, side by side)
     std::vector<Monitor*> order;
@@ -585,7 +605,8 @@ std::string sessionConf(const std::string& key) {
         if (l.rfind("export ", 0) == 0) l = l.substr(7);
         if (l.rfind(key + "=", 0) != 0) continue;
         val = l.substr(key.size() + 1);
-        if (val.size() >= 2 && (val[0] == '"' || val[0] == '\'') && val.back() == val[0]) val = val.substr(1, val.size() - 2);
+        if (val.size() >= 2 && (val[0] == '"' || val[0] == '\'') && val.back() == val[0])
+            val = val.substr(1, val.size() - 2);
     }
     return val;   // the last one wins, as in the shell
 }
@@ -659,7 +680,8 @@ static bool saveSessionDisplay(const DisplayChange& c, bool verify, std::string*
     for (auto& md : m->modes)   // the scale must suit the (new) mode
         if (md.id == oc.mode && !md.scales.empty() &&
             std::find(md.scales.begin(), md.scales.end(), oc.scale) == md.scales.end())
-            oc.scale = c.scale > 0 ? md.scales.back() : md.scales.front() == 1 && md.scales.size() == 1 ? 1 : md.preferredScale;
+            oc.scale = c.scale > 0 ? md.scales.back() : md.scales.front() == 1 && md.scales.size() == 1 ? 1
+                : md.preferredScale;
     if (verify) return true;
     auto all = readDisplaysConf();
     if (all.count(c.connector)) {   // what Settings doesn't change stays
@@ -706,14 +728,16 @@ static bool writeSessionDisplays(const std::map<std::string, OutputConf>& all, s
         gchar* errOut = nullptr;
         gint status = 0;
         const gchar* argv[] = {tool.c_str(), "apply", nullptr};
-        bool ran = g_spawn_sync(nullptr, (gchar**)argv, nullptr, G_SPAWN_SEARCH_PATH, nullptr, nullptr, nullptr, &errOut,
+        bool ran = g_spawn_sync(nullptr, (gchar**)argv, nullptr, G_SPAWN_SEARCH_PATH, nullptr, nullptr, nullptr,
+                                &errOut,
                                 &status, nullptr);
         bool ok = ran && g_spawn_check_wait_status(status, nullptr);
         if (!ok && error) {
             std::string e = errOut ? errOut : "";
             auto p = e.rfind("[displays] ");
             *error = !ran ? trf("%1 isn't installed.", "velocity-displays")
-                     : p != std::string::npos ? trf("The screen: %1", e.substr(p + 11)) : tr("The screen refused the setting.");
+                     : p != std::string::npos ? trf("The screen: %1", e.substr(p + 11))
+                         : tr("The screen refused the setting.");
             while (!error->empty() && error->back() == '\n') error->pop_back();
         }
         g_free(errOut);
@@ -742,7 +766,8 @@ static bool mutterApply(const std::vector<MutterLM>& lms, bool verify, std::stri
     for (auto& l : lms) {
         GVariantBuilder mb;
         g_variant_builder_init(&mb, G_VARIANT_TYPE("a(ssa{sv})"));
-        g_variant_builder_add(&mb, "(ss@a{sv})", l.m->connector.c_str(), l.mode.c_str(), g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0));
+        g_variant_builder_add(&mb, "(ss@a{sv})", l.m->connector.c_str(), l.mode.c_str(),
+                              g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0));
         g_variant_builder_add(&b, "(iidub@a(ssa{sv}))", l.x, l.y, l.scale, l.tr, l.primary, g_variant_builder_end(&mb));
     }
     GVariantBuilder pb;
@@ -750,7 +775,8 @@ static bool mutterApply(const std::vector<MutterLM>& lms, bool verify, std::stri
     if (gCanChangeLayout) g_variant_builder_add(&pb, "{sv}", "layout-mode", g_variant_new_uint32(gLayoutMode));
     GError* e = nullptr;
     GVariant* r = sesbus() ? g_dbus_connection_call_sync(sesbus(), MDC, MDCP, MDC, "ApplyMonitorsConfig",
-                                                         g_variant_new("(uua(iiduba(ssa{sv}))a{sv})", gDisplaySerial, verify ? 0u : 2u, &b, &pb),
+                                                         g_variant_new("(uua(iiduba(ssa{sv}))a{sv})", gDisplaySerial,
+                                                                       verify ? 0u : 2u, &b, &pb),
                                                          nullptr, G_DBUS_CALL_FLAGS_NONE, 5000, nullptr, &e)
                            : nullptr;
     bool ok = r != nullptr;
@@ -758,7 +784,8 @@ static bool mutterApply(const std::vector<MutterLM>& lms, bool verify, std::stri
     if (e) {
         if (error) {
             *error = e->message;
-            if (auto p = error->find(": "); g_dbus_error_is_remote_error(e) && p != std::string::npos) *error = error->substr(p + 2);
+            if (auto p = error->find(": "); g_dbus_error_is_remote_error(e) && p != std::string::npos)
+                *error = error->substr(p + 2);
         }
         g_error_free(e);
     }
@@ -769,7 +796,10 @@ static bool mutterApply(const std::vector<MutterLM>& lms, bool verify, std::stri
 bool applyDisplay(const DisplayChange& c, bool verify, std::string* error) {
     refreshMonitors();   // fresh serial, or Mutter refuses the config
     if (displaysApplyAtLogin() || displaysLive()) return saveSessionDisplay(c, verify, error);
-    if (!gHaveMutter) { if (error) *error = tr("Changing displays needs GNOME's Mutter (DisplayConfig)."); return false; }
+    if (!gHaveMutter) {
+        if (error) *error = tr("Changing displays needs GNOME's Mutter (DisplayConfig).");
+        return false;
+    }
     std::vector<MutterLM> lms;
     bool found = false, row = true;
     for (auto& m : gMonitors) {
@@ -802,7 +832,9 @@ bool applyDisplay(const DisplayChange& c, bool verify, std::string* error) {
     // screens in one row: re-pack left to right in the old order so they stay adjacent after a size
     // change (an arrangement of the user's own stays as it is)
     if (row) {
-        std::sort(lms.begin(), lms.end(), [](const MutterLM& a, const MutterLM& b) { return a.x != b.x ? a.x < b.x : a.y < b.y; });
+        std::sort(lms.begin(), lms.end(), [](const MutterLM& a, const MutterLM& b) {
+            return a.x != b.x ? a.x < b.x : a.y < b.y;
+        });
         int x = 0;
         for (auto& l : lms) {
             bool rot = l.tr % 2 == 1;
@@ -846,7 +878,10 @@ bool arrangeDisplays(const std::vector<DisplayPos>& pos, std::string* error) {
         }
         return writeSessionDisplays(all, error);
     }
-    if (!gHaveMutter) { if (error) *error = tr("Changing displays needs GNOME's Mutter (DisplayConfig)."); return false; }
+    if (!gHaveMutter) {
+        if (error) *error = tr("Changing displays needs GNOME's Mutter (DisplayConfig).");
+        return false;
+    }
     std::vector<MutterLM> lms;
     for (auto& m : gMonitors) {
         if (!m.active) continue;

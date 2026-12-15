@@ -224,7 +224,8 @@ void Shell::closeSharePicker(bool share) {
         sharePending_[2] = s.caption;
     }
     for (auto& x : clients_)
-        if (x.fd == share_.ownerFd) x.conn->send(pick.empty() ? Msg{"pick-screen", "cancel"} : Msg{"pick-screen", "ok", pick});
+        if (x.fd == share_.ownerFd)
+            x.conn->send(pick.empty() ? Msg{"pick-screen", "cancel"} : Msg{"pick-screen", "ok", pick});
     share_.open = false;
     share_.ownerFd = -1;
     redrawAll();
@@ -250,8 +251,10 @@ void Shell::shareKey(const platform::InputEvent& e) {
     int n = (int)share_.sources.size();
     if (e.keysym == XKB_KEY_Escape) closeSharePicker(false);
     else if (e.keysym == XKB_KEY_Return || e.keysym == XKB_KEY_KP_Enter) closeSharePicker(true);
-    else if (e.keysym == XKB_KEY_Left || e.keysym == XKB_KEY_Up || (e.keysym == XKB_KEY_ISO_Left_Tab)) share_.sel = (share_.sel + n - 1) % n;
-    else if (e.keysym == XKB_KEY_Right || e.keysym == XKB_KEY_Down || e.keysym == XKB_KEY_Tab) share_.sel = (share_.sel + 1) % n;
+    else if (e.keysym == XKB_KEY_Left || e.keysym == XKB_KEY_Up || (e.keysym == XKB_KEY_ISO_Left_Tab))
+        share_.sel = (share_.sel + n - 1) % n;
+    else if (e.keysym == XKB_KEY_Right || e.keysym == XKB_KEY_Down || e.keysym == XKB_KEY_Tab)
+        share_.sel = (share_.sel + 1) % n;
     redrawAll();
 }
 

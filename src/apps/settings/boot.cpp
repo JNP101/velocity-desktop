@@ -60,7 +60,8 @@ bool policyInstalled() {
 
 using Cb = std::function<void(bool ok, const std::string& out, const std::string& err)>;
 void run(const std::vector<std::string>& argv, Cb done) {
-    GSubprocessLauncher* l = g_subprocess_launcher_new(GSubprocessFlags(G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_PIPE));
+    GSubprocessLauncher* l = g_subprocess_launcher_new(GSubprocessFlags(G_SUBPROCESS_FLAGS_STDOUT_PIPE |
+                                                                        G_SUBPROCESS_FLAGS_STDERR_PIPE));
     if (fakeDir()) g_subprocess_launcher_setenv(l, "VELOCITY_BOOT_ROOT", fakeDir(), TRUE);
     std::vector<const char*> a;
     for (auto& s : argv) a.push_back(s.c_str());
@@ -88,7 +89,8 @@ void run(const std::vector<std::string>& argv, Cb done) {
         m = trim(m);
         // the last line says why (update-grub's progress comes before it)
         if (auto nl = m.rfind('\n'); nl != std::string::npos && code != 0) m = m.substr(nl + 1);
-        if (code != 0 && (code == 126 || code == 127) && m.find("velocity-boot") == std::string::npos) m = "Not authorized";
+        if (code != 0 && (code == 126 || code == 127) && m.find("velocity-boot") == std::string::npos)
+            m = "Not authorized";
         (*cb)(exited && code == 0, o, m);
     }, new Cb(std::move(done)));
 }
@@ -170,10 +172,12 @@ void readKernels(State& s) {
     }
     // Arch: /usr/lib/modules/<version>/vmlinuz (copied to /boot as vmlinuz-<package>)
     if (s.kernels.empty())
-        for (auto it = fs::directory_iterator("/usr/lib/modules", ec); !ec && it != fs::directory_iterator(); it.increment(ec))
+        for (auto it = fs::directory_iterator("/usr/lib/modules", ec); !ec &&
+             it != fs::directory_iterator(); it.increment(ec))
             if (fs::exists(it->path() / "vmlinuz", ec)) {
                 std::string pkg = trim(readAll((it->path() / "pkgbase").string()));
-                add(it->path().filename().string(), it->path() / "vmlinuz", "/boot/initramfs-" + (pkg.empty() ? "linux" : pkg) + ".img");
+                add(it->path().filename().string(), it->path() / "vmlinuz",
+                    "/boot/initramfs-" + (pkg.empty() ? "linux" : pkg) + ".img");
             }
     std::sort(s.kernels.begin(), s.kernels.end(), [](const Kernel& a, const Kernel& b) {
         return strverscmp(a.version.c_str(), b.version.c_str()) > 0;
@@ -306,7 +310,8 @@ void change(std::vector<std::string> args, const char* doing, Done done) {
 
 std::vector<std::string> itemsArgs(const std::vector<Item>& items, bool first) {
     std::vector<std::string> a = {"items", first ? "first" : "last"};
-    for (auto& it : items) a.push_back(it.id + "\t" + it.kind + "\t" + it.title + "\t" + it.a + "\t" + it.b + "\t" + it.params);
+    for (auto& it : items)
+        a.push_back(it.id + "\t" + it.kind + "\t" + it.title + "\t" + it.a + "\t" + it.b + "\t" + it.params);
     return a;
 }
 
@@ -323,7 +328,8 @@ std::string newItemId() {
 std::vector<std::string> kernelFiles() {
     std::vector<std::string> v;
     std::error_code ec;
-    for (auto it = fs::directory_iterator(root() + "/boot", ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
+    for (auto it = fs::directory_iterator(root() + "/boot", ec); !ec &&
+         it != fs::directory_iterator(); it.increment(ec)) {
         std::string n = it->path().filename().string();
         if (n.rfind("vmlinuz-", 0) == 0 || n.rfind("vmlinux-", 0) == 0) v.push_back("/boot/" + n);
     }
@@ -392,7 +398,8 @@ ModInfo info(const std::string& module) {
         return m;
     gchar* out = nullptr;
     const gchar* argv[] = {"modinfo", module.c_str(), nullptr};
-    if (!g_spawn_sync(nullptr, (gchar**)argv, nullptr, GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL), nullptr, nullptr, &out,
+    if (!g_spawn_sync(nullptr, (gchar**)argv, nullptr, GSpawnFlags(G_SPAWN_SEARCH_PATH | G_SPAWN_STDERR_TO_DEV_NULL),
+                      nullptr, nullptr, &out,
                       nullptr, nullptr, nullptr))
         return m;
     std::istringstream in(out ? out : "");
@@ -408,7 +415,8 @@ ModInfo info(const std::string& module) {
         else if (k == "version") m.version = v;
         else if (k == "parm") {   // "name:what it is (type)"
             auto c = v.find(':');
-            m.params.push_back(c == std::string::npos ? std::make_pair(v, std::string()) : std::make_pair(v.substr(0, c), trim(v.substr(c + 1))));
+            m.params.push_back(c == std::string::npos ? std::make_pair(v, std::string())
+                               : std::make_pair(v.substr(0, c), trim(v.substr(c + 1))));
         }
     }
     return m;

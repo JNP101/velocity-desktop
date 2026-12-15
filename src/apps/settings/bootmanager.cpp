@@ -66,7 +66,8 @@ Page SystemSettings::bootManager() {
         menu.rows.push_back(withIcon(show, "list.bullet", cGray));
         // how long
         std::vector<std::pair<int, std::string>> waits = {{0, tr("Start right away")}, {3, seconds(3)}, {5, seconds(5)},
-                                                          {10, seconds(10)}, {30, seconds(30)}, {-1, tr("Until I choose")}};
+                                                          {10, seconds(10)}, {30, seconds(30)},
+                                                          {-1, tr("Until I choose")}};
         int ws = -1;
         std::vector<std::string> wn;
         for (size_t i = 0; i < waits.size(); i++) {
@@ -120,12 +121,15 @@ Page SystemSettings::bootManager() {
             bootGrub({"DEFAULT", values[i], "SAVEDEFAULT", values[i] == "saved" ? "true" : "false"});
         });
         start.enabled = idle;
-        if (!g.entriesKnown) start.detail = tr("The menu's entries can be read once Velocity OS is installed with its system files.");
+        if (!g.entriesKnown)
+            start.detail = tr("The menu's entries can be read once Velocity OS is installed with its system files.");
         menu.rows.push_back(withIcon(start, "play.fill", cGray));
         size_t shown = st.items.size();
         for (auto& e : g.entries)
             if (!e.submenu && e.id.rfind("velocityos-", 0) != 0) shown++;
-        menu.rows.push_back(withIcon(link(tr("Boot Items"), [this] { push(N_("Boot Items"), [this] { return bootItems(); }); },
+        menu.rows.push_back(withIcon(link(tr("Boot Items"), [this] {
+            push(N_("Boot Items"), [this] { return bootItems(); });
+        },
                                           g.entriesKnown || !st.items.empty() ? trf("%1 in the menu", shown) : ""),
                                      "list.clipboard", cGray));
         Row others = toggle(tr("Look for other systems"), g.get("GRUB_DISABLE_OS_PROBER", "true") != "true",
@@ -147,7 +151,9 @@ Page SystemSettings::bootManager() {
             uname(&u);
             running = u.release;
         }
-        k.rows.push_back(withIcon(link(tr("Installed Kernels"), [this] { push(N_("Installed Kernels"), [this] { return bootKernels(); }); },
+        k.rows.push_back(withIcon(link(tr("Installed Kernels"), [this] {
+            push(N_("Installed Kernels"), [this] { return bootKernels(); });
+        },
                                        trf("%1 installed", st.kernels.size())),
                                   "cpu", cGray));
         k.rows.back().detail = trf("Running: %1", running);
@@ -192,7 +198,8 @@ Page SystemSettings::bootManager() {
     Group m{tr("Kernel Modules"), tr("The kernel's drivers and features that load when they are needed.")};
     std::string sum = trf("%1 loaded", st.loaded.size());
     if (!st.blocked.empty()) sum += " · " + trf("%1 blocked", st.blocked.size());
-    m.rows.push_back(withIcon(link(tr("Kernel Modules"), [this] { push(N_("Kernel Modules"), [this] { return bootModules(); }); }, sum),
+    m.rows.push_back(withIcon(link(tr("Kernel Modules"),
+                                   [this] { push(N_("Kernel Modules"), [this] { return bootModules(); }); }, sum),
                               "square.stack.3d.up", cGray));
     p.groups.push_back(m);
 
@@ -206,7 +213,8 @@ Page SystemSettings::bootManager() {
 Page SystemSettings::bootKernels() {
     const boot::State& st = boot::state();
     Page p;
-    Group g{tr("Installed Kernels"), tr("The boot menu has an entry for each. Your package manager installs and removes them.")};
+    Group g{tr("Installed Kernels"),
+            tr("The boot menu has an entry for each. Your package manager installs and removes them.")};
     for (auto& kr : st.kernels) {
         Row r = value(kr.version, sizeText(kr.size));
         std::tm t{};
@@ -239,13 +247,17 @@ Page SystemSettings::bootModules() {
     // kept from loading
     Group blocked{tr("Blocked"), tr("These don't load by themselves, at startup or when a device needs them.")};
     for (auto& name : st.blocked) {
-        Row r = button(name, tr("Unblock"), [this, name] { bootChange({"module", "unblock", name}, N_("Updating the startup files…")); });
+        Row r = button(name, tr("Unblock"), [this, name] {
+            bootChange({"module", "unblock", name}, N_("Updating the startup files…"));
+        });
         r.enabled = idle;
         blocked.rows.push_back(r);
     }
     Row addB = button(st.blocked.empty() ? tr("No modules blocked") : "", tr("Block a Module…"), [this, nameCheck] {
-        ask(tr("Block a Module"), tr("The module's name, as the list of loaded modules shows it (for example: nouveau)."), tr("Block"), false,
-            [this](const std::string& v) { bootChange({"module", "block", v}, N_("Updating the startup files…")); }, "", nameCheck);
+        ask(tr("Block a Module"),
+            tr("The module's name, as the list of loaded modules shows it (for example: nouveau)."), tr("Block"), false,
+            [this](const std::string& v) { bootChange({"module", "block", v}, N_("Updating the startup files…")); }, "",
+                nameCheck);
     });
     addB.enabled = idle;
     blocked.rows.push_back(addB);
@@ -268,7 +280,8 @@ Page SystemSettings::bootModules() {
     Group now{trf("Loaded Now (%1)", st.loaded.size())};
     for (auto& mod : st.loaded) {
         std::string name = mod.name;
-        Row r = link(name, [this, name] { push(name, [this, name] { return moduleDetail(name); }, true); }, sizeText(mod.size));
+        Row r = link(name, [this, name] { push(name, [this, name] { return moduleDetail(name); }, true); },
+                     sizeText(mod.size));
         if (!mod.usedBy.empty()) {
             std::string by;
             for (size_t i = 0; i < mod.usedBy.size() && i < 4; i++) by += (i ? ", " : "") + mod.usedBy[i];
@@ -306,7 +319,8 @@ Page SystemSettings::moduleDetail(const std::string& name) {
         about.rows.push_back(value(tr("Size in memory"), sizeText(loaded->size)));
         std::string by;
         for (auto& u : loaded->usedBy) by += (by.empty() ? "" : ", ") + u;
-        about.rows.push_back(value(tr("Used by"), by.empty() ? (loaded->users ? trf("%1 users", loaded->users) : tr("Nothing")) : by));
+        about.rows.push_back(value(tr("Used by"),
+                                   by.empty() ? (loaded->users ? trf("%1 users", loaded->users) : tr("Nothing")) : by));
     }
     if (!mi.version.empty()) about.rows.push_back(value(tr("Version"), mi.version));
     if (!mi.license.empty()) about.rows.push_back(value(tr("License"), mi.license));
@@ -334,7 +348,8 @@ Page SystemSettings::moduleDetail(const std::string& name) {
     Row o = link(tr("Options"), [this, name, cur] {
         ask(tr("Options"), tr("Given to the module each time it loads, separated by spaces (for example: modeset=1). Leave it empty for none."),
             tr("Save"), false,
-            [this, name](const std::string& v) { bootChange({"module", "options", name, v}, N_("Updating the startup files…")); }, cur,
+            [this, name](const std::string& v) { bootChange({"module", "options", name, v},
+                                                            N_("Updating the startup files…")); }, cur,
             [](const std::string& v) -> std::string {
                 if (v.size() > 512) return tr("That's too long.");
                 if (v.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.,:=+- ") != std::string::npos)
@@ -369,7 +384,9 @@ Page SystemSettings::moduleDetail(const std::string& name) {
         if (loaded->users) u.detail = tr("In use: it can't be unloaded now");
         now.rows.push_back(u);
     } else {
-        Row l = button(tr("Load it now"), tr("Load"), [this, name] { bootChange({"module", "load", name}, N_("Loading…")); });
+        Row l = button(tr("Load it now"), tr("Load"), [this, name] {
+            bootChange({"module", "load", name}, N_("Loading…"));
+        });
         l.enabled = idle && !isBlocked;
         now.rows.push_back(l);
     }
@@ -379,7 +396,8 @@ Page SystemSettings::moduleDetail(const std::string& name) {
 
 // ---- the boot menu's items: yours (made in a page of their own) and the system's (read only, copied to edit)
 static const char* kItemKinds[] = {"linux", "efi", "firmware", "reboot", "halt"};
-static const char* kItemKindNames[] = {N_("A Linux kernel"), N_("Another EFI program"), N_("The firmware settings"), N_("Restart"),
+static const char* kItemKindNames[] = {N_("A Linux kernel"), N_("Another EFI program"), N_("The firmware settings"),
+                                       N_("Restart"),
                                        N_("Shut down")};
 static const char* itemIcon(const std::string& kind) {
     return kind == "linux" ? "cpu" : kind == "efi" ? "internaldrive" : kind == "firmware" ? "gearshape.fill"
@@ -387,7 +405,8 @@ static const char* itemIcon(const std::string& kind) {
 }
 // what a new item is called until it is named
 static std::string itemDefaultTitle(const std::string& kind) {
-    return kind == "linux" ? tr("Velocity OS (my settings)") : kind == "efi" ? tr("Windows") : kind == "firmware" ? tr("Firmware Settings")
+    return kind == "linux" ? tr("Velocity OS (my settings)") : kind == "efi" ? tr("Windows") : kind == "firmware"
+        ? tr("Firmware Settings")
          : kind == "reboot" ? tr("Restart") : tr("Shut Down");
 }
 static std::string itemKindName(const std::string& kind) {
@@ -426,7 +445,8 @@ Page SystemSettings::bootItems() {
     for (auto& it : st.items) {
         boot::Item copy = it;
         Row r = link(it.title, [this, copy] { editItem(copy, false); });
-        if (it.kind == "linux") r.detail = it.a.substr(it.a.rfind('/') + 1) + (it.params.empty() ? "" : " · " + it.params);
+        if (it.kind == "linux")
+            r.detail = it.a.substr(it.a.rfind('/') + 1) + (it.params.empty() ? "" : " · " + it.params);
         else if (it.kind == "efi") r.detail = it.a;
         else r.detail = itemKindName(it.kind);
         if (r.detail.size() > 70) r.detail = r.detail.substr(0, 67) + "…";
@@ -449,7 +469,8 @@ Page SystemSettings::bootItems() {
     add.enabled = idle;
     mine.rows.push_back(add);
     if (!st.items.empty()) {
-        Row place = popup(tr("Place them"), {tr("Before the system's entries"), tr("After the system's entries")}, st.itemsFirst ? 0 : 1,
+        Row place = popup(tr("Place them"), {tr("Before the system's entries"), tr("After the system's entries")},
+                          st.itemsFirst ? 0 : 1,
                           [this](int i) { saveItems(boot::state().items, i == 0, N_("Updating the boot menu…")); });
         place.enabled = idle;
         mine.rows.push_back(place);
@@ -467,7 +488,9 @@ Page SystemSettings::bootItems() {
             continue;
         }
         std::string v = e.value;
-        Row r = link(e.inside ? "      " + e.title : e.title, [this, v] { push(N_("Boot Entry"), [this, v] { return bootEntry(v); }); });
+        Row r = link(e.inside ? "      " + e.title : e.title, [this, v] {
+            push(N_("Boot Entry"), [this, v] { return bootEntry(v); });
+        });
         if (def == e.value) r.trail.push_back("checkmark");
         sys.rows.push_back(e.inside ? r : withIcon(r, e.kernel.empty() ? "gearshape.fill" : "cpu", cGray));
     }
@@ -488,8 +511,10 @@ Page SystemSettings::bootItems() {
     how.rows.push_back(sub);
     std::string dist = g.get("GRUB_DISTRIBUTOR");
     Row name = link(tr("System name"), [this, dist] {
-        ask(tr("System Name"), tr("What the system's entries are called in the boot menu (for example: Velocity OS)."), tr("Save"), false,
-            [this](const std::string& v) { bootGrub({"DISTRIBUTOR", v}); }, dist, [](const std::string& v) -> std::string {
+        ask(tr("System Name"), tr("What the system's entries are called in the boot menu (for example: Velocity OS)."),
+            tr("Save"), false,
+            [this](const std::string& v) { bootGrub({"DISTRIBUTOR", v}); }, dist,
+                [](const std::string& v) -> std::string {
                 boot::Item t;
                 t.kind = "reboot";
                 t.title = v;
@@ -528,7 +553,8 @@ Page SystemSettings::bootEntry(const std::string& v) {
         p.groups.push_back(b);
     }
     Group about;
-    if (!e->id.empty()) about.rows.push_back(value(tr("ID"), e->id.size() > 44 ? "…" + e->id.substr(e->id.size() - 42) : e->id));
+    if (!e->id.empty())
+        about.rows.push_back(value(tr("ID"), e->id.size() > 44 ? "…" + e->id.substr(e->id.size() - 42) : e->id));
     if (!e->kernel.empty()) {
         about.rows.push_back(value(tr("Kernel"), e->kernel));
         about.rows.push_back(value(tr("Initramfs"), e->initrd.empty() ? tr("None") : e->initrd));
@@ -567,7 +593,8 @@ Page SystemSettings::bootItemEdit() {
     boot::Item& it = itemDraft_;
     Page p;
     p.heroTitle = it.title.empty() ? tr("New Boot Item") : it.title;
-    p.heroText = itemIsNew_ ? tr("It appears in the boot menu once it is saved.") : tr("Changes count once they are saved.");
+    p.heroText = itemIsNew_ ? tr("It appears in the boot menu once it is saved.")
+        : tr("Changes count once they are saved.");
     p.heroIcon = itemIcon(it.kind);
     p.heroTile = cBlue;
     if (!idle) {
@@ -653,7 +680,8 @@ Page SystemSettings::bootItemEdit() {
         Group efi{tr("EFI Program"), tr("On the EFI system partition, for example /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi for Windows.")};
         efi.rows.push_back(link(tr("Program"), [this] {
             ask(tr("EFI Program"), tr("Its full path, ending in .efi."), tr("OK"), false,
-                [this](const std::string& v) { itemDraft_.a = v; redraw(); }, itemDraft_.a, [](const std::string& v) -> std::string {
+                [this](const std::string& v) { itemDraft_.a = v; redraw(); }, itemDraft_.a,
+                    [](const std::string& v) -> std::string {
                     boot::Item t;
                     t.kind = "efi";
                     t.title = "x";
@@ -667,7 +695,8 @@ Page SystemSettings::bootItemEdit() {
 
     Group save;
     std::string why = boot::itemProblem(it);
-    Row s = button(why.empty() ? (itemIsNew_ ? tr("Add it to the boot menu") : tr("Save the changes")) : tr(why.c_str()),
+    Row s = button(why.empty() ? (itemIsNew_ ? tr("Add it to the boot menu") : tr("Save the changes"))
+                   : tr(why.c_str()),
                    itemIsNew_ ? tr("Add") : tr("Save"), [this] {
         std::vector<boot::Item> items = boot::state().items;
         bool found = false;
@@ -719,7 +748,8 @@ Page SystemSettings::bootItemEdit() {
         d.enabled = idle && !isDefault && at >= 0;
         order.rows.push_back(d);
         Row del = button(tr("Remove it from the boot menu"), tr("Remove…"), [this] {
-            confirm(trf("Remove “%1”?", itemDraft_.title), tr("It is taken out of the boot menu. The kernel or program it starts stays."),
+            confirm(trf("Remove “%1”?", itemDraft_.title),
+                    tr("It is taken out of the boot menu. The kernel or program it starts stays."),
                     tr("Remove"), [this] {
                 std::vector<boot::Item> v;
                 for (auto& x : boot::state().items)

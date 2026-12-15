@@ -17,7 +17,8 @@ struct Pulse {
     static void stateCb(pa_context* c, void* d) {
         auto* p = (Pulse*)d;
         auto s = pa_context_get_state(c);
-        if (s == PA_CONTEXT_READY || s == PA_CONTEXT_FAILED || s == PA_CONTEXT_TERMINATED) pa_threaded_mainloop_signal(p->ml, 0);
+        if (s == PA_CONTEXT_READY || s == PA_CONTEXT_FAILED || s == PA_CONTEXT_TERMINATED)
+            pa_threaded_mainloop_signal(p->ml, 0);
     }
     bool connect() {
         if (ready) {
@@ -284,7 +285,8 @@ float alsaHardwareGain(const AlsaOutput& o, bool dry) {
     snd_mixer_t* m = nullptr;
     if (snd_mixer_open(&m, 0) < 0) return 0;
     std::string hw = "hw:" + std::to_string(o.card);
-    if (snd_mixer_attach(m, hw.c_str()) < 0 || snd_mixer_selem_register(m, nullptr, nullptr) < 0 || snd_mixer_load(m) < 0) {
+    if (snd_mixer_attach(m, hw.c_str()) < 0 || snd_mixer_selem_register(m, nullptr, nullptr) < 0 ||
+        snd_mixer_load(m) < 0) {
         snd_mixer_close(m);
         return 0;
     }
@@ -391,7 +393,8 @@ void refreshAudio() {
         if (db > 0.5f && a.volume > 0) {
             double cur = pa_sw_volume_to_dB((pa_volume_t)std::lround(a.volume * PA_VOLUME_NORM));
             float v = (float)pa_sw_volume_from_dB(cur - db) / PA_VOLUME_NORM;
-            fprintf(stderr, "[audio] %s: hardware +%.1f dB, volume %.0f%% -> %.0f%%\n", o.name.c_str(), db, a.volume * 100, v * 100);
+            fprintf(stderr, "[audio] %s: hardware +%.1f dB, volume %.0f%% -> %.0f%%\n", o.name.c_str(), db,
+                    a.volume * 100, v * 100);
             pulseVolume(true, v);
         }
         break;
@@ -457,14 +460,17 @@ static void closeOurDevices(bool capture, const std::string& keep) {
     for (uint32_t m : mods) {
         bool isKeep = false;
         if (!keep.empty()) {
-            struct K { pa_threaded_mainloop* ml; std::string keep; bool* yes; } k{gPulse.ml, (capture ? "source_name=" : "sink_name=") + keep, &isKeep};
+            struct K { pa_threaded_mainloop* ml; std::string keep; bool* yes; } k{gPulse.ml,
+                (capture ? "source_name=" : "sink_name=") + keep, &isKeep};
             pa_threaded_mainloop_lock(gPulse.ml);
-            gPulse.wait(pa_context_get_module_info(gPulse.ctx, m, [](pa_context*, const pa_module_info* i, int eol, void* d) {
+            gPulse.wait(pa_context_get_module_info(gPulse.ctx, m,
+                                                   [](pa_context*, const pa_module_info* i, int eol, void* d) {
                 auto* k = (K*)d;
                 if (!eol && i && i->argument) {
                     std::string a = i->argument;
                     size_t p = a.find(k->keep);
-                    *k->yes = p != std::string::npos && (p + k->keep.size() == a.size() || a[p + k->keep.size()] == ' ');
+                    *k->yes = p != std::string::npos &&
+                        (p + k->keep.size() == a.size() || a[p + k->keep.size()] == ' ');
                 }
                 pa_threaded_mainloop_signal(k->ml, 0);
             }, &k));
@@ -506,7 +512,9 @@ bool setAlsaOutput(const AlsaOutput& o, std::string* error) {
     // the new sink shows up a moment later
     for (int k = 0; k < 20; k++) {
         refreshAudio();
-        bool there = std::any_of(gAudio.outputs.begin(), gAudio.outputs.end(), [&](const AudioDev& d) { return d.name == sink; });
+        bool there = std::any_of(gAudio.outputs.begin(), gAudio.outputs.end(), [&](const AudioDev& d) {
+            return d.name == sink;
+        });
         if (there) break;
         usleep(25000);
     }
@@ -555,7 +563,9 @@ bool setAlsaInput(const AlsaInput& in, std::string* error) {
     }
     for (int k = 0; k < 20; k++) {   // the new source shows up a moment later
         refreshAudio();
-        bool there = std::any_of(gAudio.inputs.begin(), gAudio.inputs.end(), [&](const AudioDev& d) { return d.name == src; });
+        bool there = std::any_of(gAudio.inputs.begin(), gAudio.inputs.end(), [&](const AudioDev& d) {
+            return d.name == src;
+        });
         if (there) break;
         usleep(25000);
     }

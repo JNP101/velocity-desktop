@@ -118,7 +118,9 @@ void Shell::sendDockIconRects() {
     platform::Surface* dock = views_[PDock].surf;
     if (!dock) return;
     for (auto it = iconRectsSent_.begin(); it != iconRectsSent_.end();) {   // windows that are gone
-        bool alive = std::any_of(dpy_.toplevels().begin(), dpy_.toplevels().end(), [&](auto& t) { return t.id == it->first; });
+        bool alive = std::any_of(dpy_.toplevels().begin(), dpy_.toplevels().end(), [&](auto& t) {
+            return t.id == it->first;
+        });
         it = alive ? std::next(it) : iconRectsSent_.erase(it);
     }
     const bool toApp = settings_.flag("dock.minimizeToApp");
@@ -129,12 +131,14 @@ void Shell::sendDockIconRects() {
         else if (!toApp && !t.minimized && nextMinTile_.w > 0) r = nextMinTile_;  // minimises into a new one
         else {
             auto it = dockIcons_.find(t.appId);
-            if (it == dockIcons_.end() && t.appId.rfind("org.velocityos.", 0) == 0) it = dockIcons_.find(t.appId.substr(15));
+            if (it == dockIcons_.end() && t.appId.rfind("org.velocityos.", 0) == 0)
+                it = dockIcons_.find(t.appId.substr(15));
             if (it == dockIcons_.end()) continue;
             r = it->second;
         }
         auto sent = iconRectsSent_.find(t.id);
-        if (sent != iconRectsSent_.end() && std::fabs(sent->second.x - r.x) < 0.5f && std::fabs(sent->second.y - r.y) < 0.5f &&
+        if (sent != iconRectsSent_.end() && std::fabs(sent->second.x - r.x) < 0.5f &&
+            std::fabs(sent->second.y - r.y) < 0.5f &&
             std::fabs(sent->second.w - r.w) < 0.5f)
             continue;
         iconRectsSent_[t.id] = r;
@@ -205,7 +209,8 @@ void Shell::syncMinimized() {
         it = minWins_.erase(it);
     }
     for (auto& t : tl) {
-        if (!t.minimized || std::any_of(minWins_.begin(), minWins_.end(), [&](auto& m) { return m.id == t.id; })) continue;
+        if (!t.minimized || std::any_of(minWins_.begin(), minWins_.end(), [&](auto& m) { return m.id == t.id; }))
+            continue;
         MinWin m;
         m.id = t.id;
         m.app = t.appId;
@@ -346,7 +351,8 @@ void Shell::drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charg
         if (boltK > 0.01f) {   // over the middle, outlined in what's behind it
             float bh = body.h + 2, bw = bh * 0.63f;
             Color halo = dark ? Color::white(0.75f) : Color::black(0.45f);
-            bolt({body.cx() - bw / 2, body.cy() - bh / 2, bw, bh}, dark ? Color::black(0.86f) : Color::white(0.97f), halo);
+            bolt({body.cx() - bw / 2, body.cy() - bh / 2, bw, bh}, dark ? Color::black(0.86f) : Color::white(0.97f),
+                 halo);
         }
         return;
     }
@@ -356,7 +362,8 @@ void Shell::drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charg
     float nw = ts_.measure(Bold, fs, num);
     float bw = boltK > 0.01f ? body.h * 0.5f * boltK + 1 : 0;
     float x0 = std::round(body.cx() - (nw + bw) / 2);
-    Rect numBox{x0, body.y, nw + 1, body.h}, boltBox{x0 + nw + 1, body.y + body.h * 0.14f, body.h * 0.5f, body.h * 0.72f};
+    Rect numBox{x0, body.y, nw + 1, body.h},
+        boltBox{x0 + nw + 1, body.y + body.h * 0.14f, body.h * 0.5f, body.h * 0.72f};
     auto content = [&](Color c) {
         ts_.drawIn(r, Bold, fs, numBox, num, c, 0);
         if (bw > 0) bolt(boltBox, c, Color::black(0));
@@ -428,7 +435,9 @@ void Shell::drawMenuBar() {
         float w = ts_.measure(f, size, t), h = ts_.lineHeight(f, size);
         ui::Node& n = L.box().size(std::ceil(w) + 1, h);
         n.onPaint([this, t, f, size, c, dark](const Rect& rc) {
-            softShadow(dark, [&](float dx, float dy, Color sc) { ts_.drawIn(R(), f, size, rc.offset(dx, dy), t, sc, 0); });
+            softShadow(dark, [&](float dx, float dy, Color sc) {
+                ts_.drawIn(R(), f, size, rc.offset(dx, dy), t, sc, 0);
+            });
             ts_.drawIn(R(), f, size, rc, t, c, 0);
         });
         return n;
@@ -456,7 +465,8 @@ void Shell::drawMenuBar() {
             // derivatives), else Velocity OS's
             static const std::string distro = sysinfo::distroFamily();
             static const std::string sym =
-                !sysinfo::isVelocityOS() && (distro == "ubuntu" || distro == "arch") ? "logo." + distro : "logo.velocity-small";
+                !sysinfo::isVelocityOS() && (distro == "ubuntu" || distro == "arch") ? "logo." + distro
+                    : "logo.velocity-small";
             ui::Node& logo = L.box().size(14, 14);
             logo.onPaint([this, ink, dark](const Rect& f) {
                 softShadow(dark, [&](float dx, float dy, Color sc) { symbol(f.offset(dx, dy), sym, sc, -1); });
@@ -522,7 +532,9 @@ void Shell::drawMenuBar() {
         ui::Node& b = L.box().row().h(kMenuBarH).pad(8, 0).center().gap(5).hit("status:record");
         ui::Node& ic = L.box().size(15, 15);
         ic.onPaint([this, ink, dark](const Rect& f) {
-            softShadow(dark, [&](float dx, float dy, Color sc) { R().rectBorder(f.offset(dx, dy), 7.5f, Color::black(0), 1.5f, sc); });
+            softShadow(dark, [&](float dx, float dy, Color sc) {
+                R().rectBorder(f.offset(dx, dy), 7.5f, Color::black(0), 1.5f, sc);
+            });
             R().rectBorder(f, 7.5f, Color::black(0), 1.5f, ink);
             R().rect(f.inset(4.5f), 1.2f, ink);
         });
@@ -531,7 +543,8 @@ void Shell::drawMenuBar() {
         root.add(b);
     }
     if (doNotDisturb()) glyph("moon.fill", 123, 13, 13, "status:focus");
-    if (sys::bluetooth().present ? sys::bluetooth().powered : settings_.flag("bluetooth")) glyph("bluetooth", 121, 15, 15, "status:bt");
+    if (sys::bluetooth().present ? sys::bluetooth().powered : settings_.flag("bluetooth"))
+        glyph("bluetooth", 121, 15, 15, "status:bt");
     if (batReadAt_ < -50) readBattery();   // (the first time)
     int bat = batPct_;
     if (bat >= 0) {
@@ -550,11 +563,14 @@ void Shell::drawMenuBar() {
         bool tinted = true;
         if (chg) charge = dark ? Color::rgb(36, 160, 66) : Color::rgb(48, 209, 88);
         else if (bat <= 20) charge = dark ? Color::rgb(230, 45, 35) : Color::rgb(255, 69, 58);
-        else if (sys::power().profile == "power-saver") charge = dark ? Color::rgb(214, 160, 0) : Color::rgb(255, 214, 10);
+        else if (sys::power().profile == "power-saver")
+            charge = dark ? Color::rgb(214, 160, 0) : Color::rgb(255, 214, 10);
         else tinted = false;
         if (!tinted) charge = ink;
         ui::Node& ic = L.box().size(inside ? 31 : 27, inside ? 14 : 13);
-        ic.onPaint([this, bat, chg, ink, charge, inside, dark](const Rect& f) { drawBattery(f, bat, chg, ink, charge, inside, dark); });
+        ic.onPaint([this, bat, chg, ink, charge, inside, dark](const Rect& f) {
+            drawBattery(f, bat, chg, ink, charge, inside, dark);
+        });
         b.add(ic);
         root.add(b);
         float t = now();
@@ -568,7 +584,9 @@ void Shell::drawMenuBar() {
         b.onPaint([this, dopen, openBg, pill](const Rect& f) { if (dopen) R().rect(pill(f), 6, openBg); });
         ui::Node& badge = L.box().size(18, 15);
         badge.onPaint([this, num, ink, dark](const Rect& f) {
-            softShadow(dark, [&](float dx, float dy, Color sc) { R().rectBorder(f.offset(dx, dy), 4, Color::black(0), 1.4f, sc); });
+            softShadow(dark, [&](float dx, float dy, Color sc) {
+                R().rectBorder(f.offset(dx, dy), 4, Color::black(0), 1.4f, sc);
+            });
             R().rectBorder(f, 4, Color::black(0), 1.4f, ink);
             ts_.drawIn(R(), Bold, 10, f, num, ink, 1);
         });
@@ -631,7 +649,8 @@ float Shell::menuWidth(const std::vector<MenuEntry>& entries, float minW) {
     return std::max(minW, labelW + keyW + (keyW > 0 ? 64 : 40) + (gutter ? 12 : 0) + badge + trail);
 }
 
-void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float y, const std::string& prefix, float minW) {
+void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float y, const std::string& prefix,
+                          float minW) {
     auto& L = *layout_;
     bool gutter = std::any_of(entries.begin(), entries.end(), [](const MenuEntry& e) { return e.checked; });
     float width = menuWidth(entries, minW);
@@ -662,7 +681,8 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
         std::string id = prefix + std::to_string(i);
         bool hot = !e.disabled && hover_ == id;
         Color ink = e.disabled ? fg(0.30f) : hot ? Color::white() : menuInk();
-        ui::Node& row = L.box().row().h(24).pad(gutter ? 4.f : 10.5f, 0).padEdge(YGEdgeRight, 10.5f).align(YGAlignCenter);
+        ui::Node& row = L.box().row().h(24).pad(gutter ? 4.f : 10.5f, 0).padEdge(YGEdgeRight, 10.5f)
+            .align(YGAlignCenter);
         if (!e.disabled) row.hit(id);
         row.onPaint([this, hot](const Rect& f) { if (hot) R().rect(f, kMenuHiR, kMenuAccent); });
         // busy: a Wi-Fi network (its badge is its signal) gets a spinner where its lock goes; a device
@@ -676,7 +696,8 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
             badge.onPaint([this, e, hot, busyBadge](const Rect& f) {
                 gfx::Renderer& r = R();
                 bool on = e.iconOn && !busyBadge;
-                r.rect(f, f.w / 2, on ? (hot ? Color::white(0.28f) : kMenuAccent) : hot ? Color::white(0.28f) : fg(0.16f));
+                r.rect(f, f.w / 2, on ? (hot ? Color::white(0.28f) : kMenuAccent) : hot ? Color::white(0.28f)
+                       : fg(0.16f));
                 bool wifiSym = e.icon.rfind("wifi", 0) == 0;
                 Rect g = wifiSym ? Rect{f.x + 6, f.y + 7, 14, 12} : f.inset(6.5f);
                 bool onColour = on || hot || isDark();
@@ -692,7 +713,9 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
         if (gutter) {
             ui::Node& ck = L.box().size(18, 24);
             if (e.checked)
-                ck.onPaint([this, ink](const Rect& f) { symbol({f.x + 3, f.cy() - 5.5f, 11, 11}, "checkmark", ink, 0); });
+                ck.onPaint([this, ink](const Rect& f) {
+                    symbol({f.x + 3, f.cy() - 5.5f, 11, 11}, "checkmark", ink, 0);
+                });
             row.add(ck);
         }
         row.add(L.label(e.label, Regular, 13, ink).grow().shrink(1));

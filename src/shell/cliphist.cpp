@@ -41,7 +41,9 @@ void srcSend(void* d, zwlr_data_control_source_v1* s, const char* mime, int32_t 
 void srcCancelled(void* d, zwlr_data_control_source_v1* s) { CH(d)->onCancelled(s); }
 const zwlr_data_control_source_v1_listener kSource = {srcSend, srcCancelled};
 
-void regGlobal(void* d, wl_registry* r, uint32_t name, const char* iface, uint32_t version) { CH(d)->onGlobal(r, name, iface, version); }
+void regGlobal(void* d, wl_registry* r, uint32_t name, const char* iface, uint32_t version) {
+    CH(d)->onGlobal(r, name, iface, version);
+}
 void regRemove(void*, wl_registry*, uint32_t) {}
 const wl_registry_listener kRegistry = {regGlobal, regRemove};
 
@@ -102,7 +104,8 @@ bool ClipHistory::start(wl_display* dpy) {
 
 void ClipHistory::onGlobal(wl_registry* r, uint32_t name, const char* iface, uint32_t version) {
     if (!strcmp(iface, zwlr_data_control_manager_v1_interface.name) && !mgr_)
-        mgr_ = (zwlr_data_control_manager_v1*)wl_registry_bind(r, name, &zwlr_data_control_manager_v1_interface, std::min(version, 2u));
+        mgr_ = (zwlr_data_control_manager_v1*)wl_registry_bind(r, name, &zwlr_data_control_manager_v1_interface,
+                                                               std::min(version, 2u));
     else if (!strcmp(iface, wl_seat_interface.name) && !seat_)   // (the first seat: the only one here)
         seat_ = (wl_seat*)wl_registry_bind(r, name, &wl_seat_interface, 1);
 }
@@ -357,7 +360,8 @@ void ClipHistory::clear() {
 void ClipHistory::onSend(zwlr_data_control_source_v1* s, const char*, int fd) {
     for (auto& src : sources_) {
         if (src.s != s) continue;
-        writeAll(fd, src.image ? src.png : std::make_shared<std::vector<unsigned char>>(src.text.begin(), src.text.end()));
+        writeAll(fd, src.image ? src.png
+                 : std::make_shared<std::vector<unsigned char>>(src.text.begin(), src.text.end()));
         return;
     }
     close(fd);

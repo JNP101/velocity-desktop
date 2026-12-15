@@ -1,5 +1,6 @@
 // Launchpad: not a full-screen grid but a milky glass panel in the middle of
-// the screen (640 wide, 14 % from the top, corners of 30): a search field on top, then sections (Suggestions and one per
+// the screen (640 wide, 14 % from the top, corners of 30): a search field on top, then sections (Suggestions and one
+// per
 // category), each a row of five icons with "Show More". Typing filters; Enter
 // opens the first result. The apps are the installed .desktop entries
 // (sphere/appindex.h) plus Velocity OS's own.
@@ -89,7 +90,8 @@ std::vector<std::pair<std::string, std::vector<int>>> Shell::launchpadSections()
         std::string q = lowerAscii(lpQuery_);
         std::vector<std::pair<int, int>> hits;
         auto rankOf = [&](const std::string& n) {
-            return n.rfind(q, 0) == 0 ? 0 : wordPrefix(n, q) ? 1 : q.size() >= 3 && n.find(q) != std::string::npos ? 2 : -1;
+            return n.rfind(q, 0) == 0 ? 0 : wordPrefix(n, q) ? 1 : q.size() >= 3 && n.find(q) != std::string::npos ? 2
+                : -1;
         };
         for (int i = 0; i < (int)all.size(); i++) {
             int rank = rankOf(lowerAscii(all[i].name));
@@ -352,7 +354,8 @@ void Shell::launchApp(const apps::App& src) {
     std::string appId = a.id.size() > 8 ? a.id.substr(0, a.id.size() - 8) : a.id;
     dpy_.activationToken(from, appId, [this, a](std::string token) {
         std::string err;
-        if (!apps::launch(a, token, &err)) notify(a.displayName(), err.empty() ? tr("Couldn't open the application.") : err, 11, "");
+        if (!apps::launch(a, token, &err))
+            notify(a.displayName(), err.empty() ? tr("Couldn't open the application.") : err, 11, "");
     });
 }
 
@@ -379,7 +382,8 @@ std::vector<int> Shell::launchpadVisible() const {
     auto secs = launchpadSections();
     for (size_t si = 0; si < secs.size(); si++) {
         const auto& list = secs[si].second;
-        int n = (lpMore_.count((int)si) || !lpQuery_.empty()) ? (int)list.size() : std::min<int>((int)list.size(), kCols);
+        int n = (lpMore_.count((int)si) || !lpQuery_.empty()) ? (int)list.size()
+            : std::min<int>((int)list.size(), kCols);
         for (int k = 0; k < n; k++) out.push_back(list[k]);
     }
     return out;

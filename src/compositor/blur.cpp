@@ -260,7 +260,8 @@ static GLuint compile(GLenum type, const std::string& src) {
 }
 
 static GLuint program(const char* fs, bool external) {
-    std::string head = external ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
+    std::string head = external
+        ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
                                 : "precision highp float;\n#define SAMPLER sampler2D\n";
     GLuint v = compile(GL_VERTEX_SHADER, kVs), f = compile(GL_FRAGMENT_SHADER, head + fs);
     if (!v || !f) return 0;
@@ -340,7 +341,8 @@ struct BlurSpare {
 std::list<BlurSpare> blurSpares;   // most recent first
 constexpr size_t kMaxSpares = 4;
 
-void freeBlurResources(Server* s, wlr_buffer* cap, wlr_texture* capTex, wlr_swapchain* chain, std::vector<Level>& levels) {
+void freeBlurResources(Server* s, wlr_buffer* cap, wlr_texture* capTex, wlr_swapchain* chain,
+                       std::vector<Level>& levels) {
     if (capTex) wlr_texture_destroy(capTex);
     if (cap) wlr_buffer_drop(cap);
     if (chain) wlr_swapchain_destroy(chain);
@@ -367,7 +369,8 @@ void dropBlurSpares(Server* s, size_t keep) {
 // keep them), moved into b
 void adoptBlurSpare(BlurSurf* b, int capW, int capH, int outW, int outH) {
     for (auto it = blurSpares.begin(); it != blurSpares.end(); ++it) {
-        if (bucket(capW, it->capW) != it->capW || bucket(capH, it->capH) != it->capH || bucket(outW, it->chainW) != it->chainW ||
+        if (bucket(capW, it->capW) != it->capW || bucket(capH, it->capH) != it->capH ||
+            bucket(outW, it->chainW) != it->chainW ||
             bucket(outH, it->chainH) != it->chainH)
             continue;
         b->cap = it->cap;
@@ -449,7 +452,8 @@ static void mgrGet(wl_client* c, wl_resource* r, uint32_t id, wl_resource* surfa
                                    "surface already has a background effect");
             return;
         }
-    wl_resource* res = wl_resource_create(c, &ext_background_effect_surface_v1_interface, wl_resource_get_version(r), id);
+    wl_resource* res = wl_resource_create(c, &ext_background_effect_surface_v1_interface, wl_resource_get_version(r),
+                                          id);
     if (!res) {
         wl_client_post_no_memory(c);
         return;
@@ -490,7 +494,9 @@ static void mgrBind(wl_client* c, void* data, uint32_t version, uint32_t id) {
     wl_resource_set_implementation(r, &kMgrImpl, data, mgrResourceDestroy);
     s->blurManagers.push_back(r);
     // lite graphics: the global is there, with nothing on offer (clients read that as "draw flat")
-    ext_background_effect_manager_v1_send_capabilities(r, s->lite || !s->blurGL ? 0 : EXT_BACKGROUND_EFFECT_MANAGER_V1_CAPABILITY_BLUR);
+    ext_background_effect_manager_v1_send_capabilities(r,
+                                                       s->lite || !s->blurGL ? 0
+                                                       : EXT_BACKGROUND_EFFECT_MANAGER_V1_CAPABILITY_BLUR);
 }
 
 void Server::setBlurScale(float k) {
@@ -517,7 +523,8 @@ void Server::setupBlur() {
         fprintf(stderr, "[compositor] backdrop blur: off (lite graphics)\n");
         return;
     }
-    if (initBlurGL()) fprintf(stderr, "[compositor] backdrop blur: sigma %.0f, saturation %.2f\n", blurSigma, blurSaturation);
+    if (initBlurGL())
+        fprintf(stderr, "[compositor] backdrop blur: sigma %.0f, saturation %.2f\n", blurSigma, blurSaturation);
 }
 
 // the blur's shaders and timer query, on wlroots' GLES2 context (at start, or when Full is chosen later)
@@ -674,7 +681,8 @@ wlr_buffer* Server::blurredCopy(wlr_buffer* src, int w, int h, float sigma, floa
 // ---------------------------------------------------------------------------- per frame
 
 // Everything drawn before `stop`, bottom to top, with layout coordinates.
-bool sceneWalk(wlr_scene_node* n, int ox, int oy, wlr_scene_node* stop, std::vector<SceneItem>& out, bool rootEvenIfHidden) {
+bool sceneWalk(wlr_scene_node* n, int ox, int oy, wlr_scene_node* stop, std::vector<SceneItem>& out,
+               bool rootEvenIfHidden) {
     if (n == stop) return false;
     if (!n->enabled && !rootEvenIfHidden) return true;
     int x = ox + n->x, y = oy + n->y;
@@ -759,7 +767,8 @@ void forgetTexture(wlr_buffer* buf) {
 }
 
 // Draws scene items into a render pass: layout (x, y) lands at ((x - ox) * kx, (y - oy) * ky).
-void sceneRender(Server* s, wlr_render_pass* pass, const std::vector<SceneItem>& items, int ox, int oy, float kx, float ky) {
+void sceneRender(Server* s, wlr_render_pass* pass, const std::vector<SceneItem>& items, int ox, int oy, float kx,
+                 float ky) {
     std::vector<wlr_texture*> temp;
     for (const SceneItem& it : items) {
         int x0 = (int)std::floor((it.x - ox) * kx), y0 = (int)std::floor((it.y - oy) * ky);
@@ -783,7 +792,8 @@ void sceneRender(Server* s, wlr_render_pass* pass, const std::vector<SceneItem>&
             if (wlr_client_buffer* cb = wlr_client_buffer_get(sb->buffer)) tex = cb->texture;
         }
         if (!tex) {
-            if (wlr_scene_surface* ss = wlr_scene_surface_try_from_buffer(sb)) tex = wlr_surface_get_texture(ss->surface);
+            if (wlr_scene_surface* ss = wlr_scene_surface_try_from_buffer(sb))
+                tex = wlr_surface_get_texture(ss->surface);
         }
         if (!tex) {
             wlr_dmabuf_attributes dmabuf;
@@ -1026,7 +1036,8 @@ static bool updateOne(Server* s, BlurSurf* b) {
     glUniform1f(glGetUniformLocation(fin, "uHasMask"), maskTex && maskA.has_alpha ? 1.f : 0.f);
     // the capture covered C (rounded up to whole texels: capW / kx >= C.width)
     float cw = capW / kx, ch = capH / ky;
-    glUniform4f(glGetUniformLocation(fin, "uMap"), (sx + E.x - C.x) / cw, (sy + E.y - C.y) / ch, E.width / cw, E.height / ch);
+    glUniform4f(glGetUniformLocation(fin, "uMap"), (sx + E.x - C.x) / cw, (sy + E.y - C.y) / ch, E.width / cw,
+                E.height / ch);
     glUniform4f(glGetUniformLocation(fin, "uMaskMap"), (float)E.x / surfW, (float)E.y / surfH, (float)E.width / surfW,
                 (float)E.height / surfH);
     glUniform1f(glGetUniformLocation(fin, "uSat"), s->blurSaturation);
@@ -1069,7 +1080,8 @@ static void noteBlurCost(Server* s, float ms) {
         std::vector<float> sorted = s->blurCost;
         std::sort(sorted.begin(), sorted.end());
         char why[160];
-        snprintf(why, sizeof why, "backdrop blur took %.1f ms a frame (median of %zu, budget %.0f ms)", sorted[sorted.size() / 2],
+        snprintf(why, sizeof why, "backdrop blur took %.1f ms a frame (median of %zu, budget %.0f ms)",
+                 sorted[sorted.size() / 2],
                  sorted.size(), s->blurBudgetMs);
         s->goLite(why);
     }
@@ -1094,7 +1106,8 @@ void Server::updateBlur() {
             g->queryPending = false;
             g->end();
             if (getenv("VELOCITY_BLUR_DEBUG"))
-                fprintf(stderr, "[compositor] blur: %.2f ms GPU + %.2f ms CPU%s\n", ns / 1e6f, g->queryCpuMs, disjoint ? " (disjoint)" : "");
+                fprintf(stderr, "[compositor] blur: %.2f ms GPU + %.2f ms CPU%s\n", ns / 1e6f, g->queryCpuMs,
+                        disjoint ? " (disjoint)" : "");
             if (!disjoint && !blurForced) noteBlurCost(this, g->queryCpuMs + ns / 1e6f);
             if (lite) return;
         } else {
@@ -1107,7 +1120,8 @@ void Server::updateBlur() {
     if (tNow - blurLastFrame > 0.1) blurRunStart = tNow;
     blurLastFrame = tNow;
     bool steady = tNow - blurRunStart >= 0.5;
-    bool probe = !blurForced && steady && (blurFrames < 120 || blurFrames % 30 == 29) && !(g->timer() && g->queryPending);
+    bool probe = !blurForced && steady && (blurFrames < 120 || blurFrames % 30 == 29) &&
+        !(g->timer() && g->queryPending);
     if (probe && g->timer()) {
         g->begin();
         g->beginQuery(GL_TIME_ELAPSED_EXT, g->query);
@@ -1214,7 +1228,8 @@ void Server::chooseGraphics() {
             std::getline(f, seen);
             std::getline(f, driver);
             std::error_code ec;
-            auto age = std::filesystem::file_time_type::clock::now() - std::filesystem::last_write_time(liteMarker(), ec);
+            auto age = std::filesystem::file_time_type::clock::now() -
+                std::filesystem::last_write_time(liteMarker(), ec);
             bool recent = !ec && age < std::chrono::hours(24 * 14);
             if (!seen.empty() && seen == gpuName && driver == "driver: " + gpuDriver && recent)
                 why = gpuName + " was too slow for blur before (" + liteMarker() + ")";
@@ -1233,7 +1248,8 @@ void Server::chooseGraphics() {
         liteWhy = why;
     }
     gLiteGraphics = lite;
-    fprintf(stderr, "[compositor] graphics: %s%s%s\n", lite ? "lite (no blur)" : "full", lite ? ": " : "", lite ? liteWhy.c_str() : "");
+    fprintf(stderr, "[compositor] graphics: %s%s%s\n", lite ? "lite (no blur)" : "full", lite ? ": " : "",
+            lite ? liteWhy.c_str() : "");
     // what the shell and apps started from here see (they skip their own blur passes too)
     setenv("VELOCITY_GRAPHICS", lite ? "lite" : "full", 1);
 }
@@ -1277,7 +1293,8 @@ bool Server::goFull() {
     fprintf(stderr, "[compositor] graphics: full (blur on)\n");
     setenv("VELOCITY_GRAPHICS", "full", 1);
     // clients put their glass back; their surfaces' blur regions come again with it
-    for (wl_resource* r : blurManagers) ext_background_effect_manager_v1_send_capabilities(r, EXT_BACKGROUND_EFFECT_MANAGER_V1_CAPABILITY_BLUR);
+    for (wl_resource* r : blurManagers)
+        ext_background_effect_manager_v1_send_capabilities(r, EXT_BACKGROUND_EFFECT_MANAGER_V1_CAPABILITY_BLUR);
     scheduleAll(this);
     publishGraphics();
     return true;
@@ -1317,7 +1334,8 @@ void Server::setGraphics(const std::string& want) {
 
 void Server::publishGraphics() {
     if (graphicsFile.empty()) return;
-    const char* rend = wlr_renderer_is_gles2(renderer) ? "gles2" : wlr_renderer_is_pixman(renderer) ? "pixman" : "vulkan";
+    const char* rend = wlr_renderer_is_gles2(renderer) ? "gles2" : wlr_renderer_is_pixman(renderer) ? "pixman"
+        : "vulkan";
     float median = 0;
     if (!blurCost.empty()) {
         std::vector<float> v = blurCost;
@@ -1326,8 +1344,10 @@ void Server::publishGraphics() {
     }
     std::string tmp = graphicsFile + ".new";
     if (std::ofstream f(tmp); f) {
-        f << "mode=" << (lite ? "lite" : "full") << "\nwant=" << graphicsWant << "\nwhy=" << liteWhy << "\ngpu=" << gpuName
-          << "\ndriver=" << gpuDriver << "\nrenderer=" << rend << "\nblur-ms=" << median << "\nbudget-ms=" << blurBudgetMs << "\n";
+        f << "mode=" << (lite ? "lite" : "full") << "\nwant=" << graphicsWant << "\nwhy=" << liteWhy << "\ngpu=" <<
+            gpuName
+          << "\ndriver=" << gpuDriver << "\nrenderer=" << rend << "\nblur-ms=" << median << "\nbudget-ms=" <<
+              blurBudgetMs << "\n";
     }
     std::rename(tmp.c_str(), graphicsFile.c_str());
 }

@@ -40,7 +40,8 @@ std::set<std::string> words(const char* s) {
     return o;
 }
 
-const char* kCTypes = "void bool char short int long float double signed unsigned size_t ssize_t int8_t int16_t int32_t "
+const char* kCTypes =
+    "void bool char short int long float double signed unsigned size_t ssize_t int8_t int16_t int32_t "
                       "int64_t uint8_t uint16_t uint32_t uint64_t uintptr_t intptr_t wchar_t char8_t char16_t char32_t auto";
 
 std::vector<Lang>& langs() {
@@ -101,13 +102,15 @@ std::vector<Lang>& langs() {
              words("and as assert async await break class continue def del elif else except False finally for from global if "
                    "import in is lambda None nonlocal not or pass raise return True try while with yield match case self"),
              words("int float str bool list dict set tuple bytes object type")});
-        add({"Ruby", Code, {".rb", ".rake", "Gemfile", "Rakefile"}, {"#"}, nullptr, nullptr, "\"'", false, false, true, false, true,
+        add({"Ruby", Code, {".rb", ".rake", "Gemfile", "Rakefile"}, {"#"}, nullptr, nullptr, "\"'", false, false, true,
+             false, true,
              words("alias and begin break case class def defined do else elsif end ensure false for if in module next nil not or "
                    "redo rescue retry return self super then true undef unless until when while yield require attr_accessor"),
              {}});
         add({"Perl", Code, {".pl", ".pm"}, {"#"}, nullptr, nullptr, "\"'", false, false, true, false, false,
              words("my our local sub if elsif else unless while until for foreach return last next use require package"), {}});
-        add({"Shell", Code, {".sh", ".bash", ".zsh", ".fish", ".ksh", ".bashrc", ".profile", ".zshrc", "PKGBUILD"}, {"#"}, nullptr, nullptr, "\"'", false, false, true, false, false,
+        add({"Shell", Code, {".sh", ".bash", ".zsh", ".fish", ".ksh", ".bashrc", ".profile", ".zshrc", "PKGBUILD"},
+             {"#"}, nullptr, nullptr, "\"'", false, false, true, false, false,
              words("if then else elif fi case esac for while until do done in function return local export readonly declare "
                    "set unset shift exit break continue source alias echo printf cd test true false eval exec trap"),
              {}});
@@ -126,29 +129,34 @@ std::vector<Lang>& langs() {
                    "IS IN LIKE BETWEEN UNION ALL DISTINCT CASE WHEN THEN ELSE END BEGIN COMMIT ROLLBACK VIEW TRIGGER"),
              words("int integer text varchar char real float double boolean date timestamp blob INT INTEGER TEXT VARCHAR CHAR "
                    "REAL FLOAT DOUBLE BOOLEAN DATE TIMESTAMP BLOB")});
-        add({"CMake", Code, {".cmake", "CMakeLists.txt"}, {"#"}, nullptr, nullptr, "\"", false, false, true, false, false,
+        add({"CMake", Code, {".cmake", "CMakeLists.txt"}, {"#"}, nullptr, nullptr, "\"", false, false, true, false,
+             false,
              words("if elseif else endif foreach endforeach while endwhile function endfunction macro endmacro return set "
                    "unset option project add_executable add_library target_link_libraries target_include_directories "
                    "target_compile_options target_compile_definitions find_package pkg_check_modules include install "
                    "add_subdirectory add_custom_command add_custom_target list string message cmake_minimum_required "
                    "PRIVATE PUBLIC INTERFACE REQUIRED IMPORTED_TARGET DESTINATION"),
              {}});
-        add({"Makefile", Code, {".mk", ".mak", "Makefile", "makefile", "GNUmakefile"}, {"#"}, nullptr, nullptr, "\"'", false, false, true, false, false,
+        add({"Makefile", Code, {".mk", ".mak", "Makefile", "makefile", "GNUmakefile"}, {"#"}, nullptr, nullptr, "\"'",
+             false, false, true, false, false,
              words("ifeq ifneq ifdef ifndef else endif include define endef export override PHONY"), {}});
-        add({"Dockerfile", Code, {".dockerfile", "Dockerfile", "Containerfile"}, {"#"}, nullptr, nullptr, "\"'", false, false, true, false, false,
+        add({"Dockerfile", Code, {".dockerfile", "Dockerfile", "Containerfile"}, {"#"}, nullptr, nullptr, "\"'", false,
+             false, true, false, false,
              words("FROM RUN CMD LABEL EXPOSE ENV ADD COPY ENTRYPOINT VOLUME USER WORKDIR ARG ONBUILD STOPSIGNAL HEALTHCHECK SHELL AS"), {}});
         add({"JSON", Code, {".json", ".jsonc", ".json5", ".geojson", ".ipynb", ".webmanifest"}, {"//"}, "/*", "*/", "\"", false, false, false, true, false,
              words("true false null"), {}});
         add({"YAML", Code, {".yaml", ".yml"}, {"#"}, nullptr, nullptr, "\"'", false, false, false, true, false,
              words("true false null yes no on off True False"), {}});
-        add({"TOML", Code, {".toml", ".ini", ".cfg", ".conf", ".desktop", ".service", ".socket", ".timer", ".target", ".properties",
+        add({"TOML", Code, {".toml", ".ini", ".cfg", ".conf", ".desktop", ".service", ".socket", ".timer", ".target",
+                            ".properties",
                             ".editorconfig", ".gitconfig", ".env", "settings.conf"},
              {"#", ";"}, nullptr, nullptr, "\"'", false, false, true, true, false, words("true false"), {}});
         add({"CSS", Code, {".css", ".scss", ".sass", ".less"}, {"//"}, "/*", "*/", "\"'", false, false, false, true, false,
              words("important media import keyframes font-face supports from to and not only"), {}});
         add({"Gettext", Code, {".po", ".pot"}, {"#"}, nullptr, nullptr, "\"", false, false, false, false, false,
              words("msgid msgid_plural msgstr msgctxt"), {}});
-        add({"HTML", Markup, {".html", ".htm", ".xhtml", ".xml", ".svg", ".plist", ".xsl", ".xslt", ".xaml", ".ui", ".glade",
+        add({"HTML", Markup, {".html", ".htm", ".xhtml", ".xml", ".svg", ".plist", ".xsl", ".xslt", ".xaml", ".ui",
+                              ".glade",
                               ".metainfo", ".policy", ".rss", ".atom"}});
         add({"Diff", Diff, {".diff", ".patch", ".rej"}});
         add({"Markdown", Prose, {".md", ".markdown", ".mdown", ".rst", ".adoc"}});
@@ -187,16 +195,19 @@ const Lang* detect(const std::string& path, const std::string& first, const std:
         }
     if (first.rfind("#!", 0) == 0) {   // a script: its interpreter
         if (first.find("python") != std::string::npos) return byName("Python");
-        if (first.find("node") != std::string::npos || first.find("deno") != std::string::npos) return byName("JavaScript");
+        if (first.find("node") != std::string::npos || first.find("deno") != std::string::npos)
+            return byName("JavaScript");
         if (first.find("ruby") != std::string::npos) return byName("Ruby");
         if (first.find("perl") != std::string::npos) return byName("Perl");
         if (first.find("lua") != std::string::npos) return byName("Lua");
         return byName("Shell");
     }
-    if (first.rfind("<?xml", 0) == 0 || first.rfind("<!DOCTYPE", 0) == 0 || first.rfind("<html", 0) == 0) return byName("HTML");
+    if (first.rfind("<?xml", 0) == 0 || first.rfind("<!DOCTYPE", 0) == 0 || first.rfind("<html", 0) == 0)
+        return byName("HTML");
     if (ct.find("shellscript") != std::string::npos) return byName("Shell");
     if (ct.find("python") != std::string::npos) return byName("Python");
-    if (ct.find("javascript") != std::string::npos || ct.find("typescript") != std::string::npos) return byName("JavaScript");
+    if (ct.find("javascript") != std::string::npos || ct.find("typescript") != std::string::npos)
+        return byName("JavaScript");
     if (ct.find("json") != std::string::npos) return byName("JSON");
     if (ct.find("xml") != std::string::npos || ct.find("html") != std::string::npos) return byName("HTML");
     if (ct.find("yaml") != std::string::npos) return byName("YAML");
@@ -230,7 +241,8 @@ std::vector<std::vector<Span>> highlight(const Lang* l, const std::vector<std::s
         size_t n = s.size(), i = 0;
         if (l->mode == Diff) {
             Kind k = Plain;
-            if (s.rfind("+++", 0) == 0 || s.rfind("---", 0) == 0 || s.rfind("diff ", 0) == 0 || s.rfind("index ", 0) == 0) k = Heading;
+            if (s.rfind("+++", 0) == 0 || s.rfind("---", 0) == 0 || s.rfind("diff ", 0) == 0 ||
+                s.rfind("index ", 0) == 0) k = Heading;
             else if (!s.empty() && s[0] == '+') k = Added;
             else if (!s.empty() && s[0] == '-') k = Removed;
             else if (s.rfind("@@", 0) == 0) k = Preproc;
@@ -313,7 +325,8 @@ std::vector<std::vector<Span>> highlight(const Lang* l, const std::vector<std::s
                     }
                 } else {
                     size_t j = k;
-                    while (j < n && (identChar((unsigned char)s[j]) || s[j] == '-' || s[j] == '.' || s[j] == '[' || s[j] == ']' ||
+                    while (j < n && (identChar((unsigned char)s[j]) || s[j] == '-' || s[j] == '.' || s[j] == '[' ||
+                                     s[j] == ']' ||
                                      s[j] == '@'))
                         j++;
                     size_t m = j;
@@ -431,7 +444,8 @@ std::vector<std::vector<Span>> highlight(const Lang* l, const std::vector<std::s
                 if (c == '@') k = Preproc;   // decorators, attributes
                 else if (l->kw.count(w)) k = Keyword;
                 else if (l->types.count(w)) k = Type;
-                else if (l->capsTypes && isupper(c) && w.size() > 1 && std::any_of(w.begin() + 1, w.end(), ::islower)) k = Type;
+                else if (l->capsTypes && isupper(c) && w.size() > 1 && std::any_of(w.begin() + 1, w.end(), ::islower))
+                    k = Type;
                 else {
                     size_t m = j;
                     while (m < n && s[m] == ' ') m++;

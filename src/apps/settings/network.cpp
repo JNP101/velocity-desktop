@@ -7,14 +7,16 @@ namespace settings {
 void SystemSettings::joinWifi(const S::WifiNet& n) {
     std::string ssid = n.ssid;
     auto done = [this, ssid](bool ok, const std::string& err) {
-        if (!ok) alert(trf("Couldn't join “%1”", ssid), err.empty() ? tr("The network didn't accept the connection.") : err);
+        if (!ok) alert(trf("Couldn't join “%1”", ssid),
+                       err.empty() ? tr("The network didn't accept the connection.") : err);
         redraw();
     };
     if (n.known || !n.secure) {
         S::wifiConnect(ssid, "", done);
         return;
     }
-    ask(trf("The Wi-Fi network “%1” requires a password.", ssid), tr("Enter the password to join the network."), tr("Join"), true,
+    ask(trf("The Wi-Fi network “%1” requires a password.", ssid), tr("Enter the password to join the network."),
+        tr("Join"), true,
         [ssid, done](const std::string& pw) { S::wifiConnect(ssid, pw, done); });
 }
 
@@ -59,9 +61,11 @@ Page SystemSettings::wifiPage() {
         (n.known ? known : other).rows.push_back(r);
     }
     if (!known.rows.empty()) p.groups.push_back(known);
-    if (other.rows.empty()) other.rows.push_back(value(other.busy ? tr("Searching…") : tr("No other networks found"), ""));
+    if (other.rows.empty())
+        other.rows.push_back(value(other.busy ? tr("Searching…") : tr("No other networks found"), ""));
     other.rows.push_back(button(tr("Join a hidden network"), tr("Other…"), [this] {
-        ask(tr("Find and join a Wi-Fi network."), tr("Enter the name of the network you want to join."), tr("Next"), false,
+        ask(tr("Find and join a Wi-Fi network."), tr("Enter the name of the network you want to join."), tr("Next"),
+            false,
             [this](const std::string& ssid) {
                 if (ssid.empty()) return;
                 S::WifiNet n;
@@ -89,7 +93,10 @@ Page SystemSettings::wifiDetail(const std::string& ssid) {
     }
     p.groups.push_back(g);
     Group a;
-    if (active) a.rows.push_back(button(tr("Disconnect from this network"), tr("Disconnect"), [this] { S::wifiDisconnect(); back(); }));
+    if (active) a.rows.push_back(button(tr("Disconnect from this network"), tr("Disconnect"), [this] {
+        S::wifiDisconnect();
+        back();
+    }));
     Row forget = button(tr("Remove the saved password and settings"), tr("Forget This Network…"), [this, ssid] {
         S::wifiForget(ssid);
         back();
@@ -146,7 +153,8 @@ Page SystemSettings::bluetoothPage() {
         r.enabled = !d.busy;
         std::string path = d.path;
         if (d.paired) {
-            r.detail = d.busy ? tr("Connecting…") : d.connected ? (d.battery >= 0 ? trf("Connected · %1%%", d.battery) : tr("Connected"))
+            r.detail = d.busy ? tr("Connecting…") : d.connected
+                ? (d.battery >= 0 ? trf("Connected · %1%%", d.battery) : tr("Connected"))
                                                                : tr("Not Connected");
             r.button = d.connected ? tr("Disconnect") : tr("Connect");
             bool c = d.connected;
@@ -177,8 +185,10 @@ Page SystemSettings::networkPage() {
     Page p;
     Group g;
     for (auto& d : S::netDevices()) {
-        std::string sym = d.kind == "Wi-Fi" ? "wifi" : d.kind == "Bluetooth" ? "bluetooth" : d.kind == "Ethernet" ? "cable.connector" : "globe";
-        Row r = link(d.kind == "Wi-Fi" || d.kind == "Ethernet" ? tr(d.kind) : trf("%1 (%2)", tr(d.kind), d.iface), [this, d] {
+        std::string sym = d.kind == "Wi-Fi" ? "wifi" : d.kind == "Bluetooth" ? "bluetooth" : d.kind == "Ethernet"
+            ? "cable.connector" : "globe";
+        Row r = link(d.kind == "Wi-Fi" || d.kind == "Ethernet" ? tr(d.kind) : trf("%1 (%2)", tr(d.kind), d.iface),
+                     [this, d] {
             push(d.kind, [d] {   // d.kind: English (sphere/system.h), translated when shown
                 Page q;
                 Group g;
@@ -191,7 +201,8 @@ Page SystemSettings::networkPage() {
                 return q;
             });
         });
-        r.detail = d.connected ? (d.connection.empty() ? tr("Connected") : trf("Connected · %1", d.connection)) : tr(d.state);
+        r.detail = d.connected ? (d.connection.empty() ? tr("Connected") : trf("Connected · %1", d.connection))
+            : tr(d.state);
         r.icon = sym;
         r.tile = d.connected ? (d.kind == "Wi-Fi" ? cBlue : cGreen) : cGray;
         g.rows.push_back(r);
@@ -201,7 +212,8 @@ Page SystemSettings::networkPage() {
     p.groups.push_back(vpnGroup());
     Group f;
     static const bool fw = serviceActive("ufw") || serviceActive("firewalld");
-    f.rows.push_back(withIcon(value(tr("Firewall"), fw ? tr("Active") : tr("Inactive")), "shield.lefthalf.filled", cGray));
+    f.rows.push_back(withIcon(value(tr("Firewall"), fw ? tr("Active") : tr("Inactive")), "shield.lefthalf.filled",
+                              cGray));
     f.rows.push_back(withIcon(value(tr("Local hostname"), S::machine().hostname + ".local"), "desktopcomputer", cGray));
     p.groups.push_back(f);
     return p;
@@ -234,7 +246,9 @@ Group SystemSettings::vpnGroup() {
         r.act = [this, path, name] { push(name, [this, path] { return vpnDetail(path); }, true); };   // the ⓘ button
         g.rows.push_back(r);
     }
-    g.rows.push_back(withIcon(link(tr("Add VPN Configuration…"), [this] { push(N_("Add VPN Configuration"), [this] { return addVpnPage(); }); }),
+    g.rows.push_back(withIcon(link(tr("Add VPN Configuration…"), [this] {
+        push(N_("Add VPN Configuration"), [this] { return addVpnPage(); });
+    }),
                               "plus", cGray));
     return g;
 }
@@ -319,7 +333,8 @@ Page SystemSettings::vpnDetail(const std::string& path) {
     }
     std::string name = v.name;
     Row rm = button(tr("Remove this VPN and its settings"), tr("Remove VPN…"), [this, path, name] {
-        confirm(trf("Remove “%1”?", name), tr("Its settings, keys and saved password are deleted from this computer."), tr("Remove"),
+        confirm(trf("Remove “%1”?", name), tr("Its settings, keys and saved password are deleted from this computer."),
+                tr("Remove"),
                 [this, path] {
                     S::vpnDelete(path, [this](bool ok, const std::string& e) {
                         if (!ok) alert(tr("Couldn't remove the VPN"), e);
@@ -391,7 +406,8 @@ Page SystemSettings::addVpnPage() {
     for (auto& pl : plugins)
         if (!S::vpnSimplePlugin(pl.name)) others += (others.empty() ? "" : ", ") + pl.label;
     Group o;
-    o.subtitle = others.empty() ? tr("Other kinds of VPN need their NetworkManager plugin, such as network-manager-openvpn.")
+    o.subtitle = others.empty()
+        ? tr("Other kinds of VPN need their NetworkManager plugin, such as network-manager-openvpn.")
                                 : trf("%1: import its configuration file. Other kinds need their NetworkManager plugin.", others);
     static const bool editor = system("command -v nm-connection-editor >/dev/null 2>&1") == 0;
     if (editor)
@@ -403,7 +419,9 @@ Page SystemSettings::addVpnPage() {
 }
 
 // a text field as a row: its value, edited in a sheet
-static std::string shortKey(const std::string& k) { return k.size() > 16 ? k.substr(0, 8) + "…" + k.substr(k.size() - 6) : k; }
+static std::string shortKey(const std::string& k) {
+    return k.size() > 16 ? k.substr(0, 8) + "…" + k.substr(k.size() - 6) : k;
+}
 
 Page SystemSettings::wireguardForm() {
     Page p;
@@ -442,7 +460,8 @@ Page SystemSettings::wireguardForm() {
                             tr("Name servers to use while connected, such as 10.0.0.1 (optional).")));
     p.groups.push_back(me);
     Group peer{tr("Server (Peer)")};
-    peer.rows.push_back(field(tr("Public key"), &d.publicKey, d.publicKey.empty() ? tr("Required") : shortKey(d.publicKey),
+    peer.rows.push_back(field(tr("Public key"), &d.publicKey,
+                              d.publicKey.empty() ? tr("Required") : shortKey(d.publicKey),
                               tr("The server's public key.")));
     peer.rows.push_back(field(tr("Endpoint"), &d.endpoint, d.endpoint.empty() ? tr("Required") : d.endpoint,
                               tr("The server's address and port, such as vpn.example.com:51820.")));
@@ -480,7 +499,8 @@ Page SystemSettings::vpnForm(const std::string& plugin) {
     g.rows.push_back(field(tr("Name"), &d.name, d.name, tr("The name shown in the menu bar and in Network settings.")));
     g.rows.push_back(field(tr("Server"), &d.server, d.server.empty() ? tr("Required") : d.server,
                            tr("The VPN server's name or address, such as vpn.example.com.")));
-    g.rows.push_back(field(tr("User name"), &d.user, d.user.empty() ? tr("Required") : d.user, tr("Your user name on the VPN.")));
+    g.rows.push_back(field(tr("User name"), &d.user, d.user.empty() ? tr("Required") : d.user,
+                           tr("Your user name on the VPN.")));
     g.rows.push_back(field(tr("Password"), &d.password, d.password.empty() ? tr("Ask when connecting") : "••••••••",
                            tr("Kept with the VPN's settings. Leave it empty to be asked when you connect."), true));
     if (plugin == "l2tp")
@@ -530,20 +550,26 @@ void SystemSettings::firewallDone(bool ok, const std::string& err, const std::st
 }
 
 void SystemSettings::addFirewallRule() {
-    ask(tr("Allow a Port"), tr("Other computers can connect to this port: 8080/tcp, 53/udp, or a range such as 6000:6010/tcp."),
+    ask(tr("Allow a Port"),
+        tr("Other computers can connect to this port: 8080/tcp, 53/udp, or a range such as 6000:6010/tcp."),
         tr("Allow"), false, [this](const std::string& in) {
             std::string t = in;
             while (!t.empty() && t.back() == ' ') t.pop_back();
             while (!t.empty() && t.front() == ' ') t.erase(0, 1);
-            std::string port = t.substr(0, t.find(' ')), name = t.find(' ') == std::string::npos ? "" : t.substr(t.find(' ') + 1);
+            std::string port = t.substr(0, t.find(' ')),
+                name = t.find(' ') == std::string::npos ? "" : t.substr(t.find(' ') + 1);
             if (port.empty()) return;
             fwBusy_ = true;
             sphere::fw::add("allow", port, name, [this, port](bool ok, const std::string& e) {
-                firewallDone(ok, e.rfind("Not a port", 0) == 0 ? trf("“%1” isn't a port. Type a number from 1 to 65535, with /tcp or /udp if you like.", port) : e,
+                firewallDone(ok, e.rfind("Not a port", 0) == 0
+                             ? trf("“%1” isn't a port. Type a number from 1 to 65535, with /tcp or /udp if you like.",
+                                   port) : e,
                              tr("Couldn't add the rule"));
             });
             redraw();
-        }, "", [](const std::string& in) { return in.find_first_not_of(' ') == std::string::npos ? std::string(" ") : std::string(); });
+        }, "", [](const std::string& in) {
+            return in.find_first_not_of(' ') == std::string::npos ? std::string(" ") : std::string();
+        });
 }
 
 Page SystemSettings::firewallPage() {
@@ -561,7 +587,8 @@ Page SystemSettings::firewallPage() {
         Row hero;
         hero.kind = Kind::Custom;
         hero.height = 84;
-        std::string title = !st.read ? tr("Firewall") : !st.installed ? tr("Firewall Isn't Installed") : on ? tr("Firewall Is On") : tr("Firewall Is Off");
+        std::string title = !st.read ? tr("Firewall") : !st.installed ? tr("Firewall Isn't Installed") : on
+            ? tr("Firewall Is On") : tr("Firewall Is Off");
         std::string sub = !st.installed ? tr("Install ufw to block connections you didn't allow.")
                         : !on ? tr("Other computers can connect to any app that waits for them.")
                         : open ? tr("On, but connections get in unless a rule blocks them.")
@@ -588,7 +615,8 @@ Page SystemSettings::firewallPage() {
     }
     if (st.read && !st.installed) {
         std::string cmd = upd::detect() == upd::Pm::Pacman ? "sudo pacman -S ufw" : "sudo apt install ufw";
-        g.rows.push_back(withDetail(value(tr("To install it"), cmd), tr("Type it in Terminal, then open this pane again")));
+        g.rows.push_back(withDetail(value(tr("To install it"), cmd),
+                                    tr("Type it in Terminal, then open this pane again")));
     } else {
         Row t = toggle(tr("Firewall"), on, [this](bool v) {
             fwBusy_ = true;
@@ -606,10 +634,13 @@ Page SystemSettings::firewallPage() {
 
     Group in{tr("Incoming Connections")};
     {
-        Row d = popup(tr("Connections from other computers"), {tr("Block"), tr("Allow")}, open ? 1 : 0, [this, open](int i) {
+        Row d = popup(tr("Connections from other computers"), {tr("Block"), tr("Allow")}, open ? 1 : 0,
+                      [this, open](int i) {
             if ((i == 1) == open) return;
             fwBusy_ = true;
-            fw::setIncoming(i == 1 ? "allow" : "deny", [this](bool ok, const std::string& e) { firewallDone(ok, e, tr("Couldn't change the firewall")); });
+            fw::setIncoming(i == 1 ? "allow" : "deny", [this](bool ok, const std::string& e) {
+                firewallDone(ok, e, tr("Couldn't change the firewall"));
+            });
             redraw();
         });
         d.detail = open ? tr("Everything gets in except what a rule blocks") : tr("Only the ports you allow are open");
@@ -617,7 +648,8 @@ Page SystemSettings::firewallPage() {
         in.rows.push_back(withIcon(d, "network", cBlue));
     }
     {
-        Row a = toggle(tr("Ask before an app accepts connections"), !settings().flag("firewall.dontAsk"), [this](bool v) {
+        Row a = toggle(tr("Ask before an app accepts connections"), !settings().flag("firewall.dontAsk"),
+                       [this](bool v) {
             settings().setFlag("firewall.dontAsk", !v);
             saveSettings();   // the shell reads it
             redraw();
@@ -633,14 +665,18 @@ Page SystemSettings::firewallPage() {
         rules.rows.push_back(withIcon(r, "lock.fill", cGray));
     } else {
         for (const fw::Rule& ru : st.rules) {
-            std::string svc = ru.simple() && !ru.portTo ? fw::serviceName(ru.port, ru.proto.empty() ? "tcp" : ru.proto) : "";
+            std::string svc = ru.simple() && !ru.portTo ? fw::serviceName(ru.port, ru.proto.empty() ? "tcp" : ru.proto)
+                : "";
             std::string label = !ru.comment.empty() ? ru.comment : !svc.empty() ? svc : ru.text();
             if (label.rfind("velocity: ", 0) == 0) label = label.substr(10);   // the shell's (an app's name)
             std::string act = ru.action == "allow" ? tr("Allowed") : ru.action == "limit" ? tr("Allowed, limited")
                             : ru.action == "reject" ? tr("Refused") : tr("Blocked");
-            std::string where = ru.simple() ? (ru.portTo ? trf("Ports %1–%2", ru.port, ru.portTo) : trf("Port %1", ru.port)) + " (" + protoName(ru.proto) + ")"
+            std::string where = ru.simple()
+                ? (ru.portTo ? trf("Ports %1–%2", ru.port, ru.portTo) : trf("Port %1", ru.port)) + " (" +
+                protoName(ru.proto) + ")"
                                             : ru.text();
-            if (!ru.simple()) {   // "from 192.168.1.0/24 to any port 445 proto tcp": Port 445 (TCP) · from 192.168.1.0/24
+            // "from 192.168.1.0/24 to any port 445 proto tcp": Port 445 (TCP) · from 192.168.1.0/24
+            if (!ru.simple()) {
                 std::string port, proto, from;
                 bool plain = true;
                 for (size_t i = 0; i + 1 < ru.words.size(); i += 2) {
@@ -650,9 +686,11 @@ Page SystemSettings::firewallPage() {
                     else if (k == "from") from = v;
                     else if (!(k == "to" && v == "any")) plain = false;
                 }
-                if (plain && ru.words.size() % 2 == 0 && !port.empty() && port.find_first_not_of("0123456789:") == std::string::npos) {
+                if (plain && ru.words.size() % 2 == 0 && !port.empty() &&
+                    port.find_first_not_of("0123456789:") == std::string::npos) {
                     auto c = port.find(':');
-                    where = (c == std::string::npos ? trf("Port %1", port) : trf("Ports %1–%2", port.substr(0, c), port.substr(c + 1))) +
+                    where = (c == std::string::npos ? trf("Port %1", port)
+                             : trf("Ports %1–%2", port.substr(0, c), port.substr(c + 1))) +
                             " (" + protoName(proto) + ")";
                     if (!from.empty() && from != "any") where += " · " + trf("from %1", from);
                 }
@@ -660,13 +698,16 @@ Page SystemSettings::firewallPage() {
             fw::Rule copy = ru;
             Row r = button(label, tr("Remove"), [this, copy] {
                 fwBusy_ = true;
-                fw::remove(copy, [this](bool ok, const std::string& e) { firewallDone(ok, e, tr("Couldn't remove the rule")); });
+                fw::remove(copy, [this](bool ok, const std::string& e) {
+                    firewallDone(ok, e, tr("Couldn't remove the rule"));
+                });
                 redraw();
             });
             r.detail = act + " · " + where;
             r.enabled = ru.removable() && !fwBusy_;
             bool allow = ru.action == "allow" || ru.action == "limit";
-            rules.rows.push_back(withIcon(r, allow ? "checkmark.shield.fill" : "shield.slash.fill", allow ? cGreen : cRed));
+            rules.rows.push_back(withIcon(r, allow ? "checkmark.shield.fill" : "shield.slash.fill",
+                                          allow ? cGreen : cRed));
         }
         if (st.rules.empty()) rules.rows.push_back(value(tr("No rules yet"), ""));
     }
@@ -677,14 +718,16 @@ Page SystemSettings::firewallPage() {
     }
     p.groups.push_back(rules);
 
-    Group ls{tr("Waiting for Connections"), tr("Apps and services on this computer that other computers can try to reach.")};
+    Group ls{tr("Waiting for Connections"),
+             tr("Apps and services on this computer that other computers can try to reach.")};
     int local = 0;
     for (const fw::Listener& l : fwListeners_) {
         if (l.loopback) { local++; continue; }
         std::string name = listenerName(l);
         std::string svc = fw::serviceName(l.port, l.proto);
         std::string where = trf("Port %1", l.port) + " (" + protoName(l.proto) + ")" + (svc.empty() ? "" : " · " + svc);
-        if (std::string base = l.exe.substr(l.exe.rfind('/') + 1); l.pid >= 0 && !base.empty() && base != name) where += " · " + base;
+        if (std::string base = l.exe.substr(l.exe.rfind('/') + 1); l.pid >= 0 && !base.empty() && base != name)
+            where += " · " + base;
         bool gets = fw::allows(l.port, l.proto);
         const fw::Rule* rule = fw::ruleFor(l.port, l.proto);
         Row r;
@@ -692,7 +735,9 @@ Page SystemSettings::firewallPage() {
             std::string port = std::to_string(l.port) + "/" + l.proto;
             r = button(name, tr("Allow"), [this, port, name] {
                 fwBusy_ = true;
-                fw::add("allow", port, "velocity: " + name, [this](bool ok, const std::string& e) { firewallDone(ok, e, tr("Couldn't add the rule")); });
+                fw::add("allow", port, "velocity: " + name, [this](bool ok, const std::string& e) {
+                    firewallDone(ok, e, tr("Couldn't add the rule"));
+                });
                 redraw();
             });
             r.enabled = !fwBusy_;
@@ -705,7 +750,9 @@ Page SystemSettings::firewallPage() {
         ls.rows.push_back(withIcon(r, l.pid < 0 ? "gearshape.fill" : "terminal.fill", c));
     }
     if (ls.rows.empty()) ls.rows.push_back(value(tr("Nothing is waiting for other computers"), ""));
-    if (local > 0) ls.rows.push_back(withDetail(value(tr("Only on this computer"), std::to_string(local)), tr("Not reachable from other computers")));
+    if (local > 0)
+        ls.rows.push_back(withDetail(value(tr("Only on this computer"), std::to_string(local)),
+                                     tr("Not reachable from other computers")));
     p.groups.push_back(ls);
 
     Group apps{tr("Apps You Answered"), tr("What you said when an app asked. Forget one and it asks again.")};
@@ -716,9 +763,12 @@ Page SystemSettings::firewallPage() {
             sphere::perms::forget("firewall", id);
             redraw();
         });
-        std::string pn = port.substr(0, port.find('/')), pr = port.find('/') == std::string::npos ? "" : port.substr(port.find('/') + 1);
-        r.detail = (e.allow ? tr("Allowed") : tr("Not allowed")) + " · " + trf("Port %1", pn) + " (" + protoName(pr) + ")";
-        apps.rows.push_back(withIcon(r, e.allow ? "checkmark.shield.fill" : "shield.slash.fill", e.allow ? cGreen : cRed));
+        std::string pn = port.substr(0, port.find('/')),
+            pr = port.find('/') == std::string::npos ? "" : port.substr(port.find('/') + 1);
+        r.detail = (e.allow ? tr("Allowed") : tr("Not allowed")) + " · " + trf("Port %1", pn) + " (" + protoName(pr) +
+            ")";
+        apps.rows.push_back(withIcon(r, e.allow ? "checkmark.shield.fill" : "shield.slash.fill",
+                                     e.allow ? cGreen : cRed));
     }
     if (apps.rows.empty()) apps.rows.push_back(value(tr("No apps yet"), ""));
     p.groups.push_back(apps);

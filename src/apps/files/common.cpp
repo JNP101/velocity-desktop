@@ -115,7 +115,8 @@ void sniffProgram(FileEntry& e) {
     if (e.dir || e.size < 52) return;
     const std::string& t = e.type;
     // only files whose name says nothing (or says "program"): documents never get read here
-    bool unknown = t == "application/octet-stream" || t == "application/x-executable" || t == "application/x-pie-executable" ||
+    bool unknown = t == "application/octet-stream" || t == "application/x-executable" ||
+        t == "application/x-pie-executable" ||
                    t == "application/x-sharedlib" || t == "application/x-appimage" || t == "application/vnd.appimage" ||
                    (t == "text/plain" && e.name.find('.') == std::string::npos);
     if (!unknown || !elfProgram(e.path, e.name)) return;
@@ -189,8 +190,17 @@ std::string utf8(uint32_t c) {
     std::string s;
     if (c < 0x80) s += (char)c;
     else if (c < 0x800) { s += (char)(0xC0 | (c >> 6)); s += (char)(0x80 | (c & 0x3F)); }
-    else if (c < 0x10000) { s += (char)(0xE0 | (c >> 12)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
-    else { s += (char)(0xF0 | (c >> 18)); s += (char)(0x80 | ((c >> 12) & 0x3F)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
+    else if (c < 0x10000) {
+        s += (char)(0xE0 | (c >> 12));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
+    else {
+        s += (char)(0xF0 | (c >> 18));
+        s += (char)(0x80 | ((c >> 12) & 0x3F));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
     return s;
 }
 
@@ -268,12 +278,14 @@ void FilesApp::drawIconOf(const FileEntry& e, const Rect& f, bool big, bool thum
         else if (files::parentOf(e.path) == home) {
             static const std::pair<const char*, const char*> special[] = {
                 {"Desktop", "folder desktop"}, {"Documents", "folder docs"}, {"Downloads", "folder downloads"},
-                {"Music", "folder music"}, {"Pictures", "folder pictures"}, {"Videos", "folder videos"}, {"Games", "folder games"},
+                {"Music", "folder music"}, {"Pictures", "folder pictures"}, {"Videos", "folder videos"},
+                {"Games", "folder games"},
                 {"Public", "folder public"}};
             for (auto& [n, fl] : special)
                 if (e.name == n) file = fl;
         }
-        if (file == "folder default" && !e.path.empty() && access(e.path.c_str(), R_OK | X_OK) != 0) file = "folder locked";
+        if (file == "folder default" && !e.path.empty() && access(e.path.c_str(), R_OK | X_OK) != 0)
+            file = "folder locked";
         if (gfx::Texture t = themeIcon(file)) R.image(big ? f : f.inset(-1.5f), t.id, 0);
         else symbol(f.inset(big ? f.w * 0.1f : 0), "folder.fill", Color::rgb(100, 178, 255), 105);
         return;
@@ -312,7 +324,8 @@ void FilesApp::drawIconOf(const FileEntry& e, const Rect& f, bool big, bool thum
     }
     // archives: the icon set's zipped document
     static const char* const archives[] = {"application/zip", "application/x-tar", "application/gzip",
-        "application/x-gzip", "application/x-compressed-tar", "application/x-bzip2", "application/x-bzip-compressed-tar",
+        "application/x-gzip", "application/x-compressed-tar", "application/x-bzip2",
+        "application/x-bzip-compressed-tar",
         "application/x-xz", "application/x-xz-compressed-tar", "application/zstd", "application/x-zstd-compressed-tar",
         "application/x-7z-compressed", "application/vnd.rar", "application/x-rar", "application/x-rar-compressed",
         "application/x-lzma", "application/x-lz4", "application/x-archive", "application/x-cpio"};

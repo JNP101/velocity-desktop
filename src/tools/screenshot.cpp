@@ -65,7 +65,8 @@ const wl_output_listener kOutput = {o_geometry, o_mode, o_done, o_scale, o_name,
 void reg_global(void*, wl_registry* r, uint32_t name, const char* iface, uint32_t ver) {
     if (!strcmp(iface, wl_shm_interface.name)) gShm = (wl_shm*)wl_registry_bind(r, name, &wl_shm_interface, 1);
     else if (!strcmp(iface, zwlr_screencopy_manager_v1_interface.name))
-        gMgr = (zwlr_screencopy_manager_v1*)wl_registry_bind(r, name, &zwlr_screencopy_manager_v1_interface, std::min(ver, 3u));
+        gMgr = (zwlr_screencopy_manager_v1*)wl_registry_bind(r, name, &zwlr_screencopy_manager_v1_interface,
+                                                             std::min(ver, 3u));
     else if (!strcmp(iface, wl_output_interface.name)) {
         Shot s;
         s.output = (wl_output*)wl_registry_bind(r, name, &wl_output_interface, std::min(ver, 4u));
@@ -154,7 +155,8 @@ bool writePng(const std::string& path, const std::vector<Shot>& shots) {
     }
     png_init_io(png, f);
     png_set_compression_level(png, 3);
-    png_set_IHDR(png, info, W, H, 8, PNG_COLOR_TYPE_RGBA, PNG_INTERLACE_NONE, PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
+    png_set_IHDR(png, info, W, H, 8, PNG_COLOR_TYPE_RGBA, PNG_INTERLACE_NONE, PNG_COMPRESSION_TYPE_DEFAULT,
+                 PNG_FILTER_TYPE_DEFAULT);
     png_write_info(png, info);
     std::vector<unsigned char> row(W * 4);
     for (uint32_t y = 0; y < H; y++) {
@@ -257,7 +259,10 @@ int main(int argc, char** argv) {
     if (!each.empty()) {
         for (size_t i = 0; i < gShots.size(); i++) {
             std::string p = each + (gShots[i].name.empty() ? std::to_string(i) : gShots[i].name) + ".png";
-            if (!writePng(p, {gShots[i]})) { fprintf(stderr, "velocity-screenshot: cannot write %s\n", p.c_str()); return 1; }
+            if (!writePng(p, {gShots[i]})) {
+                fprintf(stderr, "velocity-screenshot: cannot write %s\n", p.c_str());
+                return 1;
+            }
             printf("%s\n", p.c_str());
         }
         return 0;

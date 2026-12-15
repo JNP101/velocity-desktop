@@ -146,7 +146,8 @@ bool chooseMode(int fd, Mode& out) {
     }
     if (!best)
         for (const Mode& m : modes)   // all too slow or too big: the fastest, then the smallest
-            if (!best || m.fps > best->fps || (m.fps == best->fps && (long)m.w * m.h < (long)best->w * best->h)) best = &m;
+            if (!best || m.fps > best->fps || (m.fps == best->fps && (long)m.w * m.h < (long)best->w * best->h))
+                best = &m;
     out = *best;
     return true;
 }
@@ -202,7 +203,8 @@ public:
 
     const uint8_t* paint(double t) {
         auto hue = [](double a) {   // a colour wheel, soft (no pure primaries)
-            return Rgb{(int)(150 + 90 * std::cos(a)), (int)(150 + 90 * std::cos(a - 2.094)), (int)(150 + 90 * std::cos(a + 2.094))};
+            return Rgb{(int)(150 + 90 * std::cos(a)), (int)(150 + 90 * std::cos(a - 2.094)),
+                       (int)(150 + 90 * std::cos(a + 2.094))};
         };
         Rgb a = hue(t * 0.35), b = hue(t * 0.35 + 2.4);
         // the gradient runs from the top-left to the bottom-right: k = 0..1024
@@ -237,7 +239,8 @@ public:
             int g = s[i] == ':' ? 10 : s[i] - '0';
             for (int gy = 0; gy < 7; gy++)
                 for (int gx = 0; gx < 5; gx++)
-                    if (kGlyphs[g][gy] & (0x10 >> gx)) box(tx + ((int)i * 6 + gx) * scale, ty + gy * scale, scale, scale, {250, 250, 250});
+                    if (kGlyphs[g][gy] & (0x10 >> gx))
+                        box(tx + ((int)i * 6 + gx) * scale, ty + gy * scale, scale, scale, {250, 250, 250});
         }
         return rgb_.data();
     }
@@ -320,8 +323,10 @@ std::vector<Device> listDevices() {
             // the node's own capabilities (device_caps), not the whole device's
             uint32_t c = (cap.capabilities & V4L2_CAP_DEVICE_CAPS) ? cap.device_caps : cap.capabilities;
             if ((c & V4L2_CAP_VIDEO_CAPTURE) && (c & V4L2_CAP_STREAMING))
-                out.push_back({path, std::string((const char*)cap.card, strnlen((const char*)cap.card, sizeof cap.card)),
-                               std::string((const char*)cap.bus_info, strnlen((const char*)cap.bus_info, sizeof cap.bus_info))});
+                out.push_back({path, std::string((const char*)cap.card,
+                                                 strnlen((const char*)cap.card, sizeof cap.card)),
+                               std::string((const char*)cap.bus_info,
+                                           strnlen((const char*)cap.bus_info, sizeof cap.bus_info))});
         }
         close(fd);
     }
@@ -336,7 +341,8 @@ std::string deviceSignature() {
             struct stat st;
             if (stat(("/dev/" + std::string(e->d_name)).c_str(), &st) != 0) continue;
             char b[128];
-            snprintf(b, sizeof b, "%s:%lx:%o:%u:%u;", e->d_name, (unsigned long)st.st_rdev, (unsigned)st.st_mode, (unsigned)st.st_uid,
+            snprintf(b, sizeof b, "%s:%lx:%o:%u:%u;", e->d_name, (unsigned long)st.st_rdev, (unsigned)st.st_mode,
+                     (unsigned)st.st_uid,
                      (unsigned)st.st_gid);
             nodes.push_back(b);
         }
@@ -567,7 +573,8 @@ void Capture::runV4l2(const Device& d) {
         // drivers that leave bytesused at 0 mean the whole buffer
         uint32_t used = b.bytesused ? b.bytesused : b.length;
         // a buffer flagged bad (a USB hiccup) or short is skipped, not shown half-drawn
-        if (!(b.flags & V4L2_BUF_FLAG_ERROR) && b.index < s.bufs.size() && used >= (uint32_t)(stride * (h - 1) + w * 2)) {
+        if (!(b.flags & V4L2_BUF_FLAG_ERROR) && b.index < s.bufs.size() &&
+            used >= (uint32_t)(stride * (h - 1) + w * 2)) {
             yuyvToFrame((const uint8_t*)s.bufs[b.index].p, w, h, stride, mirror_, work_);
             publish();
             setState(State::Streaming, desc);

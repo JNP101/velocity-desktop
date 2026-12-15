@@ -152,7 +152,9 @@ void Files::reload() {
 void Files::sortEntries(std::vector<FileEntry>& v) const {
     auto byName = [](const FileEntry& a, const FileEntry& b) {
         return std::lexicographical_compare(a.name.begin(), a.name.end(), b.name.begin(), b.name.end(),
-                                            [](char x, char y) { return tolower((unsigned char)x) < tolower((unsigned char)y); });
+                                            [](char x, char y) {
+                                                return tolower((unsigned char)x) < tolower((unsigned char)y);
+                                            });
     };
     int key = sortKey_;
     // Settings ▸ Advanced: folders on top when sorted by name (0), always (1), never (2)
@@ -241,7 +243,8 @@ std::vector<std::string> Files::columnChain() {
     std::vector<std::string> chain;
     if (isVirtual() || isTrash() || deepSearch() || cwd_.empty() || cwd_[0] != '/') return chain;
     auto under = [](const std::string& p, const std::string& root) {
-        return root == "/" ? p != "/" : p.size() > root.size() && p.compare(0, root.size(), root) == 0 && p[root.size()] == '/';
+        return root == "/" ? p != "/" : p.size() > root.size() && p.compare(0, root.size(), root) == 0 &&
+            p[root.size()] == '/';
     };
     if (colRoot_.empty() || (cwd_ != colRoot_ && !under(cwd_, colRoot_))) {
         // the nearest sidebar place above (Home, Documents, a disk), else /
@@ -313,7 +316,8 @@ bool Files::enabled(const FileEntry& e) const {
         } else {
             if (pat.size() > 2 && pat.compare(pat.size() - 2, 2, "/*") == 0) {
                 if (e.type.rfind(pat.substr(0, pat.size() - 1), 0) == 0) return true;
-            } else if (g_content_type_is_a(e.type.c_str(), pat.c_str()) || g_content_type_is_mime_type(e.type.c_str(), pat.c_str())) {
+            } else if (g_content_type_is_a(e.type.c_str(), pat.c_str()) ||
+                       g_content_type_is_mime_type(e.type.c_str(), pat.c_str())) {
                 return true;
             }
         }
@@ -721,7 +725,8 @@ int main(int argc, char** argv) {
     if (argc > 1 && !strcmp(argv[1], "--settings")) return finder::runSettings(argc, argv);
     std::vector<char*> rest = {argv[0]};
     if (argc > 2 && !strcmp(argv[1], "--choose")) {
-        // velocity-files --choose open|save [--multiple] [--directory] [--save-files] [--title T] [--accept L] [--folder DIR]
+        // velocity-files --choose open|save [--multiple] [--directory] [--save-files] [--title T] [--accept L]
+        //              [--folder DIR]
         //              [--name N] [--filter "Name<TAB>0<TAB>*.png<TAB>1<TAB>image/png"]... [--current-filter I]
         gChooser.on = true;
         gChooser.save = !strcmp(argv[2], "save");
@@ -747,7 +752,8 @@ int main(int argc, char** argv) {
                 }
                 Filter f;
                 f.name = parts.empty() ? "" : parts[0];
-                for (size_t k = 1; k + 1 < parts.size(); k += 2) f.pats.push_back({atoi(parts[k].c_str()), parts[k + 1]});
+                for (size_t k = 1; k + 1 < parts.size(); k += 2)
+                    f.pats.push_back({atoi(parts[k].c_str()), parts[k + 1]});
                 gChooser.filters.push_back(f);
             } else rest.push_back(argv[i]);
         }

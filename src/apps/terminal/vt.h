@@ -28,7 +28,14 @@ struct Color {
     enum Kind : uint8_t { Default, Indexed, True } kind = Default;
     uint8_t r = 0, g = 0, b = 0;   // Indexed: r is the index
     static Color index(int i) { Color c; c.kind = Indexed; c.r = (uint8_t)i; return c; }
-    static Color rgb(int r, int g, int b) { Color c; c.kind = True; c.r = (uint8_t)r; c.g = (uint8_t)g; c.b = (uint8_t)b; return c; }
+    static Color rgb(int r, int g, int b) {
+        Color c;
+        c.kind = True;
+        c.r = (uint8_t)r;
+        c.g = (uint8_t)g;
+        c.b = (uint8_t)b;
+        return c;
+    }
     bool operator==(const Color& o) const { return kind == o.kind && r == o.r && g == o.g && b == o.b; }
     bool operator!=(const Color& o) const { return !(*this == o); }
 };
@@ -46,7 +53,9 @@ struct Cell {
     uint8_t width = 1;      // 2: the left half of a wide character; 0: its right half
     uint16_t attrs = 0;
     Color fg, bg;
-    bool operator==(const Cell& o) const { return ch == o.ch && width == o.width && attrs == o.attrs && fg == o.fg && bg == o.bg; }
+    bool operator==(const Cell& o) const {
+        return ch == o.ch && width == o.width && attrs == o.attrs && fg == o.fg && bg == o.bg;
+    }
 };
 
 struct Line {
@@ -113,7 +122,8 @@ public:
     std::string encodeKey(uint32_t keysym, uint32_t utf32, bool ctrl, bool alt, bool shift) const;
     // a mouse event at cell (col, row) 0-based; button 0 left, 1 middle, 2 right, 64/65 wheel up/down,
     // -1 motion without a button; "" if the program didn't ask for it
-    std::string encodeMouse(int button, int col, int row, bool press, bool motion, bool shift, bool alt, bool ctrl) const;
+    std::string encodeMouse(int button, int col, int row, bool press, bool motion, bool shift, bool alt,
+                            bool ctrl) const;
     std::string encodePaste(const std::string& text) const;
     std::string encodeFocus(bool in) const { return focusEvents_ ? (in ? "\x1b[I" : "\x1b[O") : ""; }
 

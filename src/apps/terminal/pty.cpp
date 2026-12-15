@@ -21,7 +21,8 @@ namespace term {
 
 Pty::~Pty() { hangup(); }
 
-bool Pty::spawn(const std::vector<std::string>& argv, const std::string& argv0, const std::string& cwd, int cols, int rows,
+bool Pty::spawn(const std::vector<std::string>& argv, const std::string& argv0, const std::string& cwd, int cols,
+                int rows,
                 std::string* error) {
     if (argv.empty()) {
         if (error) *error = "nothing to run";   // English: main.cpp's spawnError() translates these two

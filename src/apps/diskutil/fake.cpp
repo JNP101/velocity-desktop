@@ -45,16 +45,20 @@ State build() {
     a.bus = "nvme";
     a.size = 1000204886016ull;
     a.table = "gpt";
-    Volume efi = part(a.id, "/dev/nvme0n1p1", 1, 1 * MiB, 512 * MiB, "vfat", "EFI", "c12a7328-f81f-11d2-ba4b-00a0c93ec93b");
+    Volume efi = part(a.id, "/dev/nvme0n1p1", 1, 1 * MiB, 512 * MiB, "vfat", "EFI",
+                      "c12a7328-f81f-11d2-ba4b-00a0c93ec93b");
     efi.bootable = true;
     efi.partName = "EFI system partition";
     mounted(efi, "/boot/efi", 38 * MiB);
-    Volume root = part(a.id, "/dev/nvme0n1p2", 2, 513 * MiB, 320 * GiB, "ext4", "Velocity OS", "0fc63daf-8483-4772-8e79-3d69d8477de4");
+    Volume root = part(a.id, "/dev/nvme0n1p2", 2, 513 * MiB, 320 * GiB, "ext4", "Velocity OS",
+                       "0fc63daf-8483-4772-8e79-3d69d8477de4");
     root.system = true;
     mounted(root, "/", 118 * GiB);
-    Volume win = part(a.id, "/dev/nvme0n1p3", 3, 513 * MiB + 320 * GiB, 420 * GiB, "ntfs", "Windows", "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7");
+    Volume win = part(a.id, "/dev/nvme0n1p3", 3, 513 * MiB + 320 * GiB, 420 * GiB, "ntfs", "Windows",
+                      "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7");
     win.partName = "Basic data partition";
-    Volume priv = part(a.id, "/dev/nvme0n1p4", 4, 513 * MiB + 740 * GiB, 64 * GiB, "crypto_LUKS", "", "0fc63daf-8483-4772-8e79-3d69d8477de4");
+    Volume priv = part(a.id, "/dev/nvme0n1p4", 4, 513 * MiB + 740 * GiB, 64 * GiB, "crypto_LUKS", "",
+                       "0fc63daf-8483-4772-8e79-3d69d8477de4");
     a.vols = {efi, root, win, priv};
     s.disks.push_back(a);
 
@@ -68,9 +72,11 @@ State build() {
     b.rotational = true;
     b.size = 2000398934016ull;
     b.table = "gpt";
-    Volume pv = part(b.id, "/dev/sda1", 1, 1 * MiB, 1800 * GiB, "LVM2_member", "", "e6d6d379-f507-44c2-a23c-238f2a3df928");
+    Volume pv = part(b.id, "/dev/sda1", 1, 1 * MiB, 1800 * GiB, "LVM2_member", "",
+                     "e6d6d379-f507-44c2-a23c-238f2a3df928");
     pv.vg = "vgdata";
-    Volume sw = part(b.id, "/dev/sda2", 2, 1 * MiB + 1800 * GiB, 16 * GiB, "swap", "", "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f");
+    Volume sw = part(b.id, "/dev/sda2", 2, 1 * MiB + 1800 * GiB, 16 * GiB, "swap", "",
+                     "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f");
     sw.swapOn = true;
     b.vols = {pv, sw};
     s.disks.push_back(b);
@@ -86,7 +92,8 @@ State build() {
         z.rotational = true;
         z.size = 4000787030016ull;
         z.table = "gpt";
-        Volume m = part(z.id, z.device + "1", 1, 1 * MiB, z.size - 9 * MiB, "zfs_member", "tank", "6a898cc3-1dd2-11b2-99a6-080020736631");
+        Volume m = part(z.id, z.device + "1", 1, 1 * MiB, z.size - 9 * MiB, "zfs_member", "tank",
+                        "6a898cc3-1dd2-11b2-99a6-080020736631");
         m.pool = "tank";
         z.vols = {m};
         s.disks.push_back(z);

@@ -138,7 +138,8 @@ void Monitor::sample(bool withIo, bool withSockets, bool withGpu) {
         unsigned long flags = 0;
         unsigned long long ut = 0, stm = 0, start = 0;
         long nthreads = 0;
-        if (sscanf(stat.c_str() + rp + 2, "%c %d %*d %*d %*d %*d %lu %*u %*u %*u %*u %llu %llu %*d %*d %*d %*d %ld %*d %llu",
+        if (sscanf(stat.c_str() + rp + 2,
+                   "%c %d %*d %*d %*d %*d %lu %*u %*u %*u %*u %llu %llu %*d %*d %*d %*d %ld %*d %llu",
                    &st, &ppid, &flags, &ut, &stm, &nthreads, &start) < 7)
             continue;
         p.state = st;
@@ -185,7 +186,8 @@ void Monitor::sample(bool withIo, bool withSockets, bool withGpu) {
             if (n > 0) {
                 buf[n] = 0;
                 c.exe = buf;
-                if (c.exe.size() > 10 && c.exe.compare(c.exe.size() - 10, 10, " (deleted)") == 0) c.exe.resize(c.exe.size() - 10);
+                if (c.exe.size() > 10 && c.exe.compare(c.exe.size() - 10, 10, " (deleted)") == 0)
+                    c.exe.resize(c.exe.size() - 10);
             }
             // the kernel cuts names to 15 characters: the program's full name if it starts the same
             std::string b0 = baseName(arg0);
@@ -206,7 +208,8 @@ void Monitor::sample(bool withIo, bool withSockets, bool withGpu) {
         if (withIo && p.uid == me) {
             std::string io = slurp(dir + "/io", 4096);
             if (size_t r = io.find("read_bytes:"); r != std::string::npos) p.readBytes = atoll(io.c_str() + r + 11);
-            if (size_t w = io.find("\nwrite_bytes:"); w != std::string::npos) p.writtenBytes = atoll(io.c_str() + w + 13);
+            if (size_t w = io.find("\nwrite_bytes:"); w != std::string::npos)
+                p.writtenBytes = atoll(io.c_str() + w + 13);
         }
         if (withDrm && p.uid == me) {
             DrmUse u = readDrm(dir, key, seenClients);
@@ -300,7 +303,8 @@ void Monitor::readCpu() {
     // cpu  user nice system idle iowait irq softirq steal
     std::string s = slurp("/proc/stat", 4096);
     unsigned long long v[8] = {};
-    if (sscanf(s.c_str(), "cpu %llu %llu %llu %llu %llu %llu %llu %llu", &v[0], &v[1], &v[2], &v[3], &v[4], &v[5], &v[6],
+    if (sscanf(s.c_str(), "cpu %llu %llu %llu %llu %llu %llu %llu %llu", &v[0], &v[1], &v[2], &v[3], &v[4], &v[5],
+               &v[6],
                &v[7]) < 4)
         return;
     unsigned long long d[8], total = 0;
@@ -350,7 +354,8 @@ void Monitor::readDisk() {
         pos = end + 1;
         char name[64] = {0};
         unsigned long long rd = 0, rsec = 0, wr = 0, wsec = 0;
-        if (sscanf(line.c_str(), " %*u %*u %63s %llu %*u %llu %*u %llu %*u %llu", name, &rd, &rsec, &wr, &wsec) < 5) continue;
+        if (sscanf(line.c_str(), " %*u %*u %63s %llu %*u %llu %*u %llu %*u %llu", name, &rd, &rsec, &wr, &wsec) < 5)
+            continue;
         std::string n = name;
         // whole disks only (partitions, loop devices and device-mapper / RAID volumes would count twice)
         if (n.rfind("loop", 0) == 0 || n.rfind("ram", 0) == 0 || n.rfind("zram", 0) == 0 || n.rfind("dm-", 0) == 0 ||
@@ -366,7 +371,8 @@ void Monitor::readDisk() {
         auto per = [&](unsigned long long now, unsigned long long was) {
             return (unsigned long long)std::llround((double)(now - std::min(was, now)) / dt_);
         };
-        diskRate = {per(t.a, diskPrev_.a), per(t.b, diskPrev_.b), per(t.bytesA, diskPrev_.bytesA), per(t.bytesB, diskPrev_.bytesB)};
+        diskRate = {per(t.a, diskPrev_.a), per(t.b, diskPrev_.b), per(t.bytesA, diskPrev_.bytesA),
+                    per(t.bytesB, diskPrev_.bytesB)};
     }
     disk = diskPrev_ = t;
 }
@@ -387,7 +393,8 @@ void Monitor::readNet() {
         ifname.erase(0, ifname.find_first_not_of(' '));
         if (ifname == "lo") continue;
         unsigned long long rb = 0, rp = 0, tb = 0, tp = 0;
-        if (sscanf(line.c_str() + colon + 1, " %llu %llu %*u %*u %*u %*u %*u %*u %llu %llu", &rb, &rp, &tb, &tp) < 4) continue;
+        if (sscanf(line.c_str() + colon + 1, " %llu %llu %*u %*u %*u %*u %*u %*u %llu %llu", &rb, &rp, &tb, &tp) < 4)
+            continue;
         t.a += rp;
         t.b += tp;
         t.bytesA += rb;
@@ -397,7 +404,8 @@ void Monitor::readNet() {
         auto per = [&](unsigned long long now, unsigned long long was) {
             return (unsigned long long)std::llround((double)(now - std::min(was, now)) / dt_);
         };
-        netRate = {per(t.a, netPrev_.a), per(t.b, netPrev_.b), per(t.bytesA, netPrev_.bytesA), per(t.bytesB, netPrev_.bytesB)};
+        netRate = {per(t.a, netPrev_.a), per(t.b, netPrev_.b), per(t.bytesA, netPrev_.bytesA),
+                   per(t.bytesB, netPrev_.bytesB)};
     }
     net = netPrev_ = t;
 }
@@ -461,7 +469,8 @@ std::string pciName(const std::string& vendor, const std::string& device) {
         if (dname.empty()) return short_ + " " + tr("GPU");
         // the marketing name in brackets, when there is one ("Navi 23 [Radeon RX 6600/6600 XT/6600M]")
         auto a = dname.find('['), b = dname.rfind(']');
-        std::string n = a != std::string::npos && b != std::string::npos && b > a ? dname.substr(a + 1, b - a - 1) : dname;
+        std::string n = a != std::string::npos && b != std::string::npos && b > a ? dname.substr(a + 1, b - a - 1)
+            : dname;
         return n.rfind(short_, 0) == 0 ? n : short_ + " " + n;
     }
     return short_.empty() ? tr("GPU") : short_ + " " + tr("GPU");
@@ -493,7 +502,8 @@ void Monitor::findGpus() {
         Gpu g;
         g.card = card;
         g.driver = baseName(buf);
-        if (g.driver == "simple-framebuffer" || g.driver == "simpledrm" || g.driver == "vgem" || g.driver == "vkms") continue;
+        if (g.driver == "simple-framebuffer" || g.driver == "simpledrm" || g.driver == "vgem" || g.driver == "vkms")
+            continue;
         if (char* rp = realpath(dev.c_str(), nullptr)) {
             g.pci = baseName(rp);
             free(rp);
@@ -509,7 +519,8 @@ void Monitor::findGpus() {
     gpus = found;
 }
 
-Monitor::DrmUse Monitor::readDrm(const std::string& dir, std::pair<int, unsigned long long> key, std::set<std::string>& seen) {
+Monitor::DrmUse Monitor::readDrm(const std::string& dir, std::pair<int, unsigned long long> key,
+                                 std::set<std::string>& seen) {
     DrmUse u;
     DIR* fd = opendir((dir + "/fd").c_str());
     if (!fd) return u;
@@ -548,7 +559,8 @@ Monitor::DrmUse Monitor::readDrm(const std::string& dir, std::pair<int, unsigned
             while (*v == ' ' || *v == '\t') v++;
             if (k.rfind("engine-capacity-", 0) == 0) cap[pdev + "/" + k.substr(16)] = std::max(1, atoi(v));
             else if (k.rfind("engine-", 0) == 0) u.ns[pdev + "/" + k.substr(7)] += strtoull(v, nullptr, 10);
-            else if (k.rfind("total-cycles-", 0) == 0) u.ns[pdev + "/" + k.substr(13) + "#t"] += strtoull(v, nullptr, 10);
+            else if (k.rfind("total-cycles-", 0) == 0)
+                u.ns[pdev + "/" + k.substr(13) + "#t"] += strtoull(v, nullptr, 10);
             else if (k.rfind("cycles-", 0) == 0) u.ns[pdev + "/" + k.substr(7) + "#c"] += strtoull(v, nullptr, 10);
             else if (k.rfind("resident-", 0) == 0) resident[pdev] += withUnit(v);
             else if (k.rfind("memory-", 0) == 0) memory[pdev] += withUnit(v);
@@ -624,7 +636,8 @@ void Monitor::readGpus(const std::map<std::string, std::map<std::string, double>
             g.maxFreq = m;
         } else if (g.driver == "xe") {
             for (auto& tile : listDir(dev, "tile"))
-                for (auto& gt : listDir(dev + "/" + tile, "gt")) idleFiles.push_back(dev + "/" + tile + "/" + gt + "/gtidle/idle_residency_ms");
+                for (auto& gt : listDir(dev + "/" + tile, "gt"))
+                    idleFiles.push_back(dev + "/" + tile + "/" + gt + "/gtidle/idle_residency_ms");
             g.freq = (int)fileNum(dev + "/tile0/gt0/freq0/act_freq");
             g.maxFreq = (int)fileNum(dev + "/tile0/gt0/freq0/max_freq");
         }
@@ -665,7 +678,9 @@ void Monitor::readGpus(const std::map<std::string, std::map<std::string, double>
             std::string bus = g.pci.size() >= 7 ? g.pci.substr(g.pci.size() - 7) : g.pci;
             if (auto it = smi.find(bus); it != smi.end()) {
                 auto& f = it->second;
-                auto num = [](const std::string& s) { return !s.empty() && isdigit((unsigned char)s[0]) ? atof(s.c_str()) : -1.0; };
+                auto num = [](const std::string& s) {
+                    return !s.empty() && isdigit((unsigned char)s[0]) ? atof(s.c_str()) : -1.0;
+                };
                 g.busy = num(f[1]);
                 g.memUsed = num(f[2]) < 0 ? -1 : (long long)(num(f[2]) * 1024 * 1024);
                 g.memTotal = num(f[3]) < 0 ? -1 : (long long)(num(f[3]) * 1024 * 1024);

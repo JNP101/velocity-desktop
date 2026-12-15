@@ -22,7 +22,8 @@ namespace sc {
 constexpr int kBorder = 6;   // invisible resize border around windows with a Velocity OS frame
 
 // ================================================================== hit testing
-Tagged* tagAt(Server* s, double lx, double ly, wlr_surface** surface, double* sx, double* sy, wlr_scene_node** nodeOut) {
+Tagged* tagAt(Server* s, double lx, double ly, wlr_surface** surface, double* sx, double* sy,
+              wlr_scene_node** nodeOut) {
     *surface = nullptr;
     wlr_scene_node* node = wlr_scene_node_at(&s->scene->tree.node, lx, ly, sx, sy);
     if (nodeOut) *nodeOut = node;
@@ -40,7 +41,8 @@ Tagged* tagAt(Server* s, double lx, double ly, wlr_surface** surface, double* sx
 static uint32_t borderEdges(View* v, double lx, double ly) {
     if (!v->ssd || v->maximized || v->fullscreen || !v->mapped || v->minimized) return 0;
     wlr_box f = v->frameBox();
-    if (lx < f.x - kBorder || ly < f.y - kBorder || lx > f.x + f.width + kBorder || ly > f.y + f.height + kBorder) return 0;
+    if (lx < f.x - kBorder || ly < f.y - kBorder || lx > f.x + f.width + kBorder || ly > f.y + f.height + kBorder)
+        return 0;
     uint32_t e = 0;
     if (lx < f.x) e |= WLR_EDGE_LEFT;
     if (lx >= f.x + f.width) e |= WLR_EDGE_RIGHT;
@@ -118,7 +120,8 @@ void Server::processMotion(uint32_t timeMs) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
     if (mirrorOn) mirrorCursors();
     if (chooserMotion()) return;
-    if (dragIcon) wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
+    if (dragIcon)
+        wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
     if (mode == CursorMode::Move && grabView) {
         View* v = grabView;
         int nx = (int)std::lround(cursor->x - grabX), ny = (int)std::lround(cursor->y - grabY);
@@ -225,7 +228,8 @@ void Server::beginResize(View* v, uint32_t edges) {
 }
 
 static void endGrab(Server* s) {
-    if (s->mode == CursorMode::Resize && s->grabView && s->grabView->xdg) wlr_xdg_toplevel_set_resizing(s->grabView->xdg, false);
+    if (s->mode == CursorMode::Resize && s->grabView && s->grabView->xdg)
+        wlr_xdg_toplevel_set_resizing(s->grabView->xdg, false);
     if (s->grabView && s->mode == CursorMode::Move) s->grabView->updateOutput();
     s->mode = CursorMode::Passthrough;
     s->grabView = nullptr;
@@ -383,7 +387,8 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
             if (view) focusView(view);
             if (hit->kind == Kind::Layer) {
                 auto* l = static_cast<LayerSurf*>(hit);
-                if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) focusLayer(l);
+                if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE)
+                    focusLayer(l);
             }
             p.surf = surf;
             p.ox = lx - sx;
@@ -509,13 +514,17 @@ void Server::loadBindings(const std::string& path) {
     bindings.clear();
     if (path.empty()) {
         // a few defaults when the session gives none
-        for (const char* l : {"A-Tab switcher", "A-S-Tab switcher-back", "W-Tab mission-control", "A-F4 close", "W-w close", "W-m minimize",
-                              "W-Up maximize", "W-Down unmaximize", "W-Left snap-left", "W-Right snap-right", "W-f fullscreen",
+        for (const char* l : {"A-Tab switcher", "A-S-Tab switcher-back", "W-Tab mission-control", "A-F4 close",
+                              "W-w close", "W-m minimize",
+                              "W-Up maximize", "W-Down unmaximize", "W-Left snap-left", "W-Right snap-right",
+                              "W-f fullscreen",
                               "Print screenshot screen", "W-S-3 screenshot screen", "C-W-S-3 screenshot screen",
-                              "W-S-4 screenshot area", "C-W-S-4 screenshot area", "W-S-5 screenshot", "C-W-Escape record stop",
+                              "W-S-4 screenshot area", "C-W-S-4 screenshot area", "W-S-5 screenshot",
+                              "C-W-Escape record stop",
                               "W-S-Left display-left", "W-S-Right display-right", "W-S-Up display-up",
                               "W-S-Down display-down", "C-W-S-Right display-next", "W-p screen-mode", "C-W-l lineup",
-                              "C-A-Left space-prev", "C-A-Right space-next", "C-W-Left space-prev", "C-W-Right space-next",
+                              "C-A-Left space-prev", "C-A-Right space-next", "C-W-Left space-prev",
+                              "C-W-Right space-next",
                               "C-A-S-Left space-move-prev", "C-A-S-Right space-move-next",
                               "C-W-1 space 1", "C-W-2 space 2", "C-W-3 space 3", "C-W-4 space 4", "C-W-5 space 5",
                               "C-W-6 space 6", "C-W-7 space 7", "C-W-8 space 8", "C-W-9 space 9"}) {
@@ -624,7 +633,8 @@ bool Server::runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool over
         if (b.sym != sym && xkb_keysym_to_lower(b.sym) != lower) continue;
         // over Mission Control, the switcher and Super+P: screenshots, recordings and the media keys
         // (volume, brightness, play...) only
-        if (overAll && b.action != "screenshot" && b.action != "record" && !(b.sym >= 0x1008FF00 && b.sym <= 0x1008FFFF)) continue;
+        if (overAll && b.action != "screenshot" && b.action != "record" &&
+            !(b.sym >= 0x1008FF00 && b.sym <= 0x1008FFFF)) continue;
         runAction(b.action, b.arg);
         return true;
     }
@@ -645,7 +655,8 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
     // and as on the first layout (usually US): shortcuts work the same while typing Thai
     const xkb_keysym_t* base;
     int nb = lay == 0 ? 0 : xkb_keymap_key_get_syms_by_level(k->kb->keymap, code, 0, 0, &base);
-    uint32_t mods = wlr_keyboard_get_modifiers(k->kb) & (WLR_MODIFIER_LOGO | WLR_MODIFIER_ALT | WLR_MODIFIER_CTRL | WLR_MODIFIER_SHIFT);
+    uint32_t mods = wlr_keyboard_get_modifiers(k->kb) & (WLR_MODIFIER_LOGO | WLR_MODIFIER_ALT | WLR_MODIFIER_CTRL |
+                                                         WLR_MODIFIER_SHIFT);
     bool handled = false;
 
     if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
@@ -698,7 +709,8 @@ static void newKeyboard(Server* s, wlr_input_device* dev) {
     Keyboard* k = addKeyboard(s, dev);
     k->own = true;
     xkb_context* ctx = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
-    xkb_keymap* km = xkb_keymap_new_from_names(ctx, nullptr, XKB_KEYMAP_COMPILE_NO_FLAGS);   // XKB_DEFAULT_* from the session
+    // XKB_DEFAULT_* from the session
+    xkb_keymap* km = xkb_keymap_new_from_names(ctx, nullptr, XKB_KEYMAP_COMPILE_NO_FLAGS);
     if (!km) {
         xkb_rule_names us{};
         us.layout = "us";
@@ -837,7 +849,8 @@ void Server::setupInput() {
         auto* ev = static_cast<wlr_pointer_motion_event*>(d);
         showCursorAgain();
         wlr_cursor_move(cursor, &ev->pointer->base, ev->delta_x, ev->delta_y);
-        wlr_relative_pointer_manager_v1_send_relative_motion(relPointer, seat, (uint64_t)ev->time_msec * 1000, ev->delta_x,
+        wlr_relative_pointer_manager_v1_send_relative_motion(relPointer, seat, (uint64_t)ev->time_msec * 1000,
+                                                             ev->delta_x,
                                                              ev->delta_y, ev->unaccel_dx, ev->unaccel_dy);
         processMotion(ev->time_msec);
     });
@@ -847,7 +860,9 @@ void Server::setupInput() {
         wlr_cursor_warp_absolute(cursor, &ev->pointer->base, ev->x, ev->y);
         processMotion(ev->time_msec);
     });
-    cursorButton.on(&cursor->events.button, [this](void* d) { onButton(this, static_cast<wlr_pointer_button_event*>(d)); });
+    cursorButton.on(&cursor->events.button, [this](void* d) {
+        onButton(this, static_cast<wlr_pointer_button_event*>(d));
+    });
     cursorAxis.on(&cursor->events.axis, [this](void* d) {
         auto* ev = static_cast<wlr_pointer_axis_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
@@ -992,7 +1007,8 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "graphics ", 9)) s->setGraphics(line + 9);
             else if (!strncmp(line, "appearance ", 11)) s->setDark(!strcmp(line + 11, "dark"));   // light / dark
             else if (!strncmp(line, "blur-scale ", 11)) s->setBlurScale((float)atof(line + 11));   // Appearance's glass
-            else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);   // the shell: System Settings' choices
+            // the shell: System Settings' choices
+            else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);
             else if (!strncmp(line, "titlebar-dbl ", 13)) s->titlebarDblAction = line + 13;
             else if (!strncmp(line, "double-click ", 13)) {
                 int ms = atoi(line + 13);
@@ -1036,7 +1052,8 @@ void Server::publishLayout(int group) {
     layoutShown = group;
     static xkb_keymap* km = nullptr;   // the session's layouts (XKB_DEFAULT_*), for their names
     static std::string kmFor = "\x01";
-    if (const char* l = getenv("XKB_DEFAULT_LAYOUT"); kmFor != std::string(l ? l : "") + "|" + (getenv("XKB_DEFAULT_VARIANT") ?: "")) {
+    if (const char* l = getenv("XKB_DEFAULT_LAYOUT"); kmFor != std::string(l ? l : "") + "|" +
+        (getenv("XKB_DEFAULT_VARIANT") ?: "")) {
         kmFor = std::string(l ? l : "") + "|" + (getenv("XKB_DEFAULT_VARIANT") ?: "");   // setKeymap changed them
         if (km) xkb_keymap_unref(km);
         xkb_context* ctx = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
@@ -1060,7 +1077,8 @@ void Server::publishLayout(int group) {
     xkb_layout_index_t n = xkb_keymap_num_layouts(km);
     for (xkb_layout_index_t i = 0; i < n; i++) {
         const char* name = xkb_keymap_layout_get_name(km, i);
-        out += (i < codes.size() && !codes[i].empty() ? codes[i] : std::string("us")) + "\t" + (name ? name : "") + "\n";
+        out += (i < codes.size() && !codes[i].empty() ? codes[i] : std::string("us")) + "\t" + (name ? name : "") +
+            "\n";
     }
     std::string tmp = layoutFile + ".part";
     if (FILE* f = fopen(tmp.c_str(), "w")) {
@@ -1082,7 +1100,8 @@ void Server::setKeymap(const std::string& layouts, const std::string& variants, 
     xkb_keymap* km = xkb_keymap_new_from_names(ctx, nullptr, XKB_KEYMAP_COMPILE_NO_FLAGS);
     xkb_context_unref(ctx);
     if (!km) {
-        fprintf(stderr, "[compositor] keymap %s / %s / %s: not compiled\n", layouts.c_str(), variants.c_str(), options.c_str());
+        fprintf(stderr, "[compositor] keymap %s / %s / %s: not compiled\n", layouts.c_str(), variants.c_str(),
+                options.c_str());
         return;
     }
     fprintf(stderr, "[compositor] keymap %s / %s / %s\n", layouts.c_str(), variants.c_str(), options.c_str());

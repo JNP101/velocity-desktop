@@ -7,11 +7,13 @@ namespace settings {
 Page SystemSettings::generalPage() {
     Page p;
     p.heroTitle = tr("General");
-    p.heroText = tr("Manage your overall setup and preferences for this computer, such as storage, login items and the date.");
+    p.heroText =
+        tr("Manage your overall setup and preferences for this computer, such as storage, login items and the date.");
     p.heroIcon = "gearshape.fill";
     p.heroTile = cGray;
     Group a, b, c;
-    a.rows.push_back(withIcon(link(tr("About"), [this] { push(N_("About"), [this] { return about(); }); }), "desktopcomputer", cGray));
+    a.rows.push_back(withIcon(link(tr("About"), [this] { push(N_("About"), [this] { return about(); }); }),
+                              "desktopcomputer", cGray));
     {
         const upd::Status& u = upd::status();
         std::string v = u.state == upd::State::Ready && !u.pkgs.empty() ? trf("%1 available", u.pkgs.size())
@@ -25,12 +27,22 @@ Page SystemSettings::generalPage() {
                 if (upd::status().state == upd::State::Idle) upd::check(false);
             }, v), "gearshape.fill", cGray));
     }
-    a.rows.push_back(withIcon(link(tr("Storage"), [this] { push(N_("Storage"), [this] { return storage(); }); }), "internaldrive.fill", cGray));
-    b.rows.push_back(withIcon(link(tr("Login Items"), [this] { push(N_("Login Items"), [this] { return loginItems(); }); }), "list.bullet", cGray));
-    b.rows.push_back(withIcon(link(tr("Default Apps"), [this] { push(N_("Default Apps"), [this] { return defaultApps(); }); }), "app", cBlue));
-    b.rows.push_back(withIcon(link(tr("Language & Region"), [this] { push(N_("Language & Region"), [this] { return language(); }); }), "globe", cBlue));
-    b.rows.push_back(withIcon(link(tr("Date & Time"), [this] { push(N_("Date & Time"), [this] { return dateTime(); }); }), "calendar.badge.clock", cBlue));
-    c.rows.push_back(withIcon(link(tr("Sharing"), [this] { push(N_("Sharing"), [this] { return sharing(); }); }), "square.and.arrow.up.fill", cGray));
+    a.rows.push_back(withIcon(link(tr("Storage"), [this] { push(N_("Storage"), [this] { return storage(); }); }),
+                              "internaldrive.fill", cGray));
+    b.rows.push_back(withIcon(link(tr("Login Items"),
+                                   [this] { push(N_("Login Items"), [this] { return loginItems(); }); }), "list.bullet",
+                              cGray));
+    b.rows.push_back(withIcon(link(tr("Default Apps"),
+                                   [this] { push(N_("Default Apps"), [this] { return defaultApps(); }); }), "app",
+                              cBlue));
+    b.rows.push_back(withIcon(link(tr("Language & Region"),
+                                   [this] { push(N_("Language & Region"), [this] { return language(); }); }), "globe",
+                              cBlue));
+    b.rows.push_back(withIcon(link(tr("Date & Time"),
+                                   [this] { push(N_("Date & Time"), [this] { return dateTime(); }); }),
+                              "calendar.badge.clock", cBlue));
+    c.rows.push_back(withIcon(link(tr("Sharing"), [this] { push(N_("Sharing"), [this] { return sharing(); }); }),
+                              "square.and.arrow.up.fill", cGray));
     Group adv{tr("Advanced")};
     adv.rows.push_back(withIcon(link(tr("Boot Manager"), [this] { openBootManager(); }), "power", cGray));
     p.groups = {a, b, c, adv};
@@ -39,7 +51,8 @@ Page SystemSettings::generalPage() {
 
 void SystemSettings::rename() {
     const S::Machine& m = S::machine();
-    ask(tr("Computer name"), tr("Other computers on your local network see this computer by this name."), tr("Rename"), false,
+    ask(tr("Computer name"), tr("Other computers on your local network see this computer by this name."), tr("Rename"),
+        false,
         [this](const std::string& s) {
             if (s.empty()) return;
             S::setHostname(s, [this](bool ok, const std::string& e) {
@@ -107,7 +120,8 @@ Page SystemSettings::systemUpdate() {
     }
     p.groups.push_back(sys);
 
-    Group up{tr("Updates"), tr("A Velocity OS update is a .system file (with its .sha256 beside it, checked when there is one).")};
+    Group up{tr("Updates"),
+             tr("A Velocity OS update is a .system file (with its .sha256 beside it, checked when there is one).")};
     Row f = button(tr("Install an update from a file"), tr("Choose…"), [this] {
         std::string home = getenv("HOME") ? getenv("HOME") : "/";
         std::string dl = home + "/Downloads";
@@ -117,7 +131,8 @@ Page SystemSettings::systemUpdate() {
                           sysimage::update(files.front());
                           redraw();
                       }))
-            alert(tr("No file chooser"), tr("Install one (xdg-desktop-portal or zenity), or run: sudo velocity-system update FILE"));
+            alert(tr("No file chooser"),
+                  tr("Install one (xdg-desktop-portal or zenity), or run: sudo velocity-system update FILE"));
     });
     f.enabled = !s.busy && s.read;
     up.rows.push_back(f);
@@ -137,7 +152,8 @@ Page SystemSettings::systemUpdate() {
     p.groups.push_back(up);
 
     if (s.read && s.dataSize > 0) {
-        Group d{tr("Your Data"), tr("Home folders, accounts, settings and Flatpak apps: they stay when the system is replaced.")};
+        Group d{tr("Your Data"),
+                tr("Home folders, accounts, settings and Flatpak apps: they stay when the system is replaced.")};
         char used[32], size[32];
         auto gb = [](char* out, size_t n, long long b) { snprintf(out, n, "%.1f GB", b / 1e9); };
         gb(used, sizeof used, s.dataSize - s.dataFree);
@@ -175,13 +191,15 @@ Page SystemSettings::softwareUpdate() {
     sub = os + " · " + upd::pmName(u.pm);
     if (u.state == State::Installing) sub = u.stage.empty() ? tr("Preparing…") : u.stage.str();
     else if (u.state == State::Failed) sub = u.error.str();
-    else if (u.state == State::Ready && n && security) sub = trn("%1 security update", "%1 security updates", security) + " · " + sub;
+    else if (u.state == State::Ready && n && security)
+        sub = trn("%1 security update", "%1 security updates", security) + " · " + sub;
 
     Group g;
     Row hero;
     hero.kind = Kind::Custom;
     hero.height = u.state == State::Installing ? 104 : 84;
-    const bool spin = u.state == State::Checking || u.state == State::Idle || (u.state == State::Installing && u.progress < 0);
+    const bool spin = u.state == State::Checking || u.state == State::Idle ||
+        (u.state == State::Installing && u.progress < 0);
     const bool bar = u.state == State::Installing;
     const float prog = u.progress;
     const State st = u.state;
@@ -192,7 +210,8 @@ Page SystemSettings::softwareUpdate() {
         ui::Node& ic = L.box().size(52, 52).shrink(0);
         ic.onPaint([this, &R, st](const Rect& f) {
             Color c = st == State::Failed ? cRed : st == State::Done ? cGreen : cGray;
-            tile(f, 12, c, st == State::Failed ? "exclamationmark.triangle.fill" : st == State::Done ? "checkmark" : "gearshape.fill", 0.2f);
+            tile(f, 12, c, st == State::Failed ? "exclamationmark.triangle.fill" : st == State::Done ? "checkmark"
+                 : "gearshape.fill", 0.2f);
         });
         n.add(ic);
         ui::Node& col = L.box().column().grow().shrink(1).gap(4);
@@ -253,10 +272,13 @@ Page SystemSettings::softwareUpdate() {
         if (ms.pm == upd::Pm::Apt) where = mir::host(ms.primary);
         else if (ms.pm == upd::Pm::Pacman) {
             auto use = mir::pacInUse();
-            if (!use.empty()) where = mir::host(ms.pac[(size_t)use[0]].url) + (use.size() > 1 ? " +" + std::to_string(use.size() - 1) : "");
+            if (!use.empty())
+                where = mir::host(ms.pac[(size_t)use[0]].url) +
+                (use.size() > 1 ? " +" + std::to_string(use.size() - 1) : "");
         }
         Group sv;
-        sv.rows.push_back(withIcon(link(tr("Download Server"), [this] { openDownloadServer(); }, where), "globe", cBlue));
+        sv.rows.push_back(withIcon(link(tr("Download Server"), [this] { openDownloadServer(); }, where), "globe",
+                                   cBlue));
         p.groups.push_back(sv);
     }
 
@@ -324,7 +346,8 @@ Page SystemSettings::downloadServer() {
         Group g{tr("Download From"), trf("Where %1's software and updates are downloaded from.", distro)};
         Row srv = popup(tr("Server"), opts, sel, [this, presets](int i) {
             if (i < (int)presets.size()) { mir::setPrimary(presets[(size_t)i].uri); return; }
-            ask(tr("Use a Different Server"), trf("Enter the address of a mirror, for example %1", "https://mirror.example.org/ubuntu"),
+            ask(tr("Use a Different Server"),
+                trf("Enter the address of a mirror, for example %1", "https://mirror.example.org/ubuntu"),
                 tr("Use"), false, [](const std::string& s) { mir::setPrimary(s); }, mir::state().primary);
         });
         srv.detail = m.primary.empty() ? tr("No server found in the software sources") : m.primary;
@@ -332,7 +355,8 @@ Page SystemSettings::downloadServer() {
         g.rows.push_back(withIcon(srv, "globe", cBlue));
 
         // ---- speed test
-        Row t = button(m.running == mir::Op::Probe ? tr("Testing servers…") : tr("Find the fastest server"), tr("Test Speed"),
+        Row t = button(m.running == mir::Op::Probe ? tr("Testing servers…") : tr("Find the fastest server"),
+                       tr("Test Speed"),
                        [] { mir::probe(); });
         t.enabled = !busy;
         t.busy = m.running == mir::Op::Probe;
@@ -376,7 +400,8 @@ Page SystemSettings::downloadServer() {
             std::string file = m.files[(size_t)e.file].path;
             file = file.substr(file.rfind('/') + 1);
             std::string suite = e.suites.empty() ? "" : e.suites[0];
-            Row r = toggle(mir::host(e.uris[0]) + (suite.empty() || suite == "/" || suite == "./" ? "" : "  " + suite), e.enabled,
+            Row r = toggle(mir::host(e.uris[0]) + (suite.empty() || suite == "/" || suite == "./" ? "" : "  " + suite),
+                           e.enabled,
                            [i](bool on) { mir::setEntryEnabled(i, on); });
             std::string types;
             bool binaryOnly = true;
@@ -386,7 +411,8 @@ Page SystemSettings::downloadServer() {
             }
             std::string comps;
             for (auto& x : e.comps) comps += (comps.empty() ? "" : " ") + x;
-            r.detail = file + (comps.empty() ? "" : " · " + comps) + (binaryOnly && e.types.size() == 1 ? "" : " · " + types);
+            r.detail = file + (comps.empty() ? "" : " · " + comps) +
+                (binaryOnly && e.types.size() == 1 ? "" : " · " + types);
             r.enabled = !busy;
             o.rows.push_back(r);
         }
@@ -414,7 +440,8 @@ Page SystemSettings::downloadServer() {
         }
         if (use.empty()) g.rows.push_back(value(tr("No mirror is in use"), tr("pacman can't download anything")));
         Row add = button(tr("Add a mirror by its address"), tr("Add…"), [this] {
-            ask(tr("Add a Mirror"), trf("Enter the mirror's address, for example %1", "https://mirror.example.org/archlinux"), tr("Add"), false,
+            ask(tr("Add a Mirror"), trf("Enter the mirror's address, for example %1",
+                                        "https://mirror.example.org/archlinux"), tr("Add"), false,
                 [](const std::string& s) { mir::addMirror(s); });
         });
         add.enabled = !busy;
@@ -435,12 +462,14 @@ Page SystemSettings::downloadServer() {
         });
         cr.enabled = !busy;
         c.rows.push_back(withIcon(cr, "globe", cBlue));
-        Row f = button(m.running == mir::Op::Fetch ? tr("Downloading the mirror list…") : tr("Latest mirrors from archlinux.org"),
+        Row f = button(m.running == mir::Op::Fetch ? tr("Downloading the mirror list…")
+                       : tr("Latest mirrors from archlinux.org"),
                        tr("Update List"), [] { mir::fetchCountry(); });
         f.enabled = !busy;
         f.busy = m.running == mir::Op::Fetch;
         c.rows.push_back(f);
-        Row t = button(m.running == mir::Op::Probe ? tr("Testing mirrors…") : trf("Test the mirrors in use and in %1", countryName(m.country)),
+        Row t = button(m.running == mir::Op::Probe ? tr("Testing mirrors…")
+                       : trf("Test the mirrors in use and in %1", countryName(m.country)),
                        tr("Test Speed"), [] { mir::probe(); });
         t.enabled = !busy;
         t.busy = m.running == mir::Op::Probe;
@@ -448,7 +477,9 @@ Page SystemSettings::downloadServer() {
         int ok = 0;
         for (auto& pr : m.probes) ok += pr.ms >= 0;
         if (ok) {
-            Row u = button(trf("Use the %1 fastest, in order", std::min(ok, 3)), tr("Use Fastest"), [] { mir::useFastest(3); });
+            Row u = button(trf("Use the %1 fastest, in order", std::min(ok, 3)), tr("Use Fastest"), [] {
+                mir::useFastest(3);
+            });
             u.enabled = !busy;
             c.rows.push_back(u);
         }
@@ -471,7 +502,8 @@ Page SystemSettings::downloadServer() {
             c.rows.push_back(r);
         }
         if (rest.empty())
-            c.rows.push_back(value(m.country.empty() ? tr("No other mirrors in this list") : trf("No other mirrors in %1", countryName(m.country)), ""));
+            c.rows.push_back(value(m.country.empty() ? tr("No other mirrors in this list")
+                                   : trf("No other mirrors in %1", countryName(m.country)), ""));
         p.groups.push_back(c);
     } else {
         Group g;
@@ -482,14 +514,17 @@ Page SystemSettings::downloadServer() {
 
     // ---- saving
     Group s;
-    if (!m.error.empty()) s.rows.push_back(withIcon(value(m.error.str(), ""), "exclamationmark.triangle.fill", cOrange));
+    if (!m.error.empty())
+        s.rows.push_back(withIcon(value(m.error.str(), ""), "exclamationmark.triangle.fill", cOrange));
     else if (!m.info.empty() && !busy) s.rows.push_back(withIcon(value(m.info.str(), ""), "checkmark", cGreen));
     const bool dirty = mir::dirty();
     if (m.running == mir::Op::Apply) {
         s.rows.push_back(value(tr("Saving and reloading the package lists…"), ""));
         s.rows.back().busy = true;
     } else {
-        Row rv = button(dirty ? tr("You have changes that aren't saved yet") : tr("No changes"), tr("Revert"), [] { mir::load(); });
+        Row rv = button(dirty ? tr("You have changes that aren't saved yet") : tr("No changes"), tr("Revert"), [] {
+            mir::load();
+        });
         rv.enabled = dirty && !busy;
         s.rows.push_back(rv);
         Row ap = button(tr("Save the changes and reload the package lists"), tr("Apply"), [this] {
@@ -590,7 +625,10 @@ Page SystemSettings::about() {
     os.rows.push_back(value(tr("Kernel"), m.kernel));
     const char* wd = getenv("WAYLAND_DISPLAY");
     const char* cur = getenv("XDG_CURRENT_DESKTOP");
-    os.rows.push_back(value(tr("Session"), std::string(cur && *cur ? cur : "Wayland").substr(0, std::string(cur && *cur ? cur : "Wayland").find(':')) + " · " + (wd ? wd : "wayland-0")));
+    os.rows.push_back(value(tr("Session"),
+                            std::string(cur && *cur ? cur : "Wayland")
+                            .substr(0, std::string(cur && *cur ? cur : "Wayland").find(':')) + " · " +
+                            (wd ? wd : "wayland-0")));
     p.groups.push_back(os);
     Group d{tr("Displays")};
     for (auto& mo : S::monitors()) {
@@ -602,7 +640,8 @@ Page SystemSettings::about() {
     Group st{tr("Storage")};
     for (auto& v : S::volumes())
         st.rows.push_back(withIcon(value(v.mount == "/" ? "Velocity HD" : v.mount.substr(v.mount.rfind('/') + 1),
-                                         trf("%1 available of %2", bytes(v.free), bytes(v.total))), "internaldrive.fill", cGray));
+                                         trf("%1 available of %2", bytes(v.free), bytes(v.total))),
+                                             "internaldrive.fill", cGray));
     st.rows.push_back(link(tr("Storage Settings…"), [this] { push(N_("Storage"), [this] { return storage(); }); }));
     p.groups.push_back(st);
     return p;
@@ -672,18 +711,22 @@ struct DefaultKind {
 };
 static const std::vector<DefaultKind>& defaultKinds() {
     static const std::vector<DefaultKind> k = {
-        {N_("Web Browser"), "globe", cBlue, {"x-scheme-handler/https", "x-scheme-handler/http", "text/html", "application/xhtml+xml"}},
+        {N_("Web Browser"), "globe", cBlue,
+         {"x-scheme-handler/https", "x-scheme-handler/http", "text/html", "application/xhtml+xml"}},
         {N_("Email"), "envelope", cTeal, {"x-scheme-handler/mailto"}},
         {N_("Folders"), "folder.fill", cBlue, {"inode/directory"}},
         {N_("Text"), "text.document", cGray, {"text/plain", "text/markdown", "text/x-log"}},
         {N_("PDF Documents"), "document", cRed, {"application/pdf"}},
         {N_("Pictures"), "photo", cOrange,
-         {"image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp", "image/tiff", "image/avif", "image/heif", "image/svg+xml"}},
+         {"image/jpeg", "image/png", "image/gif", "image/webp", "image/bmp", "image/tiff", "image/avif", "image/heif",
+          "image/svg+xml"}},
         {N_("Music"), "music.note", cPink,
-         {"audio/mpeg", "audio/flac", "audio/x-flac", "audio/ogg", "audio/x-vorbis+ogg", "audio/opus", "audio/x-wav", "audio/wav",
+         {"audio/mpeg", "audio/flac", "audio/x-flac", "audio/ogg", "audio/x-vorbis+ogg", "audio/opus", "audio/x-wav",
+          "audio/wav",
           "audio/mp4", "audio/x-m4a", "audio/aac"}},
         {N_("Videos"), "film", cPurple,
-         {"video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo", "video/mpeg", "video/ogg"}},
+         {"video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo", "video/mpeg",
+          "video/ogg"}},
     };
     return k;
 }
@@ -785,11 +828,13 @@ Page SystemSettings::defaultApps() {
 Page SystemSettings::sharing() {
     Page p;
     Group g;
-    g.rows.push_back(withIcon(link(tr("Local hostname"), [this] { rename(); }, S::machine().hostname + ".local"), "desktopcomputer", cGray));
+    g.rows.push_back(withIcon(link(tr("Local hostname"), [this] { rename(); }, S::machine().hostname + ".local"),
+                              "desktopcomputer", cGray));
     p.groups.push_back(g);
     {   // Nearby (src/apps/nearby): this computer found by others close by, and their files taken in after asking
         Group n{tr("Nearby"), tr("Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads.")};
-        n.rows.push_back(withIcon(toggle(tr("Let others find this computer"), !settings().flag("nearby.off"), [this](bool on) {
+        n.rows.push_back(withIcon(toggle(tr("Let others find this computer"), !settings().flag("nearby.off"),
+                                         [this](bool on) {
             settings().setFlag("nearby.off", !on);
             saveSettings();
             refreshArea();
@@ -820,13 +865,16 @@ Page SystemSettings::sharing() {
             }
         });
     }
-    Group s{tr("Services"), sharingUnlocked_ ? tr("Running system services (systemd). Turn them on or off; they stay so after a restart.")
+    Group s{tr("Services"), sharingUnlocked_
+            ? tr("Running system services (systemd). Turn them on or off; they stay so after a restart.")
                                             : tr("Running system services (systemd). Unlock with an administrator's password to turn them on or off.")};
     {   // the lock
-        Row l = withIcon(button(sharingUnlocked_ ? tr("Unlocked") : tr("Locked"), sharingUnlocked_ ? tr("Lock") : tr("Unlock…"),
+        Row l = withIcon(button(sharingUnlocked_ ? tr("Unlocked") : tr("Locked"),
+                                sharingUnlocked_ ? tr("Lock") : tr("Unlock…"),
                                 [this] { unlockSharing(!sharingUnlocked_); }),
                          sharingUnlocked_ ? "lock.open.fill" : "lock.fill", sharingUnlocked_ ? cOrange : cGray);
-        l.detail = sharingUnlocked_ ? tr("Changes need no password for a few minutes.") : tr("Administrator rights are needed to make changes.");
+        l.detail = sharingUnlocked_ ? tr("Changes need no password for a few minutes.")
+            : tr("Administrator rights are needed to make changes.");
         l.primary = !sharingUnlocked_;
         l.enabled = !sharingBusy_;
         s.rows.push_back(l);

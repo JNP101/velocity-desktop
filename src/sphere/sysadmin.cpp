@@ -20,7 +20,8 @@ void refreshMachine() {
     Machine m;
     m.kernel = sysinfo::kernel();
     m.hostname = sysinfo::hostname();
-    if (GVariant* h = props(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1", "org.freedesktop.hostname1")) {
+    if (GVariant* h = props(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1",
+                            "org.freedesktop.hostname1")) {
         m.hostname = vStr(h, "StaticHostname");
         if (m.hostname.empty()) m.hostname = vStr(h, "Hostname");
         m.prettyName = vStr(h, "PrettyHostname");
@@ -34,13 +35,15 @@ void refreshMachine() {
     // ICH9, 2009_"): the firmware's own string, where it is the same but for those
     m.vendor = unmangledDmi(m.vendor, "sys_vendor");
     m.model = unmangledDmi(m.model, "product_name");
-    if (GVariant* t = props(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1")) {
+    if (GVariant* t = props(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1",
+                            "org.freedesktop.timedate1")) {
         m.timezone = vStr(t, "Timezone");
         m.ntp = vBool(t, "NTP");
         m.canNtp = vBool(t, "CanNTP");
         g_variant_unref(t);
     }
-    if (GVariant* l = props(sysbus(), "org.freedesktop.locale1", "/org/freedesktop/locale1", "org.freedesktop.locale1")) {
+    if (GVariant* l = props(sysbus(), "org.freedesktop.locale1", "/org/freedesktop/locale1",
+                            "org.freedesktop.locale1")) {
         if (GVariant* loc = g_variant_lookup_value(l, "Locale", G_VARIANT_TYPE_STRING_ARRAY)) {
             gsize n = 0;
             const gchar** a = g_variant_get_strv(loc, &n);
@@ -57,11 +60,13 @@ void refreshMachine() {
 }
 
 void setNtp(bool on) {
-    callAsync(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1", "SetNTP",
+    callAsync(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1",
+              "SetNTP",
               g_variant_new("(bb)", on, TRUE), [](bool, const std::string&, GVariant*) { refreshMachine(); });
 }
 void setTimezone(const std::string& tz) {
-    callAsync(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1", "SetTimezone",
+    callAsync(sysbus(), "org.freedesktop.timedate1", "/org/freedesktop/timedate1", "org.freedesktop.timedate1",
+              "SetTimezone",
               g_variant_new("(sb)", tz.c_str(), TRUE), [](bool, const std::string&, GVariant*) { refreshMachine(); });
 }
 std::vector<std::string> timezones() {
@@ -105,9 +110,11 @@ void authorize(const std::string& action, bool interactive, std::function<void(b
     g_variant_builder_add(&subj, "{sv}", "name", g_variant_new_string(me));
     GVariantBuilder details;
     g_variant_builder_init(&details, G_VARIANT_TYPE("a{ss}"));
-    callAsync(c, "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority", "org.freedesktop.PolicyKit1.Authority",
+    callAsync(c, "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority",
+              "org.freedesktop.PolicyKit1.Authority",
               "CheckAuthorization",
-              g_variant_new("((sa{sv})sa{ss}us)", "system-bus-name", &subj, action.c_str(), &details, interactive ? 1u : 0u, ""),
+              g_variant_new("((sa{sv})sa{ss}us)", "system-bus-name", &subj, action.c_str(), &details,
+                            interactive ? 1u : 0u, ""),
               [done](bool ok, const std::string&, GVariant* r) {
                   gboolean yes = FALSE, challenge = FALSE;
                   if (ok && r) g_variant_get(r, "((bba{ss}))", &yes, &challenge, nullptr);
@@ -123,7 +130,8 @@ void revokeAuthorizations() {
     GVariantBuilder subj;
     g_variant_builder_init(&subj, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&subj, "{sv}", "session-id", g_variant_new_string(sid));
-    callAsync(sysbus(), "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority", "org.freedesktop.PolicyKit1.Authority",
+    callAsync(sysbus(), "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority",
+              "org.freedesktop.PolicyKit1.Authority",
               "RevokeTemporaryAuthorizations", g_variant_new("((sa{sv}))", "unix-session", &subj), nullptr);
 }
 
@@ -165,7 +173,10 @@ std::vector<Service> services(const std::vector<std::vector<std::string>>& names
         }
         flush();
     }
-    auto loaded = [&](const std::string& u) { auto it = units.find(u); return it != units.end() && it->second["LoadState"] == "loaded"; };
+    auto loaded = [&](const std::string& u) {
+        auto it = units.find(u);
+        return it != units.end() && it->second["LoadState"] == "loaded";
+    };
     auto on = [&](const std::string& u, const char* k, std::initializer_list<const char*> vals) {
         auto it = units.find(u);
         if (it == units.end()) return false;
@@ -262,10 +273,12 @@ void setHostname(const std::string& name, Done done) {
     }
     while (!host.empty() && host.back() == '-') host.pop_back();
     if (host.empty()) { if (done) done(false, tr("Invalid name")); return; }
-    callAsync(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1", "org.freedesktop.hostname1", "SetPrettyHostname",
+    callAsync(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1", "org.freedesktop.hostname1",
+              "SetPrettyHostname",
               g_variant_new("(sb)", name.c_str(), TRUE), [host, done](bool ok, const std::string& e, GVariant*) {
                   if (!ok) { if (done) done(false, e); return; }
-                  callAsync(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1", "org.freedesktop.hostname1",
+                  callAsync(sysbus(), "org.freedesktop.hostname1", "/org/freedesktop/hostname1",
+                            "org.freedesktop.hostname1",
                             "SetStaticHostname", g_variant_new("(sb)", host.c_str(), TRUE),
                             [done](bool ok2, const std::string& e2, GVariant*) {
                                 refreshMachine();
@@ -351,7 +364,8 @@ const char* const kUserAdminAction = "org.freedesktop.accounts.user-administrati
 
 bool usersManageable() {
     if (fakeUsers()) return true;
-    GVariant* r = call(sysbus(), "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "NameHasOwner",
+    GVariant* r = call(sysbus(), "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                       "NameHasOwner",
                        g_variant_new("(s)", "org.freedesktop.Accounts"), "(b)", true);
     gboolean has = FALSE;
     if (r) {
@@ -420,7 +434,8 @@ static void userCall(const User& u, const char* method, GVariant* args, Done don
               });
 }
 
-void createUser(const std::string& login, const std::string& fullName, bool admin, const std::string& password, Done done) {
+void createUser(const std::string& login, const std::string& fullName, bool admin, const std::string& password,
+                Done done) {
     if (std::string why = checkLogin(login); !why.empty()) { if (done) done(false, why); return; }
     if (fakeUsers()) {
         User u;
@@ -439,7 +454,8 @@ void createUser(const std::string& login, const std::string& fullName, bool admi
     }
     std::string hash = password.empty() ? "" : hashPassword(password);
     if (!password.empty() && hash.empty()) { if (done) done(false, tr("The password couldn't be encrypted.")); return; }
-    callAsync(sysbus(), "org.freedesktop.Accounts", "/org/freedesktop/Accounts", "org.freedesktop.Accounts", "CreateUser",
+    callAsync(sysbus(), "org.freedesktop.Accounts", "/org/freedesktop/Accounts", "org.freedesktop.Accounts",
+              "CreateUser",
               g_variant_new("(ssi)", login.c_str(), fullName.c_str(), admin ? 1 : 0),
               [hash, done](bool ok, const std::string& e, GVariant* r) {
                   if (!ok || !r) {
@@ -468,7 +484,8 @@ void deleteUser(const User& u, bool removeHome, Done done) {
         if (done) done(true, "");
         return;
     }
-    callAsync(sysbus(), "org.freedesktop.Accounts", "/org/freedesktop/Accounts", "org.freedesktop.Accounts", "DeleteUser",
+    callAsync(sysbus(), "org.freedesktop.Accounts", "/org/freedesktop/Accounts", "org.freedesktop.Accounts",
+              "DeleteUser",
               g_variant_new("(xb)", (gint64)u.uid, removeHome), [done](bool ok, const std::string& e, GVariant*) {
                   refreshUsers();
                   if (done) done(ok, ok ? "" : e);
@@ -476,7 +493,12 @@ void deleteUser(const User& u, bool removeHome, Done done) {
 }
 
 void setUserName(const User& u, const std::string& fullName, Done done) {
-    if (fakeUsers()) { if (User* x = fakeUser(u)) x->name = fullName; refreshUsers(); if (done) done(true, ""); return; }
+    if (fakeUsers()) {
+        if (User* x = fakeUser(u)) x->name = fullName;
+        refreshUsers();
+        if (done) done(true, "");
+        return;
+    }
     userCall(u, "SetRealName", g_variant_new("(s)", fullName.c_str()), done);
 }
 
@@ -484,14 +506,22 @@ void setUserAdmin(const User& u, bool admin, Done done) {
     if (!admin) {   // someone must stay an administrator
         int admins = 0;
         for (auto& x : gUsers) admins += x.admin && !x.locked;
-        if (u.admin && admins <= 1) { if (done) done(false, tr("This is the only administrator: make another user an administrator first.")); return; }
+        if (u.admin && admins <= 1) {
+            if (done) done(false, tr("This is the only administrator: make another user an administrator first."));
+            return;
+        }
     }
     if (fakeUsers()) { if (User* x = fakeUser(u)) x->admin = admin; refreshUsers(); if (done) done(true, ""); return; }
     userCall(u, "SetAccountType", g_variant_new("(i)", admin ? 1 : 0), done);
 }
 
 void setUserPassword(const User& u, const std::string& password, Done done) {
-    if (fakeUsers()) { if (User* x = fakeUser(u)) x->passwordMode = 0; refreshUsers(); if (done) done(true, ""); return; }
+    if (fakeUsers()) {
+        if (User* x = fakeUser(u)) x->passwordMode = 0;
+        refreshUsers();
+        if (done) done(true, "");
+        return;
+    }
     std::string hash = hashPassword(password);
     if (hash.empty()) { if (done) done(false, tr("The password couldn't be encrypted.")); return; }
     userCall(u, "SetPassword", g_variant_new("(ss)", hash.c_str(), ""), done);
@@ -499,7 +529,12 @@ void setUserPassword(const User& u, const std::string& password, Done done) {
 
 void setUserLocked(const User& u, bool locked, Done done) {
     if (u.current && locked) { if (done) done(false, tr("You can't turn off the account you are using.")); return; }
-    if (fakeUsers()) { if (User* x = fakeUser(u)) x->locked = locked; refreshUsers(); if (done) done(true, ""); return; }
+    if (fakeUsers()) {
+        if (User* x = fakeUser(u)) x->locked = locked;
+        refreshUsers();
+        if (done) done(true, "");
+        return;
+    }
     userCall(u, "SetLocked", g_variant_new("(b)", locked), done);
 }
 
@@ -573,7 +608,8 @@ void changeOwnPassword(const std::string& current, const std::string& fresh, Don
                 if (low.empty() || low.back() != ':') continue;
                 for (char& c : low) c = (char)tolower((unsigned char)c);
                 std::string line;
-                if (low.find("current") != std::string::npos || (stage == 0 && low.find("password") != std::string::npos &&
+                if (low.find("current") != std::string::npos ||
+                    (stage == 0 && low.find("password") != std::string::npos &&
                                                                  low.find("new") == std::string::npos))
                     line = job->cur, stage = 1;
                 else if (low.find("retype") != std::string::npos || low.find("again") != std::string::npos)
@@ -604,7 +640,8 @@ void changeOwnPassword(const std::string& current, const std::string& fresh, Don
             for (char& c : low) c = (char)tolower((unsigned char)c);
             if (low.find("do not match") != std::string::npos)
                 job->err = tr("The new passwords don't match.");
-            else if (low.find("authentication token manipulation") != std::string::npos || low.find("authentication failure") != std::string::npos)
+            else if (low.find("authentication token manipulation") != std::string::npos ||
+                     low.find("authentication failure") != std::string::npos)
                 job->err = tr("The current password is not correct.");
             else if (low.find("bad password") != std::string::npos || low.find("too short") != std::string::npos ||
                      low.find("dictionary") != std::string::npos || low.find("palindrome") != std::string::npos ||
@@ -672,7 +709,8 @@ void refreshLoginItems() {
         li.id = id;
         li.name = desktopValue(file, "Name");
         li.exec = desktopValue(file, "Exec");
-        li.enabled = desktopValue(file, "Hidden") != "true" && desktopValue(file, "X-GNOME-Autostart-enabled") != "false";
+        li.enabled = desktopValue(file, "Hidden") != "true" &&
+            desktopValue(file, "X-GNOME-Autostart-enabled") != "false";
         if (!li.name.empty()) gLogin.push_back(li);
     }
     std::sort(gLogin.begin(), gLogin.end(), [](const LoginItem& a, const LoginItem& b) { return a.name < b.name; });
@@ -689,7 +727,10 @@ void setLoginItemEnabled(const std::string& id, bool on) {
             if (inEntry && !wrote) { out += std::string("Hidden=") + (on ? "false" : "true") + "\n"; wrote = true; }
             inEntry = line == "[Desktop Entry]";
         } else if (inEntry && (line.rfind("Hidden=", 0) == 0 || line.rfind("X-GNOME-Autostart-enabled=", 0) == 0)) {
-            if (line.rfind("Hidden=", 0) == 0) { out += std::string("Hidden=") + (on ? "false" : "true") + "\n"; wrote = true; }
+            if (line.rfind("Hidden=", 0) == 0) {
+                out += std::string("Hidden=") + (on ? "false" : "true") + "\n";
+                wrote = true;
+            }
             continue;
         }
         out += line + "\n";

@@ -1,4 +1,5 @@
-// velocity-installer: Install Velocity OS, on the live medium (Arch-based, or the Debian edition). The steps go down a sidebar
+// velocity-installer: Install Velocity OS, on the live medium (Arch-based, or the Debian edition). The steps go down a
+// sidebar
 // with their dots, beside a framed pane with Go Back and Continue. It asks for: language (install or
 // try), keyboard layout, internet, applications and drivers, the disk (erase it; ext4 or Btrfs, optional
 // encryption), the account, the time zone (a map of them), a review, then the installation with its
@@ -7,7 +8,8 @@
 // never touch a disk), its progress comes back line by line. It runs through sudo -n (the live user is
 // an administrator without a password there), else pkexec.
 // Tests: VELOCITY_FAKE_INSTALL=1 lists made-up disks and networks and runs the backend with --dry-run
-// (nothing is touched); VELOCITYOS_FAKE_UEFI=0|1 pretends the firmware; VELOCITY_INSTALL_STEP=N opens on step N. VELOCITY_INSTALL_BACKEND: the script.
+// (nothing is touched); VELOCITYOS_FAKE_UEFI=0|1 pretends the firmware; VELOCITY_INSTALL_STEP=N opens on step N.
+// VELOCITY_INSTALL_BACKEND: the script.
 // The installer only changes this session (language, keyboard) on the live medium itself.
 #include "apps/installer/common.h"
 #include "sphere/app.h"
@@ -52,7 +54,8 @@ const char* const kStepTitles[SCount] = {N_("Welcome to Velocity OS"),     N_("K
 
 // what velocityos-install's STEP lines say (shown through tr())
 [[maybe_unused]] const char* const kBackendSteps[] = {
-    N_("Preparing the disk"), N_("Encrypting the disk"), N_("Formatting"), N_("Downloading and installing the software"),
+    N_("Preparing the disk"), N_("Encrypting the disk"), N_("Formatting"),
+        N_("Downloading and installing the software"),
     N_("Setting up the system"), N_("Setting up the encryption"), N_("Installing the boot loader"), N_("Finishing"),
     // the Debian edition's (os/debian)
     N_("Copying the system"), N_("Setting up the boot splash")};
@@ -114,7 +117,8 @@ std::string sizeStr(uint64_t b) {
     int i = 0;
     while (v >= 1000 && i < 5) v /= 1000, i++;
     char buf[32];
-    if (i == 0 || v >= 100 || std::fabs(v - std::round(v)) < 0.05) snprintf(buf, sizeof buf, "%.0f %s", std::round(v), u[i]);
+    if (i == 0 || v >= 100 || std::fabs(v - std::round(v)) < 0.05)
+        snprintf(buf, sizeof buf, "%.0f %s", std::round(v), u[i]);
     else snprintf(buf, sizeof buf, "%.1f %s", v, u[i]);
     return buf;
 }
@@ -167,8 +171,10 @@ std::vector<Disk> listDisks() {
         out.push_back({"nvme0n1", "NVMe SSD 1TB", "nvme", 1000204886016ull, false, false,
                        {"EFI (FAT32, 105 MB)", "Windows (NTFS, 499 GB)", "Recovery (NTFS, 650 MB)"}});
         out.push_back({"sda", "WDC WD20EZRZ-00Z5HB0", "sata", 2000398934016ull, false, false, {"Data (ext4, 2 TB)"}});
-        out.push_back({"sdb", "SanDisk Ultra Fit", "usb", 30765219840ull, true, true, {"VELOCITY_202612 (ISO 9660, 2.1 GB)"}});
-        out.push_back({"sdc", "Kingston DataTraveler 3.0", "usb", 15502147584ull, true, false, {"KINGSTON (FAT32, 15.5 GB)"}});
+        out.push_back({"sdb", "SanDisk Ultra Fit", "usb", 30765219840ull, true, true,
+                       {"VELOCITY_202612 (ISO 9660, 2.1 GB)"}});
+        out.push_back({"sdc", "Kingston DataTraveler 3.0", "usb", 15502147584ull, true, false,
+                       {"KINGSTON (FAT32, 15.5 GB)"}});
         return out;
     }
     std::string live = capture("findmnt -no SOURCE /run/archiso/bootmnt 2>/dev/null || findmnt -no SOURCE /run/live/medium 2>/dev/null");
@@ -185,7 +191,8 @@ std::vector<Disk> listDisks() {
         d.size = strtoull(m["SIZE"].c_str(), nullptr, 10);
         d.removable = m["RM"] == "1";
         d.live = !live.empty() && live.rfind("/dev/" + d.name, 0) == 0;
-        std::istringstream ps(capture("lsblk -nbP -o NAME,TYPE,FSTYPE,LABEL,PARTLABEL,SIZE /dev/" + d.name + " 2>/dev/null"));
+        std::istringstream ps(capture("lsblk -nbP -o NAME,TYPE,FSTYPE,LABEL,PARTLABEL,SIZE /dev/" + d.name +
+                                      " 2>/dev/null"));
         std::string pl;
         while (std::getline(ps, pl)) {
             auto p = pairs(pl);
@@ -412,7 +419,9 @@ private:
     }
 
     // ---- painting
-    void text(Font f, float size, float x, float y, const std::string& s, Color c) { ts().draw(r(), f, size, x, y, s, c); }
+    void text(Font f, float size, float x, float y, const std::string& s, Color c) {
+        ts().draw(r(), f, size, x, y, s, c);
+    }
     float para(Font f, float size, float x, float y, float w, const std::string& s, Color c, float lh = 0) {
         return inst::paragraph(r(), ts(), f, size, x, y, w, s, c, lh);
     }
@@ -423,7 +432,8 @@ private:
         root.add(n);
         return n;
     }
-    void button(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary, bool enabled,
+    void button(ui::Node& root, const Rect& f, const std::string& label, const std::string& hit, bool primary,
+                bool enabled,
                 bool destructive = false);
     void field(ui::Node& root, const Rect& f, TextEdit& t, const std::string& hit, bool secure = false,
                const std::string& placeholder = "");
@@ -587,7 +597,8 @@ void Installer::build(ui::Node& root, bool focused) {
     const float by = P.bottom() + 16, bh = 30;
     auto bwidth = [this](const std::string& s) { return std::max(96.f, ts().measure(Medium, 13, s) + 36); };
     if (step_ < SInstall) {
-        std::string next = step_ == SReview ? tr("Install") : step_ == SWelcome && tryOnly_ ? tr("Close") : tr("Continue");
+        std::string next = step_ == SReview ? tr("Install") : step_ == SWelcome && tryOnly_ ? tr("Close")
+            : tr("Continue");
         float w1 = bwidth(next);
         button(root, {W.w - kPad - w1, by, w1, bh}, next, "next", true, canContinue());
         if (step_ > SWelcome) {
@@ -646,7 +657,8 @@ void Installer::buildSidebar(ui::Node& root, const Rect& W, bool focused) {
 void Installer::buildWelcome(ui::Node& root, const Rect& C) {
     float y = C.y;
     ui::Node& intro = node(root, {C.x, y, C.w, 40});
-    std::string s = tr("Choose your language, then install Velocity OS on this computer or keep trying it from this disk.");
+    std::string s =
+        tr("Choose your language, then install Velocity OS on this computer or keep trying it from this disk.");
     intro.onPaint([this, s](const Rect& f) { para(Regular, 13, f.x, f.y, f.w, s, fg(0.75f)); });
     y += 48;
     // the languages
@@ -670,7 +682,8 @@ void Installer::buildWelcome(ui::Node& root, const Rect& C) {
     const float cw = (C.w - 14) / 2;
     struct Card { const char* hit; const char* sym; std::string title, sub; bool on, enabled; };
     Card cards[2] = {{"mode:install", "internaldrive.fill", tr("Install Velocity OS"),
-                      tr("Put Velocity OS on this computer's disk. You choose which disk next."), !tryOnly_, canInstall()},
+                      tr("Put Velocity OS on this computer's disk. You choose which disk next."), !tryOnly_,
+                          canInstall()},
                      {"mode:try", "play.fill", tr("Try Velocity OS"),
                       tr("Keep using it from this disk. Nothing on the computer changes."), tryOnly_, true}};
     // as tall as the longer description needs (Thai wraps to more lines, and its marks hang below)
@@ -727,7 +740,8 @@ void Installer::buildKeyboard(ui::Node& root, const Rect& C) {
         if (on) R.rect(f, 6, kAccent);
         else if (hover() == "kv:" + std::to_string(i)) R.rect(f, 6, fg(0.05f));
         std::string nm = i == 0 ? base : vars[i - 1]->name;
-        text(Regular, 13, f.x + 10, f.cy() - 8.5f, ts().ellipsize(Regular, 13, nm, f.w - 20), on ? Color::white() : fg(0.88f));
+        text(Regular, 13, f.x + 10, f.cy() - 8.5f, ts().ellipsize(Regular, 13, nm, f.w - 20),
+             on ? Color::white() : fg(0.88f));
     });
     float y = A.bottom() + 14;
     bool show = layout_ != "us";
@@ -748,7 +762,8 @@ void Installer::buildInternet(ui::Node& root, const Rect& C) {
     intro.onPaint([this, s](const Rect& f) { para(Regular, 13, f.x, f.y, f.w, s, fg(0.75f)); });
     y += 46;
     bool on = online(), wired = hasWired();
-    std::string st = on ? (wired ? tr("Connected with a cable") : trf("Connected to “%1”", fakeMode() ? fakeWifi_ : sys::wifi().current))
+    std::string st = on ? (wired ? tr("Connected with a cable")
+                           : trf("Connected to “%1”", fakeMode() ? fakeWifi_ : sys::wifi().current))
                         : tr("Not connected");
     ui::Node& status = node(root, {C.x, y, C.w, 44});
     status.onPaint([this, &R, on, st, wired](const Rect& f) {
@@ -796,12 +811,16 @@ void Installer::buildInternet(ui::Node& root, const Rect& C) {
         for (auto& n : ns)
             if (n.ssid == wifiSel_) secure = n.secure;
         float bw = std::max(80.f, ts().measure(Medium, 13, tr("Join")) + 32);
-        if (secure) field(root, {C.x, fy, C.w - bw - 10, 28}, wifiPass_, "f:wifipass", true, trf("Password for “%1”", wifiSel_));
+        if (secure)
+            field(root, {C.x, fy, C.w - bw - 10, 28}, wifiPass_, "f:wifipass", true,
+                  trf("Password for “%1”", wifiSel_));
         else {
             ui::Node& n = node(root, {C.x, fy, C.w - bw - 10, 28});
             std::string m = wifiError_.empty() ? trf("“%1” is an open network.", wifiSel_) : wifiError_;
             bool err = !wifiError_.empty();
-            n.onPaint([this, m, err](const Rect& f) { text(Regular, 12.5f, f.x, f.cy() - 8, m, err ? kOrange : fg(0.6f)); });
+            n.onPaint([this, m, err](const Rect& f) {
+                text(Regular, 12.5f, f.x, f.cy() - 8, m, err ? kOrange : fg(0.6f));
+            });
         }
         button(root, {C.right() - bw, fy - 1, bw, 30}, tr("Join"), "join", true, joining_.empty());
         if (secure && !wifiError_.empty()) {
@@ -822,7 +841,8 @@ void Installer::buildSoftware(ui::Node& root, const Rect& C) {
     struct O { int v; std::string t, s; } opts[3] = {
         {0, tr("Default selection"), tr("The desktop, Firefox and Text Editor.")},
         {1, tr("Extended selection"), tr("Also LibreOffice, GIMP, VLC and Thunderbird, for working offline.")},
-        {2, tr("Minimal installation"), debianEdition() ? tr("Only the desktop and its own apps. Add more later with apt.")
+        {2, tr("Minimal installation"),
+         debianEdition() ? tr("Only the desktop and its own apps. Add more later with apt.")
                                                         : tr("Only the desktop and its own apps. Add more later with pacman.")}};
     for (auto& o : opts) {
         option(root, C.x, y, C.w, "sw:" + std::to_string(o.v), software_ == o.v, true, o.t, o.s);
@@ -836,7 +856,8 @@ void Installer::buildSoftware(ui::Node& root, const Rect& C) {
     std::string b = tr("Optimize your computer");
     h2.onPaint([this, b](const Rect& f) { text(Semibold, 13, f.x, f.y, b, fg(0.85f)); });
     y += 30;
-    option(root, C.x, y, C.w, "drivers", drivers_, false, tr("Install third-party software for graphics and Wi-Fi hardware"),
+    option(root, C.x, y, C.w, "drivers", drivers_, false,
+           tr("Install third-party software for graphics and Wi-Fi hardware"),
            tr("NVIDIA graphics and Broadcom Wi-Fi drivers, if the computer has them. They are not open source."));
     y += 52;
     option(root, C.x, y, C.w, "codecs", codecs_, false, tr("Download and install support for additional media formats"),
@@ -859,7 +880,8 @@ void Installer::buildDisk(ui::Node& root, const Rect& C) {
         if (sel) R.rect(f, 7, kAccent);
         else if (en && hover() == "disk:" + std::to_string(i)) R.rect(f, 7, fg(0.05f));
         Color ink = sel ? Color::white() : fg(0.9f * a), sub = sel ? Color::white(0.8f) : fg(0.55f * a);
-        symbol({f.x + 10, f.cy() - 13, 26, 26}, d.removable || d.tran == "usb" ? "externaldrive" : "internaldrive", ink, 0);
+        symbol({f.x + 10, f.cy() - 13, 26, 26}, d.removable || d.tran == "usb" ? "externaldrive" : "internaldrive", ink,
+               0);
         std::string t = d.model + " — " + sizeStr(d.size);
         text(Medium, 13, f.x + 46, f.y + 8, ts().ellipsize(Medium, 13, t, f.w - 56), ink);
         std::string s;
@@ -913,11 +935,14 @@ void Installer::buildDisk(ui::Node& root, const Rect& C) {
         float fw = (C.w - 10) / 2;
         field(root, {C.x + 26, y, fw - 26, 26}, crypt_, "f:crypt", true, tr("Passphrase"));
         field(root, {C.x + fw + 10, y, fw, 26}, crypt2_, "f:crypt2", true, tr("Confirm passphrase"));
-        std::string err = (crypt_.text.empty() && crypt2_.text.empty()) ? tr("If you forget it, everything on the disk is lost.")
+        std::string err = (crypt_.text.empty() && crypt2_.text.empty())
+            ? tr("If you forget it, everything on the disk is lost.")
                                                                           : cryptError();
         bool warn = !cryptError().empty() && !(crypt_.text.empty() && crypt2_.text.empty());
         ui::Node& en = node(root, {C.x + 26, y + 32, C.w - 26, 16});
-        en.onPaint([this, err, warn](const Rect& f) { text(Regular, 11.5f, f.x, f.y, err, warn ? kOrange : fg(0.5f)); });
+        en.onPaint([this, err, warn](const Rect& f) {
+            text(Regular, 11.5f, f.x, f.y, err, warn ? kOrange : fg(0.5f));
+        });
     }
 }
 
@@ -926,7 +951,8 @@ std::string Installer::accountError() const {
     if (name_.text.empty()) return tr("Enter your name.");
     if (name_.text.find(':') != std::string::npos) return tr("The name can't have a colon.");
     if (!validHost(host_.text)) return tr("The computer's name can have letters, digits and hyphens.");
-    if (!validLogin(user_.text)) return tr("The username starts with a letter and has lowercase letters, digits, - and _.");
+    if (!validLogin(user_.text))
+        return tr("The username starts with a letter and has lowercase letters, digits, - and _.");
     if (pass_.text.empty()) return tr("Choose a password.");
     if (pass_.text != pass2_.text) return tr("The passwords don't match.");
     return "";
@@ -937,7 +963,8 @@ void Installer::buildAccount(ui::Node& root, const Rect& C) {
     const float lw = std::min(180.f, C.w * 0.36f), fx = C.x + lw, fw = C.w - lw;
     struct Row { std::string label; TextEdit* t; const char* hit; bool secure; std::string hint; };
     Row rows[] = {{tr("Your name"), &name_, "f:name", false, ""},
-                  {tr("Computer's name"), &host_, "f:host", false, tr("The name it uses when it talks to other computers.")},
+                  {tr("Computer's name"), &host_, "f:host", false,
+                   tr("The name it uses when it talks to other computers.")},
                   {tr("Username"), &user_, "f:user", false, ""},
                   {tr("Password"), &pass_, "f:pass", true, ""},
                   {tr("Confirm password"), &pass2_, "f:pass2", true, ""}};
@@ -960,13 +987,18 @@ void Installer::buildAccount(ui::Node& root, const Rect& C) {
             size_t n = pass_.text.size();
             int k = 0;
             bool lo = false, up = false, dg = false, ot = false;
-            for (char c : pass_.text) (islower((unsigned char)c) ? lo : isupper((unsigned char)c) ? up : isdigit((unsigned char)c) ? dg : ot) = true;
+            for (char c : pass_.text)
+                (islower((unsigned char)c) ? lo : isupper((unsigned char)c) ? up : isdigit((unsigned char)c) ? dg : ot) =
+                true;
             k = (n >= 8) + (n >= 12) + (lo + up + dg + ot >= 3);
-            std::string sl = k == 0 ? tr("Weak password") : k == 1 ? tr("Fair password") : k == 2 ? tr("Good password") : tr("Strong password");
+            std::string sl = k == 0 ? tr("Weak password") : k == 1 ? tr("Fair password") : k == 2 ? tr("Good password")
+                : tr("Strong password");
             Color sc = k == 0 ? kRed : k == 1 ? kOrange : kGreen;
             ui::Node& h = node(root, {fx, y - 4, fw, 16});
             h.onPaint([this, sl, sc, k](const Rect& f) {
-                for (int i = 0; i < 3; i++) r().rect({f.x + 2 + i * 34.f, f.y + 5, 30, 4}, 2, i <= k - (k == 3 ? 1 : 0) && k > 0 ? sc : fg(0.12f));
+                for (int i = 0; i < 3; i++)
+                    r().rect({f.x + 2 + i * 34.f, f.y + 5, 30, 4}, 2,
+                             i <= k - (k == 3 ? 1 : 0) && k > 0 ? sc : fg(0.12f));
                 text(Regular, 11, f.x + 110, f.y, sl, sc);
             });
             y += 16;
@@ -1034,14 +1066,17 @@ void Installer::buildReview(ui::Node& root, const Rect& C) {
     std::istringstream ks(keyboardList());
     for (std::string id; std::getline(ks, id, ',');) kb += (kb.empty() ? "" : ", ") + kbd::layoutName(id);
     rows.push_back({tr("Keyboard"), kb});
-    std::string sw = software_ == 0 ? tr("Default selection") : software_ == 1 ? tr("Extended selection") : tr("Minimal installation");
+    std::string sw = software_ == 0 ? tr("Default selection") : software_ == 1 ? tr("Extended selection")
+        : tr("Minimal installation");
     if (drivers_) sw += ", " + tr("third-party drivers");
     if (codecs_) sw += ", " + tr("media formats");
     rows.push_back({tr("Applications"), sw});
     const Disk* d = disk_ >= 0 ? &disks_[disk_] : nullptr;
     rows.push_back({tr("Disk"), d ? d->model + " (" + sizeStr(d->size) + ", /dev/" + d->name + ")" : "—"});
-    rows.push_back({tr("Storage"), std::string(btrfs_ ? "Btrfs" : "ext4") + (encrypt_ && uefi() ? " · " + tr("encrypted") : "") +
-                                       " · " + (uefi() ? (debianEdition() ? "UEFI, GRUB" : "UEFI, systemd-boot") : "BIOS, GRUB")});
+    rows.push_back({tr("Storage"), std::string(btrfs_ ? "Btrfs" : "ext4") +
+                    (encrypt_ && uefi() ? " · " + tr("encrypted") : "") +
+                                       " · " + (uefi() ? (debianEdition() ? "UEFI, GRUB" : "UEFI, systemd-boot")
+                                                : "BIOS, GRUB")});
     rows.push_back({tr("Account"), name_.text + " (" + user_.text + ")"});
     rows.push_back({tr("Computer's name"), host_.text});
     const inst::Zone* z = inst::findZone(zone_);
@@ -1082,9 +1117,11 @@ void Installer::buildInstall(ui::Node& root, const Rect& C) {
             {"dock.rectangle", N_("Everything in the Dock"),
              N_("Your apps, folders and downloads are a click away. Drag them to put them in order.")},
             {"window", N_("Glass"), N_("Windows, menus and controls show what is behind them, softly.")},
-            {"folder.fill", N_("Files"), N_("Your disks, network drives and phones in one place. Press Space to look at a file.")},
+            {"folder.fill", N_("Files"),
+             N_("Your disks, network drives and phones in one place. Press Space to look at a file.")},
             {"magnifyingglass", N_("Spotlight"), N_("Press Super+Space to find apps, files and settings.")},
-            {"gearshape.fill", N_("System Settings"), N_("Wi-Fi, displays, keyboards, accounts and more, in one place.")}};
+            {"gearshape.fill", N_("System Settings"),
+             N_("Wi-Fi, displays, keyboards, accounts and more, in one place.")}};
         const Slide& s = slides[slide_];
         std::string t = tr(s.title), b = tr(s.body), sym = s.sym;
         auto sh = presence("slide" + std::to_string(slide_), true);
@@ -1157,7 +1194,8 @@ void Installer::buildFinish(ui::Node& root, const Rect& C) {
     bool ok = !failed_;
     const Disk* d = disk_ >= 0 ? &disks_[disk_] : nullptr;
     std::string t = ok ? tr("Velocity OS is ready to use") : tr("Velocity OS couldn't be installed");
-    std::string b = ok ? trf("It is installed on “%1”. Restart the computer and take out the installation medium when it asks.",
+    std::string b = ok
+        ? trf("It is installed on “%1”. Restart the computer and take out the installation medium when it asks.",
                              d ? d->model : "")
                        : error_ + "\n\n" + tr("The disk may be partly set up; nothing else on the computer changed.");
     ui::Node& n = node(root, C);
@@ -1192,7 +1230,8 @@ void Installer::buildConfirm(ui::Node& root, const Rect& W) {
     card.add(ic);
     for (auto& l : inst::wrap(ts(), Bold, 13.5f, trf("Erase “%1” and install Velocity OS?", d->model), cw - 44))
         card.add(L.label(l, Bold, 13.5f, kInk).h(18));
-    for (auto& l : inst::wrap(ts(), Regular, 12, tr("Everything on the disk is deleted. This can't be undone."), cw - 44))
+    for (auto& l : inst::wrap(ts(), Regular, 12, tr("Everything on the disk is deleted. This can't be undone."),
+                              cw - 44))
         card.add(L.label(l, Regular, 12, fg(0.75f)).h(16));
     ui::Node& btns = L.box().row().gap(8).margin(YGEdgeTop, 12).alignSelf(YGAlignStretch);
     for (int i = 0; i < 2; i++) {
@@ -1396,7 +1435,8 @@ void Installer::finished(int status) {
     bool ok = status == 0 && done_;
     failed_ = !ok;
     if (failed_ && error_.empty())
-        error_ = status == -1 ? tr("The installer couldn't be started.") : tr("The installer stopped. Show Details has what it said.");
+        error_ = status == -1 ? tr("The installer couldn't be started.")
+            : tr("The installer stopped. Show Details has what it said.");
     if (ok) progress_ = 100;
     step_ = SFinish;
     reached_ = SFinish;
@@ -1573,7 +1613,8 @@ bool Installer::key(const platform::InputEvent& e) {
     }
     if (focus_) {
         std::string before = focus_->text;
-        bool secure = focus_ == &pass_ || focus_ == &pass2_ || focus_ == &crypt_ || focus_ == &crypt2_ || focus_ == &wifiPass_;
+        bool secure = focus_ == &pass_ || focus_ == &pass2_ || focus_ == &crypt_ || focus_ == &crypt2_ ||
+            focus_ == &wifiPass_;
         TextEdit* t = focus_;
         bool took = textKey(*t, e, [this, t] {
             // the username and the computer's name follow the name until they are typed in themselves

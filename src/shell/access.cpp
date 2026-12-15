@@ -207,7 +207,8 @@ void Shell::answerAsk(bool allow) {
 // the asking connection went away (the portal's request was closed): its dialog goes too
 void Shell::dropAsks(int fd) {
     bool front = !asks_.empty() && asks_.front().ownerFd == fd;
-    asks_.erase(std::remove_if(asks_.begin(), asks_.end(), [&](const AccessAsk& a) { return a.ownerFd == fd; }), asks_.end());
+    asks_.erase(std::remove_if(asks_.begin(), asks_.end(), [&](const AccessAsk& a) { return a.ownerFd == fd; }),
+                asks_.end());
     if (front && !asks_.empty()) asks_.front().shownAt = now();
 }
 
@@ -236,7 +237,8 @@ void Shell::drawAccess() {
     auto title = wrapLines(ts_, Bold, 13, a.title, AW - 2 * pad);
     auto msg = wrapLines(ts_, Regular, 11.5f, a.message, AW - 2 * pad);
     auto fine = wrapLines(ts_, Regular, 10.5f, a.fine, AW - 2 * pad);
-    float h = pad + 64 + 12 + title.size() * 17 + 6 + msg.size() * 15 + (fine.empty() ? 0 : 8 + fine.size() * 14) + 18 + 30 + pad;
+    float h = pad + 64 + 12 + title.size() * 17 + 6 + msg.size() * 15 + (fine.empty() ? 0 : 8 + fine.size() * 14) + 18 +
+        30 + pad;
     Rect P{std::round((W_ - AW) / 2), std::round(H_ * 0.28f - (1 - e) * 8), AW, h};
     auto& hits = cur_->hits;
     hits.push_back({"access:bg", {0, 0, W_, H_}});
@@ -274,7 +276,10 @@ void Shell::drawAccess() {
     for (auto& l : msg) { ts_.drawIn(r, Regular, 11.5f, {P.x + pad, y, AW - 2 * pad, 15}, l, fg(0.80f), 1); y += 15; }
     if (!fine.empty()) {
         y += 8;
-        for (auto& l : fine) { ts_.drawIn(r, Regular, 10.5f, {P.x + pad, y, AW - 2 * pad, 14}, l, fg(0.55f), 1); y += 14; }
+        for (auto& l : fine) {
+            ts_.drawIn(r, Regular, 10.5f, {P.x + pad, y, AW - 2 * pad, 14}, l, fg(0.55f), 1);
+            y += 14;
+        }
     }
     y += 18;
     float bw = (AW - 2 * pad - 10) / 2;
@@ -289,7 +294,8 @@ void Shell::drawAccess() {
     if (!armed) animating_ = true;
     r.rect(allow, 15, kMenuAccent.alpha(armed ? 1.f : 0.45f));
     if (armed && hover_ == "access:allow") r.rect(allow, 15, Color::white(0.10f));
-    ts_.drawIn(r, Semibold, 13, allow, ts_.ellipsize(Semibold, 13, allowL, bw - 12), Color::white(armed ? 1.f : 0.6f), 1);
+    ts_.drawIn(r, Semibold, 13, allow, ts_.ellipsize(Semibold, 13, allowL, bw - 12), Color::white(armed ? 1.f : 0.6f),
+               1);
     hits.push_back({"access:deny", deny});
     hits.push_back({"access:allow", allow});
     if (asks_.size() > 1) {   // more waiting
@@ -316,7 +322,8 @@ void Shell::checkFirewall() {
     fwSeen_ = now;   // (a socket that closed and opens again is looked at again)
     if (fresh.empty()) return;
     fw::owners(fresh);
-    fresh.erase(std::remove_if(fresh.begin(), fresh.end(), [](const fw::Listener& l) { return l.pid < 0 || l.exe.empty(); }), fresh.end());
+    fresh.erase(std::remove_if(fresh.begin(), fresh.end(),
+                               [](const fw::Listener& l) { return l.pid < 0 || l.exe.empty(); }), fresh.end());
     if (fresh.empty()) return;
     // the rules as they are now (the status helper: no password), then who is let in
     fwReading_ = true;
@@ -362,7 +369,8 @@ void Shell::firewallAsks(std::vector<sphere::fw::Listener> fresh) {
         a.title = trf("Allow “%1” to accept incoming network connections?", name);
         std::string where = trf("port %1", l.port) + (svc.empty() ? "" : " (" + svc + ")");
         a.message = by.empty() ? trf("It is waiting for other computers to connect on %1.", where)
-                               : trf("It was started from %1 and is waiting for other computers to connect on %2.", by, where);
+                               : trf("It was started from %1 and is waiting for other computers to connect on %2.", by,
+                                     where);
         a.fine = tr("Allowing opens this port in the firewall. You can change it in System Settings ▸ Firewall.");
         a.allow = "Allow";
         a.deny = "Don't Allow";
@@ -444,7 +452,8 @@ void Shell::mountDisk(void* p) {
             c->s->notify(c->name, tr("Connected. It's in Files now."), 108, "");
         } else {
             fprintf(stderr, "[shell] can't mount %s: %s\n", c->name.c_str(), e ? e->message : "?");
-            c->s->notify(c->name, e ? trf("Couldn't open the disk: %1", e->message) : tr("Couldn't open the disk."), 108, "");
+            c->s->notify(c->name, e ? trf("Couldn't open the disk: %1", e->message) : tr("Couldn't open the disk."),
+                         108, "");
         }
         if (e) g_error_free(e);
         c->s->redrawAll();

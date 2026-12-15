@@ -116,7 +116,8 @@ void Shell::drawControlCenter() {
         for (auto& o : au.alsa) {
             if (!o.plugged) continue;   // an HDMI port with nothing on it
             const char* sym = o.kind == sys::AlsaOutput::Headphones ? "headphones"
-                            : o.kind == sys::AlsaOutput::Hdmi ? "tv" : o.kind == sys::AlsaOutput::Usb ? "hifispeaker.fill"
+                            : o.kind == sys::AlsaOutput::Hdmi ? "tv" : o.kind == sys::AlsaOutput::Usb
+                                ? "hifispeaker.fill"
                             : "speaker.wave.2.fill";
             outs.push_back({tr(o.name), o.detail, sym, o.active});
             sys::AlsaOutput copy = o;
@@ -128,7 +129,8 @@ void Shell::drawControlCenter() {
             for (auto& o : au.alsa) alsaKnown = alsaKnown || o.sink == d.name;
             if (alsaKnown) continue;
             std::string n = d.name;
-            outs.push_back({d.description, "", d.name.find("bluez") != std::string::npos ? "earbuds" : "hifispeaker.fill", d.isDefault});
+            outs.push_back({d.description, "",
+                            d.name.find("bluez") != std::string::npos ? "earbuds" : "hifispeaker.fill", d.isDefault});
             ccOutFns_.push_back([this, n] {
                 sys::setDefaultOutput(n);
                 settings_.setStr("sound.output", "");
@@ -140,7 +142,8 @@ void Shell::drawControlCenter() {
         ccInFns_.clear();
         for (auto& i : au.alsaIn) {
             if (!i.plugged) continue;   // the mic jack with nothing in it
-            ins.push_back({tr(i.name), "", i.kind == sys::AlsaOutput::MicJack ? "headset" : "microphone.fill", i.active});
+            ins.push_back({tr(i.name), "", i.kind == sys::AlsaOutput::MicJack ? "headset" : "microphone.fill",
+                           i.active});
             sys::AlsaInput copy = i;
             ccInFns_.push_back([this, copy] { pickAlsaInput(copy); });
         }
@@ -150,7 +153,8 @@ void Shell::drawControlCenter() {
             for (auto& i : au.alsaIn) alsaKnown = alsaKnown || i.sink == d.name;
             if (alsaKnown) continue;
             std::string n = d.name;
-            ins.push_back({d.description, "", d.name.find("bluez") != std::string::npos ? "earbuds" : "microphone.fill", d.isDefault});
+            ins.push_back({d.description, "", d.name.find("bluez") != std::string::npos ? "earbuds" : "microphone.fill",
+                           d.isDefault});
             ccInFns_.push_back([this, n] {
                 sys::setDefaultInput(n);
                 settings_.setStr("sound.input", "");
@@ -179,13 +183,15 @@ void Shell::drawControlCenter() {
         ccSlider_[1] = t;
         r.rect(t, t.h / 2, fg(dark ? 0.14f : 0.10f));
         ccVolumeFill(r, t, vol, dark);
-        symbol({t.x + 8, t.cy() - 7, 15, 14}, vol <= 0.01f ? "speaker.slash.fill" : "speaker.wave.2.fill", Color::black(0.55f), 125);
+        symbol({t.x + 8, t.cy() - 7, 15, 14}, vol <= 0.01f ? "speaker.slash.fill" : "speaker.wave.2.fill",
+               Color::black(0.55f), 125);
         if (std::string over = overVolumeText(); !over.empty())   // past 100%: how far, at the header's end
             ts_.drawIn(r, Semibold, 13, {head.right() - 72, head.y, 64, head.h}, over, Color::rgb(255, 69, 58), 2);
         hits.push_back({"cc:slider:1", t.inset(-2, -6)});
         y += 26 + 18;
         // a section of device rows: "Output" (cc:out:N), "Input" (cc:in:N)
-        auto section = [&](const std::string& title, const std::vector<Out>& list, const char* idp, const std::string& none) {
+        auto section =
+            [&](const std::string& title, const std::vector<Out>& list, const char* idp, const std::string& none) {
             ts_.drawIn(r, Semibold, 11.5f, {P.x + pad, y, P.w - 2 * pad, 16}, title, ink2, 0);
             y += 18;
             if (list.empty()) {
@@ -204,8 +210,10 @@ void Shell::drawControlCenter() {
                 if (o.detail.empty()) {
                     ts_.drawIn(r, Medium, 13, {tx, row.y, tw, row.h}, ts_.ellipsize(Medium, 13, o.name, tw), ink, 0);
                 } else {
-                    ts_.drawIn(r, Medium, 13, {tx, row.cy() - 16, tw, 17}, ts_.ellipsize(Medium, 13, o.name, tw), ink, 0);
-                    ts_.drawIn(r, Regular, 11, {tx, row.cy() + 1, tw, 15}, ts_.ellipsize(Regular, 11, o.detail, tw), ink2, 0);
+                    ts_.drawIn(r, Medium, 13, {tx, row.cy() - 16, tw, 17}, ts_.ellipsize(Medium, 13, o.name, tw), ink,
+                               0);
+                    ts_.drawIn(r, Regular, 11, {tx, row.cy() + 1, tw, 15}, ts_.ellipsize(Regular, 11, o.detail, tw),
+                               ink2, 0);
                 }
                 hits.push_back({id, row});
                 y += rowH;
@@ -305,7 +313,8 @@ void Shell::drawControlCenter() {
         std::string title = m.have ? m.title : tr("Not Playing");
         // under the title: the artist, else which app plays it (a browser tab, a video)
         std::string sub = !m.have ? tr("Music") : !m.artist.empty() ? m.artist : m.app;
-        ts_.drawIn(r, Semibold, 12.5f, {tx, art.bottom() + 10, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink, 0);
+        ts_.drawIn(r, Semibold, 12.5f, {tx, art.bottom() + 10, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink,
+                   0);
         ts_.drawIn(r, Regular, 11.5f, {tx, art.bottom() + 27, tw, 15}, ts_.ellipsize(Regular, 11.5f, sub, tw), ink2, 0);
         const char* syms[3] = {"backward.fill", m.playing ? "pause.fill" : "play.fill", "forward.fill"};
         const char* ids[3] = {"cc:prev", "cc:play", "cc:next"};
@@ -376,7 +385,8 @@ void Shell::drawControlCenter() {
                                 : settings_.num("sound.volume");
     slider(0, 3, tr("Display"), bri, "sun.max.fill", 124);
     slider(1, 4, tr("Sound"), vol,
-           vol <= 0.01f ? "speaker.slash.fill" : vol < 0.34f ? "speaker.wave.1.fill" : vol < 0.67f ? "speaker.wave.2.fill" : "speaker.wave.3.fill",
+           vol <= 0.01f ? "speaker.slash.fill" : vol < 0.34f ? "speaker.wave.1.fill" : vol < 0.67f
+               ? "speaker.wave.2.fill" : "speaker.wave.3.fill",
            125);
 
     // ---- screenshot, low power, input source, settings
@@ -428,7 +438,8 @@ void Shell::drawControlCenter() {
         }
         float tx = c.right() + 10, tw = f.right() - p - 4 - tx;
         std::string state = v->connecting ? tr("Connecting…") : v->active ? tr("Connected") : tr("Not Connected");
-        ts_.drawIn(r, Semibold, 13, {tx, f.cy() - 17, tw, 17}, ts_.ellipsize(Semibold, 13, trf("VPN · %1", v->name), tw), ink, 0);
+        ts_.drawIn(r, Semibold, 13, {tx, f.cy() - 17, tw, 17},
+                   ts_.ellipsize(Semibold, 13, trf("VPN · %1", v->name), tw), ink, 0);
         ts_.drawIn(r, Regular, 11.5f, {tx, f.cy() + 1, tw, 15}, state, ink2, 0);
     }
 

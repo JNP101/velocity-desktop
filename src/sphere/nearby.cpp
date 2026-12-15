@@ -104,7 +104,8 @@ const Me& me() {
             m.device = h;
         }
         std::string chassis = machineInfo("CHASSIS");
-        if (chassis.empty()) {   // the firmware's: 8, 9, 10, 14 portable / laptop / notebook / sub notebook, 31 convertible, 32 detachable
+        // the firmware's: 8, 9, 10, 14 portable / laptop / notebook / sub notebook, 31 convertible, 32 detachable
+        if (chassis.empty()) {
             std::ifstream in("/sys/class/dmi/id/chassis_type");
             int t = 0;
             in >> t;
@@ -278,7 +279,8 @@ std::vector<Item> collect(const std::vector<std::string>& paths) {
                 if (ec || fs::is_symlink(s)) continue;
                 std::string rel = top + "/" + fs::relative(it->path(), base, ec).generic_string();
                 if (fs::is_directory(s)) out.push_back({rel, it->path().string(), 0, true});
-                else if (fs::is_regular_file(s)) out.push_back({rel, it->path().string(), (uint64_t)it->file_size(ec), false});
+                else if (fs::is_regular_file(s))
+                    out.push_back({rel, it->path().string(), (uint64_t)it->file_size(ec), false});
             }
         }
     }
@@ -396,7 +398,8 @@ std::shared_ptr<Transfer> send(const Peer& peer, std::vector<Item> items, int wa
         int fd = connectTo(peer, t->cancel);
         if (fd < 0) return fail(tr("The other computer can't be reached."));
         const Me& m = me();
-        bool ok = writeMsg(fd, {"OFFER", "1", m.id, m.name, m.device, std::to_string(t->items.size()), std::to_string(t->total)});
+        bool ok = writeMsg(fd, {"OFFER", "1", m.id, m.name, m.device, std::to_string(t->items.size()),
+                                std::to_string(t->total)});
         for (auto& i : t->items) ok = ok && writeMsg(fd, {"ITEM", i.rel, std::to_string(i.size), i.dir ? "d" : "f"});
         ok = ok && writeMsg(fd, {"END"});
         if (!ok) { close(fd); return fail(tr("The other computer can't be reached.")); }
@@ -658,7 +661,8 @@ int serve(const std::string& self) {
         else a.sin_port = htons(kTcpPort);
     }
     socklen_t al = sizeof a;
-    if (srv < 0 || (a.sin_port == 0 && bind(srv, (sockaddr*)&a, sizeof a) != 0) || listen(srv, 8) != 0 || getsockname(srv, (sockaddr*)&a, &al) != 0) {
+    if (srv < 0 || (a.sin_port == 0 && bind(srv, (sockaddr*)&a, sizeof a) != 0) || listen(srv, 8) != 0 ||
+        getsockname(srv, (sockaddr*)&a, &al) != 0) {
         fprintf(stderr, "[nearby] can't listen: %s\n", strerror(errno));
         return 1;
     }
@@ -679,7 +683,10 @@ int serve(const std::string& self) {
             if (bind(psrv, (sockaddr*)&a6, sizeof a6) != 0) { close(psrv); psrv = -1; }
         }
         socklen_t l6 = sizeof a6;
-        if (psrv >= 0 && (listen(psrv, 8) != 0 || getsockname(psrv, (sockaddr*)&a6, &l6) != 0)) { close(psrv); psrv = -1; }
+        if (psrv >= 0 && (listen(psrv, 8) != 0 || getsockname(psrv, (sockaddr*)&a6, &l6) != 0)) {
+            close(psrv);
+            psrv = -1;
+        }
         if (psrv >= 0) pport = ntohs(a6.sin6_port);
     }
     phone::Publisher pub;
@@ -706,7 +713,8 @@ int serve(const std::string& self) {
             b.here(port);
             lastHere = t;
         }
-        pollfd pf[4] = {{b.fd(), POLLIN, 0}, {srv, POLLIN, 0}, {dpy ? wl_display_get_fd(dpy) : -1, POLLIN, 0}, {psrv, POLLIN, 0}};
+        pollfd pf[4] = {{b.fd(), POLLIN, 0}, {srv, POLLIN, 0}, {dpy ? wl_display_get_fd(dpy) : -1, POLLIN, 0},
+                        {psrv, POLLIN, 0}};
         int n = poll(pf, 4, 500);
         if (n <= 0) continue;
         if (dpy && (pf[2].revents & (POLLIN | POLLHUP | POLLERR)) && wl_display_dispatch(dpy) < 0) {

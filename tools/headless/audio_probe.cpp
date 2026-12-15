@@ -12,7 +12,8 @@ int main(int argc, char** argv) {
     }
     sphere::sys::AlsaOutput o;
     o.card = atoi(argv[1]);
-    o.kind = std::string(argv[2]) == "speakers" ? sphere::sys::AlsaOutput::Speaker : sphere::sys::AlsaOutput::Headphones;
+    o.kind = std::string(argv[2]) == "speakers" ? sphere::sys::AlsaOutput::Speaker
+        : sphere::sys::AlsaOutput::Headphones;
     float db = sphere::sys::alsaHardwareGain(o, true);
     printf("the path would get %.2f dB louder\n", db);
     return 0;

@@ -21,7 +21,8 @@ net::Handlers Files::netHandlers() {
         caretT0_ = now();
         redraw();
     };
-    h.question = [this](const std::string& msg, const std::vector<std::string>& choices, std::function<void(int)> reply) {
+    h.question =
+        [this](const std::string& msg, const std::vector<std::string>& choices, std::function<void(int)> reply) {
         closeProgress();
         question_ = std::move(reply);
         std::vector<std::pair<std::string, int>> b;
@@ -155,7 +156,8 @@ void Files::eject(const std::string& path) {
     if (cwd_ == path || cwd_.rfind(path + "/", 0) == 0) navigate(share ? kNetPlace : sysinfo::homeDir());
     std::string name = placeName(path);
     net::unmount(path, [this, share, name](bool ok, const std::string& err) {
-        if (!ok) alert(share ? trf("“%1” couldn't be disconnected.", name) : trf("“%1” couldn't be ejected.", name), err);
+        if (!ok) alert(share ? trf("“%1” couldn't be disconnected.", name) : trf("“%1” couldn't be ejected.", name),
+                       err);
         redraw();
     });
 }
@@ -164,7 +166,8 @@ void Files::buildConnect(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
     const Rect W = window();
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("cs:dim").fade(connectShown_.alpha).inert(!connectShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("cs:dim").fade(connectShown_.alpha)
+        .inert(!connectShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     ui::Node& card = L.box().column().w(440).pad(20, 18).gap(8);
     card.zoom(connectShown_.zoom);
@@ -227,7 +230,8 @@ void Files::buildLogin(ui::Node& root) {
     auto& R = r();
     const Rect W = window();
     const net::Login& q = login_.req;
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("ls:dim").fade(loginShown_.alpha).inert(!loginShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("ls:dim").fade(loginShown_.alpha)
+        .inert(!loginShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     ui::Node& card = L.box().column().w(400).pad(20, 18).gap(8);
     card.zoom(loginShown_.zoom);
@@ -307,7 +311,8 @@ void Files::buildAlert(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
     const Rect W = window();
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha)
+        .inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     // the last button is the default; deleting for good and emptying the Trash say so in red
     std::vector<AlertButton> btns;

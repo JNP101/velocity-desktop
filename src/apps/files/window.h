@@ -89,7 +89,8 @@ inline std::vector<Place> places(bool all = false) {
     for (auto& f : drives::fakeMounted()) p.push_back({f.name, f.path, "externaldrive", 116, false, true, true});
     // drives not mounted yet (an NTFS partition, a second disk): faded until clicked
     for (auto& d : drives::unmounted()) {
-        Place pl{d.name.empty() ? trf("%1 Volume", humanBytes(d.size)) : d.name, "", d.removable ? "externaldrive" : "internaldrive", 116,
+        Place pl{d.name.empty() ? trf("%1 Volume", humanBytes(d.size)) : d.name, "",
+                 d.removable ? "externaldrive" : "internaldrive", 116,
                  false, true};
         pl.drive = d.id;
         p.push_back(pl);
@@ -392,7 +393,8 @@ protected:
     bool key(const platform::InputEvent& e) override;
     void click(const std::string& part, bool dbl) override;
     void scroll(const std::string& hit, float dy) override {
-        if (hit == "sidebar" || hit.rfind("side:", 0) == 0 || hit.rfind("eject:", 0) == 0) {   // the places, when they overflow
+        // the places, when they overflow
+        if (hit == "sidebar" || hit.rfind("side:", 0) == 0 || hit.rfind("eject:", 0) == 0) {
             sideScroll_ = std::clamp(sideScroll_ + dy * 2.5f, 0.f, sideMax_);
             redraw();
             return;
@@ -454,7 +456,8 @@ private:
     void duplicate();
     void getInfo();
     // buttons: English (N_), translated where they are drawn
-    void alert(const std::string& title, const std::string& msg, std::vector<std::pair<std::string, int>> buttons = {{N_("OK"), 0}});
+    void alert(const std::string& title, const std::string& msg,
+               std::vector<std::pair<std::string, int>> buttons = {{N_("OK"), 0}});
     // true (and says which programs) if any of paths, or anything in them, is in use: then nothing is done to them
     bool inUse(const std::vector<std::string>& paths);
     void contextMenu(int item, float x, float y);
@@ -602,11 +605,13 @@ private:
 
     // option: MenuEntry::OptAlternate (takes the place of the item before it while ⌥ is held) / OptOnly
     // sym: its symbol (data/symbols) on the left; app: an app's icon there instead (Open With: index into apps::all())
-    struct CItem { std::string label; int act = 0; bool disabled = false, sep = false, header = false, checked = false; int option = 0;
+    struct CItem { std::string label; int act = 0; bool disabled = false, sep = false, header = false,
+                  checked = false; int option = 0;
                    std::string sym; int app = -1; };
     struct { bool open = false; float x = 0, y = 0; std::vector<CItem> items; } menu_;
     // check: a checkbox over the buttons ("Apply to All"), "" for none
-    struct { bool open = false; std::string title, msg; std::vector<std::pair<std::string, int>> buttons; std::string check; } alert_;
+    struct { bool open = false; std::string title,
+            msg; std::vector<std::pair<std::string, int>> buttons; std::string check; } alert_;
     std::vector<files::Opener> openers_;
     std::string openersFor_;
 

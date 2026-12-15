@@ -26,6 +26,8 @@ bool othersRunning();               // another Files window is open now
 std::vector<std::string> restorable();
 bool take(const std::string& id, Window& w);   // reads and removes one of those
 void discard();
-void quitOthers();                  // Quit Files: the other windows quit too (SIGTERM: they keep their state)                     // forgets them (a Files opened for a folder: no windows reopen)
+// Quit Files: the other windows quit too (SIGTERM: they keep their state) // forgets them (a Files opened for a folder:
+// no windows reopen)
+void quitOthers();
 
 } // namespace files::state

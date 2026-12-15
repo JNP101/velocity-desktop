@@ -35,7 +35,8 @@ void DiskUtility::rebuildItems() {
                 if (v.fs == "LVM2_member") vi.sym = "square.stack.3d.up";
                 if (v.fs == "zfs_member") vi.sym = "cylinder.split";
                 vi.depth = 1;
-                vi.dim = !v.mounted() && !v.swapOn && v.fs != "LVM2_member" && v.fs != "zfs_member" && v.clearId.empty();
+                vi.dim = !v.mounted() && !v.swapOn && v.fs != "LVM2_member" && v.fs != "zfs_member" &&
+                    v.clearId.empty();
                 vi.parent = dkey;
                 it.push_back(vi);
             }
@@ -159,7 +160,8 @@ void DiskUtility::tick() {
         rebuildItems();
         redraw();
     }
-    if (!busy_.empty() || sheet_.busy || ped_.applying || (sheet_.open && sheet_.focus >= 0) || (ped_.open && ped_.focus >= 0))
+    if (!busy_.empty() || sheet_.busy || ped_.applying || (sheet_.open && sheet_.focus >= 0) ||
+        (ped_.open && ped_.focus >= 0))
         animate();   // spinners, the caret
 }
 
@@ -181,12 +183,14 @@ std::string DiskUtility::subtitleOf(const Target& t) const {
     switch (t.kind) {
     case K::Disk: {
         const auto& d = *t.disk;
-        std::string kind = d.loop ? tr("Disk Image") : d.external() ? tr("External Physical Disk") : tr("Internal Physical Disk");
+        std::string kind = d.loop ? tr("Disk Image") : d.external() ? tr("External Physical Disk")
+            : tr("Internal Physical Disk");
         return busName(d) + " " + kind + " • " + tableName(d.table);
     }
     case K::Volume: {
         const auto& v = *t.vol;
-        std::string fs = v.fs == "crypto_LUKS" && !v.clearFs.empty() ? fsName(v.clearFs) + " (" + tr("Encrypted") + ")" : fsName(v.fs, v.fsVersion);
+        std::string fs = v.fs == "crypto_LUKS" && !v.clearFs.empty() ? fsName(v.clearFs) + " (" + tr("Encrypted") + ")"
+            : fsName(v.fs, v.fsVersion);
         std::string st = v.fs == "crypto_LUKS" && v.clearId.empty() ? tr("Locked")
                          : v.swapOn ? tr("In Use")
                          : v.fs == "LVM2_member" ? (v.vg.empty() ? tr("No Volume Group") : trf("In “%1”", v.vg))
@@ -199,7 +203,8 @@ std::string DiskUtility::subtitleOf(const Target& t) const {
         return tr("LVM Logical Volume") + " • " + (t.lv->fs.empty() ? tr("Unformatted") : fsName(t.lv->fs)) + " • " +
                (!t.lv->active ? tr("Inactive") : t.lv->mounts.empty() ? tr("Not Mounted") : tr("Mounted"));
     case K::Pool: return tr("ZFS Pool") + " • " + t.pool->health;
-    case K::Dataset: return tr("ZFS Dataset") + " • " + t.ds->name + " • " + (t.ds->mounted ? tr("Mounted") : tr("Not Mounted"));
+    case K::Dataset: return tr("ZFS Dataset") + " • " + t.ds->name + " • " +
+        (t.ds->mounted ? tr("Mounted") : tr("Not Mounted"));
     default: return "";
     }
 }
@@ -261,7 +266,8 @@ std::vector<std::pair<std::string, std::string>> DiskUtility::infoOf(const Targe
              {tr("Capacity"), sizeStr(v.size)},
              {tr("Available"), has ? sizeStr(avail) : "—"},
              {tr("Used"), has ? sizeStr(used) : "—"},
-             {tr("Partition Map Entry"), v.number ? (v.partName.empty() ? "#" + std::to_string(v.number) : v.partName) : "—"},
+             {tr("Partition Map Entry"),
+              v.number ? (v.partName.empty() ? "#" + std::to_string(v.number) : v.partName) : "—"},
              {tr("Device"), v.device.substr(v.device.rfind('/') + 1)},
              {tr("UUID"), v.uuid.empty() ? "—" : v.uuid}};
         if (all) {
@@ -391,14 +397,16 @@ bool DiskUtility::canMount(const Target& t) const {
         return !fs.empty() && fs != "swap" && fs != "LVM2_member" && fs != "zfs_member";
     }
     if (t.kind == K::LV) return t.lv->active && !t.lv->fs.empty() && t.lv->fs != "swap";
-    if (t.kind == K::Dataset || t.kind == K::Pool) return t.ds && !t.ds->mountpoint.empty() && t.ds->mountpoint != "none";
+    if (t.kind == K::Dataset || t.kind == K::Pool)
+        return t.ds && !t.ds->mountpoint.empty() && t.ds->mountpoint != "none";
     if (t.kind == K::Disk)
         for (auto& v : t.disk->vols)
             if (v.mounted() && !v.system) return true;
     return false;
 }
 bool DiskUtility::canEject(const Target& t) const {
-    return (t.kind == K::Disk || t.kind == K::Volume) && t.disk && (t.disk->ejectable || t.disk->canPowerOff || t.disk->removable);
+    return (t.kind == K::Disk || t.kind == K::Volume) && t.disk &&
+        (t.disk->ejectable || t.disk->canPowerOff || t.disk->removable);
 }
 
 // ======================================================================= input
@@ -518,7 +526,8 @@ void DiskUtility::click(const std::string& part, bool dbl) {
         } else if (part != "modal") {
             ped_.focus = -1;
         }
-        if (part != "ped:name" && part != "ped:size" && part.rfind("ped:", 0) == 0 && part != "ped:bar") pedCommitFields();
+        if (part != "ped:name" && part != "ped:size" && part.rfind("ped:", 0) == 0 && part != "ped:bar")
+            pedCommitFields();
         redraw();
         return;
     }
@@ -621,7 +630,8 @@ bool DiskUtility::key(const platform::InputEvent& e) {
         return true;
     }
     if (infoOpen_) {
-        if (e.keysym == XKB_KEY_Escape || e.keysym == XKB_KEY_Return || (cmd && (e.keysym == XKB_KEY_i || e.keysym == XKB_KEY_I)))
+        if (e.keysym == XKB_KEY_Escape || e.keysym == XKB_KEY_Return ||
+            (cmd && (e.keysym == XKB_KEY_i || e.keysym == XKB_KEY_I)))
             infoOpen_ = false;
         redraw();
         return true;
@@ -685,7 +695,8 @@ bool DiskUtility::key(const platform::InputEvent& e) {
         } else if (ped_.focus == 1) {
             textKey(ped_.size, e);
             caretT0_ = now();
-        } else if (e.keysym == XKB_KEY_Left || e.keysym == XKB_KEY_Right || e.keysym == XKB_KEY_Up || e.keysym == XKB_KEY_Down) {
+        } else if (e.keysym == XKB_KEY_Left || e.keysym == XKB_KEY_Right || e.keysym == XKB_KEY_Up ||
+                   e.keysym == XKB_KEY_Down) {
             auto segs = pedSegs();
             int at = 0;
             for (size_t i = 0; i < segs.size(); i++)
@@ -769,21 +780,26 @@ bool DiskUtility::key(const platform::InputEvent& e) {
 
 std::vector<Menu> DiskUtility::menus() {
     Target t = target();
-    auto item = [](std::string l, std::string k, int a, bool disabled = false) { return MenuEntry{l, k, a, false, disabled}; };
+    auto item = [](std::string l, std::string k, int a, bool disabled = false) {
+        return MenuEntry{l, k, a, false, disabled};
+    };
     auto sep = separator();
     bool mounted = isMounted(t);
     bool luks = t.kind == K::Volume && t.vol->fs == "crypto_LUKS";
-    std::string mountLabel = luks ? (t.vol->clearId.empty() ? tr("Unlock…") : tr("Lock")) : mounted ? tr("Unmount") : tr("Mount");
+    std::string mountLabel = luks ? (t.vol->clearId.empty() ? tr("Unlock…") : tr("Lock")) : mounted ? tr("Unmount")
+        : tr("Mount");
     std::string addLabel = t.kind == K::VG || t.kind == K::LV ? tr("Add Logical Volume…")
                            : t.kind == K::Pool || t.kind == K::Dataset ? tr("Add Dataset…") : tr("Add Partition…");
     std::string delLabel = t.kind == K::LV ? tr("Delete Logical Volume…") : t.kind == K::VG ? tr("Delete Volume Group…")
                            : t.kind == K::Dataset ? tr("Destroy Dataset…") : tr("Delete Partition…");
     return {{tr("File"),
-             {item(tr("New Volume Group…"), "", ActNewVG), sep, item(tr("Get Info"), "⌘I", ActInfo, t.kind == K::Header), sep,
+             {item(tr("New Volume Group…"), "", ActNewVG), sep,
+              item(tr("Get Info"), "⌘I", ActInfo, t.kind == K::Header), sep,
               item(tr("Refresh"), "⌘R", ActRefresh)}},
             {tr("Edit"),
              {item(addLabel, "⇧⌘A", ActAdd, !canAdd(t)), item(delLabel, "", ActDelete, !canDelete(t)), sep,
-              item(tr("First Aid…"), "⌥⌘R", ActFirstAid, !canFirstAid(t)), item(tr("Partition…"), "⇧⌘P", ActPartition, !canPartition(t)),
+              item(tr("First Aid…"), "⌥⌘R", ActFirstAid, !canFirstAid(t)),
+                  item(tr("Partition…"), "⇧⌘P", ActPartition, !canPartition(t)),
               item(tr("Erase…"), "⇧⌘E", ActErase, !canErase(t)), sep,
               item(tr("Rename…"), "", ActRename, !(t.kind == K::Volume || t.kind == K::LV)),
               item(mountLabel, "⇧⌘U", ActMount, !canMount(t)), item(tr("Eject"), "⌘E", ActEject, !canEject(t))}}};

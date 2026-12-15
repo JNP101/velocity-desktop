@@ -2,7 +2,8 @@
 // a small window: a line of help, the open apps (icon and name) in a list, and Force Quit under it
 // (Relaunch for Files). The list is the shell's (it knows every app's process and the
 // other apps' windows): asked for every second ("apps"); "force-quit <key>..." does it (src/shell/forcequit.cpp).
-// (⌥⌘⎋ spelled out under the list: the fonts have no ⎋.) ⌘-click adds to the selection, shift-click a range; ↑ ↓ move it, Return forces, Esc closes the window.
+// (⌥⌘⎋ spelled out under the list: the fonts have no ⎋.) ⌘-click adds to the selection, shift-click a range; ↑ ↓ move
+// it, Return forces, Esc closes the window.
 #include "sphere/app.h"
 
 #include <xkbcommon/xkbcommon-keysyms.h>
@@ -188,7 +189,8 @@ void ForceQuit::build(ui::Node& root, bool focused) {
     auto lines = wrap(help, Regular, 12.5f, W.w - 2 * kPad);
     ui::Node& helpN = L.box().absolute(kPad, kTop + 2).size(W.w - 2 * kPad, 40);
     helpN.onPaint([this, lines](const Rect& f) {
-        for (size_t i = 0; i < lines.size() && i < 2; i++) ts().draw(r(), Regular, 12.5f, f.x, f.y + i * 17, lines[i], fg(0.80f));
+        for (size_t i = 0; i < lines.size() && i < 2; i++)
+            ts().draw(r(), Regular, 12.5f, f.x, f.y + i * 17, lines[i], fg(0.80f));
     });
     root.add(helpN);
 
@@ -271,12 +273,15 @@ void ForceQuit::buildConfirm(ui::Node& root) {
     }
     std::string title = s.size() == 1 ? (relaunch() ? trf("Do you want to relaunch “%1”?", s[0]->name)
                                                     : trf("Do you want to force “%1” to quit?", s[0]->name))
-                                      : trn("Do you want to force %1 app to quit?", "Do you want to force %1 apps to quit?",
+                                      : trn("Do you want to force %1 app to quit?",
+                                            "Do you want to force %1 apps to quit?",
                                             (long long)s.size());
     std::string msg = tr("You will lose any unsaved changes.");
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("confirm:dismiss").fade(confirmShown_.alpha).inert(!confirmShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("confirm:dismiss").fade(confirmShown_.alpha)
+        .inert(!confirmShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
-    ui::Node& card = L.box().column().w(std::min(320.f, W.w - 40)).pad(20, 18).gap(6).align(YGAlignCenter).hit("confirm:card");
+    ui::Node& card = L.box().column().w(std::min(320.f, W.w - 40)).pad(20, 18).gap(6).align(YGAlignCenter)
+        .hit("confirm:card");
     card.zoom(confirmShown_.zoom);
     card.onPaint([&R](const Rect& f) { popoverGlass(R, f, 22); });
     const float tw = std::min(320.f, W.w - 40) - 40;

@@ -30,7 +30,8 @@ const std::vector<AppDesc>& knownApps() {
         {"camera", N_("Camera"), 13, "Camera"},
         {"diskutil", N_("Disk Utility"), 14, "Disk Utility"},   // data/appicons (art/icons/DESIGN.md)
         {"forcequit", N_("Force Quit Applications"), 12, ""},   // ⌥⌘⎋, the Velocity menu: not in Launchpad
-        {"installer", N_("Install Velocity OS"), 14, "Installer"},     // the live medium's (os/archiso); no icon of its own yet
+        // the live medium's (os/archiso); no icon of its own yet
+        {"installer", N_("Install Velocity OS"), 14, "Installer"},
         {"setup", N_("Setup Assistant"), 8, "Setup Assistant"},     // a new account's first login
         {"packages", N_("Package Installer"), 14, "file package"},   // opens .deb files: not in Launchpad
         {"nearby", N_("Nearby"), 8, "Nearby"},   // files to computers close by (src/apps/nearby)
@@ -239,7 +240,8 @@ int App::run(int argc, char** argv) {
     cfg.height = initH_;
     // a small screen: the window starts no bigger than fits under the menu bar and above the Dock
     for (const auto& o : dpy_.outputs()) {
-        int lw = o.lw > 0 ? o.lw : o.width / std::max(1, o.scale), lh = o.lh > 0 ? o.lh : o.height / std::max(1, o.scale);
+        int lw = o.lw > 0 ? o.lw : o.width / std::max(1, o.scale),
+            lh = o.lh > 0 ? o.lh : o.height / std::max(1, o.scale);
         if (lw <= 0 || lh <= 0) continue;
         cfg.width = std::max(std::min(cfg.width, lw - 40), std::min(minW_, lw));
         cfg.height = std::max(std::min(cfg.height, lh - (int)kMenuBarH - 110), std::min(minH_, lh));
@@ -418,12 +420,14 @@ void App::syncShell() {
     }
     std::string name = tr(desc_.name);
     std::vector<Menu> all;
-    all.push_back({name, {{trf("About %1", name), "", ActAbout}, separator(), {tr("Settings…"), "⌘,", ActSettings}, separator(),
+    all.push_back({name, {{trf("About %1", name), "", ActAbout}, separator(), {tr("Settings…"), "⌘,", ActSettings},
+                          separator(),
                           {trf("Hide %1", name), "⌘H", ActHide}, {trf("Quit %1", name), "⌘Q", ActQuit}}});
     bool alt = optionHeld();
     for (auto& m : menus()) all.push_back({m.title, withOption(m.items, alt)});
     all.push_back({tr("Window"), {{tr("Minimize"), "⌘M", ActMinimize}, {tr("Zoom"), "", ActZoom},
-                                  {surf_->fullscreen() ? tr("Exit Full Screen") : tr("Enter Full Screen"), "", ActFullscreen},
+                                  {surf_->fullscreen() ? tr("Exit Full Screen") : tr("Enter Full Screen"), "",
+                                   ActFullscreen},
                                   separator(), {tr("Close Window"), "⌘W", ActClose}}});
     all.push_back({tr("Help"), {{trf("%1 Help", name), "", 0, false, true}}});
     Msg msg = encodeMenus(all);
@@ -481,7 +485,9 @@ void App::trafficLights(ui::Node& root, bool focused) {
     const char* parts[3] = {"close", "min", "zoom"};
     for (int i = 0; i < 3; i++) {
         ui::Node& b = layout_.box().absolute(cx + i * pitch - d / 2, cy - d / 2).size(d, d).hit(parts[i]);
-        b.onPaint([this, i, focused, groupHot](const Rect& f) { r_.trafficLight(f, focused || groupHot ? i : isDark() ? 4 : 3, groupHot); });
+        b.onPaint([this, i, focused, groupHot](const Rect& f) {
+            r_.trafficLight(f, focused || groupHot ? i : isDark() ? 4 : 3, groupHot);
+        });
         root.add(b);
     }
 }
@@ -610,7 +616,8 @@ void App::render() {
     if (!snapPath_.empty()) {   // after this frame: the window as it looks now
         bool ok = shell_.connected() && r_.snapshot(snapPath_, win_, 1400);
         if (shell_.connected())
-            shell_.send({"snapshot", snapPath_, ok ? "1" : "0", std::to_string((int)win_.w), std::to_string((int)win_.h)});
+            shell_.send({"snapshot", snapPath_, ok ? "1" : "0", std::to_string((int)win_.w),
+                         std::to_string((int)win_.h)});
         snapPath_.clear();
     }
     frameCount_++;
@@ -636,7 +643,8 @@ uint32_t App::edgeAt(float x, float y) const {
     if (c.contains(x, y)) {
         // the squircle corners: a little grab area just inside them too
         bool l = x < c.x + 10, r = x >= c.right() - 10, t = y < c.y + 10, b = y >= c.bottom() - 10;
-        if ((l || r) && (t || b)) return (t ? platform::EdgeTop : platform::EdgeBottom) | (l ? platform::EdgeLeft : platform::EdgeRight);
+        if ((l || r) && (t || b))
+            return (t ? platform::EdgeTop : platform::EdgeBottom) | (l ? platform::EdgeLeft : platform::EdgeRight);
         return platform::EdgeNone;
     }
     uint32_t e = 0;
@@ -843,7 +851,8 @@ void App::setPointerCursor(const char* name) {
     if (surf_) surf_->setCursor(name);
 }
 
-bool App::startDrag(std::vector<std::pair<std::string, std::string>> data, uint32_t actions, float w, float h, float hotX,
+bool App::startDrag(std::vector<std::pair<std::string, std::string>> data, uint32_t actions, float w, float h,
+                    float hotX,
                     float hotY, const std::function<void(const Rect&)>& paint, std::function<void(uint32_t)> done) {
     platform::DragImage img;
     w = std::floor(w);
@@ -958,7 +967,8 @@ void App::input(const platform::InputEvent& e) {
         }
         std::string h = hitAt(e.x, e.y);
         float t = now();
-        float dblSec = std::clamp(sys::gsInt("org.gnome.desktop.peripherals.mouse", "double-click", 400), 100, 1000) / 1000.f;
+        float dblSec = std::clamp(sys::gsInt("org.gnome.desktop.peripherals.mouse", "double-click", 400), 100,
+                                  1000) / 1000.f;
         bool dbl = h == lastClickId_ && t - lastClickTime_ < dblSec;
         lastClickId_ = h;
         lastClickTime_ = dbl ? -10 : t;
@@ -967,7 +977,8 @@ void App::input(const platform::InputEvent& e) {
         else if (h == "zoom") baseAction(e.alt ? ActZoom : ActFullscreen);   // ⌥-click zooms
         else if (h == "title") {
             if (dbl) {
-                std::string act = sys::gsString("org.gnome.desktop.wm.preferences", "action-double-click-titlebar", "minimize");
+                std::string act = sys::gsString("org.gnome.desktop.wm.preferences", "action-double-click-titlebar",
+                                                "minimize");
                 if (act == "minimize") baseAction(ActMinimize);
                 else if (act == "toggle-maximize") surf_->toggleMaximize();
             } else {

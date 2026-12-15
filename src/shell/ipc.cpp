@@ -67,7 +67,8 @@ void Shell::dropClient(int fd) {
                 if (v.r) v.r->dropImage(c.snapPath);
             unlink(c.snapPath.c_str());
         }
-    clients_.erase(std::remove_if(clients_.begin(), clients_.end(), [&](auto& c) { return c.fd == fd; }), clients_.end());
+    clients_.erase(std::remove_if(clients_.begin(), clients_.end(), [&](auto& c) { return c.fd == fd; }),
+                   clients_.end());
     if (menuClientFd_ == fd && menuOpen_ > 0) menuOpen_ = -1;
     if (auth_.open && auth_.ownerFd == fd) {   // sudo gave up waiting
         auth_.cancel = nullptr;
@@ -75,7 +76,9 @@ void Shell::dropClient(int fd) {
     }
     if (share_.open && share_.ownerFd == fd) share_.open = false;   // the portal gave up asking
     // an app's dialog whose app closed it (or quit): taken down unanswered
-    alertQueue_.erase(std::remove_if(alertQueue_.begin(), alertQueue_.end(), [fd](const Alert& a) { return a.ownerFd == fd; }),
+    alertQueue_.erase(std::remove_if(alertQueue_.begin(), alertQueue_.end(), [fd](const Alert& a) {
+        return a.ownerFd == fd;
+    }),
                       alertQueue_.end());
     if (alert_.open && alert_.ownerFd == fd) {
         alert_.open = false;
@@ -143,14 +146,17 @@ void Shell::clientMessage(Client& c, const Msg& m) {
         bool copied = m.size() >= 3 && m[2] == "copied";
         if (!copied && clips_.available()) {
             std::ifstream in(m[1], std::ios::binary);
-            auto png = std::make_shared<std::vector<unsigned char>>((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            auto png = std::make_shared<std::vector<unsigned char>>((std::istreambuf_iterator<char>(in)),
+                                                                    std::istreambuf_iterator<char>());
             if (png->size() > 8) {
                 clips_.copyPng(png);
                 copied = true;
             }
         }
         flashTime_ = now();
-        uint64_t nid = notify(tr("Screenshot"), copied ? tr("Saved and copied to the clipboard") : tr("Saved to Pictures ▸ Screenshots"), 107, m[1]);
+        uint64_t nid = notify(tr("Screenshot"),
+                              copied ? tr("Saved and copied to the clipboard") : tr("Saved to Pictures ▸ Screenshots"),
+                              107, m[1]);
         if (Note* n = findNote(nid)) n->openFile = m[1];
         redrawAll();
     } else if (v == "recording" && m.size() >= 2) {   // velocity-compositor: a screen recording began / was saved
@@ -161,7 +167,8 @@ void Shell::clientMessage(Client& c, const Msg& m) {
             recording_ = false;
             if (dockMenuFor_ == "status:record") dockMenuFor_.clear();
             if (m[1] == "saved" && m.size() >= 3) {
-                uint64_t nid = notify(tr("Screen Recording"), tr("Saved to Videos ▸ Screen Recordings"), kRecordingIcon, m[2]);
+                uint64_t nid = notify(tr("Screen Recording"), tr("Saved to Videos ▸ Screen Recordings"), kRecordingIcon,
+                                      m[2]);
                 if (Note* n = findNote(nid)) n->openFile = m[2];
             } else if (m[1] == "failed") {
                 notify(tr("Screen Recording"), tr("The recording couldn't be saved."), kRecordingIcon, "");
@@ -179,7 +186,8 @@ void Shell::clientMessage(Client& c, const Msg& m) {
     } else if (v == "spotlight") {   // velocity-shell --send spotlight (⌘Space)
         if (spOpen_) closeSpotlight();
         else openSpotlight();
-    } else if (v == "menu-item" && m.size() >= 3) {   // tests / scripting: velocity-shell --send menu-item View "Always on top"
+    // tests / scripting: velocity-shell --send menu-item View "Always on top"
+    } else if (v == "menu-item" && m.size() >= 3) {
         if (const platform::ForeignToplevel* t = activeForeign()) {
             std::vector<std::function<void()>> fns;
             for (auto& menu : appMenus_.build(dpy_, *t, fns))
@@ -190,7 +198,8 @@ void Shell::clientMessage(Client& c, const Msg& m) {
                             fns[e.action - 1]();
                         }
         }
-    } else if (v == "volume-up" || v == "volume-down" || v == "volume-mute") {   // media keys (velocity-compositor's key bindings)
+    // media keys (velocity-compositor's key bindings)
+    } else if (v == "volume-up" || v == "volume-down" || v == "volume-mute") {
         sys::refreshStatus();
         float mx = maxVolume(), cur = std::min(sys::audio().volume, mx);
         if (v == "volume-mute") {
@@ -222,15 +231,18 @@ void Shell::sendPointerPrefs() {
     char num[32];
     std::string l = "pointer";
     if (sys::gsHas(T, "tap-to-click")) l += std::string(" touchpad.tap=") + b(sys::gsBool(T, "tap-to-click"));
-    if (sys::gsHas(T, "natural-scroll")) l += std::string(" touchpad.natural=") + b(sys::gsBool(T, "natural-scroll", true));
+    if (sys::gsHas(T, "natural-scroll"))
+        l += std::string(" touchpad.natural=") + b(sys::gsBool(T, "natural-scroll", true));
     if (sys::gsHas(T, "speed")) {
         snprintf(num, sizeof num, "%.3f", sys::gsDouble(T, "speed"));
         l += std::string(" touchpad.speed=") + num;
     }
     if (sys::gsHas(T, "click-method")) l += " touchpad.click=" + sys::gsString(T, "click-method", "default");
-    if (sys::gsHas(T, "disable-while-typing")) l += std::string(" touchpad.dwt=") + b(sys::gsBool(T, "disable-while-typing", true));
+    if (sys::gsHas(T, "disable-while-typing"))
+        l += std::string(" touchpad.dwt=") + b(sys::gsBool(T, "disable-while-typing", true));
     if (sys::gsHas(T, "two-finger-scrolling-enabled")) {
-        bool two = sys::gsBool(T, "two-finger-scrolling-enabled", true), edge = sys::gsBool(T, "edge-scrolling-enabled");
+        bool two = sys::gsBool(T, "two-finger-scrolling-enabled", true),
+            edge = sys::gsBool(T, "edge-scrolling-enabled");
         l += std::string(" touchpad.scroll=") + (two && edge ? "both" : two ? "twofinger" : edge ? "edge" : "none");
     }
     if (sys::gsHas(T, "send-events")) {
@@ -514,7 +526,8 @@ void Shell::drawLayoutHud() {
     const bool dark = isDark();
     const float rowH = 36, pad = 8, chipW = 34;
     float nameW = 0;
-    for (auto& l : inputLayouts_) nameW = std::max(nameW, ts_.measure(Medium, 14, l.second.empty() ? l.first : l.second));
+    for (auto& l : inputLayouts_)
+        nameW = std::max(nameW, ts_.measure(Medium, 14, l.second.empty() ? l.first : l.second));
     const int shown = std::min(n, 8);
     const float w = std::clamp(pad * 2 + 12 + chipW + 12 + nameW + 18, 240.f, 380.f), h = pad * 2 + shown * rowH;
     Rect f{std::round((W_ - w) / 2), std::round(H_ * 0.40f - h / 2), w, h};
@@ -530,7 +543,8 @@ void Shell::drawLayoutHud() {
     const Color ink = menuInk();
     // the accent pill, gliding between the rows
     int from = std::clamp(layoutHud_.from, 0, n - 1);
-    float yFrom = f.y + pad + std::clamp(from - first, -1, shown) * rowH, yTo = f.y + pad + (layoutHud_.to - first) * rowH;
+    float yFrom = f.y + pad + std::clamp(from - first, -1, shown) * rowH,
+        yTo = f.y + pad + (layoutHud_.to - first) * rowH;
     float py = yFrom + (yTo - yFrom) * glide;
     Rect pill{f.x + pad, py, w - 2 * pad, rowH};
     r.pushClip(f.inset(pad, pad));

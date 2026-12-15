@@ -82,7 +82,9 @@ void View::setMaximized(bool on) {
     maximized = on;
     if (xdg) {
         wlr_xdg_toplevel_set_maximized(xdg, on);
-        wlr_xdg_toplevel_set_tiled(xdg, on ? WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT : WLR_EDGE_NONE);
+        wlr_xdg_toplevel_set_tiled(xdg,
+                                   on ? WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT
+                                   : WLR_EDGE_NONE);
     } else if (xw) wlr_xwayland_surface_set_maximized(xw, on, on);
     if (fullscreen) return;
     if (on) {
@@ -308,7 +310,8 @@ void Server::focusView(View* v, bool raise) {
         spacesChanged();   // (the menu bar's "on all desktops" is about this window)
     }
     // a layer surface that holds the keyboard (Spotlight, Launchpad) keeps it
-    if (layerFocus && layerFocus->ls->current.keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE)
+    if (layerFocus &&
+        layerFocus->ls->current.keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE)
         return;
     layerFocus = nullptr;
     keyboardEnter(this, v->surface());
@@ -356,7 +359,8 @@ static void newPopup(Server* s, wlr_xdg_popup* popup) {
     wlr_xdg_surface* parent = popup->parent ? wlr_xdg_surface_try_from_wlr_surface(popup->parent) : nullptr;
     wlr_scene_tree* parentTree = nullptr;
     if (parent) parentTree = static_cast<wlr_scene_tree*>(parent->data);
-    else if (wlr_layer_surface_v1* ls = popup->parent ? wlr_layer_surface_v1_try_from_wlr_surface(popup->parent) : nullptr)
+    else if (wlr_layer_surface_v1* ls = popup->parent ? wlr_layer_surface_v1_try_from_wlr_surface(popup->parent)
+             : nullptr)
         if (auto* l = static_cast<LayerSurf*>(ls->data)) parentTree = l->popups;
     if (!parentTree) return;
     wlr_scene_tree* t = wlr_scene_xdg_surface_create(parentTree, popup->base);
@@ -438,7 +442,8 @@ LayerSurf::LayerSurf(Server* srv, wlr_layer_surface_v1* l) : s(srv), ls(l) {
         bool wants = ls->current.keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE &&
                      ls->current.layer >= ZWLR_LAYER_SHELL_V1_LAYER_TOP;
         if (mapped && wants && s->layerFocus != this) s->focusLayer(this);
-        else if (s->layerFocus == this && ls->current.keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) {
+        else if (s->layerFocus == this &&
+                 ls->current.keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) {
             s->layerFocus = nullptr;
             s->focused = nullptr;
             s->focusTop();
@@ -551,7 +556,8 @@ static void decoModeFromClient(View* v) {
     // Velocity OS draws a frame for everyone who lets it (Qt, Electron with a frame, foot...); apps that
     // insist on client-side decorations (GTK, libadwaita) keep theirs
     auto want = v->xdgDeco->requested_mode;
-    auto mode = want == WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE ? WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE
+    auto mode = want == WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE
+        ? WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE
                                                                          : WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE;
     wlr_xdg_toplevel_decoration_v1_set_mode(v->xdgDeco, mode);
     setSsd(v, mode == WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE);
@@ -600,12 +606,14 @@ static void newXdgToplevel(Server* s, wlr_xdg_toplevel* t) {
     // release would leave the pointer stuck moving the window
     v->reqMove.on(&t->events.request_move, [v](void* d) {
         auto* e = static_cast<wlr_xdg_toplevel_move_event*>(d);
-        if (wlr_seat_validate_pointer_grab_serial(v->s->seat, v->surface(), e->serial) || v->s->touchGrab(v->surface(), e->serial))
+        if (wlr_seat_validate_pointer_grab_serial(v->s->seat, v->surface(), e->serial) ||
+            v->s->touchGrab(v->surface(), e->serial))
             v->s->beginMove(v);
     });
     v->reqResize.on(&t->events.request_resize, [v](void* d) {
         auto* e = static_cast<wlr_xdg_toplevel_resize_event*>(d);
-        if (wlr_seat_validate_pointer_grab_serial(v->s->seat, v->surface(), e->serial) || v->s->touchGrab(v->surface(), e->serial))
+        if (wlr_seat_validate_pointer_grab_serial(v->s->seat, v->surface(), e->serial) ||
+            v->s->touchGrab(v->surface(), e->serial))
             v->s->beginResize(v, e->edges);
     });
     v->reqMax.on(&t->events.request_maximize, [v](void*) {
@@ -692,11 +700,15 @@ static void newXSurface(Server* s, wlr_xwayland_surface* xs) {
 
 void Server::setupShell() {
     xdgShell = wlr_xdg_shell_create(dpy, 6);
-    newXdgToplevel.on(&xdgShell->events.new_toplevel, [this](void* d) { sc::newXdgToplevel(this, static_cast<wlr_xdg_toplevel*>(d)); });
+    newXdgToplevel.on(&xdgShell->events.new_toplevel, [this](void* d) {
+        sc::newXdgToplevel(this, static_cast<wlr_xdg_toplevel*>(d));
+    });
     newXdgPopup.on(&xdgShell->events.new_popup, [this](void* d) { newPopup(this, static_cast<wlr_xdg_popup*>(d)); });
 
     layerShell = wlr_layer_shell_v1_create(dpy, 4);
-    newLayer.on(&layerShell->events.new_surface, [this](void* d) { new LayerSurf(this, static_cast<wlr_layer_surface_v1*>(d)); });
+    newLayer.on(&layerShell->events.new_surface, [this](void* d) {
+        new LayerSurf(this, static_cast<wlr_layer_surface_v1*>(d));
+    });
 
     // decorations: the frame is ours unless the app draws its own
     xdgDecoMgr = wlr_xdg_decoration_manager_v1_create(dpy);
@@ -772,7 +784,9 @@ void Server::setupShell() {
                                             im->hotspot_y);
                 }
             });
-            xNewSurface.on(&xwayland->events.new_surface, [this](void* d) { newXSurface(this, static_cast<wlr_xwayland_surface*>(d)); });
+            xNewSurface.on(&xwayland->events.new_surface, [this](void* d) {
+                newXSurface(this, static_cast<wlr_xwayland_surface*>(d));
+            });
         } else fprintf(stderr, "[compositor] no Xwayland: X11 apps will not run\n");
     }
 }

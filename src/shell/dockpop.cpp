@@ -115,7 +115,8 @@ std::vector<Shell::DockWin> Shell::dockWindows(const std::string& h) {
 
 void Shell::updateWindowPicker() {
     const float t = now();
-    const bool blocked = menuOpen_ >= 0 || !dockMenuFor_.empty() || dockDragging_ || !dockPressHit_.empty() || dlOpen_ ||
+    const bool blocked = menuOpen_ >= 0 || !dockMenuFor_.empty() || dockDragging_ || !dockPressHit_.empty() ||
+        dlOpen_ ||
                          mcOpen_ || alert_.open || auth_.open;
     auto close = [&] {
         if (!wpFor_.empty()) redrawAll();
@@ -147,7 +148,8 @@ void Shell::updateWindowPicker() {
     }
     wpCandidate_.clear();
     if (wpFor_.empty()) return;
-    bool onIt = h == wpFor_ || h.rfind("winpick:", 0) == 0 || wpRect_.contains(mx_, my_) || wpBridge_.contains(mx_, my_);
+    bool onIt = h == wpFor_ || h.rfind("winpick:", 0) == 0 || wpRect_.contains(mx_, my_) ||
+        wpBridge_.contains(mx_, my_);
     if (onIt) wpLeftAt_ = -1;
     else if (wpLeftAt_ < 0) wpLeftAt_ = t;
     else if (t - wpLeftAt_ > 0.3f) close();   // a moment's grace to cross over to it
@@ -168,7 +170,8 @@ void Shell::drawWindowPicker() {
 
     float tw = ts_.measure(Semibold, 12, app);
     for (auto& w : wpWins_)
-        tw = std::max(tw, ts_.measure(Regular, 13, w.title) + (w.minimized ? ts_.measure(Regular, 12, tr("Minimized")) + 16 : 0));
+        tw = std::max(tw, ts_.measure(Regular, 13, w.title) +
+                      (w.minimized ? ts_.measure(Regular, 12, tr("Minimized")) + 16 : 0));
     const float W = std::clamp(tw + 18 + 2 * 10.5f + 2 * kMenuPad, 200.f, 380.f);
     const float H = 2 * kMenuPad + kWpHeadH + kWpRowH * wpWins_.size();
     float x = std::clamp(icon.cx() - W / 2, 8.f, W_ - W - 8);
@@ -186,7 +189,8 @@ void Shell::drawWindowPicker() {
     fx.rad = kMenuR;
     auto& hits = cur_->hits;
     hits.push_back({"winpick:bg", wpRect_});
-    ts_.drawIn(r, Semibold, 12, {x + kMenuPad + 10.5f, y + kMenuPad, W - 2 * kMenuPad - 21, kWpHeadH}, ts_.ellipsize(Semibold, 12, app, W - 40),
+    ts_.drawIn(r, Semibold, 12, {x + kMenuPad + 10.5f, y + kMenuPad, W - 2 * kMenuPad - 21, kWpHeadH},
+               ts_.ellipsize(Semibold, 12, app, W - 40),
                fg(0.50f), 0);
     for (size_t i = 0; i < wpWins_.size(); i++) {
         const DockWin& w = wpWins_[i];
@@ -199,7 +203,8 @@ void Shell::drawWindowPicker() {
         float tx = row.x + 22, right = row.right() - 10.5f;
         if (w.minimized) {
             float mw = ts_.measure(Regular, 12, tr("Minimized"));
-            ts_.drawIn(r, Regular, 12, {right - mw, row.y, mw, row.h}, tr("Minimized"), hot ? Color::white(0.85f) : fg(0.40f), 0);
+            ts_.drawIn(r, Regular, 12, {right - mw, row.y, mw, row.h}, tr("Minimized"),
+                       hot ? Color::white(0.85f) : fg(0.40f), 0);
             right -= mw + 12;
         }
         std::string title = w.title.empty() ? app : w.title;
@@ -319,7 +324,8 @@ void Shell::drawDownloads() {
     }
     auto mix = [&](float a, float b) { return a + (b - a) * k; };
     Rect from{icon.x, icon.y, icon.w, icon.h};
-    Rect pr{mix(from.x, full.x), mix(from.y, full.y), std::max(1.f, mix(from.w, full.w)), std::max(1.f, mix(from.h, full.h))};
+    Rect pr{mix(from.x, full.x), mix(from.y, full.y), std::max(1.f, mix(from.w, full.w)),
+            std::max(1.f, mix(from.h, full.h))};
     float rad = mix(icon.w * 0.225f, kMenuR);
     float op = dlOpen_ ? std::min(1.f, k * 2.2f) : e;
 
@@ -378,7 +384,8 @@ void Shell::drawDownloads() {
                 if (gfx::Texture t = icons_.themeIcon(r, "folder default", ib.w)) r.image(ib.inset(-1), t.id, 0);
                 else if (!folder.empty()) appIcon(ib.inset(-2), 8, folder);
                 else symbol(ib.inset(1), "folder.fill", Color::rgb(100, 178, 255), 105);
-            } else if (gfx::Texture t; !it.theme.empty() && it.theme != "file" && (t = icons_.themeIcon(r, it.theme, ib.w))) {
+            } else if (gfx::Texture t; !it.theme.empty() && it.theme != "file" &&
+                       (t = icons_.themeIcon(r, it.theme, ib.w))) {
                 r.image(ib.inset(-1), t.id, 0);   // the icon set's document, archive or program
             } else if (!it.icon.empty()) {
                 appIcon(ib.inset(-2), 8, it.icon);

@@ -208,7 +208,8 @@ void chooserCall(GDBusConnection* conn, const gchar*, const gchar*, const gchar*
             }
             g_variant_unref(pats);
             argv.insert(argv.end(), {"--filter", spec});
-            if (curName && name && !strcmp(curName, name)) argv.insert(argv.end(), {"--current-filter", std::to_string(i)});
+            if (curName && name && !strcmp(curName, name))
+                argv.insert(argv.end(), {"--current-filter", std::to_string(i)});
         }
         if (cur) g_variant_unref(cur);
     }
@@ -227,7 +228,9 @@ void chooserCall(GDBusConnection* conn, const gchar*, const gchar*, const gchar*
         finish(c, 2, g_variant_builder_end(&r));
         return;
     }
-    c->requestId = g_dbus_connection_register_object(conn, handle, g_dbus_node_info_lookup_interface(gInfo, "org.freedesktop.impl.portal.Request"),
+    c->requestId = g_dbus_connection_register_object(conn, handle,
+                                                     g_dbus_node_info_lookup_interface(gInfo,
+        "org.freedesktop.impl.portal.Request"),
                                                      &kRequestVt, c, nullptr, nullptr);
     std::string cmd;
     for (size_t i = 1; i < argv.size(); i++) cmd += " " + argv[i];
@@ -235,7 +238,8 @@ void chooserCall(GDBusConnection* conn, const gchar*, const gchar*, const gchar*
     g_subprocess_communicate_utf8_async(c->proc, nullptr, nullptr, done, c);
 }
 
-GVariant* chooserProp(GDBusConnection*, const gchar*, const gchar*, const gchar*, const gchar* prop, GError**, gpointer) {
+GVariant* chooserProp(GDBusConnection*, const gchar*, const gchar*, const gchar*, const gchar* prop, GError**,
+                      gpointer) {
     if (!strcmp(prop, "version")) return g_variant_new_uint32(4);
     return nullptr;
 }
@@ -267,14 +271,16 @@ std::string shellExe() {
 
 void accessCall(GDBusConnection* conn, const gchar*, const gchar*, const gchar*, const gchar* method, GVariant* params,
                 GDBusMethodInvocation* inv, gpointer) {
-    const gchar *handle = nullptr, *appId = nullptr, *parent = nullptr, *title = nullptr, *subtitle = nullptr, *body = nullptr;
+    const gchar *handle = nullptr, *appId = nullptr, *parent = nullptr, *title = nullptr, *subtitle = nullptr,
+        *body = nullptr;
     GVariant* opts = nullptr;
     g_variant_get(params, "(&o&s&s&s&s&s@a{sv})", &handle, &appId, &parent, &title, &subtitle, &body, &opts);
     auto* c = new Call;
     c->inv = inv;
     c->conn = conn;
     c->method = method;
-    std::vector<std::string> argv = {shellExe(), "--ask-access", "--app", appId ? appId : "", "--title", title ? title : "",
+    std::vector<std::string> argv = {shellExe(), "--ask-access", "--app", appId ? appId : "", "--title",
+                                     title ? title : "",
                                      "--subtitle", subtitle ? subtitle : "", "--body", body ? body : ""};
     const gchar* s = nullptr;
     if (g_variant_lookup(opts, "grant_label", "&s", &s) && s && *s) argv.insert(argv.end(), {"--grant", s});
@@ -294,9 +300,12 @@ void accessCall(GDBusConnection* conn, const gchar*, const gchar*, const gchar*,
         finish(c, 2, g_variant_builder_end(&r));
         return;
     }
-    c->requestId = g_dbus_connection_register_object(conn, handle, g_dbus_node_info_lookup_interface(gInfo, "org.freedesktop.impl.portal.Request"),
+    c->requestId = g_dbus_connection_register_object(conn, handle,
+                                                     g_dbus_node_info_lookup_interface(gInfo,
+        "org.freedesktop.impl.portal.Request"),
                                                      &kRequestVt, c, nullptr, nullptr);
-    fprintf(stderr, "[portal] AccessDialog for %s: %s\n", appId && *appId ? appId : "(unsandboxed app)", title ? title : "");
+    fprintf(stderr, "[portal] AccessDialog for %s: %s\n", appId && *appId ? appId : "(unsandboxed app)",
+            title ? title : "");
     g_subprocess_communicate_utf8_async(c->proc, nullptr, nullptr, accessDone, c);
 }
 
@@ -315,13 +324,15 @@ int runPortal(int, char** argv) {
         [](GDBusConnection* conn, const gchar*, gpointer) {
             GError* e = nullptr;
             if (!g_dbus_connection_register_object(conn, "/org/freedesktop/portal/desktop",
-                                                   g_dbus_node_info_lookup_interface(gInfo, "org.freedesktop.impl.portal.FileChooser"),
+                                                   g_dbus_node_info_lookup_interface(gInfo,
+                                                       "org.freedesktop.impl.portal.FileChooser"),
                                                    &kChooserVt, nullptr, nullptr, &e)) {
                 fprintf(stderr, "[portal] %s\n", e ? e->message : "can't register");
                 if (e) g_error_free(e);
             }
             if (!g_dbus_connection_register_object(conn, "/org/freedesktop/portal/desktop",
-                                                   g_dbus_node_info_lookup_interface(gInfo, "org.freedesktop.impl.portal.Access"),
+                                                   g_dbus_node_info_lookup_interface(gInfo,
+                                                       "org.freedesktop.impl.portal.Access"),
                                                    &kAccessVt, nullptr, nullptr, &e)) {
                 fprintf(stderr, "[portal] %s\n", e ? e->message : "can't register Access");
                 if (e) g_error_free(e);

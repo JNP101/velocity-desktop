@@ -254,7 +254,8 @@ void Shell::onInput(const platform::InputEvent& e) {
                 std::string menu = dockMenuFor_;
                 if (!keep) dockMenuFor_.clear();
                 if (fn) fn();
-                if (keep && dockMenuFor_ == menu && menu.rfind("status:", 0) == 0) openStatusMenu(menu);   // shows it working
+                // shows it working
+                if (keep && dockMenuFor_ == menu && menu.rfind("status:", 0) == 0) openStatusMenu(menu);
             } else if (h != "dockmenu:bg") {
                 // another status item switches menus
                 bool other = h.rfind("status:", 0) == 0 && h != dockMenuFor_;

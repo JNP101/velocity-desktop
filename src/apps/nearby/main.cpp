@@ -40,7 +40,9 @@ namespace {
 
 constexpr float kPi = 3.14159265f;
 
-Color mix(Color a, Color b, float t) { return {a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t}; }
+Color mix(Color a, Color b, float t) {
+    return {a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t};
+}
 
 // an arc of the circle round f, from a0 to a1 (radians, 0 = right, clockwise)
 void arc(gfx::Renderer& R, const Rect& f, float a0, float a1, float w, Color c) {
@@ -48,7 +50,8 @@ void arc(gfx::Renderer& R, const Rect& f, float a0, float a1, float w, Color c) 
     int n = std::max(4, (int)((a1 - a0) * rr / 3));
     for (int i = 0; i < n; i++) {
         float t0 = a0 + (a1 - a0) * i / n, t1 = a0 + (a1 - a0) * (i + 1) / n;
-        R.line(f.cx() + std::cos(t0) * rr, f.cy() + std::sin(t0) * rr, f.cx() + std::cos(t1) * rr, f.cy() + std::sin(t1) * rr, w, c);
+        R.line(f.cx() + std::cos(t0) * rr, f.cy() + std::sin(t0) * rr, f.cx() + std::cos(t1) * rr,
+               f.cy() + std::sin(t1) * rr, w, c);
     }
 }
 
@@ -90,8 +93,10 @@ std::vector<std::string> wrap(TextSystem& ts, Font f, float size, const std::str
 
 // a person's colour, the same everywhere for the same id
 Color personColor(const std::string& id) {
-    static const Color pal[] = {Color::rgb(255, 149, 0), Color::rgb(52, 199, 89), Color::rgb(0, 122, 255), Color::rgb(175, 82, 222),
-                                Color::rgb(255, 45, 85), Color::rgb(90, 200, 250), Color::rgb(255, 204, 0), Color::rgb(88, 86, 214)};
+    static const Color pal[] = {Color::rgb(255, 149, 0), Color::rgb(52, 199, 89), Color::rgb(0, 122, 255),
+                                Color::rgb(175, 82, 222),
+                                Color::rgb(255, 45, 85), Color::rgb(90, 200, 250), Color::rgb(255, 204, 0),
+                                    Color::rgb(88, 86, 214)};
     unsigned h = 2166136261u;
     for (char c : id) h = (h ^ (unsigned char)c) * 16777619u;
     return pal[h % 8];
@@ -151,7 +156,8 @@ std::string iconFor(const nb::Item& i) {
 // ================================================================ the window
 class Nearby : public App {
 public:
-    explicit Nearby(bool incoming) : App(*findApp("nearby"), incoming ? 400 : 560, incoming ? 164 : 580), incoming_(incoming) {
+    explicit Nearby(bool incoming) : App(*findApp("nearby"), incoming ? 400 : 560, incoming ? 164 : 580),
+        incoming_(incoming) {
         setMinSize(incoming ? 400 : 440, incoming ? 164 : 480);
     }
     // the offer read before the window opened (--incoming)
@@ -244,7 +250,8 @@ private:
     bool senderGone_ = false, told_ = false;
     void acceptOffer();
     bool single() const {   // one file or folder (not several)
-        return std::count_if(offer_.items.begin(), offer_.items.end(), [](const nb::Item& i) { return i.rel.find('/') == std::string::npos; }) == 1;
+        return std::count_if(offer_.items.begin(), offer_.items.end(),
+                             [](const nb::Item& i) { return i.rel.find('/') == std::string::npos; }) == 1;
     }
     void buildIncoming(ui::Node& root, bool focused);
     void button(ui::Node& row, const std::string& label, const std::string& hit, bool primary, float w);
@@ -337,7 +344,8 @@ void Nearby::tick() {
             quit();
         }
         // tests: VELOCITY_NEARBY_AUTOACCEPT=1 says yes after 2 s (the question can be pictured first), =decline no
-        static const std::string autoAnswer = getenv("VELOCITY_NEARBY_AUTOACCEPT") ? getenv("VELOCITY_NEARBY_AUTOACCEPT") : "";
+        static const std::string autoAnswer = getenv("VELOCITY_NEARBY_AUTOACCEPT")
+            ? getenv("VELOCITY_NEARBY_AUTOACCEPT") : "";
         if (!autoAnswer.empty() && !recv_ && !answered_ && !senderGone_ && now() - askedAt_ > 2) {
             if (autoAnswer == "decline") { click("decline", false); return; }
             acceptOffer();
@@ -355,7 +363,8 @@ void Nearby::tick() {
         if (recv_ && recv_->state == nb::State::Done && !told_) {
             told_ = true;
             notify(trf("From %1", offer_.fromName), single() ? trf("“%1” is in Downloads.", nb::describe(offer_.items))
-                                                               : trf("%1 are in Downloads.", nb::describe(offer_.items)));
+                                                               : trf("%1 are in Downloads.",
+                                                                     nb::describe(offer_.items)));
         }
         return;
     }
@@ -395,7 +404,8 @@ void Nearby::checkFirewall() {
     fw::refresh([this] {
         const fw::State& s = fw::state();
         bool closed = s.installed && s.enabled &&
-                      (!fw::allows(nb::kPort, "udp") || !fw::allows(nb::kTcpPort, "tcp") || !fw::allows(nb::phone::kPort, "tcp"));
+                      (!fw::allows(nb::kPort, "udp") || !fw::allows(nb::kTcpPort, "tcp") ||
+                       !fw::allows(nb::phone::kPort, "tcp"));
         if (closed != fwClosed_) { fwClosed_ = closed; redraw(); }
     });
 }
@@ -421,7 +431,8 @@ void Nearby::sendTo(const std::string& id, const std::vector<nb::Item>& items) {
     auto it = peers_.find(id);
     if (it == peers_.end()) return;
     if (auto old = sends_.find(id); old != sends_.end()) old->second->cancel = true;
-    sends_[id] = it->second.p.phone ? nb::phone::send(it->second.p, items, wake_[1]) : nb::send(it->second.p, items, wake_[1]);
+    sends_[id] = it->second.p.phone ? nb::phone::send(it->second.p, items, wake_[1])
+        : nb::send(it->second.p, items, wake_[1]);
     redraw();
 }
 
@@ -489,9 +500,11 @@ void Nearby::buildPeer(ui::Node& root, const Shown& s, const Rect& f, float alph
         // the computer it is on, small, at its foot
         Rect badge{a.x + a.w - 24, a.y + a.h - 24, 26, 26};
         R.rect(badge, 13, isDark() ? Color::rgb(44, 44, 46) : Color::white());
-        symbol(badge.inset(5), p.kind == "phone" || p.kind == "tablet" ? "smartphone" : p.kind == "laptop" ? "display" : "desktopcomputer",
+        symbol(badge.inset(5), p.kind == "phone" || p.kind == "tablet" ? "smartphone" : p.kind == "laptop" ? "display"
+               : "desktopcomputer",
                fg(0.75f), 0);
-        if (t && (t->state == nb::State::Moving || t->state == nb::State::Waiting || t->state == nb::State::Connecting)) {
+        if (t && (t->state == nb::State::Moving || t->state == nb::State::Waiting ||
+                  t->state == nb::State::Connecting)) {
             float frac = t->state == nb::State::Moving ? t->fraction() : -1;
             if (frac >= 0) progressRing(R, a.inset(-5), frac, kAccent, fg(0.10f), 3.5f);
             else {   // waiting for their answer: a short arc going round
@@ -540,9 +553,11 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
     sn.onPaint([this, &R, items, choosing, can](const Rect& f) {
         R.rect(f, 14, fg(0.06f));
         if (items.empty()) {
-            std::string t = choosing ? tr("Choosing files…") : can ? tr("Drop files here, or on someone, to send them.") : tr("Drop files on someone to send them.");
+            std::string t = choosing ? tr("Choosing files…") : can
+                ? tr("Drop files here, or on someone, to send them.") : tr("Drop files on someone to send them.");
             symbol({f.x + 16, f.cy() - 12, 24, 24}, "square.and.arrow.up.fill", fg(0.45f), 0);
-            ts().draw(R, Regular, 13, f.x + 52, f.cy() - 9, ts().ellipsize(Regular, 13, t, f.w - (can ? 190 : 70)), fg(0.65f));
+            ts().draw(R, Regular, 13, f.x + 52, f.cy() - 9, ts().ellipsize(Regular, 13, t, f.w - (can ? 190 : 70)),
+                      fg(0.65f));
             return;
         }
         const nb::Item* first = nullptr;
@@ -569,7 +584,9 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
         root.add(b);
     } else if (!items_.empty()) {
         ui::Node& b = L.box().absolute(strip.x + strip.w - 40, strip.y + (stripH - 28) / 2).size(28, 28).hit("clear");
-        b.onPaint([this](const Rect& f) { symbol(f.inset(5), "xmark.circle.fill", fg(hover() == "clear" ? 0.6f : 0.35f), 0); });
+        b.onPaint([this](const Rect& f) {
+            symbol(f.inset(5), "xmark.circle.fill", fg(hover() == "clear" ? 0.6f : 0.35f), 0);
+        });
         root.add(b);
     }
 
@@ -687,7 +704,8 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
             float x = W.w / 2 - (mw + 10 + bw) / 2;
             ui::Node& m = L.box().absolute(x, fy + 34).size(mw, 22);
             m.onPaint([this, msg](const Rect& f) {
-                ts().draw(r(), Regular, 11, f.x, f.cy() - 8, ts().ellipsize(Regular, 11, msg, f.w), Color::rgb(255, 159, 10));
+                ts().draw(r(), Regular, 11, f.x, f.cy() - 8, ts().ellipsize(Regular, 11, msg, f.w),
+                          Color::rgb(255, 159, 10));
             });
             root.add(m);
             ui::Node& b = L.box().absolute(x + mw + 10, fy + 34).size(bw, 22).hit("firewall");
@@ -717,7 +735,9 @@ void Nearby::button(ui::Node& row, const std::string& label, const std::string& 
     auto& R = r();
     bool hot = hover() == hit;
     ui::Node& b = L.box().size(w, 30).center().hit(hit);
-    b.onPaint([&R, primary, hot](const Rect& f) { R.rect(f, 9, primary ? (hot ? accentHot() : kAccent) : fg(hot ? 0.2f : 0.12f)); });
+    b.onPaint([&R, primary, hot](const Rect& f) {
+        R.rect(f, 9, primary ? (hot ? accentHot() : kAccent) : fg(hot ? 0.2f : 0.12f));
+    });
     b.add(L.label(label, Medium, 13, primary ? Color::white() : kInk));
     row.add(b);
 }
@@ -757,7 +777,8 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
         title = trf("%1 would like to share a link.", offer_.fromName);
         sub = offer_.link;
     } else if (st == nb::State::Waiting) {
-        title = one ? trf("%1 would like to share “%2”.", offer_.fromName, what) : trf("%1 would like to share %2.", offer_.fromName, what);
+        title = one ? trf("%1 would like to share “%2”.", offer_.fromName, what)
+            : trf("%1 would like to share %2.", offer_.fromName, what);
         sub = trf("From %1 · %2", offer_.fromDevice, bytesText(offer_.total));
     } else if (st == nb::State::Moving) {
         title = trf("Receiving from %1…", offer_.fromName);
@@ -766,9 +787,11 @@ void Nearby::buildIncoming(ui::Node& root, bool) {
         title = trf("The link from %1 was opened.", offer_.fromName);
         std::lock_guard<std::mutex> g(recv_->m);
         sub = recv_->link;
-        if (sub.rfind("http://", 0) != 0 && sub.rfind("https://", 0) != 0) title = trf("The text from %1 was copied.", offer_.fromName);
+        if (sub.rfind("http://", 0) != 0 && sub.rfind("https://", 0) != 0)
+            title = trf("The text from %1 was copied.", offer_.fromName);
     } else if (st == nb::State::Done) {
-        title = one ? trf("“%1” from %2 is in Downloads.", what, offer_.fromName) : trf("%1 from %2 are in Downloads.", what, offer_.fromName);
+        title = one ? trf("“%1” from %2 is in Downloads.", what, offer_.fromName)
+            : trf("%1 from %2 are in Downloads.", what, offer_.fromName);
         sub = trf("From %1 · %2", offer_.fromDevice, bytesText(offer_.total));
     } else {
         std::string why;

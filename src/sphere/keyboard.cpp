@@ -76,7 +76,8 @@ private:
 const Mo& isoMo(const char* domain) {
     static std::map<std::string, Mo> cache;
     auto it = cache.find(domain);
-    if (it == cache.end()) it = cache.emplace(domain, Mo("/usr/share/locale/th/LC_MESSAGES/" + std::string(domain) + ".mo")).first;
+    if (it == cache.end())
+        it = cache.emplace(domain, Mo("/usr/share/locale/th/LC_MESSAGES/" + std::string(domain) + ".mo")).first;
     return it->second;
 }
 
@@ -181,7 +182,8 @@ void xmlEnd(GMarkupParseContext*, const gchar* el, gpointer d, GError**) {
             if (v.countries.empty()) v.countries = s->layout.countries;
             s->out.push_back(v);
             s->inVariant = false;
-        } else if (!strcmp(el, "configItem") && !s->inVariant && s->path.size() >= 2 && s->path[s->path.size() - 2] == "layout") {
+        } else if (!strcmp(el, "configItem") && !s->inVariant && s->path.size() >= 2 &&
+                   s->path[s->path.size() - 2] == "layout") {
             if (s->layout.shortName.empty()) s->layout.shortName = s->layout.id;
             s->out.push_back(s->layout);   // the layout itself, before its variants
         }
@@ -537,7 +539,8 @@ void installLocale(const std::string& locale, std::function<void(bool)> done) {
         "elif ! grep -q \"^$line\" \"$f\" 2>/dev/null; then echo \"$line\" >> \"$f\"; fi\n"
         "exec locale-gen\n";
     GError* err = nullptr;
-    GSubprocess* p = g_subprocess_new(G_SUBPROCESS_FLAGS_NONE, &err, "pkexec", "/bin/sh", "-c", script, "sh", locale.c_str(),
+    GSubprocess* p = g_subprocess_new(G_SUBPROCESS_FLAGS_NONE, &err, "pkexec", "/bin/sh", "-c", script, "sh",
+                                      locale.c_str(),
                                       nullptr);
     if (!p) {
         if (err) g_error_free(err);

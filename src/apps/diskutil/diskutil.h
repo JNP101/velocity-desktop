@@ -126,8 +126,10 @@ inline std::vector<std::string> formatNames(const std::vector<Fmt>& fm) {
 inline bool labelOk(const std::string& fs) { return fs != "swap" && !fs.empty(); }
 
 // segment colours (partitions, logical volumes, datasets)
-const Color kSeg[] = {Color::rgb(10, 132, 255), Color::rgb(48, 209, 88), Color::rgb(255, 159, 10), Color::rgb(191, 90, 242),
-                      Color::rgb(100, 210, 255), Color::rgb(255, 55, 95),  Color::rgb(255, 214, 10), Color::rgb(172, 142, 104)};
+const Color kSeg[] = {Color::rgb(10, 132, 255), Color::rgb(48, 209, 88), Color::rgb(255, 159, 10),
+                      Color::rgb(191, 90, 242),
+                      Color::rgb(100, 210, 255), Color::rgb(255, 55, 95),  Color::rgb(255, 214, 10),
+                          Color::rgb(172, 142, 104)};
 inline Color segColor(int i) { return kSeg[((i % 8) + 8) % 8]; }
 inline Color freeColor() { return fg(0.10f); }
 
@@ -287,7 +289,8 @@ private:
     void openSheet(Sheet s);
     void sheetOk();
     void finish(Sheet& s, bool ok, const std::string& err, const std::string& okStatus);
-    struct Popup { bool open = false; int field = -1; std::vector<std::string> options; int sel = 0; Rect anchor; bool ped = false; } popup_;
+    struct Popup { bool open = false; int field = -1; std::vector<std::string> options; int sel =
+                  0; Rect anchor; bool ped = false; } popup_;
     void buildPopup(ui::Node& root);
     Rect fieldRects_[12];
     Rect gripRect_, fmtRect_;

@@ -120,7 +120,8 @@ static GdkPixbuf* decodeAt(const std::string& path, int fitW, int fitH, bool con
     if (contain && fitW > 0 && fitH > 0) return gdk_pixbuf_new_from_file_at_size(path.c_str(), fitW, fitH, err);
     if (fitW > 0 && fitH > 0 && gdk_pixbuf_get_file_info(path.c_str(), &iw, &ih) && iw > 0 && ih > 0) {
         double s = std::min(1.0, std::max((double)fitW / iw, (double)fitH / ih));
-        return gdk_pixbuf_new_from_file_at_scale(path.c_str(), (int)std::ceil(iw * s), (int)std::ceil(ih * s), TRUE, err);
+        return gdk_pixbuf_new_from_file_at_scale(path.c_str(), (int)std::ceil(iw * s), (int)std::ceil(ih * s), TRUE,
+                                                 err);
     }
     return gdk_pixbuf_new_from_file(path.c_str(), err);
 }
@@ -237,7 +238,8 @@ static GdkPixbuf* cachedThumbnail(const std::string& path, int want) {
                 g_mkdir_with_parents(base.c_str(), 0700);
                 std::string tmp = file + "." + std::to_string(getpid()) + ".part";
                 std::string w = std::to_string(iw), h = std::to_string(ih);
-                if (gdk_pixbuf_save(pb, tmp.c_str(), "png", nullptr, "tEXt::Thumb::URI", uri, "tEXt::Thumb::MTime", mtime.c_str(),
+                if (gdk_pixbuf_save(pb, tmp.c_str(), "png", nullptr, "tEXt::Thumb::URI", uri, "tEXt::Thumb::MTime",
+                                    mtime.c_str(),
                                     "tEXt::Thumb::Image::Width", w.c_str(), "tEXt::Thumb::Image::Height", h.c_str(),
                                     "tEXt::Software", "Velocity OS", nullptr))
                     rename(tmp.c_str(), file.c_str());
@@ -279,7 +281,8 @@ struct Renderer::ImageJobs {
                 int iw = gdk_pixbuf_get_width(pb), ih = gdk_pixbuf_get_height(pb);
                 double s = std::max((double)j.w / iw, (double)j.h / ih);
                 if (s < 1) {
-                    GdkPixbuf* sc = gdk_pixbuf_scale_simple(pb, std::max(1, (int)std::ceil(iw * s)), std::max(1, (int)std::ceil(ih * s)),
+                    GdkPixbuf* sc = gdk_pixbuf_scale_simple(pb, std::max(1, (int)std::ceil(iw * s)),
+                                                            std::max(1, (int)std::ceil(ih * s)),
                                                             GDK_INTERP_BILINEAR);
                     g_object_unref(pb);
                     pb = sc;
@@ -368,7 +371,9 @@ void Renderer::bakeWallpaper() {
             Xf xf = xf_;
             xf_ = {};
             opacity_ = 1; w_ = sw; h_ = sh; ox_ = oy_ = 0;
-            auto centred = [&](float dw, float dh) { return Rect{area.x + (area.w - dw) / 2, area.y + (area.h - dh) / 2, dw, dh}; };
+            auto centred = [&](float dw, float dh) {
+                return Rect{area.x + (area.w - dw) / 2, area.y + (area.h - dh) / 2, dw, dh};
+            };
             switch (wallFit_) {
             case WallFit::Stretch: image(area, t.id, 0); break;
             case WallFit::Fit: {
@@ -574,7 +579,8 @@ void Renderer::line(float x0, float y0, float x1, float y1, float width, Color c
     rrect_.set("uRadius", width / 2);
     rrect_.set("uColA", c.r, c.g, c.b, c.a);
     float pad = width / 2 + 1;
-    quad(rrect_, {std::min(x0, x1) - pad, std::min(y0, y1) - pad, std::fabs(x1 - x0) + 2 * pad, std::fabs(y1 - y0) + 2 * pad});
+    quad(rrect_, {std::min(x0, x1) - pad, std::min(y0, y1) - pad, std::fabs(x1 - x0) + 2 * pad,
+                  std::fabs(y1 - y0) + 2 * pad});
     rrect_.set("uSegMode", 0.f);
 }
 
@@ -686,7 +692,8 @@ void Renderer::glass(const Rect& r, float radius, const GlassStyle& g) {
         };
         for (int i = 0; i < rows; i++) row(top + i, std::min(top + i + 1, bot), inset(top + i - l.y));
         row(top + rows, bot - rows, 0);
-        for (int i = rows - 1; i >= 0; i--) row(std::max(bot - i - 1, top + rows), bot - i, inset(l.y + l.h - (bot - i)));
+        for (int i = rows - 1; i >= 0; i--)
+            row(std::max(bot - i - 1, top + rows), bot - i, inset(l.y + l.h - (bot - i)));
     }
     glass_.use();
     glass_.set("uBlobN", 0);
@@ -1052,7 +1059,8 @@ static bool writeRgbaPng(const std::string& path, int w, int h, const std::vecto
 bool Renderer::snapshot(const std::string& path, const Rect& crop, int maxW) {
     flush();
     int x0 = std::max(0, (int)std::lround(crop.x * scale_)), y0 = std::max(0, (int)std::lround(crop.y * scale_));
-    int cw = std::min(pw_ - x0, (int)std::lround(crop.w * scale_)), chh = std::min(ph_ - y0, (int)std::lround(crop.h * scale_));
+    int cw = std::min(pw_ - x0, (int)std::lround(crop.w * scale_)),
+        chh = std::min(ph_ - y0, (int)std::lround(crop.h * scale_));
     if (cw <= 0 || chh <= 0) return false;
     std::vector<unsigned char> px((size_t)cw * chh * 4);
     glBindFramebuffer(GL_FRAMEBUFFER, scene_.fbo);

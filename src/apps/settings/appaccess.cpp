@@ -117,7 +117,8 @@ void set(const Grant& g, bool allow) {
                                                       g_variant_builder_end(&b)), nullptr, &e);
     if (r) g_variant_unref(r);
     if (e) {
-        fprintf(stderr, "[settings] can't change %s/%s for %s: %s\n", g.table.c_str(), g.id.c_str(), g.app.c_str(), e->message);
+        fprintf(stderr, "[settings] can't change %s/%s for %s: %s\n", g.table.c_str(), g.id.c_str(), g.app.c_str(),
+                e->message);
         g_error_free(e);
     }
     gReadAt = -100;
@@ -125,7 +126,8 @@ void set(const Grant& g, bool allow) {
 
 void remove(const Grant& g) {
     GError* e = nullptr;
-    GVariant* r = call("DeletePermission", g_variant_new("(sss)", g.table.c_str(), g.id.c_str(), g.app.c_str()), nullptr, &e);
+    GVariant* r = call("DeletePermission", g_variant_new("(sss)", g.table.c_str(), g.id.c_str(), g.app.c_str()),
+                       nullptr, &e);
     if (r) g_variant_unref(r);
     if (e) g_error_free(e);
     gReadAt = -100;

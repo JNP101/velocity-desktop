@@ -156,7 +156,8 @@ Info probe(const std::string& path) {
 
 bool coverArt(const std::string& path, const std::string& png) {
     std::string tmp = png + ".part";
-    std::string r = output({"ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", path, "-an", "-map", "0:v:0", "-frames:v", "1",
+    std::string r = output({"ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", path, "-an", "-map", "0:v:0",
+                            "-frames:v", "1",
                             "-vf", "scale='min(1000,iw)':-2", "-f", "image2", "-c:v", "png", tmp});
     (void)r;
     if (access(tmp.c_str(), R_OK) != 0) return false;
@@ -272,14 +273,16 @@ void Player::start(double t) {
         // (bottom row first, as the renderer's textures are: image_fs.glsl reads them upside down)
         snprintf(vf, sizeof vf, "scale=%d:%d:flags=bilinear,vflip", fw_, fh_);
         snprintf(fr, sizeof fr, "%.4f", fps_);
-        r->vpid = spawnPipe({"ffmpeg", "-nostdin", "-loglevel", "error", "-ss", ss, "-i", path_, "-map", "0:v:0", "-an", "-sn",
+        r->vpid = spawnPipe({"ffmpeg", "-nostdin", "-loglevel", "error", "-ss", ss, "-i", path_, "-map", "0:v:0", "-an",
+                             "-sn",
                              "-vf", vf, "-r", fr, "-pix_fmt", "rgba", "-f", "rawvideo", "-"},
                             r->vfd);
         if (r->vpid > 0) r->vt = std::thread([this, r] { videoLoop(r); });
         else r->videoDone = true;
     }
     if (info_.audio && !noSound_) {
-        r->apid = spawnPipe({"ffmpeg", "-nostdin", "-loglevel", "error", "-ss", ss, "-i", path_, "-map", "0:a:0", "-vn", "-sn",
+        r->apid = spawnPipe({"ffmpeg", "-nostdin", "-loglevel", "error", "-ss", ss, "-i", path_, "-map", "0:a:0", "-vn",
+                             "-sn",
                              "-ac", "2", "-ar", std::to_string(kRate), "-f", "s16le", "-"},
                             r->afd);
         if (r->apid > 0) r->at = std::thread([this, r] { audioLoop(r); });
@@ -339,7 +342,8 @@ void Player::audioLoop(std::shared_ptr<Run> r) {
             at.minreq = (uint32_t)-1;
             at.fragsize = (uint32_t)-1;
             int err = 0;
-            pulse_ = pa_simple_new(nullptr, "Files", PA_STREAM_PLAYBACK, nullptr, "Quick Look", &ss, nullptr, &at, &err);
+            pulse_ = pa_simple_new(nullptr, "Files", PA_STREAM_PLAYBACK, nullptr, "Quick Look", &ss, nullptr, &at,
+                                   &err);
             if (!pulse_) {
                 fprintf(stderr, "[quicklook] no sound: %s\n", pa_strerror(err));
                 noSound_ = true;

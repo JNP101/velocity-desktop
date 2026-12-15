@@ -32,10 +32,12 @@ Page SystemSettings::usersPage() {
     p.groups.push_back(g);
     if (manage) {
         Group a;
-        Row l = withIcon(button(usersUnlocked_ ? tr("Unlocked") : tr("Locked"), usersUnlocked_ ? tr("Lock") : tr("Unlock…"),
+        Row l = withIcon(button(usersUnlocked_ ? tr("Unlocked") : tr("Locked"),
+                                usersUnlocked_ ? tr("Lock") : tr("Unlock…"),
                                 [this] { unlockUsers(!usersUnlocked_); }),
                          usersUnlocked_ ? "lock.open.fill" : "lock.fill", usersUnlocked_ ? cOrange : cGray);
-        l.detail = usersUnlocked_ ? tr("You can add, change and delete users.") : tr("Unlock to add, change or delete users.");
+        l.detail = usersUnlocked_ ? tr("You can add, change and delete users.")
+            : tr("Unlock to add, change or delete users.");
         l.primary = !usersUnlocked_;
         l.enabled = !usersBusy_;
         a.rows.push_back(l);
@@ -67,8 +69,12 @@ Page SystemSettings::usersPage() {
             };
             const S::User* u = find(logins[i]);
             const S::User* was = find(logins[sel]);
-            if (u) S::setUserAutoLogin(*u, true, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change automatic login")); });
-            else if (was) S::setUserAutoLogin(*was, false, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change automatic login")); });
+            if (u) S::setUserAutoLogin(*u, true, [this](bool ok, const std::string& e) {
+                userDone(ok, e, tr("Couldn't change automatic login"));
+            });
+            else if (was) S::setUserAutoLogin(*was, false, [this](bool ok, const std::string& e) {
+                userDone(ok, e, tr("Couldn't change automatic login"));
+            });
         });
         al.detail = tr("Logs in without a password when the computer starts");
         al.enabled = usersUnlocked_ && !usersBusy_;
@@ -99,7 +105,8 @@ void SystemSettings::userDone(bool ok, const std::string& err, const std::string
     if (!ok) {
         // a refused password prompt says "Not authorized": the lock is shut again
         S::authorize(S::kUserAdminAction, false, [this](bool still) { usersUnlocked_ = still; redraw(); });
-        alert(failTitle, err.find("ot authorized") != std::string::npos ? tr("An administrator's password is needed for this.") : err);
+        alert(failTitle, err.find("ot authorized") != std::string::npos
+              ? tr("An administrator's password is needed for this.") : err);
     }
     redraw();
 }
@@ -126,10 +133,13 @@ Page SystemSettings::userDetail(const std::string& login) {
     head.image = u.icon.empty() ? "@person" : u.icon;
     h.rows.push_back(head);
     Row nm = link(tr("Full name"), [this, u] {
-        ask(tr("Full name"), tr("The name shown at login and in the menu bar."), tr("OK"), false, [this, u](const std::string& v) {
+        ask(tr("Full name"), tr("The name shown at login and in the menu bar."), tr("OK"), false,
+            [this, u](const std::string& v) {
             if (v.empty() || v == u.name) return;
             usersBusy_ = true;
-            S::setUserName(u, v, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change the name")); });
+            S::setUserName(u, v, [this](bool ok, const std::string& e) {
+                userDone(ok, e, tr("Couldn't change the name"));
+            });
         }, u.name);
     }, shownName);
     nm.enabled = canOwn;
@@ -142,7 +152,9 @@ Page SystemSettings::userDetail(const std::string& login) {
                 return;
             }
             usersBusy_ = true;
-            S::setUserIcon(u, paths[0], [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change the picture")); });
+            S::setUserIcon(u, paths[0], [this](bool ok, const std::string& e) {
+                userDone(ok, e, tr("Couldn't change the picture"));
+            });
         };
         openFile(tr("Choose a Picture"), {"image/*"}, sysinfo::homeDir() + "/Pictures",
                  "Pictures | *.jpg *.jpeg *.png *.webp *.bmp *.gif *.JPG *.JPEG *.PNG", take);
@@ -154,8 +166,10 @@ Page SystemSettings::userDetail(const std::string& login) {
     Group a{tr("Account")};
     if (u.current) {
         Row pw = button(tr("Password"), tr("Change Password…"), [this] {
-            ask(tr("Change Password"), tr("Enter your current password."), tr("Next"), true, [this](const std::string& cur) {
-                ask(tr("Change Password"), tr("Enter a new password."), tr("Next"), true, [this, cur](const std::string& fresh) {
+            ask(tr("Change Password"), tr("Enter your current password."), tr("Next"), true,
+                [this](const std::string& cur) {
+                ask(tr("Change Password"), tr("Enter a new password."), tr("Next"), true,
+                    [this, cur](const std::string& fresh) {
                     ask(tr("Change Password"), tr("Enter the new password again."), tr("Change Password"), true,
                         [this, cur, fresh](const std::string&) {
                             usersBusy_ = true;
@@ -163,7 +177,8 @@ Page SystemSettings::userDetail(const std::string& login) {
                             S::changeOwnPassword(cur, fresh, [this](bool ok, const std::string& e) {
                                 usersBusy_ = false;
                                 closeProgress();
-                                if (ok) alert(tr("Password changed"), tr("Use the new password the next time you log in or unlock."));
+                                if (ok) alert(tr("Password changed"),
+                                              tr("Use the new password the next time you log in or unlock."));
                                 else alert(tr("Couldn't change the password"), e);
                             });
                         }, "", [fresh](const std::string& again) { return sameAgain(again, fresh); });
@@ -174,13 +189,16 @@ Page SystemSettings::userDetail(const std::string& login) {
         a.rows.push_back(pw);
     } else {
         Row pw = button(tr("Password"), tr("Reset Password…"), [this, u] {
-            ask(tr("Reset Password"), trf("A new password for %1.", u.name.empty() ? u.login : u.name), tr("Next"), true,
+            ask(tr("Reset Password"), trf("A new password for %1.", u.name.empty() ? u.login : u.name), tr("Next"),
+                true,
                 [this, u](const std::string& fresh) {
                     if (fresh.empty()) return;
                     ask(tr("Reset Password"), tr("Enter the new password again."), tr("Reset Password"), true,
                         [this, u, fresh](const std::string&) {
                             usersBusy_ = true;
-                            S::setUserPassword(u, fresh, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't reset the password")); });
+                            S::setUserPassword(u, fresh, [this](bool ok, const std::string& e) {
+                                userDone(ok, e, tr("Couldn't reset the password"));
+                            });
                         }, "", [fresh](const std::string& again) { return sameAgain(again, fresh); });
                 });
         });
@@ -190,21 +208,27 @@ Page SystemSettings::userDetail(const std::string& login) {
     }
     Row adm = toggle(tr("Allow this user to administer this computer"), u.admin, [this, u](bool on) {
         usersBusy_ = true;
-        S::setUserAdmin(u, on, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change the account type")); });
+        S::setUserAdmin(u, on, [this](bool ok, const std::string& e) {
+            userDone(ok, e, tr("Couldn't change the account type"));
+        });
     }, tr("Administrators can install software, change system settings and manage users"));
     adm.enabled = can;
     a.rows.push_back(adm);
     if (!u.current) {
         Row on = toggle(tr("Allow this user to log in"), !u.locked, [this, u](bool v) {
             usersBusy_ = true;
-            S::setUserLocked(u, !v, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change the account")); });
+            S::setUserLocked(u, !v, [this](bool ok, const std::string& e) {
+                userDone(ok, e, tr("Couldn't change the account"));
+            });
         }, u.locked ? tr("Turned off: the account and its files are kept") : "");
         on.enabled = can;
         a.rows.push_back(on);
     }
     Row auto_ = toggle(tr("Log in automatically"), u.autoLogin, [this, u](bool v) {
         usersBusy_ = true;
-        S::setUserAutoLogin(u, v, [this](bool ok, const std::string& e) { userDone(ok, e, tr("Couldn't change automatic login")); });
+        S::setUserAutoLogin(u, v, [this](bool ok, const std::string& e) {
+            userDone(ok, e, tr("Couldn't change automatic login"));
+        });
     });
     auto_.enabled = can && !u.locked;
     a.rows.push_back(auto_);
@@ -258,7 +282,8 @@ Page SystemSettings::addUserPage() {
     auto& d = userDraft_;
     Group g{"", tr("The account name is the name of the home folder and can't be changed later.")};
     g.rows.push_back(link(tr("Full name"), [this] {
-        ask(tr("Full name"), tr("The person's name, as shown at login."), tr("OK"), false, [this](const std::string& v) {
+        ask(tr("Full name"), tr("The person's name, as shown at login."), tr("OK"), false,
+            [this](const std::string& v) {
             userDraft_.name = v;
             if (!userDraft_.loginTyped) userDraft_.login = v.empty() ? "" : S::suggestLogin(v);
             redraw();
@@ -266,7 +291,8 @@ Page SystemSettings::addUserPage() {
     }, d.name.empty() ? tr("Required") : d.name));
     std::string why = d.login.empty() ? "" : S::checkLogin(d.login);
     Row ln = link(tr("Account name"), [this] {
-        ask(tr("Account name"), tr("Lowercase letters, digits, - and _, such as somchai."), tr("OK"), false, [this](const std::string& v) {
+        ask(tr("Account name"), tr("Lowercase letters, digits, - and _, such as somchai."), tr("OK"), false,
+            [this](const std::string& v) {
             userDraft_.login = v;
             userDraft_.loginTyped = !v.empty();
             redraw();
@@ -275,7 +301,8 @@ Page SystemSettings::addUserPage() {
     if (!why.empty()) ln.detail = why;
     g.rows.push_back(ln);
     g.rows.push_back(link(tr("Password"), [this] {
-        ask(tr("Password"), tr("Leave it empty to let them choose one when they first log in."), tr("Next"), true, [this](const std::string& v) {
+        ask(tr("Password"), tr("Leave it empty to let them choose one when they first log in."), tr("Next"), true,
+            [this](const std::string& v) {
             if (v.empty()) {
                 userDraft_.password.clear();
                 redraw();
@@ -295,7 +322,8 @@ Page SystemSettings::addUserPage() {
     Row create = button(ready ? tr("Ready to create") : tr("Fill in the required settings"), tr("Create User"), [this] {
         usersBusy_ = true;
         showProgress(tr("Creating the account…"), trf("Setting up a home folder for %1.", userDraft_.login));
-        S::createUser(userDraft_.login, userDraft_.name, userDraft_.admin, userDraft_.password, [this](bool ok, const std::string& e) {
+        S::createUser(userDraft_.login, userDraft_.name, userDraft_.admin, userDraft_.password,
+                      [this](bool ok, const std::string& e) {
             closeProgress();
             userDone(ok, e, tr("Couldn't create the user"));
             if (ok) {
@@ -319,16 +347,19 @@ Page SystemSettings::keyboard() {
     int iv = S::gsInt(KBD, "repeat-interval", 30), dl = S::gsInt(KBD, "delay", 500);
     // "Key repeat rate" slow..fast, "Delay until repeat" long..short
     Row rate = slider(tr("Key repeat rate"), 1 - std::clamp((iv - 10) / 140.f, 0.f, 1.f),
-                      [](float v) { S::gsSetInt(KBD, "repeat-interval", (int)std::lround(150 - v * 140)); }, "tortoise.fill", "hare.fill");
+                      [](float v) { S::gsSetInt(KBD, "repeat-interval", (int)std::lround(150 - v * 140)); },
+                          "tortoise.fill", "hare.fill");
     rate.enabled = S::gsHas(KBD, "repeat-interval");
     g.rows.push_back(rate);
     Row delay = slider(tr("Delay until repeat"), 1 - std::clamp((dl - 150) / 1850.f, 0.f, 1.f),
-                       [](float v) { S::gsSetInt(KBD, "delay", (int)std::lround(2000 - v * 1850)); }, "tortoise.fill", "hare.fill");
+                       [](float v) { S::gsSetInt(KBD, "delay", (int)std::lround(2000 - v * 1850)); }, "tortoise.fill",
+                           "hare.fill");
     delay.enabled = S::gsHas(KBD, "delay");
     g.rows.push_back(delay);
     p.groups.push_back(g);
     Group k = inputSourcesGroup();
-    k.rows.push_back(gsToggle(tr("Use a different input source for each window"), "org.gnome.desktop.input-sources", "per-window"));
+    k.rows.push_back(gsToggle(tr("Use a different input source for each window"), "org.gnome.desktop.input-sources",
+                              "per-window"));
     p.groups.push_back(k);
     return p;
 }
@@ -340,12 +371,14 @@ Page SystemSettings::mouse() {
                        [](float v) { S::gsSetDouble(MOUSE, "speed", v * 2 - 1); }, "tortoise.fill", "hare.fill");
     speed.enabled = S::gsHas(MOUSE, "speed");
     g.rows.push_back(speed);
-    g.rows.push_back(gsToggle(tr("Natural scrolling"), MOUSE, "natural-scroll", false, tr("Content tracks finger movement")));
+    g.rows.push_back(gsToggle(tr("Natural scrolling"), MOUSE, "natural-scroll", false,
+                              tr("Content tracks finger movement")));
     Row prim = popup(tr("Primary mouse button"), {tr("Left"), tr("Right")}, S::gsBool(MOUSE, "left-handed") ? 1 : 0,
                      [](int i) { S::gsSetBool(MOUSE, "left-handed", i == 1); });
     prim.enabled = S::gsHas(MOUSE, "left-handed");
     g.rows.push_back(prim);
-    g.rows.push_back(gsEnum(tr("Pointer acceleration"), MOUSE, "accel-profile", {{"default", tr("Default")}, {"adaptive", tr("On")}, {"flat", tr("Off")}}));
+    g.rows.push_back(gsEnum(tr("Pointer acceleration"), MOUSE, "accel-profile",
+                            {{"default", tr("Default")}, {"adaptive", tr("On")}, {"flat", tr("Off")}}));
     p.groups.push_back(g);
     if (S::gsHas(MOUSE, "double-click")) {
         int dc = S::gsInt(MOUSE, "double-click", 400);
@@ -369,11 +402,13 @@ Page SystemSettings::trackpad() {
                             [](float v) { S::gsSetDouble(TOUCH, "speed", v * 2 - 1); }, "tortoise.fill", "hare.fill"));
     g.rows.push_back(gsToggle(tr("Tap to click"), TOUCH, "tap-to-click", false, tr("Tap with one finger")));
     g.rows.push_back(gsEnum(tr("Secondary click"), TOUCH, "click-method",
-                            {{"fingers", tr("Click with Two Fingers")}, {"areas", tr("Click in Bottom Right Corner")}, {"default", tr("Default")}}));
+                            {{"fingers", tr("Click with Two Fingers")}, {"areas", tr("Click in Bottom Right Corner")},
+                             {"default", tr("Default")}}));
     g.rows.push_back(gsToggle(tr("Disable while typing"), TOUCH, "disable-while-typing"));
     p.groups.push_back(g);
     Group s{tr("Scroll & Zoom")};
-    s.rows.push_back(gsToggle(tr("Natural scrolling"), TOUCH, "natural-scroll", false, tr("Content tracks finger movement")));
+    s.rows.push_back(gsToggle(tr("Natural scrolling"), TOUCH, "natural-scroll", false,
+                              tr("Content tracks finger movement")));
     s.rows.push_back(gsToggle(tr("Two-finger scrolling"), TOUCH, "two-finger-scrolling-enabled"));
     s.rows.push_back(gsToggle(tr("Edge scrolling"), TOUCH, "edge-scrolling-enabled"));
     p.groups.push_back(s);
@@ -387,13 +422,18 @@ Page SystemSettings::trackpad() {
         }, detail);
         return withIcon(r, icon, tile);
     };
-    ge.rows.push_back(gesture(tr("Mission Control"), "gesture.mission", tr("Swipe up with three fingers, down to leave"), "rectangle.3.group", cBlue));
-    ge.rows.push_back(gesture(tr("Switch between apps"), "gesture.apps", tr("Swipe left or right with three fingers"), "rectangle.on.rectangle", cPurple));
-    ge.rows.push_back(gesture(tr("Launchpad"), "gesture.launchpad", tr("Pinch with your thumb and three fingers, spread to leave"), "square.grid.3x3.fill", cGray));
+    ge.rows.push_back(gesture(tr("Mission Control"), "gesture.mission",
+                              tr("Swipe up with three fingers, down to leave"), "rectangle.3.group", cBlue));
+    ge.rows.push_back(gesture(tr("Switch between apps"), "gesture.apps", tr("Swipe left or right with three fingers"),
+                              "rectangle.on.rectangle", cPurple));
+    ge.rows.push_back(gesture(tr("Launchpad"), "gesture.launchpad",
+                              tr("Pinch with your thumb and three fingers, spread to leave"), "square.grid.3x3.fill",
+                              cGray));
     p.groups.push_back(ge);
     Group o;
     o.rows.push_back(gsEnum(tr("Trackpad"), TOUCH, "send-events",
-                            {{"enabled", tr("On")}, {"disabled-on-external-mouse", tr("Off with an External Mouse")}, {"disabled", tr("Off")}}));
+                            {{"enabled", tr("On")}, {"disabled-on-external-mouse", tr("Off with an External Mouse")},
+                             {"disabled", tr("Off")}}));
     p.groups.push_back(o);
     return p;
 }
@@ -409,7 +449,9 @@ Page SystemSettings::printersPage() {
         r.tile = cGray;
         g.rows.push_back(r);
     }
-    if (g.rows.empty()) g.rows.push_back(withIcon(value(tr("No printers"), trf("Add one in CUPS: %1", "localhost:631")), "printer.fill", cGray));
+    if (g.rows.empty())
+        g.rows.push_back(withIcon(value(tr("No printers"), trf("Add one in CUPS: %1", "localhost:631")), "printer.fill",
+                                  cGray));
     p.groups.push_back(g);
     return p;
 }

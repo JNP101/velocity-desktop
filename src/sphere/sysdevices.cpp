@@ -73,7 +73,8 @@ void setBluetoothPowered(bool on) {
 
 void setBluetoothDiscovering(bool on) {
     if (gBtAdapter.empty() || on == gBt.discovering) return;
-    GVariant* r = call(sysbus(), "org.bluez", gBtAdapter.c_str(), "org.bluez.Adapter1", on ? "StartDiscovery" : "StopDiscovery",
+    GVariant* r = call(sysbus(), "org.bluez", gBtAdapter.c_str(), "org.bluez.Adapter1",
+                       on ? "StartDiscovery" : "StopDiscovery",
                        nullptr, nullptr, true);
     if (r) g_variant_unref(r);
     gBt.discovering = on;
@@ -108,7 +109,8 @@ void btPair(const std::string& path, Done done) {
     callAsync(sysbus(), "org.bluez", path.c_str(), "org.bluez.Device1", "Pair", nullptr,
               [path, done](bool ok, const std::string& e, GVariant*) {
                   if (ok) {
-                      setProp(sysbus(), "org.bluez", path.c_str(), "org.bluez.Device1", "Trusted", g_variant_new_boolean(true));
+                      setProp(sysbus(), "org.bluez", path.c_str(), "org.bluez.Device1", "Trusted",
+                              g_variant_new_boolean(true));
                       btConnect(path, true, done);
                       return;
                   }
@@ -128,7 +130,8 @@ void btRemove(const std::string& path) {
 // =============================================== UPower / power profiles
 void refreshPower() {
     gPower = Power{};
-    // headless tests: VELOCITY_FAKE_BATTERY=FILE holding "PERCENT STATE [MINUTES]" (STATE: discharging | charging | full),
+    // headless tests: VELOCITY_FAKE_BATTERY=FILE holding "PERCENT STATE [MINUTES]" (STATE: discharging | charging |
+    // full),
     // read at every refresh so a test can change it as it runs
     if (const char* fake = getenv("VELOCITY_FAKE_BATTERY"); fake && *fake) {
         if (FILE* f = fopen(fake, "r")) {
@@ -152,7 +155,8 @@ void refreshPower() {
         gPower.onAC = !vBool(u, "OnBattery");
         g_variant_unref(u);
     }
-    if (GVariant* d = props(sysbus(), UP, "/org/freedesktop/UPower/devices/DisplayDevice", "org.freedesktop.UPower.Device")) {
+    if (GVariant* d = props(sysbus(), UP, "/org/freedesktop/UPower/devices/DisplayDevice",
+                            "org.freedesktop.UPower.Device")) {
         gPower.hasBattery = vBool(d, "IsPresent") && (int)vNum(d, "Type") == 2;
         gPower.percent = (float)vNum(d, "Percentage");
         int st = (int)vNum(d, "State");
@@ -224,7 +228,8 @@ static std::vector<PowerSample> fakeHistory(const std::string& kind, uint32_t se
         localtime_r(&tt, &lt);
         float h = lt.tm_hour + lt.tm_min / 60.f;
         int day = (int)(t / 86400);
-        return h >= 22.f || h < 7.f || (day % 2 == 0 && h >= 9.f && h < 11.f) || (day % 3 != 0 && h >= 12.5f && h < 13.25f) ||
+        return h >= 22.f || h < 7.f || (day % 2 == 0 && h >= 9.f && h < 11.f) ||
+            (day % 3 != 0 && h >= 12.5f && h < 13.25f) ||
                (h >= 17.75f && h < 18.75f);
     };
     auto asleep = [](int64_t t) {   // the lid closed: no samples, the level barely moves
@@ -233,7 +238,8 @@ static std::vector<PowerSample> fakeHistory(const std::string& kind, uint32_t se
         localtime_r(&tt, &lt);
         float h = lt.tm_hour + lt.tm_min / 60.f;
         int day = (int)(t / 86400);
-        return (h >= 19.5f && h < 21.5f) || (day % 2 && h >= 9.25f && h < 10.5f) || (day % 3 == 1 && h >= 15.f && h < 16.25f);
+        return (h >= 19.5f && h < 21.5f) || (day % 2 && h >= 9.25f && h < 10.5f) ||
+            (day % 3 == 1 && h >= 15.f && h < 16.25f);
     };
     std::vector<PowerSample> charge, rate;
     float level = 80;
@@ -243,7 +249,8 @@ static std::vector<PowerSample> fakeHistory(const std::string& kind, uint32_t se
             level = std::max(5.f, level - 0.4f * step / 3600.f);
             continue;
         }
-        float w = ac ? (level >= 99.5f ? 0 : 22.f + 6.f * noise(t)) : 5.5f + 2.5f * std::sin((float)t / 2300.f) + 4.f * noise(t);
+        float w = ac ? (level >= 99.5f ? 0 : 22.f + 6.f * noise(t))
+            : 5.5f + 2.5f * std::sin((float)t / 2300.f) + 4.f * noise(t);
         int st = ac ? (level >= 99.5f ? 4 : 1) : 2;
         charge.push_back({t, std::round(level * 10) / 10, st});
         rate.push_back({t, w, st});
@@ -335,7 +342,8 @@ bool hasBacklight() { return !backlightName().empty(); }
 float brightness() {
     std::string n = backlightName();
     if (n.empty()) return -1;
-    long cur = readLong("/sys/class/backlight/" + n + "/brightness"), mx = readLong("/sys/class/backlight/" + n + "/max_brightness");
+    long cur = readLong("/sys/class/backlight/" + n + "/brightness"),
+        mx = readLong("/sys/class/backlight/" + n + "/max_brightness");
     return mx > 0 ? std::clamp((float)cur / mx, 0.f, 1.f) : -1;
 }
 void setBrightness(float v) {
@@ -346,7 +354,8 @@ void setBrightness(float v) {
     // never fully dark from a slider
     uint32_t raw = (uint32_t)std::lround(std::clamp(v, 0.01f, 1.f) * mx);
     GVariant* r = call(sysbus(), "org.freedesktop.login1", "/org/freedesktop/login1/session/auto",
-                       "org.freedesktop.login1.Session", "SetBrightness", g_variant_new("(ssu)", "backlight", n.c_str(), raw));
+                       "org.freedesktop.login1.Session", "SetBrightness",
+                       g_variant_new("(ssu)", "backlight", n.c_str(), raw));
     if (r) g_variant_unref(r);
 }
 

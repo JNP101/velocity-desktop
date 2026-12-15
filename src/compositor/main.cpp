@@ -79,7 +79,8 @@ int main(int argc, char** argv) {
     s->loop = wl_display_get_event_loop(s->dpy);
     s->backend = wlr_backend_autocreate(s->loop, &s->session);
     if (!s->backend) {
-        fprintf(stderr, "[compositor] no backend (run it on a TTY, inside a Wayland/X11 desktop, or WLR_BACKENDS=headless)\n");
+        fprintf(stderr,
+                "[compositor] no backend (run it on a TTY, inside a Wayland/X11 desktop, or WLR_BACKENDS=headless)\n");
         return 1;
     }
     // lite graphics asked for: wlroots' GLES2 renderer on EGL, which every GPU with a driver has
@@ -125,7 +126,8 @@ int main(int argc, char** argv) {
     s->layout = wlr_output_layout_create(s->dpy);
     s->sceneLayout = wlr_scene_attach_output_layout(s->scene, s->layout);
     wlr_xdg_output_manager_v1_create(s->dpy, s->layout);
-    for (auto** t : {&s->lBackground, &s->lBottom, &s->lViews, &s->lAnim, &s->lOverview, &s->lTop, &s->lFull, &s->lFullBar, &s->lOverlay, &s->lPopups,
+    for (auto** t : {&s->lBackground, &s->lBottom, &s->lViews, &s->lAnim, &s->lOverview, &s->lTop, &s->lFull,
+                     &s->lFullBar, &s->lOverlay, &s->lPopups,
                      &s->lUnmanaged, &s->lDrag})
         *t = wlr_scene_tree_create(&s->scene->tree);
 
@@ -146,7 +148,8 @@ int main(int argc, char** argv) {
     s->setupControl(sock);
     if (s->xwayland) setenv("DISPLAY", s->xwayland->display_name, 1);
     setenv("XDG_SESSION_TYPE", "wayland", 1);
-    setenv("VELOCITY_COMPOSITOR_PID", std::to_string(getpid()).c_str(), 1);   // velocityos-shell-loop ends the session with it
+    // velocityos-shell-loop ends the session with it
+    setenv("VELOCITY_COMPOSITOR_PID", std::to_string(getpid()).c_str(), 1);
     fprintf(stderr, "[compositor] WAYLAND_DISPLAY=%s DISPLAY=%s\n", sock, s->xwayland ? s->xwayland->display_name : "");
 
     auto quit = [](int, void* d) {
@@ -175,7 +178,8 @@ int main(int argc, char** argv) {
             pid_t p;
             while ((p = waitpid(-1, &st, WNOHANG)) > 0)
                 if (p == *watched) {
-                    fprintf(stderr, "[compositor] greeter ended (status %d)\n", WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st));
+                    fprintf(stderr, "[compositor] greeter ended (status %d)\n",
+                            WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st));
                     *watched = -1;
                     wl_display_terminate(display);
                 }

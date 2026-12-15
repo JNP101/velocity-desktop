@@ -46,7 +46,8 @@ Color menuInk() { return isDark() ? Color::white(0.92f) : Color::black(0.85f); }
 // ================================================================== dock
 void Shell::drawDock() {
     auto& L = *layout_;
-    {   // a new size: the icons grow or shrink to it over a moment (not while a divider is dragged: that follows the hand)
+    // a new size: the icons grow or shrink to it over a moment (not while a divider is dragged: that follows the hand)
+    {
         float want = settings_.num("dock.size");
         if (dockTile_ <= 0 || dockResizing_) dockTile_ = want;
         float k = 1 - std::exp(-frameDt_ * 14.f);
@@ -54,7 +55,8 @@ void Shell::drawDock() {
         if (std::fabs(want - dockTile_) > 0.05f) animating_ = true;
         else {
             dockTile_ = want;
-            if (dockSurfaceBig_ && !dockResizing_ && !single_ && views_[PDock].surf) {   // the glide is over: the surface's own size again
+            // the glide is over: the surface's own size again
+            if (dockSurfaceBig_ && !dockResizing_ && !single_ && views_[PDock].surf) {
                 dockSurfaceBig_ = false;
                 views_[PDock].surf->setLayerSize(0, (int)std::ceil(dockSurfaceH()));
             }
@@ -102,7 +104,9 @@ void Shell::drawDock() {
     for (auto& c : clients_) {
         if (c.appId.empty() || c.appId == "forcequit") continue;   // Force Quit is a window of the system's
         bool listed = std::any_of(dock_.begin(), dock_.end(), [&](auto& d) { return d.appId == c.appId; }) ||
-                      std::any_of(slots.begin(), slots.end(), [&](auto& s) { return s.kind == KRun && s.app == c.appId; });
+                      std::any_of(slots.begin(), slots.end(), [&](auto& s) {
+                          return s.kind == KRun && s.app == c.appId;
+                      });
         if (listed) continue;
         if (!sepRun) { slots.push_back({"dock:sep0", KSep}); sepRun = true; }
         slots.push_back({"dock:run:" + c.appId, KRun, -1, c.appId});
@@ -117,7 +121,8 @@ void Shell::drawDock() {
         for (const MinWin& m : minWins_) slots.push_back({"dock:min:" + std::to_string(m.id), KMin, -1, m.app, m.id});
     slots.push_back({"dock:trash", KTrash});
     for (auto it = minTiles_.begin(); it != minTiles_.end();)   // re-measured below
-        it = std::any_of(slots.begin(), slots.end(), [&](auto& s) { return s.win == it->first; }) ? std::next(it) : minTiles_.erase(it);
+        it = std::any_of(slots.begin(), slots.end(), [&](auto& s) { return s.win == it->first; }) ? std::next(it)
+            : minTiles_.erase(it);
 
     // ---- magnification against the un-magnified layout
     float total = padX * 2;
@@ -171,7 +176,8 @@ void Shell::drawDock() {
     for (size_t i = 0; i < slots.size(); i++) {
         if (slots[i].kind == KSep) continue;
         float target = 1;
-        if (magnify && (mouseInDock_ || !wpFor_.empty() || dlOpen_) && dockMenuFor_.empty() && !dockDragging_ && !dockResizing_ &&
+        if (magnify && (mouseInDock_ || !wpFor_.empty() || dlOpen_) && dockMenuFor_.empty() && !dockDragging_ &&
+            !dockResizing_ &&
             hide < 0.02f) {
             float d = std::fabs(dockHoverX_ - (left0 + c0[i])) / slot;
             if (d < reach) {
@@ -243,7 +249,8 @@ void Shell::drawDock() {
             gfx::Renderer& r = R();
             Rect f = f0;
             {   // genie target for this app's windows (surface-local)
-                std::string app = sl.kind == KPin ? std::string(dock_[sl.pin].appId) : sl.kind == KRun || sl.kind == KForeign ? sl.app : "";
+                std::string app = sl.kind == KPin ? std::string(dock_[sl.pin].appId) : sl.kind == KRun ||
+                    sl.kind == KForeign ? sl.app : "";
                 if (!app.empty()) {
                     Rect target{f0.x - r.originX(), f0.y - r.originY(), f0.w, f0.h};
                     if (dockCanHide() && dockHideTarget_ > 0.5f) {
@@ -284,11 +291,14 @@ void Shell::drawDock() {
                     if (!i18n::thai())
                         for (char& c : day) c = (char)toupper((unsigned char)c);
                     snprintf(num, sizeof num, "%d", lt.tm_mday);
-                    ts_.drawIn(r, Semibold, b * 0.17f, {body.x, body.y + b * 0.08f, b, b * 0.22f}, day, Color{0.96f, 0.23f, 0.21f, 1}, 1);
-                    ts_.drawIn(r, Regular, b * 0.56f, {body.x, body.y + b * 0.26f, b, b * 0.66f}, num, Color{0.16f, 0.16f, 0.17f, 1}, 1);
+                    ts_.drawIn(r, Semibold, b * 0.17f, {body.x, body.y + b * 0.08f, b, b * 0.22f}, day,
+                               Color{0.96f, 0.23f, 0.21f, 1}, 1);
+                    ts_.drawIn(r, Regular, b * 0.56f, {body.x, body.y + b * 0.26f, b, b * 0.66f}, num,
+                               Color{0.16f, 0.16f, 0.17f, 1}, 1);
                 } else {
                     if (!themeIcon(it.file))
-                        r.shadow(f.inset(f.w * 0.1f).offset(0, f.h * 0.05f), f.w * 0.2f, f.w * 0.10f, Color::black(0.30f));
+                        r.shadow(f.inset(f.w * 0.1f).offset(0, f.h * 0.05f), f.w * 0.2f, f.w * 0.10f,
+                                 Color::black(0.30f));
                     appIcon(f, it.icon, it.file);
                 }
                 break;
@@ -311,11 +321,13 @@ void Shell::drawDock() {
                 else if (gfx::Texture t = themeIcon("folder downloads")) r.image(f.inset(-f.w * 0.06f), t.id, 0);
                 else {
                     symbolScaled(f.inset(f.w * 0.06f), "folder.fill", Color::rgb(100, 178, 255), 105);
-                    symbolScaled(f.inset(f.w * 0.34f).offset(0, f.h * 0.06f), "arrow.down.circle.fill", Color::white(0.9f), 114);
+                    symbolScaled(f.inset(f.w * 0.34f).offset(0, f.h * 0.06f), "arrow.down.circle.fill",
+                                 Color::white(0.9f), 114);
                 }
                 break;
             case KTrash: {
-                if (gfx::Texture t = themeIcon(trashFull_ ? "trashfull@2x" : "trashempty@2x")) r.image(f.inset(-f.w * 0.06f), t.id, 0);
+                if (gfx::Texture t = themeIcon(trashFull_ ? "trashfull@2x" : "trashempty@2x"))
+                    r.image(f.inset(-f.w * 0.06f), t.id, 0);
                 else symbolScaled(f.inset(f.w * 0.12f), "trash", Color::white(0.85f), 10);
                 // a newly minimised window's tile opens just left of the Trash (the dock grows by a slot)
                 float cx = f0.cx() - slot / 2;
@@ -590,7 +602,8 @@ std::string Shell::appFile(const std::string& appId) {
         if (!ec && access(p.c_str(), F_OK) == 0) return p;
     }
     std::vector<std::string> ids = {appMenus_.info(appId).desktopId};
-    for (auto& t : foreignForPin(appId)) ids.push_back(appMenus_.info(t.appId).desktopId);   // a pin standing for another app
+    // a pin standing for another app
+    for (auto& t : foreignForPin(appId)) ids.push_back(appMenus_.info(t.appId).desktopId);
     for (auto id : ids) {
         if (id.empty()) continue;
         if (id.size() < 8 || id.compare(id.size() - 8, 8, ".desktop") != 0) id += ".desktop";
@@ -643,10 +656,14 @@ void Shell::openDockMenu(const std::string& h) {
         bool hasAny = !cs.empty() || !fw.empty();
         if (hasAny) sep();
         // System Settings has one window (a second launch shows its page there): no New Window
-        if (!hasAny || appId != "settings") add(!hasAny ? tr("Open") : tr("New Window"), [this, appId] { startApp(appId); });
+        if (!hasAny || appId != "settings") add(!hasAny ? tr("Open") : tr("New Window"), [this, appId] {
+            startApp(appId);
+        });
         if (alt) {   // the app's program (Velocity's own) or its desktop entry, selected in Files
             std::string where = appFile(appId);
-            add(tr("Show in Files"), where.empty() ? nullptr : std::function<void()>([this, where] { startApp("files", where); }));
+            add(tr("Show in Files"), where.empty() ? nullptr : std::function<void()>([this, where] {
+                startApp("files", where);
+            }));
         }
         if (hasAny) {
             add(tr("Hide"), [this, appId] {
@@ -703,7 +720,9 @@ void Shell::openDockMenu(const std::string& h) {
         });
         if (alt) {
             std::string where = appFile(app);
-            add(tr("Show in Files"), where.empty() ? nullptr : std::function<void()>([this, where] { startApp("files", where); }));
+            add(tr("Show in Files"), where.empty() ? nullptr : std::function<void()>([this, where] {
+                startApp("files", where);
+            }));
             add(tr("Force Quit"), [this, app] { forceQuit("wl:" + app); });
         } else {
             add(tr("Quit"), [this, app] {
@@ -760,7 +779,8 @@ void Shell::openDockMenu(const std::string& h) {
                 trashChecked_ = -10;
             }) : nullptr, !trashFull_);
         else
-            add(tr("Empty Trash"), trashFull_ ? std::function<void()>([this] { shellAction(SEmptyTrash); }) : nullptr, !trashFull_);
+            add(tr("Empty Trash"), trashFull_ ? std::function<void()>([this] { shellAction(SEmptyTrash); }) : nullptr,
+                !trashFull_);
     } else if (h.size() > 5 && isdigit((unsigned char)h[5])) {
         add(tr("Open"), [this, h] { dockClick(h); });
     }

@@ -66,7 +66,8 @@ Proc procOf(pid_t pid) {
     std::string cmd = readSmall(base + "/cmdline");
     size_t z = cmd.find('\0');
     p.arg0 = baseName(cmd.substr(0, z));
-    if (z != std::string::npos && z + 1 < cmd.size()) p.arg1 = baseName(cmd.substr(z + 1, cmd.find('\0', z + 1) - z - 1));
+    if (z != std::string::npos && z + 1 < cmd.size())
+        p.arg1 = baseName(cmd.substr(z + 1, cmd.find('\0', z + 1) - z - 1));
     std::string stat = readSmall(base + "/stat");   // pid (comm) state ppid ...: after the last ')'
     if (size_t rp = stat.rfind(')'); rp != std::string::npos) {
         int ppid = 0;
@@ -84,7 +85,8 @@ std::string appOf(const Proc& p) {
         {"firefox-bin", "firefox"}, {"chrome", "google-chrome"}, {"code", "code"}, {"electron", "code"},
     };
     std::vector<std::string> names = {p.exe, p.arg0, p.comm};
-    if (p.arg0.rfind("python", 0) == 0 || p.arg0 == "sh" || p.arg0 == "bash" || p.arg0 == "node" || p.arg0 == "gjs" || p.arg0 == "perl")
+    if (p.arg0.rfind("python", 0) == 0 || p.arg0 == "sh" || p.arg0 == "bash" || p.arg0 == "node" || p.arg0 == "gjs" ||
+        p.arg0 == "perl")
         names.push_back(p.arg1);   // a script: its own name
     for (size_t i = 0, n = names.size(); i < n; i++)
         if (auto it = also.find(names[i]); it != also.end()) names.push_back(it->second);

@@ -51,7 +51,8 @@ std::string toUri(const std::string& typedIn, std::string* err) {
     while (rest.rfind("/", 0) == 0) rest.erase(0, 1);
     if (rest.empty()) return fail(tr("Enter a server address, such as smb://nas.local/share."));
     for (char c : rest)
-        if (c == ' ' && scheme != "smb" && scheme != "dav" && scheme != "davs") return fail(tr("A server address has no spaces."));
+        if (c == ' ' && scheme != "smb" && scheme != "dav" && scheme != "davs")
+            return fail(tr("A server address has no spaces."));
     // spaces in SMB share names: escaped, as GIO expects
     std::string out = scheme + "://";
     for (char c : rest) out += c == ' ' ? std::string("%20") : std::string(1, c);
@@ -249,7 +250,8 @@ static void mountRaw(const std::string& uri, const Handlers& h,
     auto job = newJob(uri, h);
     job->done = std::move(done);
     auto* hold = new std::shared_ptr<MountJob>(job);
-    g_file_mount_enclosing_volume(job->file, G_MOUNT_MOUNT_NONE, job->op, nullptr, [](GObject* src, GAsyncResult* res, gpointer d) {
+    g_file_mount_enclosing_volume(job->file, G_MOUNT_MOUNT_NONE, job->op, nullptr,
+                                  [](GObject* src, GAsyncResult* res, gpointer d) {
         auto* hold = static_cast<std::shared_ptr<MountJob>*>(d);
         auto job = *hold;
         delete hold;
@@ -275,7 +277,9 @@ void mount(const std::string& uri, const Handlers& h, std::function<void(bool, c
             std::string share = uri.substr(uri.rfind('/') + 1);
             std::string path = dir + "/" + share;
             g_mkdir_with_parents(path.c_str(), 0700);
-            if (std::none_of(gFakeMounted.begin(), gFakeMounted.end(), [&](const Mounted& m) { return m.path == path; }))
+            if (std::none_of(gFakeMounted.begin(), gFakeMounted.end(), [&](const Mounted& m) {
+                return m.path == path;
+            }))
                 gFakeMounted.push_back({share + " on " + hostOf(uri), path, uri});
             done(true, path);
         });
@@ -284,7 +288,8 @@ void mount(const std::string& uri, const Handlers& h, std::function<void(bool, c
     mountRaw(uri, h, [done](bool ok, const std::string& err, const std::string& path) {
         if (!ok) done(false, err);
         else if (path.empty())
-            done(false, tr("The share is connected, but it can't be opened as a folder: GVFS's FUSE helper (gvfsd-fuse) "
+            done(false,
+                 tr("The share is connected, but it can't be opened as a folder: GVFS's FUSE helper (gvfsd-fuse) "
                            "isn't running."));
         else done(true, path);
     });
@@ -342,7 +347,9 @@ static void listed(GObject* src, GAsyncResult* res, gpointer d) {
         g_object_unref(fi);
     }
     g_object_unref(en);
-    std::sort(items.begin(), items.end(), [](const Item& a, const Item& b) { return lowerStr(a.name) < lowerStr(b.name); });
+    std::sort(items.begin(), items.end(), [](const Item& a, const Item& b) {
+        return lowerStr(a.name) < lowerStr(b.name);
+    });
     job->done(true, "", items);
 }
 
@@ -354,14 +361,17 @@ static void enumerate(std::shared_ptr<BrowseJob> job) {
     g_object_unref(f);
 }
 
-void browse(const std::string& uri, const Handlers& h, std::function<void(bool, const std::string&, std::vector<Item>)> done) {
+void browse(const std::string& uri, const Handlers& h,
+            std::function<void(bool, const std::string&, std::vector<Item>)> done) {
     if (fakeDir()) {
-        if (uri == "network:///") return done(true, "", {{"NAS", "smb://nas.local/", true}, {"Office-PC", "smb://office-pc/", true}});
+        if (uri == "network:///")
+            return done(true, "", {{"NAS", "smb://nas.local/", true}, {"Office-PC", "smb://office-pc/", true}});
         std::string host = hostOf(uri);
         if (host != "nas.local") return done(false, "The server wasn't found.", {});
         fakeLogin(h, host, [done](bool ok) {
             if (!ok) return done(false, "", {});
-            done(true, "", {{"backup", "smb://nas.local/backup"}, {"home", "smb://nas.local/home"}, {"media", "smb://nas.local/media"}});
+            done(true, "", {{"backup", "smb://nas.local/backup"}, {"home", "smb://nas.local/home"},
+                            {"media", "smb://nas.local/media"}});
         });
         return;
     }
@@ -410,7 +420,9 @@ bool isNetworkPath(const std::string& path) {
 
 void unmount(const std::string& path, std::function<void(bool, const std::string&)> done) {
     if (fakeDir()) {
-        gFakeMounted.erase(std::remove_if(gFakeMounted.begin(), gFakeMounted.end(), [&](const Mounted& m) { return m.path == path; }),
+        gFakeMounted.erase(std::remove_if(gFakeMounted.begin(), gFakeMounted.end(), [&](const Mounted& m) {
+            return m.path == path;
+        }),
                            gFakeMounted.end());
         if (done) done(true, "");
         return;
@@ -423,7 +435,8 @@ void unmount(const std::string& path, std::function<void(bool, const std::string
         return;
     }
     auto* cb = new std::function<void(bool, const std::string&)>(std::move(done));
-    g_mount_unmount_with_operation(m, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr, [](GObject* src, GAsyncResult* res, gpointer d) {
+    g_mount_unmount_with_operation(m, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
+                                   [](GObject* src, GAsyncResult* res, gpointer d) {
         auto* cb = static_cast<std::function<void(bool, const std::string&)>*>(d);
         GError* e = nullptr;
         bool ok = g_mount_unmount_with_operation_finish(G_MOUNT(src), res, &e);

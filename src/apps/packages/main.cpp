@@ -111,7 +111,8 @@ struct Job {
     bool running() const { return pid > 0; }
     bool start(const std::string& cmd) {
         const char* rt = getenv("XDG_RUNTIME_DIR");
-        std::string path = std::string(rt && *rt ? rt : "/tmp") + "/velocity-packages-" + std::to_string(getpid()) + ".log";
+        std::string path = std::string(rt && *rt ? rt : "/tmp") + "/velocity-packages-" + std::to_string(getpid()) +
+            ".log";
         int w = open(path.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
         if (w < 0) return false;
         int r = open(path.c_str(), O_RDONLY | O_CLOEXEC);
@@ -359,7 +360,8 @@ void Packages::readInstalled() {
         else if (fakeIs("older")) installedVer_ = "0.1-1";
     } else {
         int st = 0;
-        std::string s = capture("dpkg-query -W -f='${db:Status-Abbrev}\\t${Version}' " + quote(in_.pkg) + " 2>/dev/null", &st);
+        std::string s = capture("dpkg-query -W -f='${db:Status-Abbrev}\\t${Version}' " + quote(in_.pkg) +
+                                " 2>/dev/null", &st);
         if (st == 0 && s.rfind("ii", 0) == 0) {
             size_t t = s.find('\t');
             installedVer_ = t == std::string::npos ? "" : trim(s.substr(t + 1));
@@ -381,7 +383,8 @@ void Packages::startExtract() {
     tmp_ = std::string(rt && *rt ? rt : "/tmp") + "/velocity-packages-" + std::to_string(getpid());
     std::error_code ec;
     fs::create_directories(tmp_, ec);
-    std::string cmd = "dpkg-deb --fsys-tarfile " + quote(path_) + " | tar -x --wildcards --no-same-owner -C " + quote(tmp_) + " --";
+    std::string cmd = "dpkg-deb --fsys-tarfile " + quote(path_) + " | tar -x --wildcards --no-same-owner -C " +
+        quote(tmp_) + " --";
     for (const char* m : {"./usr/share/applications/*.desktop", "./usr/share/icons/hicolor/*/apps/*", "./usr/share/pixmaps/*",
                           "./opt/*icon*.png", "./opt/*icon*.svg", "./opt/*logo*.png", "./opt/*logo*.svg"})
         cmd += " " + quote(m);
@@ -394,16 +397,19 @@ void Packages::extracted() {
     // what it puts in /usr/share/applications
     std::error_code dec;
     for (auto& e : fs::directory_iterator(tmp_ + "/usr/share/applications", dec))
-        if (e.path().extension() == ".desktop") in_.desktops.push_back("/usr/share/applications/" + e.path().filename().string());
+        if (e.path().extension() == ".desktop")
+            in_.desktops.push_back("/usr/share/applications/" + e.path().filename().string());
     std::sort(in_.desktops.begin(), in_.desktops.end());
     // the first .desktop file that shows an app: its Name (in the language, if it has one) and Icon
     std::string iconName;
     std::string lang = i18n::code();
     for (auto& d : in_.desktops) {
         GKeyFile* kf = g_key_file_new();
-        if (g_key_file_load_from_file(kf, (tmp_ + d).c_str(), G_KEY_FILE_KEEP_TRANSLATIONS, nullptr)) {   // (all languages)
+        // (all languages)
+        if (g_key_file_load_from_file(kf, (tmp_ + d).c_str(), G_KEY_FILE_KEEP_TRANSLATIONS, nullptr)) {
             gboolean hidden = g_key_file_get_boolean(kf, "Desktop Entry", "NoDisplay", nullptr);
-            gchar* name = g_key_file_get_locale_string(kf, "Desktop Entry", "Name", lang.empty() ? nullptr : lang.c_str(), nullptr);
+            gchar* name = g_key_file_get_locale_string(kf, "Desktop Entry", "Name",
+                                                       lang.empty() ? nullptr : lang.c_str(), nullptr);
             gchar* icon = g_key_file_get_string(kf, "Desktop Entry", "Icon", nullptr);
             if (name && (!hidden || iconName.empty())) {
                 in_.name = name;
@@ -422,7 +428,8 @@ void Packages::extracted() {
     std::string best;
     int bestBig = -1;
     std::error_code ec;
-    for (auto it = fs::recursive_directory_iterator(tmp_, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+    for (auto it = fs::recursive_directory_iterator(tmp_, ec); !ec &&
+         it != fs::recursive_directory_iterator(); it.increment(ec)) {
         if (!it->is_regular_file()) continue;
         std::string p = it->path().string(), rel = p.substr(tmp_.size());
         if (rel.find("/applications/") != std::string::npos) continue;
@@ -536,12 +543,15 @@ void Packages::runOp(Op op) {
         if (fakeIs("fail"))
             cmd = "sleep 1; echo 'E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 1234 (unattended-upgr)'; exit 100";
         else if (op == Op::Remove)
-            cmd = "sleep 0.5; echo 'pmstatus:" + in_.pkg + ":30:Removing " + in_.pkg + "'; sleep 0.6; echo 'pmstatus:" + in_.pkg +
+            cmd = "sleep 0.5; echo 'pmstatus:" + in_.pkg + ":30:Removing " + in_.pkg + "'; sleep 0.6; echo 'pmstatus:" +
+                in_.pkg +
                   ":90:Removed " + in_.pkg + "'; sleep 0.4";
         else
             cmd = "sleep 0.5; for i in 20 60 100; do echo \"dlstatus:1:$i.0:Downloading libnotify4\"; sleep 0.3; done;"
-                  "for s in 'Preparing " + in_.pkg + "' 'Unpacking " + in_.pkg + "' 'Configuring " + in_.pkg + "' 'Installed " +
-                  in_.pkg + "'; do n=$((${n:-0}+25)); echo \"pmstatus:" + in_.pkg + ":$n.0:$s\"; sleep ${VELOCITY_FAKE_APT_STEP:-0.5}; done";
+                  "for s in 'Preparing " + in_.pkg + "' 'Unpacking " + in_.pkg + "' 'Configuring " + in_.pkg +
+                      "' 'Installed " +
+                  in_.pkg + "'; do n=$((${n:-0}+25)); echo \"pmstatus:" + in_.pkg +
+                      ":$n.0:$s\"; sleep ${VELOCITY_FAKE_APT_STEP:-0.5}; done";
     } else {
         // no questions (config files: keep the local version); Status-Fd for the progress
         cmd = "pkexec env DEBIAN_FRONTEND=noninteractive LC_ALL=C apt-get -y -q -o APT::Status-Fd=1 "
@@ -569,7 +579,8 @@ void Packages::runLine(const std::string& l) {
         size_t b = l.find(':', l.find(':') + 1);
         if (b == std::string::npos) return;
         size_t c = l.find(':', b + 1);
-        while (!dl && c != std::string::npos && l.substr(b + 1, c - b - 1).find_first_not_of("0123456789.") != std::string::npos) {
+        while (!dl && c != std::string::npos &&
+               l.substr(b + 1, c - b - 1).find_first_not_of("0123456789.") != std::string::npos) {
             b = c;
             c = l.find(':', b + 1);
         }
@@ -582,8 +593,10 @@ void Packages::runLine(const std::string& l) {
             return;
         }
         static const std::pair<const char*, const char*> verbs[] = {
-            {"Preparing to configure ", N_("Preparing to configure %1")}, {"Preparing to remove ", N_("Preparing to remove %1")},
-            {"Preparing ", N_("Preparing %1")}, {"Unpacking ", N_("Unpacking %1")}, {"Configuring ", N_("Configuring %1")},
+            {"Preparing to configure ", N_("Preparing to configure %1")},
+            {"Preparing to remove ", N_("Preparing to remove %1")},
+            {"Preparing ", N_("Preparing %1")}, {"Unpacking ", N_("Unpacking %1")},
+            {"Configuring ", N_("Configuring %1")},
             {"Installing ", N_("Installing %1")}, {"Installed ", N_("Installed %1")}, {"Removing ", N_("Removing %1")},
             {"Removed ", N_("Removed %1")}, {"Running ", N_("Running %1")}};
         for (auto& [en, pattern] : verbs)
@@ -905,7 +918,8 @@ void Packages::build(ui::Node& root, bool focused) {
         break;
     case State::Ready: {
         if (extra_.empty()) note = "";
-        else note = trn("%1 more package will be installed with it.", "%1 more packages will be installed with it.", (long long)extra_.size());
+        else note = trn("%1 more package will be installed with it.", "%1 more packages will be installed with it.",
+                        (long long)extra_.size());
         if (!installedVer_.empty()) btns.push_back({"remove", tr("Remove"), false, true});
         btns.push_back({"close", tr("Cancel")});
         btns.push_back({"run", opLabel(mainOp()), true});
@@ -970,7 +984,8 @@ void Packages::build(ui::Node& root, bool focused) {
             }
             auto ls = wrap(note, Regular, 12, leftW - (tx - f.x));
             float y0 = f.cy() - (ls.size() > 1 ? 16 : 8);
-            for (size_t i = 0; i < ls.size() && i < 2; i++) ts().draw(r(), Regular, 12, tx, y0 + i * 16, ls[i], fg(0.6f));
+            for (size_t i = 0; i < ls.size() && i < 2; i++)
+                ts().draw(r(), Regular, 12, tx, y0 + i * 16, ls[i], fg(0.6f));
         });
         root.add(nn);
     }
@@ -984,7 +999,8 @@ void Packages::buildConfirm(ui::Node& root) {
     const Rect W = window();
     std::string title = trf("Remove “%1”?", in_.name);
     std::string msg = tr("The app is taken off this computer. Your own files and settings for it stay.");
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("rm:dismiss").fade(sheet_.alpha).inert(!sheet_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("rm:dismiss").fade(sheet_.alpha)
+        .inert(!sheet_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     const float cw = std::min(320.f, W.w - 40);
     ui::Node& card = L.box().column().w(cw).pad(20, 18).gap(6).align(YGAlignCenter).hit("rm:card");
@@ -1000,7 +1016,9 @@ void Packages::buildConfirm(ui::Node& root) {
         std::string hid = i == 0 ? "rm:cancel" : "rm:ok";
         bool def = i == 1, hot = hover() == hid;
         ui::Node& bn = L.box().h(28).grow(1).center().hit(hid);
-        bn.onPaint([&R, def, hot](const Rect& f) { R.rect(f, f.h / 2, def ? (hot ? kRedHot : kRed) : fg(hot ? 0.22f : 0.14f)); });
+        bn.onPaint([&R, def, hot](const Rect& f) {
+            R.rect(f, f.h / 2, def ? (hot ? kRedHot : kRed) : fg(hot ? 0.22f : 0.14f));
+        });
         bn.add(L.label(i == 0 ? tr("Cancel") : tr("Remove"), Medium, 13, def ? Color::white() : kInk));
         row.add(bn);
     }

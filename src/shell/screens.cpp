@@ -59,7 +59,8 @@ void Shell::syncScreens() {
     }
     for (auto& o : outs) {
         if (!o.ready || main.surf->isOn(o.output)) continue;
-        if (std::any_of(screenWalls_.begin(), screenWalls_.end(), [&](auto& w) { return w->global == o.global; })) continue;
+        if (std::any_of(screenWalls_.begin(), screenWalls_.end(), [&](auto& w) { return w->global == o.global; }))
+            continue;
         platform::SurfaceConfig c;
         c.role = platform::Role::Layer;
         c.layer = platform::Layer::Background;
@@ -116,7 +117,8 @@ void Shell::syncScreens() {
         } else {
             w->bar.r.reset();
         }
-        fprintf(stderr, "[shell] screen %s (%s) at %d,%d %dx%d: wallpaper %s, menu bar\n", o.name.c_str(), o.description.c_str(), o.x, o.y,
+        fprintf(stderr, "[shell] screen %s (%s) at %d,%d %dx%d: wallpaper %s, menu bar\n", o.name.c_str(),
+                o.description.c_str(), o.x, o.y,
                 o.lw, o.lh, w->path.empty() ? "procedural Golden Hour" : w->path.c_str());
         screenWalls_.push_back(std::move(w));
     }
@@ -294,7 +296,8 @@ void Shell::refreshWallpaper(bool startup) {
     Wallpaper w = resolveWallpaper(cur, span || !mo ? "" : mo->name);
     std::string sig = std::string(wallFitName(wallFit_)) + "|" + w.path;
     auto where = [](const platform::OutputInfo* o) {
-        return o ? o->name + "@" + std::to_string(o->x) + "," + std::to_string(o->y) + ":" + std::to_string(o->lw) + "x" +
+        return o ? o->name + "@" + std::to_string(o->x) + "," + std::to_string(o->y) + ":" + std::to_string(o->lw) +
+            "x" +
                        std::to_string(o->lh)
                  : std::string("?");
     };
@@ -339,7 +342,8 @@ void Shell::refreshWallpaper(bool startup) {
     for (size_t i = 0; i < screenWalls_.size(); i++) {
         ScreenWall& sw = *screenWalls_[i];
         if (sw.path != paths[i])
-            fprintf(stderr, "[shell] screen %s: wallpaper %s\n", sw.name.c_str(), paths[i].empty() ? "procedural Golden Hour" : paths[i].c_str());
+            fprintf(stderr, "[shell] screen %s: wallpaper %s\n", sw.name.c_str(),
+                    paths[i].empty() ? "procedural Golden Hour" : paths[i].c_str());
         sw.path = paths[i];
         sw.r->setWallpaperImage(sw.path);
         applyWallFit(*sw.r, info(sw.global));

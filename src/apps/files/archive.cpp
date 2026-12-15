@@ -134,7 +134,8 @@ std::string lower(std::string s) {
 // what is left of an archive's name without its kind: "photos.tar.gz" -> "photos"
 std::string stemOf(const std::string& name) {
     std::string l = lower(name);
-    static const char* const multi[] = {".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tar.lz4", ".tar.lzma", ".tar.lz", ".tar.z"};
+    static const char* const multi[] =
+        {".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2", ".tar.lz4", ".tar.lzma", ".tar.lz", ".tar.z"};
     for (const char* m : multi) {
         size_t n = strlen(m);
         if (l.size() > n && l.compare(l.size() - n, n, m) == 0) return name.substr(0, name.size() - n);

@@ -237,7 +237,8 @@ void PrefsWindow::build(ui::Node& root, bool focused) {
     root.column().onPaint([&R](const Rect& f) { R.rect(f, kWinR, kGrouped); });
 
     // ---- the panes along the top (the window's buttons on the left of them)
-    ui::Node& bar = L.box().h(kBarH).w(W.w).row().justify(YGJustifyCenter).align(YGAlignCenter).gap(4).hit("title").shrink(0);
+    ui::Node& bar = L.box().h(kBarH).w(W.w).row().justify(YGJustifyCenter).align(YGAlignCenter).gap(4).hit("title")
+        .shrink(0);
     bar.onPaint([&R](const Rect& f) {
         R.rect({f.x, f.y, f.w, f.h}, 0, fg(isDark() ? 0.035f : 0.025f));
         R.rect({f.x, f.bottom() - 0.5f, f.w, 0.5f}, 0, fg(0.1f));
@@ -345,7 +346,8 @@ void PrefsWindow::buildRow(ui::Node& box, const Row& rw, const std::string& id, 
     auto& R = r();
     float h = !rw.detail.empty() ? 52 : rw.kind == Row::Check ? 34 : 40;
     float a = rw.enabled ? 1.f : 0.4f;
-    std::string hid = !rw.enabled ? "" : rw.kind == Row::Check ? "chk:" + id : rw.kind == Row::Switch ? "sw:" + id : "pop:" + id;
+    std::string hid = !rw.enabled ? "" : rw.kind == Row::Check ? "chk:" + id : rw.kind == Row::Switch ? "sw:" + id
+        : "pop:" + id;
     bool hot = !hid.empty() && hover() == hid;
     bool on = prefs_.flag(rw.key);
     ui::Node& row = L.box().row().h(h).align(YGAlignCenter).pad(14, 0).gap(10).shrink(0);
@@ -397,7 +399,8 @@ void PrefsWindow::buildRow(ui::Node& box, const Row& rw, const std::string& id, 
         for (size_t i = 0; i < rw.values.size() && i < rw.options.size(); i++)
             if (rw.values[i] == v) cur = rw.options[i];
         float tw = ts().measure(Regular, 13, cur);
-        ui::Node& b = L.box().row().h(26).w(std::ceil(tw) + 40).align(YGAlignCenter).padEdge(YGEdgeLeft, 11).hit(hid).shrink(0);
+        ui::Node& b = L.box().row().h(26).w(std::ceil(tw) + 40).align(YGAlignCenter).padEdge(YGEdgeLeft, 11).hit(hid)
+            .shrink(0);
         b.onPaint([this, &R, id, hot, a](const Rect& f) {
             anchors_[id] = f;
             R.rect(f, 7, fg(hot ? 0.16f : 0.1f));

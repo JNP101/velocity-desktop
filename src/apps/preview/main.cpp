@@ -141,7 +141,8 @@ std::string absolute(const std::string& p) {
 }
 
 // text wrapped to `maxW`, cut between whole characters (paths have no spaces to break at)
-std::vector<std::string> wrapChars(TextSystem& ts, Font f, float size, const std::string& s, float maxW, size_t maxLines) {
+std::vector<std::string> wrapChars(TextSystem& ts, Font f, float size, const std::string& s, float maxW,
+                                   size_t maxLines) {
     std::vector<std::string> lines;
     size_t i = 0;
     while (i < s.size() && lines.size() < maxLines) {
@@ -360,7 +361,8 @@ void Preview::wantView(Pic& p, float zoom) {
     float sc = r().scale();
     if (p.fullW <= 0) {   // size not known yet: about the view's size, whatever the picture's shape
         int side = (int)std::ceil(std::max(view_.w, view_.h) * sc);
-        if (!p.view.tex && !dec_.pending(p.path, TagView)) dec_.request(p.path, TagView, 1, std::max(64, std::min(side, maxSide_)));
+        if (!p.view.tex && !dec_.pending(p.path, TagView))
+            dec_.request(p.path, TagView, 1, std::max(64, std::min(side, maxSide_)));
         return;
     }
     float need = zoom * sc;
@@ -571,7 +573,8 @@ void Preview::paintSidebar(const Rect& f, bool focused) {
             if (!s.px || !s.px->alpha) R.shadow(d.offset(0, 1), 2, 4, Color::black(isDark() ? 0.45f : 0.18f));
             R.image(d, s.tex, 2);
         } else {
-            symbol({box.cx() - 11, box.cy() - 9, 22, 18}, p.failed ? "exclamationmark.triangle.fill" : "photo", fg(0.25f), 113);
+            symbol({box.cx() - 11, box.cy() - 9, 22, 18}, p.failed ? "exclamationmark.triangle.fill" : "photo",
+                   fg(0.25f), 113);
         }
         // the name under it; the selected one in a pill, blue in the focused window (as Files selects)
         std::string name = ts().ellipsize(Regular, 11, preview::baseName(p.path), f.w - 28);
@@ -588,7 +591,8 @@ void Preview::paintSidebar(const Rect& f, bool focused) {
 void Preview::openPanel() {
     if (chooser_.empty() || chooserFd_ >= 0) return;
     std::string filter = tr("Pictures") + "\t1\timage/*";
-    std::vector<std::string> argv = {chooser_, "--choose", "open", "--multiple", "--title", tr("Open"), "--filter", filter};
+    std::vector<std::string> argv = {chooser_, "--choose", "open", "--multiple", "--title", tr("Open"), "--filter",
+                                     filter};
     if (Pic* p = current()) argv.insert(argv.end(), {"--folder", preview::parentOf(p->path)});
     std::vector<char*> a;
     for (auto& s : argv) a.push_back(const_cast<char*>(s.c_str()));
@@ -749,10 +753,12 @@ std::vector<Menu> Preview::menus() {
         {tr("File"), {item(tr("Open…"), "⌘O", ActOpen, chooser_.empty()), sep,
                       item(tr("Show in Files"), "", ActShowInFiles, !any), sep, item(tr("Close"), "⌘W", ActClose)}},
         {trc("menu", "View"), {item(sideShown_ ? tr("Hide Sidebar") : tr("Show Sidebar"), "⌥⌘S", ActSidebar, !any), sep,
-                               item(tr("Actual Size"), "⌘0", ActActualSize, !ok), item(tr("Zoom to Fit"), "⌘9", ActFit, !ok),
+                               item(tr("Actual Size"), "⌘0", ActActualSize, !ok),
+                                   item(tr("Zoom to Fit"), "⌘9", ActFit, !ok),
                                item(tr("Zoom In"), "⌘+", ActZoomIn, !ok), item(tr("Zoom Out"), "⌘−", ActZoomOut, !ok)}},
         {tr("Go"), {item(tr("Previous"), "←", ActPrev, !many), item(tr("Next"), "→", ActNext, !many)}},
-        {tr("Tools"), {item(tr("Rotate Left"), "⌘L", ActRotateLeft, !ok), item(tr("Rotate Right"), "⌘R", ActRotateRight, !ok), sep,
+        {tr("Tools"), {item(tr("Rotate Left"), "⌘L", ActRotateLeft, !ok),
+                       item(tr("Rotate Right"), "⌘R", ActRotateRight, !ok), sep,
                        item(inspector_ ? tr("Hide Inspector") : tr("Show Inspector"), "⌘I", ActInspector, !any)}},
     };
 }
@@ -896,14 +902,19 @@ void Preview::paintPicture(const Rect& area) {
         if (n >= 0 && n < (int)pics_.size() && n != cur_) {
             Pic& q = pics_[n];
             if (!q.view.tex && !q.failed && !dec_.pending(q.path, TagView) && !dec_.pending(p->path, TagView)) {
-                float z = q.fullW > 0 ? std::min(1.f, std::min(view_.w / (q.rot % 2 ? q.fullH : q.fullW), view_.h / (q.rot % 2 ? q.fullW : q.fullH))) : 1;
+                float z = q.fullW > 0
+                    ? std::min(1.f, std::min(view_.w / (q.rot % 2 ? q.fullH : q.fullW),
+                                             view_.h / (q.rot % 2 ? q.fullW : q.fullH))) : 1;
                 if (q.fullW > 0) wantView(q, z);
-                else dec_.request(q.path, TagView, 1, std::max(64, std::min((int)std::ceil(std::max(view_.w, view_.h) * R.scale()), maxSide_)));
+                else dec_.request(q.path, TagView, 1,
+                                  std::max(64,
+                                           std::min((int)std::ceil(std::max(view_.w, view_.h) * R.scale()), maxSide_)));
             }
         }
     }
     // the sharpest texture there is for the rotation shown: the view's, else the thumbnail, blown up
-    const Slot* s = p->view.tex && p->view.rot == p->rot ? &p->view : p->thumb.tex && p->thumb.rot == p->rot ? &p->thumb : nullptr;
+    const Slot* s = p->view.tex && p->view.rot == p->rot ? &p->view : p->thumb.tex && p->thumb.rot == p->rot
+        ? &p->thumb : nullptr;
     if (!s) {
         wantThumb(*p);
         if (dec_.pending(p->path, TagView) || dec_.pending(p->path, TagThumb)) animate();   // until it arrives
@@ -913,7 +924,8 @@ void Preview::paintPicture(const Rect& area) {
     float w = dw * zoom_, h = dh * zoom_;
     Rect d{view_.cx() + ox_ - w / 2, view_.cy() + oy_ - h / 2, w, h};
     // a picture that sits inside the view gets a soft shadow, as paper on the table
-    if ((!s->px || !s->px->alpha) && d.x > area.x + 2 && d.right() < area.right() - 2 && d.y > area.y + 2 && d.bottom() < area.bottom() - 2)
+    if ((!s->px || !s->px->alpha) && d.x > area.x + 2 && d.right() < area.right() - 2 && d.y > area.y + 2 &&
+        d.bottom() < area.bottom() - 2)
         R.shadow(d.offset(0, 2), 1, 10, Color::black(isDark() ? 0.45f : 0.16f));
     drawClipped(d, s->tex, area);
     if (dec_.pending(p->path, TagView)) animate();   // the sharper one is on its way
@@ -925,16 +937,20 @@ void Preview::buildEmpty(ui::Node& area) {
     Pic* p = current();
     bool failed = p && p->failed;
     ui::Node& ic = L.box().size(56, 46).margin(YGEdgeBottom, 8);
-    ic.onPaint([this, failed](const Rect& f) { symbol(f, failed ? "exclamationmark.triangle.fill" : "photo", fg(0.28f), 113); });
+    ic.onPaint([this, failed](const Rect& f) {
+        symbol(f, failed ? "exclamationmark.triangle.fill" : "photo", fg(0.28f), 113);
+    });
     area.add(ic);
     if (failed) {
         std::string name = preview::baseName(p->path);
-        area.add(L.label(ts().ellipsize(Semibold, 15, trf("“%1” couldn't be opened.", name), view_.w - 40), Semibold, 15, kInk, 1));
+        area.add(L.label(ts().ellipsize(Semibold, 15, trf("“%1” couldn't be opened.", name), view_.w - 40), Semibold,
+                         15, kInk, 1));
         area.add(L.label(tr("It may be damaged, or in a format Preview doesn't know."), Regular, 12.5f, kInk2, 1));
         return;
     }
     area.add(L.label(tr("No Picture Open"), Semibold, 15, kInk, 1));
-    area.add(L.label(chooser_.empty() ? tr("Drop pictures here to see them.") : tr("Choose File > Open…, or drop pictures here."),
+    area.add(L.label(chooser_.empty() ? tr("Drop pictures here to see them.")
+                     : tr("Choose File > Open…, or drop pictures here."),
                      Regular, 12.5f, kInk2, 1));
     if (!chooser_.empty()) {
         bool hot = hover() == "open";
@@ -977,7 +993,8 @@ void Preview::buildToolbar(ui::Node& root, float areaX, bool focused) {
     }
 
     float x0 = std::max(84.f + 44 + 10, areaX + 14);
-    ui::Node& tb = L.box().absolute(x0, 0).size(W.w - x0, kToolbarH).row().align(YGAlignCenter).gap(10).padEdge(YGEdgeRight, 12).hit("title");
+    ui::Node& tb = L.box().absolute(x0, 0).size(W.w - x0, kToolbarH).row().align(YGAlignCenter).gap(10)
+        .padEdge(YGEdgeRight, 12).hit("title");
     // the name, and where it is in the list / its size
     {
         ui::Node& t = L.box().column().grow().shrink(1).justify(YGJustifyCenter);
@@ -986,7 +1003,8 @@ void Preview::buildToolbar(ui::Node& root, float areaX, bool focused) {
         t.add(L.label(ts().ellipsize(kTitleFont, 14, name, maxW), kTitleFont, 14, focused ? kInk : kInk2));
         std::string sub;
         if (pics_.size() > 1) sub = trf("%1 of %2", cur_ + 1, pics_.size());
-        if (p && p->fullW > 0) sub += (sub.empty() ? "" : "  ·  ") + std::to_string(p->dispW()) + " × " + std::to_string(p->dispH());
+        if (p && p->fullW > 0)
+            sub += (sub.empty() ? "" : "  ·  ") + std::to_string(p->dispW()) + " × " + std::to_string(p->dispH());
         if (!sub.empty()) t.add(L.label(ts().ellipsize(Regular, 11, sub, maxW), Regular, 11, kInk2));
         tb.add(t);
     }
@@ -1032,7 +1050,8 @@ void Preview::buildInspector(ui::Node& root) {
     float t = now() - inspectorAt_;
     auto st = motion::panelIn(t);
     if (st.opacity < 1) animate();
-    ui::Node& card = L.box().absolute(W.w - cardW - 12, kToolbarH + 4).w(cardW).column().pad(16, 14).gap(3).hit("inspector");
+    ui::Node& card = L.box().absolute(W.w - cardW - 12, kToolbarH + 4).w(cardW).column().pad(16, 14).gap(3)
+        .hit("inspector");
     card.fade(st.opacity);   // the whole card, its contents too
     card.onPaint([&R](const Rect& f) {
         popoverGlass(R, f, 18);
@@ -1042,7 +1061,8 @@ void Preview::buildInspector(ui::Node& root) {
     });
     {
         ui::Node& head = L.box().row().h(36).gap(10).align(YGAlignCenter).margin(YGEdgeBottom, 8);
-        Slot* s = p->thumb.tex && p->thumb.rot == p->rot ? &p->thumb : p->view.tex && p->view.rot == p->rot ? &p->view : nullptr;
+        Slot* s = p->thumb.tex && p->thumb.rot == p->rot ? &p->thumb : p->view.tex && p->view.rot == p->rot ? &p->view
+            : nullptr;
         GLuint tex = s ? s->tex : 0;
         float tw = s ? s->w : 1, th = s ? s->h : 1;
         ui::Node& ic = L.box().size(36, 36);
@@ -1054,7 +1074,8 @@ void Preview::buildInspector(ui::Node& root) {
         head.add(ic);
         ui::Node& names = L.box().column().shrink(1);
         names.add(L.label(ts().ellipsize(Bold, 13, preview::baseName(p->path), cardW - 32 - 46), Bold, 13, kInk));
-        names.add(L.label(ts().ellipsize(Regular, 11, preview::kindName(facts_.type), cardW - 32 - 46), Regular, 11, kInk2));
+        names.add(L.label(ts().ellipsize(Regular, 11, preview::kindName(facts_.type), cardW - 32 - 46), Regular, 11,
+                          kInk2));
         head.add(names);
         card.add(head);
     }
@@ -1101,7 +1122,9 @@ void Preview::build(ui::Node& root, bool focused) {
     } else {
         pic.onPaint([this](const Rect& f) { paintPicture(f); });
     }
-    if (dropping_) pic.onPaintAfter([&R](const Rect& f) { R.rectBorder(f.inset(6), kWinR - 6, Color::black(0), 3, kAccent); });
+    if (dropping_) pic.onPaintAfter([&R](const Rect& f) {
+        R.rectBorder(f.inset(6), kWinR - 6, Color::black(0), 3, kAccent);
+    });
     root.add(pic);
 
     // ---- the sidebar: a floating glass panel of thumbnails, under the window's lights
@@ -1147,7 +1170,8 @@ static void windowSize(int argc, char** argv, int& w, int& h) {
     std::vector<std::string> files;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
-        if (a == "--scale" || a == "--screenshot" || a == "--frames" || a == "--script" || a == "--icons" || a == "--blur") i++;
+        if (a == "--scale" || a == "--screenshot" || a == "--frames" || a == "--script" || a == "--icons" ||
+            a == "--blur") i++;
         else if (a.rfind("--", 0) != 0) files.push_back(a);
     }
     if (files.empty()) return;

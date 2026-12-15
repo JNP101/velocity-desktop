@@ -10,7 +10,8 @@ namespace finder {
 
 AppPrefs& filesPrefs() {
     static AppPrefs p("files", {
-        {"newWindow", "home"},          // where a new window opens: home, desktop, documents, downloads, computer, applications
+        // where a new window opens: home, desktop, documents, downloads, computer, applications
+        {"newWindow", "home"},
         {"restoreWindows", "1"},        // opened from the Dock: the windows open when Files quit come back
         {"searchScope", "folder"},      // a search looks in: folder (the one shown) or home
         {"foldersOnTop", "name"},       // folders before files: name (when sorted by name), always, never
@@ -41,7 +42,8 @@ protected:
                                    switchRow(tr("Reopen windows from last time"), "restoreWindows",
                                              tr("When Files opens from the Dock, the windows open when it quit come back."))}});
         general.groups.push_back({tr("Search"), "",
-                                  {popupRow(tr("When searching, look in"), "searchScope", {tr("The Current Folder"), tr("Home")},
+                                  {popupRow(tr("When searching, look in"), "searchScope",
+                                            {tr("The Current Folder"), tr("Home")},
                                             {"folder", "home"})}});
 
         Pane side{tr("Sidebar"), "sidebar.left", {}};
@@ -67,7 +69,8 @@ protected:
         Pane adv{tr("Advanced"), "switch.2", {}};
         adv.groups.push_back({tr("Sorting"), "",
                               {popupRow(tr("Keep folders on top"), "foldersOnTop",
-                                        {tr("When Sorting by Name"), tr("Always"), tr("Never")}, {"name", "always", "never"})}});
+                                        {tr("When Sorting by Name"), tr("Always"), tr("Never")},
+                                        {"name", "always", "never"})}});
         adv.groups.push_back({tr("Trash"), "",
                               {switchRow(tr("Ask before emptying the Trash"), "warnEmptyTrash",
                                          tr("Emptying the Trash erases its items for good."))}});

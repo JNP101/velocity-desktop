@@ -123,7 +123,8 @@ void Info::load() {
     stat(path_.c_str(), &st_);
     struct statx sx;
     created_ = 0;
-    if (statx(AT_FDCWD, path_.c_str(), 0, STATX_BTIME, &sx) == 0 && (sx.stx_mask & STATX_BTIME)) created_ = sx.stx_btime.tv_sec;
+    if (statx(AT_FDCWD, path_.c_str(), 0, STATX_BTIME, &sx) == 0 && (sx.stx_mask & STATX_BTIME))
+        created_ = sx.stx_btime.tv_sec;
     if (e_.type.rfind("image/", 0) == 0) gdk_pixbuf_get_file_info(path_.c_str(), &imgW_, &imgH_);
     char buf[2048];
     ssize_t n = getxattr(path_.c_str(), "user.xdg.comment", buf, sizeof buf - 1);
@@ -168,7 +169,8 @@ void Info::commit() {
         }
     } else if (which == 1 && commentEdit_.text != comment_) {
         if (commentEdit_.text.empty()) removexattr(path_.c_str(), "user.xdg.comment");
-        else if (setxattr(path_.c_str(), "user.xdg.comment", commentEdit_.text.data(), commentEdit_.text.size(), 0) != 0)
+        else if (setxattr(path_.c_str(), "user.xdg.comment", commentEdit_.text.data(), commentEdit_.text.size(),
+                          0) != 0)
             note_ = trf("Comments can't be saved here (%1).", strerror(errno));
         comment_ = commentEdit_.text;
     }
@@ -245,7 +247,8 @@ void Info::click(const std::string& part, bool) {
         GDesktopAppInfo* a = g_desktop_app_info_new(openers_[opener_].id.c_str());
         GError* err = nullptr;
         if (a && g_app_info_set_as_default_for_type(G_APP_INFO(a), e_.type.c_str(), &err)) {
-            note_ = trf("All documents of the kind “%1” now open with %2.", files::kindName(e_.type), openers_[opener_].name);
+            note_ = trf("All documents of the kind “%1” now open with %2.", files::kindName(e_.type),
+                        openers_[opener_].name);
             openers_ = files::openers(path_);
             opener_ = 0;
         } else note_ = err ? std::string(err->message) : tr("The default couldn't be changed.");
@@ -296,7 +299,8 @@ void Info::build(ui::Node& root, bool focused) {
     root.add(bar);
 
     ui::Node& area = L.box().grow().shrink(1).clip().hit("body");
-    ui::Node& col = L.box().column().padEdge(YGEdgeLeft, 12).padEdge(YGEdgeRight, 12).padEdge(YGEdgeBottom, 16).relative(0, -scroll_);
+    ui::Node& col = L.box().column().padEdge(YGEdgeLeft, 12).padEdge(YGEdgeRight, 12).padEdge(YGEdgeBottom, 16)
+        .relative(0, -scroll_);
 
     // ---- header: icon, name, size; modified below
     uintmax_t size = e_.size;
@@ -305,7 +309,8 @@ void Info::build(ui::Node& root, bool focused) {
     std::string sizeText = sizing ? tr("Calculating…") : humanBytes(size);
     // the keys' column fits the widest key in this language
     keyW_ = 72;
-    for (const char* k : {N_("Kind:"), N_("Size:"), N_("Where:"), N_("Created:"), N_("Modified:"), N_("Dimensions:"), N_("Last opened:")})
+    for (const char* k : {N_("Kind:"), N_("Size:"), N_("Where:"), N_("Created:"), N_("Modified:"), N_("Dimensions:"),
+                          N_("Last opened:")})
         keyW_ = std::max(keyW_, std::min(110.f, std::ceil(ts().measure(Medium, 11, tr(k)))));
     ui::Node& head = L.box().row().h(48).gap(8).align(YGAlignCenter).margin(YGEdgeTop, 2);
     ui::Node& ic = L.box().size(36, 36);
@@ -320,7 +325,8 @@ void Info::build(ui::Node& root, bool focused) {
     head.add(hc);
     col.add(head);
     // tags field (not kept yet)
-    ui::Node& tags = L.box().h(22).margin(YGEdgeTop, 4).margin(YGEdgeBottom, 4).padEdge(YGEdgeLeft, 7).justify(YGJustifyCenter);
+    ui::Node& tags = L.box().h(22).margin(YGEdgeTop, 4).margin(YGEdgeBottom, 4).padEdge(YGEdgeLeft, 7)
+        .justify(YGJustifyCenter);
     tags.onPaint([&R](const Rect& f) { R.rectBorder(f, 5, fg(0.04f), 1.f, fg(0.12f)); });
     tags.add(L.label(tr("Add Tags…"), Regular, 11.5f, fg(0.3f)));
     col.add(tags);
@@ -359,10 +365,12 @@ void Info::build(ui::Node& root, bool focused) {
             char bytes[64];
             snprintf(bytes, sizeof bytes, "%'ju", (uintmax_t)e_.size);
             std::string onDisk = humanBytes((uintmax_t)st_.st_blocks * 512);
-            row(*b, tr("Size:"), e_.size == 1 ? trf("%1 byte (%2 on disk)", bytes, onDisk) : trf("%1 bytes (%2 on disk)", bytes, onDisk));
+            row(*b, tr("Size:"), e_.size == 1 ? trf("%1 byte (%2 on disk)", bytes, onDisk)
+                : trf("%1 bytes (%2 on disk)", bytes, onDisk));
         }
         row(*b, tr("Where:"), path_ == "/" ? "/" : tilde(files::parentOf(path_)));
-        if (e_.link) row(*b, tr("Original:"), e_.broken ? trf("%1 (can't be found)", e_.target) : tilde(originalOf(path_)));
+        if (e_.link)
+            row(*b, tr("Original:"), e_.broken ? trf("%1 (can't be found)", e_.target) : tilde(originalOf(path_)));
         row(*b, tr("Created:"), created_ ? longDate(created_) : "--");
         row(*b, tr("Modified:"), longDate(e_.mtime));
         ui::Node& checks = L.box().row().gap(16).padEdge(YGEdgeLeft, keyW_ + 10).margin(YGEdgeTop, 4);
@@ -401,7 +409,8 @@ void Info::build(ui::Node& root, bool focused) {
         pop.add(ud);
         b->add(pop);
         ui::Node& hint = L.box().column().margin(YGEdgeTop, 3);
-        for (auto& line : wrapText(Regular, 11, tr("Use this application to open all documents like this one."), kW - 24 - 8))
+        for (auto& line : wrapText(Regular, 11, tr("Use this application to open all documents like this one."),
+                                   kW - 24 - 8))
             hint.add(L.label(line, Regular, 11, fg(0.55f)).h(14));
         b->add(hint);
         bool chot = hover() == "changeall";
@@ -420,7 +429,8 @@ void Info::build(ui::Node& root, bool focused) {
     }
     if (ui::Node* b = section(Sharing)) {
         bool rd = access(path_.c_str(), R_OK) == 0, wr = access(path_.c_str(), W_OK) == 0;
-        b->add(L.label(rd && wr ? tr("You can read and write") : rd ? tr("You can only read") : tr("You have no access"),
+        b->add(L.label(rd && wr ? tr("You can read and write") : rd ? tr("You can only read")
+                       : tr("You have no access"),
                        Regular, 11.5f, fg(0.7f)).h(16));
         // the table: Name | Privilege
         ui::Node& table = L.box().column().margin(YGEdgeTop, 4);
@@ -446,7 +456,9 @@ void Info::build(ui::Node& root, bool focused) {
             ui::Node& who = L.box().row().grow().shrink(1).gap(5).align(YGAlignCenter);
             ui::Node& person = L.box().size(12, 12);
             bool grp = i > 1;
-            person.onPaint([this, grp](const Rect& f) { symbol(f, grp ? "person.2.fill" : "person.fill", fg(0.55f), 0); });
+            person.onPaint([this, grp](const Rect& f) {
+                symbol(f, grp ? "person.2.fill" : "person.fill", fg(0.55f), 0);
+            });
             who.add(person);
             who.add(L.label(n, Regular, 11.5f, kInk).shrink(1));
             tr.add(who);
@@ -484,7 +496,8 @@ void Info::build(ui::Node& root, bool focused) {
                 if (sel) symbol({f.x + 7, f.cy() - 5.5f, 12, 11}, "checkmark", hot ? Color::white() : kInk, 0);
             });
             it.add(L.box().w(24));
-            it.add(L.label(openers_[i].isDefault ? trf("%1 (default)", openers_[i].name) : openers_[i].name, Regular, 13,
+            it.add(L.label(openers_[i].isDefault ? trf("%1 (default)", openers_[i].name) : openers_[i].name, Regular,
+                           13,
                            hot ? Color::white() : kInk).shrink(1));
             menu.add(it);
         }

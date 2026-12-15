@@ -106,9 +106,12 @@ void Shell::openNote(uint64_t id) {
             const char* path = "/org/freedesktop/Notifications";
             const char* iface = "org.freedesktop.Notifications";
             if (!token.empty())
-                g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "ActivationToken", g_variant_new("(us)", did, token.c_str()), nullptr);
-            g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "ActionInvoked", g_variant_new("(us)", did, "default"), nullptr);
-            g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "NotificationClosed", g_variant_new("(uu)", did, 2u), nullptr);
+                g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "ActivationToken",
+                                              g_variant_new("(us)", did, token.c_str()), nullptr);
+            g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "ActionInvoked",
+                                          g_variant_new("(us)", did, "default"), nullptr);
+            g_dbus_connection_emit_signal(notifyBus_, to, path, iface, "NotificationClosed",
+                                          g_variant_new("(uu)", did, 2u), nullptr);
         });
         return;
     }
@@ -157,8 +160,11 @@ void Shell::checkVpns() {
         auto it = vpnState_.find(v.path);
         int was = it == vpnState_.end() ? 0 : it->second;
         changed |= was != st;
-        if (st == 0 && was == 1) notify(trf("Couldn't connect to “%1”", v.name), tr("The VPN server didn't accept the connection."), 101, "");
-        else if (st == 0 && was == 2) notify(tr("VPN disconnected"), trf("“%1” is no longer connected.", v.name), 101, "");
+        if (st == 0 && was == 1)
+            notify(trf("Couldn't connect to “%1”", v.name), tr("The VPN server didn't accept the connection."), 101,
+                   "");
+        else if (st == 0 && was == 2)
+            notify(tr("VPN disconnected"), trf("“%1” is no longer connected.", v.name), 101, "");
     }
     changed |= now.size() != vpnState_.size();
     vpnState_ = now;
@@ -184,7 +190,8 @@ void Shell::checkBattery() {
         batteryWarned_ = 101;   // plugged in: the warnings may come again next time
         if ((p.full || pct >= 100) && !batteryFullSaid_ && batteryLowest_ <= 80) {
             batteryFullSaid_ = true;
-            notify(tr("Battery Fully Charged"), tr("You can unplug the power adapter."), kBatteryIcon, "battery:100", "battery");
+            notify(tr("Battery Fully Charged"), tr("You can unplug the power adapter."), kBatteryIcon, "battery:100",
+                   "battery");
         }
         if (p.full || pct >= 100) batteryLowest_ = pct;
         return;
@@ -193,7 +200,8 @@ void Shell::checkBattery() {
     int level = pct <= 5 ? 5 : pct <= 10 ? 10 : pct <= 20 ? 20 : 0;
     if (!level || level >= batteryWarned_) return;
     batteryWarned_ = level;   // a lower level only from now on (starting at 8%: the 10% warning, not 20% as well)
-    std::string body = level == 5    ? trf("%1%% battery left. Your computer will turn off soon unless you plug it in.", pct)
+    std::string body = level == 5
+        ? trf("%1%% battery left. Your computer will turn off soon unless you plug it in.", pct)
                        : level == 10 ? trf("%1%% battery left. Plug in your computer, or save your work.", pct)
                                      : trf("%1%% battery left. Plug in your computer soon.", pct);
     if (int64_t m = p.secondsLeft / 60; m > 0 && m < 600) body += " " + trf("About %1 min left.", (long long)m);
@@ -323,9 +331,11 @@ void Shell::drawNotification() {
                noteIcon_ == 105 ? Color::rgb(100, 178, 255) : menuInk(), noteIcon_);
     else appIcon({f.x + 12, f.y + 14, 40, 40}, noteIcon_, noteFile_);
     float titleW = W - textX - 14 - (hot && canExpand ? 30 : 0);
-    ts_.draw(R(), Semibold, 13.5f, f.x + textX, f.y + 15, ts_.ellipsize(Semibold, 13.5f, noteTitle_, titleW), menuInk());
+    ts_.draw(R(), Semibold, 13.5f, f.x + textX, f.y + 15, ts_.ellipsize(Semibold, 13.5f, noteTitle_, titleW),
+             menuInk());
     if (ex <= 0.001f || lines.empty()) {
-        ts_.draw(R(), Regular, 12.5f, f.x + textX, f.y + 35, ts_.ellipsize(Regular, 12.5f, noteBody_, bodyW), fg(0.62f));
+        ts_.draw(R(), Regular, 12.5f, f.x + textX, f.y + 35, ts_.ellipsize(Regular, 12.5f, noteBody_, bodyW),
+                 fg(0.62f));
     } else {   // opening up: the lines below the first fade in as the banner grows
         R().pushClip(f);
         for (size_t i = 0; i < lines.size(); i++) {
@@ -378,7 +388,9 @@ void Shell::noteClick(const std::string& h) {
         ncLeave([&](const Note& n) { return n.groupKey() == key; });
         for (const Note& n : history_)
             if (n.groupKey() == key) ncMore_.erase(n.id);
-        history_.erase(std::remove_if(history_.begin(), history_.end(), [&](const Note& n) { return n.groupKey() == key; }),
+        history_.erase(std::remove_if(history_.begin(), history_.end(), [&](const Note& n) {
+            return n.groupKey() == key;
+        }),
                        history_.end());
         ncGroupsOpen_.erase(key);
     }

@@ -11,38 +11,50 @@ Page SystemSettings::accessibility() {
     p.heroIcon = "accessibility";
     p.heroTile = cBlue;
     Group v{tr("Vision")};
-    v.rows.push_back(withIcon(gsToggle(tr("Screen Reader"), A11Y, "screen-reader-enabled", false, tr("Describes items on the screen aloud")),
+    v.rows.push_back(withIcon(gsToggle(tr("Screen Reader"), A11Y, "screen-reader-enabled", false,
+                                       tr("Describes items on the screen aloud")),
                               "person.wave.2.fill", cBlue));
-    v.rows.push_back(withIcon(gsToggle(tr("Zoom"), A11Y, "screen-magnifier-enabled", false, tr("Magnify the screen")), "plus.magnifyingglass", cBlue));
-    v.rows.push_back(withIcon(gsToggle(tr("Increase contrast"), "org.gnome.desktop.a11y.interface", "high-contrast"), "circle.lefthalf.filled", cBlue));
+    v.rows.push_back(withIcon(gsToggle(tr("Zoom"), A11Y, "screen-magnifier-enabled", false, tr("Magnify the screen")),
+                              "plus.magnifyingglass", cBlue));
+    v.rows.push_back(withIcon(gsToggle(tr("Increase contrast"), "org.gnome.desktop.a11y.interface", "high-contrast"),
+                              "circle.lefthalf.filled", cBlue));
     v.rows.push_back(withIcon(gsToggle(tr("Reduce motion"), IFACE, "enable-animations", true), "display", cBlue));
     {
         double f = S::gsDouble(IFACE, "text-scaling-factor", 1);
         std::vector<double> vals = {0.9, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0};
-        std::vector<std::string> names = {tr("Small"), tr("Default"), tr("Medium"), tr("Large"), tr("Larger"), tr("Extra Large"), tr("Largest")};
+        std::vector<std::string> names =
+            {tr("Small"), tr("Default"), tr("Medium"), tr("Large"), tr("Larger"), tr("Extra Large"), tr("Largest")};
         int sel = -1;
         for (size_t i = 0; i < vals.size(); i++)
             if (std::fabs(vals[i] - f) < 0.01) sel = (int)i;
-        Row r = withIcon(popup(tr("Text size"), names, sel, [vals](int i) { S::gsSetDouble(IFACE, "text-scaling-factor", vals[i]); }),
+        Row r = withIcon(popup(tr("Text size"), names, sel, [vals](int i) {
+            S::gsSetDouble(IFACE, "text-scaling-factor", vals[i]);
+        }),
                          "textformat.size", cBlue);
         r.enabled = S::gsHas(IFACE, "text-scaling-factor");
         v.rows.push_back(r);
     }
     v.rows.push_back(withIcon(gsIntChoice(tr("Pointer size"), IFACE, "cursor-size",
-                                          {{24, tr("Default")}, {32, tr("Medium")}, {48, tr("Large")}, {64, tr("Larger")}, {96, tr("Largest")}}),
+                                          {{24, tr("Default")}, {32, tr("Medium")}, {48, tr("Large")},
+                                           {64, tr("Larger")}, {96, tr("Largest")}}),
                               "cursorarrow", cBlue));
     p.groups.push_back(v);
     Group h{tr("Hearing")};
-    h.rows.push_back(withIcon(gsToggle(tr("Flash the screen"), WM, "visual-bell", false, tr("Flash the screen when an alert sound occurs")),
+    h.rows.push_back(withIcon(gsToggle(tr("Flash the screen"), WM, "visual-bell", false,
+                                       tr("Flash the screen when an alert sound occurs")),
                               "ear", cBlue));
     p.groups.push_back(h);
     Group m{tr("Motor")};
-    m.rows.push_back(withIcon(gsToggle(tr("On-screen keyboard"), A11Y, "screen-keyboard-enabled"), "keyboard.fill", cBlue));
-    m.rows.push_back(withIcon(gsToggle(tr("Sticky keys"), A11YK, "stickykeys-enable", false, tr("Press modifier keys one at a time")),
+    m.rows.push_back(withIcon(gsToggle(tr("On-screen keyboard"), A11Y, "screen-keyboard-enabled"), "keyboard.fill",
+                              cBlue));
+    m.rows.push_back(withIcon(gsToggle(tr("Sticky keys"), A11YK, "stickykeys-enable", false,
+                                       tr("Press modifier keys one at a time")),
                               "keyboard.fill", cBlue));
-    m.rows.push_back(withIcon(gsToggle(tr("Slow keys"), A11YK, "slowkeys-enable", false, tr("Delay between a key press and its acceptance")),
+    m.rows.push_back(withIcon(gsToggle(tr("Slow keys"), A11YK, "slowkeys-enable", false,
+                                       tr("Delay between a key press and its acceptance")),
                               "keyboard.fill", cBlue));
-    m.rows.push_back(withIcon(gsToggle(tr("Mouse keys"), A11YK, "mousekeys-enable", false, tr("Move the pointer with the numeric keypad")),
+    m.rows.push_back(withIcon(gsToggle(tr("Mouse keys"), A11YK, "mousekeys-enable", false,
+                                       tr("Move the pointer with the numeric keypad")),
                               "computermouse.fill", cBlue));
     p.groups.push_back(m);
     return p;
@@ -63,7 +75,8 @@ Group SystemSettings::glassGroup() {
         auto& L = layout();
         auto& R = r();
         n.row().align(YGAlignCenter).justify(YGJustifySpaceAround).pad(10, 0);
-        const char* names[4] = {NC_("glass", "Clear"), NC_("glass", "Standard"), NC_("glass", "Realistic"), NC_("glass", "Frosted")};
+        const char* names[4] = {NC_("glass", "Clear"), NC_("glass", "Standard"), NC_("glass", "Realistic"),
+                                NC_("glass", "Frosted")};
         for (int k = 0; k < 4; k++) {
             bool sel = k == cur;
             ui::Node& opt = L.box().column().align(YGAlignCenter).gap(7).w(104).hit("glass:" + std::to_string(k));
@@ -75,7 +88,8 @@ Group SystemSettings::glassGroup() {
                 R.rect({f.x + f.w * 0.62f, f.y + 7, 18, 18}, 9, Color::rgb(255, 214, 80));
                 R.rect({f.x - 10, f.y + f.h * 0.58f, f.w * 0.7f, f.h}, f.h * 0.5f, Color::rgb(40, 170, 110));
                 R.rect({f.x + f.w * 0.45f, f.y + f.h * 0.66f, f.w * 0.8f, f.h}, f.h * 0.5f, Color::rgb(30, 120, 90));
-                for (int i = 0; i < 5; i++) R.rect({f.x + 8 + i * 16.f, f.y + 14, 5, f.h - 22}, 2.5f, Color::white(0.85f));
+                for (int i = 0; i < 5; i++)
+                    R.rect({f.x + 8 + i * 16.f, f.y + 14, 5, f.h - 22}, 2.5f, Color::white(0.85f));
                 R.popClip();
                 // the lens over it, as this look draws glass
                 gfx::GlassTuning keep = gfx::glassTuning();
@@ -153,7 +167,8 @@ Page SystemSettings::appearance() {
                     if (k == 2) R.pushClip(half == 0 ? Rect{f.x, f.y, f.w / 2, f.h} : Rect{f.cx(), f.y, f.w / 2, f.h});
                     R.rect(win, 4, lt ? Color::white() : Color::rgb(64, 66, 72));
                     R.rect({win.x + 4, win.y + 4, win.w * 0.45f, 4}, 2, kAccent);
-                    R.rect({win.x + 4, win.y + 11, win.w * 0.7f, 3}, 1.5f, lt ? Color::black(0.12f) : Color::white(0.18f));
+                    R.rect({win.x + 4, win.y + 11, win.w * 0.7f, 3}, 1.5f,
+                           lt ? Color::black(0.12f) : Color::white(0.18f));
                     if (k == 2) R.popClip();
                 }
                 if (sel) R.rectBorder(f.inset(-3), 10, Color::black(0), 2.5f, kAccent);
@@ -202,7 +217,9 @@ Page SystemSettings::appearance() {
     s.rows.push_back(value(tr("Icon theme"), S::gsString(IFACE, "icon-theme", "—")));
     p.groups.push_back(s);
     Group adv;
-    adv.rows.push_back(withIcon(link(tr("Advanced"), [this] { push(N_("Advanced"), [this] { return advancedAppearance(); }); },
+    adv.rows.push_back(withIcon(link(tr("Advanced"), [this] {
+        push(N_("Advanced"), [this] { return advancedAppearance(); });
+    },
                                      tr("Fonts")), "textformat.size", cGray));
     p.groups.push_back(adv);
     return p;
@@ -238,7 +255,8 @@ Page SystemSettings::advancedAppearance() {
     const char* icons[4] = {"globe", "textformat.size", "globe.asia.australia.fill", "terminal.fill"};
     for (int k = 0; k < 4; k++) {
         const char* title = labels[k];
-        Row r = link(tr(labels[k]), [this, k, title] { push(title, [this, k] { return fontList(k); }); }, shownName(*vals[k], k));
+        Row r = link(tr(labels[k]), [this, k, title] { push(title, [this, k] { return fontList(k); }); },
+                     shownName(*vals[k], k));
         r.detail = tr(details[k]);
         g.rows.push_back(withIcon(r, icons[k], k == 3 ? cGray : cBlue));
     }
@@ -274,7 +292,8 @@ Page SystemSettings::advancedAppearance() {
     o.rows.push_back(gsEnum(tr("Font smoothing"), IFACE, "font-antialiasing",
                             {{"grayscale", tr("Standard")}, {"rgba", tr("Subpixel (LCD)")}, {"none", tr("Off")}}));
     o.rows.push_back(gsEnum(tr("Font hinting"), IFACE, "font-hinting",
-                            {{"none", tr("None")}, {"slight", tr("Slight")}, {"medium", tr("Medium")}, {"full", tr("Full")}}));
+                            {{"none", tr("None")}, {"slight", tr("Slight")}, {"medium", tr("Medium")},
+                             {"full", tr("Full")}}));
     p.groups.push_back(o);
 
     Group r;
@@ -298,7 +317,9 @@ Page SystemSettings::fontList(int which) {
         for (const char* l : {"zh-cn", "ja", "ko"})
             for (auto& f : F::families(l))
                 if (std::find(fams.begin(), fams.end(), f) == fams.end()) fams.push_back(f);
-        std::sort(fams.begin(), fams.end(), [](const std::string& a, const std::string& b) { return strcasecmp(a.c_str(), b.c_str()) < 0; });
+        std::sort(fams.begin(), fams.end(), [](const std::string& a, const std::string& b) {
+            return strcasecmp(a.c_str(), b.c_str()) < 0;
+        });
     } else {
         fams = F::families(which == 0 ? "en" : "", which == 3);
     }
@@ -334,7 +355,8 @@ Page SystemSettings::controlCenter() {
     Group cc{tr("Control Center Modules"), tr("These modules always appear in Control Center.")};
     for (auto [label, sym, col] : {std::tuple{N_("Wi-Fi"), "wifi", cBlue}, {N_("Bluetooth"), "bluetooth", cBlue},
                                    {N_("Focus"), "moon.fill", cIndigo}, {N_("Display"), "sun.max.fill", cBlue},
-                                   {N_("Sound"), "speaker.wave.3.fill", cPink}, {N_("Now Playing"), "play.fill", cPink}})
+                                   {N_("Sound"), "speaker.wave.3.fill", cPink},
+                                   {N_("Now Playing"), "play.fill", cPink}})
         cc.rows.push_back(withIcon(value(tr(label), tr("Show in Control Center")), sym, col));
     p.groups.push_back(cc);
     Group mb{tr("Menu Bar")};
@@ -345,7 +367,8 @@ Page SystemSettings::controlCenter() {
     }), "magnifyingglass", cGray));
     p.groups.push_back(mb);
     Group clk{tr("Clock")};
-    clk.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format", {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
+    clk.rows.push_back(gsEnum(tr("Time format"), IFACE, "clock-format",
+                              {{"24h", tr("24-Hour")}, {"12h", tr("12-Hour")}}));
     clk.rows.push_back(gsToggle(tr("Show the day of the week"), IFACE, "clock-show-weekday"));
     clk.rows.push_back(gsToggle(tr("Show the date"), IFACE, "clock-show-date"));
     clk.rows.push_back(gsToggle(tr("Display the time with seconds"), IFACE, "clock-show-seconds"));
@@ -373,7 +396,8 @@ Page SystemSettings::dock() {
         settings().set("dock.magnify.size", 1.2f + v * 1.0f);
         saveSettings();
     }, "minus", "plus"));
-    g.rows.push_back(toggle(tr("Show indicators for open applications"), settings().flag("dock.indicators"), [this](bool v) {
+    g.rows.push_back(toggle(tr("Show indicators for open applications"), settings().flag("dock.indicators"),
+                            [this](bool v) {
         settings().set("dock.indicators", v ? 1 : 0);
         saveSettings();
     }));
@@ -392,14 +416,16 @@ Page SystemSettings::dock() {
         settings().set("dock.animate", v ? 1 : 0);
         saveSettings();
     }, tr("Bounce the icon while an app starts")));
-    g.rows.push_back(toggle(tr("Minimize windows into application icon"), settings().flag("dock.minimizeToApp"), [this](bool v) {
+    g.rows.push_back(toggle(tr("Minimize windows into application icon"), settings().flag("dock.minimizeToApp"),
+                            [this](bool v) {
         settings().set("dock.minimizeToApp", v ? 1 : 0);
         saveSettings();
     }, tr("Off: each minimized window gets its own tile next to the Trash")));
     p.groups.push_back(g);
     Group w{tr("Windows")};
     w.rows.push_back(gsEnum(tr("Double-click a window's title bar to"), WM, "action-double-click-titlebar",
-                            {{"toggle-maximize", tr("Zoom")}, {"minimize", tr("Minimize")}, {"none", tr("Do Nothing")}}));
+                            {{"toggle-maximize", tr("Zoom")}, {"minimize", tr("Minimize")},
+                             {"none", tr("Do Nothing")}}));
     w.rows.push_back(gsToggle(tr("Drag windows to screen edges to tile"), "org.gnome.mutter", "edge-tiling"));
     Row ff = toggle(tr("Focus follows the pointer"), S::gsString(WM, "focus-mode", "click") != "click",
                     [](bool v) { S::gsSetString(WM, "focus-mode", v ? "sloppy" : "click"); });

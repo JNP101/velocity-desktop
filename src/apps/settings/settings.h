@@ -83,11 +83,13 @@ using Builder = std::function<Page()>;
 
 inline Row value(std::string l, std::string v) { Row r; r.label = std::move(l); r.value = std::move(v); return r; }
 inline Row toggle(std::string l, bool on, std::function<void(bool)> f, std::string detail = "") {
-    Row r; r.kind = Kind::Toggle; r.label = std::move(l); r.on = on; r.toggle = std::move(f); r.detail = std::move(detail);
+    Row r; r.kind = Kind::Toggle; r.label = std::move(l); r.on = on; r.toggle = std::move(f);
+    r.detail = std::move(detail);
     return r;
 }
 inline Row popup(std::string l, std::vector<std::string> opts, int sel, std::function<void(int)> f) {
-    Row r; r.kind = Kind::Popup; r.label = std::move(l); r.options = std::move(opts); r.sel = sel; r.choose = std::move(f);
+    Row r; r.kind = Kind::Popup; r.label = std::move(l); r.options = std::move(opts); r.sel = sel;
+    r.choose = std::move(f);
     return r;
 }
 inline Row slider(std::string l, float v, std::function<void(float)> f, std::string symL = "", std::string symR = "") {
@@ -126,7 +128,8 @@ inline Color accessTint(const std::string& id) {
 }
 
 inline Color lighter(Color c) {
-    return Color{std::min(1.f, c.r * 1.15f + 0.04f), std::min(1.f, c.g * 1.15f + 0.04f), std::min(1.f, c.b * 1.15f + 0.04f), c.a};
+    return Color{std::min(1.f, c.r * 1.15f + 0.04f), std::min(1.f, c.g * 1.15f + 0.04f),
+                 std::min(1.f, c.b * 1.15f + 0.04f), c.a};
 }
 
 // ---------------------------------------------------------- formatting
@@ -190,14 +193,18 @@ inline bool clock12() { return S::gsString(IFACE, "clock-format") == "12h"; }
 inline std::string clockTime(const std::tm& t) { return i18n::strftime(clock12() ? "%-I:%M %p" : "%H:%M", t); }
 
 // a GSettings switch row (dimmed when the key doesn't exist here)
-inline Row gsToggle(const std::string& l, const char* schema, const char* key, bool invert = false, std::string detail = "") {
-    Row r = toggle(l, S::gsBool(schema, key) != invert, [schema, key, invert](bool v) { S::gsSetBool(schema, key, v != invert); },
+inline Row gsToggle(const std::string& l, const char* schema, const char* key, bool invert = false,
+                    std::string detail = "") {
+    Row r = toggle(l, S::gsBool(schema, key) != invert, [schema, key, invert](bool v) {
+        S::gsSetBool(schema, key, v != invert);
+    },
                    std::move(detail));
     r.enabled = S::gsHas(schema, key);
     return r;
 }
 // pop-up over an enum/string key, with display names
-inline Row gsEnum(const std::string& l, const char* schema, const char* key, std::vector<std::pair<std::string, std::string>> vals) {
+inline Row gsEnum(const std::string& l, const char* schema, const char* key,
+                  std::vector<std::pair<std::string, std::string>> vals) {
     std::string cur = S::gsString(schema, key);
     std::vector<std::string> names;
     int sel = -1;
@@ -210,7 +217,8 @@ inline Row gsEnum(const std::string& l, const char* schema, const char* key, std
     return r;
 }
 // pop-up over an integer key (seconds, pixels...)
-inline Row gsIntChoice(const std::string& l, const char* schema, const char* key, std::vector<std::pair<int, std::string>> vals) {
+inline Row gsIntChoice(const std::string& l, const char* schema, const char* key,
+                       std::vector<std::pair<int, std::string>> vals) {
     const int none = -123456;
     int cur = S::gsInt(schema, key, none);
     std::vector<std::string> names;
@@ -274,13 +282,18 @@ inline const std::vector<Topic>& topics() {
         {"general", "softwareupdate", N_("Software Update"), N_("upgrade updates packages download server mirror")},
         {"general", "storage", N_("Storage"), N_("disk space free used capacity")},
         {"general", "login", N_("Login Items"), N_("startup autostart open at login apps")},
-        {"general", "boot", N_("Boot Manager"), N_("grub boot menu startup kernel parameters modules driver blacklist timeout default entry dual boot")},
-        {"general", "defaultapps", N_("Default Apps"), N_("default browser web email mail open with file types pictures music videos pdf text editor")},
-        {"general", "language", N_("Language & Region"), N_("language thai english region format input sources keyboard layout")},
+        {"general", "boot", N_("Boot Manager"),
+         N_("grub boot menu startup kernel parameters modules driver blacklist timeout default entry dual boot")},
+        {"general", "defaultapps", N_("Default Apps"),
+         N_("default browser web email mail open with file types pictures music videos pdf text editor")},
+        {"general", "language", N_("Language & Region"),
+         N_("language thai english region format input sources keyboard layout")},
         {"general", "datetime", N_("Date & Time"), N_("clock time zone 24-hour date")},
-        {"general", "sharing", N_("Sharing"), N_("file sharing remote login ssh screen sharing samba hostname nearby send files")},
+        {"general", "sharing", N_("Sharing"),
+         N_("file sharing remote login ssh screen sharing samba hostname nearby send files")},
         {"accessibility", "", nullptr, N_("reduce motion transparency zoom contrast larger text vision")},
-        {"appearance", "", nullptr, N_("dark mode light mode accent color highlight theme glass transparency font fonts typeface")},
+        {"appearance", "", nullptr,
+         N_("dark mode light mode accent color highlight theme glass transparency font fonts typeface")},
         {"controlcenter", "", nullptr, N_("menu bar status items modules")},
         {"dock", "", nullptr, N_("desktop dock magnification hide minimize hot corners windows")},
         {"displays", "", nullptr, N_("monitor screen resolution brightness night shift scale refresh rate graphics renderer gpu nvidia touch screen")},
@@ -327,13 +340,15 @@ inline std::vector<std::string> linkWords(const std::vector<std::string>& args) 
     };
     for (size_t i = 0; i < p.size(); i++) {
         if (p[i] == '/') flush();
-        else if (p[i] == '%' && i + 2 < p.size() && isxdigit((unsigned char)p[i + 1]) && isxdigit((unsigned char)p[i + 2])) {
+        else if (p[i] == '%' && i + 2 < p.size() && isxdigit((unsigned char)p[i + 1]) &&
+                 isxdigit((unsigned char)p[i + 2])) {
             w += (char)strtol(p.substr(i + 1, 2).c_str(), nullptr, 16);
             i += 2;
         } else w += p[i];
     }
     flush();
-    if (out.size() > 1 && out[0] == "general") out.erase(out.begin());   // general/about: About is one of General's pages
+    // general/about: About is one of General's pages
+    if (out.size() > 1 && out[0] == "general") out.erase(out.begin());
     out.insert(out.end(), args.begin() + 1, args.end());
     return out;
 }
@@ -348,13 +363,15 @@ public:
 protected:
     void started(const std::vector<std::string>& args) override;
     std::vector<Menu> menus() override {
-        std::vector<MenuEntry> view = {{tr("Back"), "⌘[", 1, false, stack_.size() < 2}, {tr("Forward"), "⌘]", 2, false, forward_.empty()},
+        std::vector<MenuEntry> view = {{tr("Back"), "⌘[", 1, false, stack_.size() < 2},
+                                       {tr("Forward"), "⌘]", 2, false, forward_.empty()},
                                        separator(), {tr("Search"), "⌘F", 3}, separator()};
         for (size_t i = 0; i < panes().size(); i++) {
             if (i && panes()[i].group != panes()[i - 1].group) view.push_back(separator());
             view.push_back({tr(panes()[i].name), "", 100 + (int)i});
         }
-        return {{tr("Edit"), {{tr("Undo"), "⌘Z", 0, false, true}, {tr("Copy"), "⌘C", 0, false, true}, {tr("Paste"), "⌘V", 0, false, true}}},
+        return {{tr("Edit"), {{tr("Undo"), "⌘Z", 0, false, true}, {tr("Copy"), "⌘C", 0, false, true},
+                              {tr("Paste"), "⌘V", 0, false, true}}},
                 {trc("menu", "View"), view}};
     }
     void action(int id) override {
@@ -385,7 +402,8 @@ protected:
             return;
         }
         if (sheet_.open) return;
-        if (hit == "side" || hit.rfind("set:", 0) == 0) sideScroll_ = std::clamp(sideScroll_ + dy * 2.5f, 0.f, sideMax_);
+        if (hit == "side" || hit.rfind("set:", 0) == 0)
+            sideScroll_ = std::clamp(sideScroll_ + dy * 2.5f, 0.f, sideMax_);
         else scroll_ = std::clamp(scroll_ + dy * 2.5f, 0.f, contentMax_);
         redraw();
     }
@@ -434,10 +452,12 @@ private:
     // a password typed again: why it won't do (" ": not yet, and nothing to say while it may still become it)
     static std::string sameAgain(const std::string& again, const std::string& first) {
         if (again == first) return "";
-        return again.size() < first.size() && first.compare(0, again.size(), again) == 0 ? " " : tr("The passwords don't match.");
+        return again.size() < first.size() && first.compare(0, again.size(), again) == 0 ? " "
+            : tr("The passwords don't match.");
     }
     // one line of text (the current value starts selected); check: why the answer won't do yet ("" = it will)
-    void ask(std::string title, std::string msg, std::string ok, bool password, std::function<void(const std::string&)> done,
+    void ask(std::string title, std::string msg, std::string ok, bool password,
+             std::function<void(const std::string&)> done,
              std::string prefill = "", std::function<std::string(const std::string&)> check = {}) {
         TextQuestion q;
         q.title = std::move(title);

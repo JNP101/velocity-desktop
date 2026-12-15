@@ -41,7 +41,8 @@ struct Handlers {
 };
 
 // mounts uri (if it isn't yet); done(true, its local folder) or done(false, why). cancelled: no message.
-void mount(const std::string& uri, const Handlers& h, std::function<void(bool ok, const std::string& pathOrError)> done);
+void mount(const std::string& uri, const Handlers& h,
+           std::function<void(bool ok, const std::string& pathOrError)> done);
 
 struct Item {
     std::string name, uri;

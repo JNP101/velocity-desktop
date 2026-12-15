@@ -45,7 +45,8 @@ std::string unbase64url(std::string s) {
 // (a service that isn't running is not started: Bluetooth that is off stays off)
 GVariant* call(GDBusConnection* bus, const char* dest, const std::string& path, const char* iface, const char* method,
                GVariant* args, const char* reply, int timeoutMs = 3000) {
-    return g_dbus_connection_call_sync(bus, dest, path.c_str(), iface, method, args, reply ? G_VARIANT_TYPE(reply) : nullptr,
+    return g_dbus_connection_call_sync(bus, dest, path.c_str(), iface, method, args,
+                                       reply ? G_VARIANT_TYPE(reply) : nullptr,
                                        G_DBUS_CALL_FLAGS_NO_AUTO_START, timeoutMs, nullptr, nullptr);
 }
 } // namespace
@@ -69,14 +70,20 @@ void Publisher::set(bool on, int port) {
         gint st = -1;
         if (r) { g_variant_get(r, "(i)", &st); g_variant_unref(r); }
         if (!r || st == 3 || st == 4) {   // (gone, a collision, failed)
-            if (r) { GVariant* x = call(bus, kAvahi, group_, kGroup, "Free", nullptr, nullptr, 1500); if (x) g_variant_unref(x); }
+            if (r) {
+                GVariant* x = call(bus, kAvahi, group_, kGroup, "Free", nullptr, nullptr, 1500);
+                if (x) g_variant_unref(x);
+            }
             group_.clear();
             on_ = false;
         }
     }
     if (on == on_) return;
     if (!on) {
-        if (!group_.empty()) { GVariant* x = call(bus, kAvahi, group_, kGroup, "Reset", nullptr, nullptr, 1500); if (x) g_variant_unref(x); }
+        if (!group_.empty()) {
+            GVariant* x = call(bus, kAvahi, group_, kGroup, "Reset", nullptr, nullptr, 1500);
+            if (x) g_variant_unref(x);
+        }
         on_ = false;
         return;
     }
@@ -93,7 +100,8 @@ void Publisher::set(bool on, int port) {
     g_variant_builder_init(&b, G_VARIANT_TYPE("aay"));
     g_variant_builder_add_value(&b, g_variant_new_fixed_array(G_VARIANT_TYPE_BYTE, txt.data(), txt.size(), 1));
     GVariant* r = call(bus, kAvahi, group_, kGroup, "AddService",
-                       g_variant_new("(iiussssqaay)", -1, -1, 0u, instanceName(endpointId(me().id)).c_str(), kType, "", "",
+                       g_variant_new("(iiussssqaay)", -1, -1, 0u, instanceName(endpointId(me().id)).c_str(), kType, "",
+                                     "",
                                      guint16(port), &b),
                        nullptr);
     if (!r) return;
@@ -161,10 +169,12 @@ struct Finder::Impl {
         g_main_context_push_thread_default(ctx);
         bus = g_bus_get_sync(G_BUS_TYPE_SYSTEM, nullptr, nullptr);
         if (bus) {
-            sub = g_dbus_connection_signal_subscribe(bus, kAvahi, "org.freedesktop.Avahi.ServiceBrowser", nullptr, nullptr, nullptr,
+            sub = g_dbus_connection_signal_subscribe(bus, kAvahi, "org.freedesktop.Avahi.ServiceBrowser", nullptr,
+                                                     nullptr, nullptr,
                                                      G_DBUS_SIGNAL_FLAGS_NONE, &Impl::signal, this, nullptr);
             // IPv4 only: what Nearby connects to
-            GVariant* r = call(bus, kAvahi, "/", kServer, "ServiceBrowserNew", g_variant_new("(iissu)", -1, 0, kType, "", 0u), "(o)");
+            GVariant* r = call(bus, kAvahi, "/", kServer, "ServiceBrowserNew",
+                               g_variant_new("(iissu)", -1, 0, kType, "", 0u), "(o)");
             if (r) {
                 const gchar* p = nullptr;
                 g_variant_get(r, "(&o)", &p);
@@ -180,14 +190,19 @@ struct Finder::Impl {
         g_main_loop_run(loop);
         if (bus) {
             unadvertise();
-            if (!browser.empty()) { GVariant* x = call(bus, kAvahi, browser, "org.freedesktop.Avahi.ServiceBrowser", "Free", nullptr, nullptr, 1000); if (x) g_variant_unref(x); }
+            if (!browser.empty()) {
+                GVariant* x = call(bus, kAvahi, browser, "org.freedesktop.Avahi.ServiceBrowser", "Free", nullptr,
+                                   nullptr, 1000);
+                if (x) g_variant_unref(x);
+            }
             if (sub) g_dbus_connection_signal_unsubscribe(bus, sub);
             g_object_unref(bus);
         }
         g_main_context_pop_thread_default(ctx);
     }
 
-    static void signal(GDBusConnection*, const gchar*, const gchar* path, const gchar*, const gchar* member, GVariant* params, gpointer data) {
+    static void signal(GDBusConnection*, const gchar*, const gchar* path, const gchar*, const gchar* member,
+                       GVariant* params, gpointer data) {
         auto* d = static_cast<Impl*>(data);
         if (d->browser.empty() || d->browser != path) return;
         std::string what = member;
@@ -221,7 +236,8 @@ struct Finder::Impl {
                                    guint16 port;
                                    GVariantIter* txt = nullptr;
                                    guint32 fl;
-                                   g_variant_get(r, "(ii&s&s&s&si&sqaayu)", &i0, &p0, &n0, &t0, &d0, &host, &ap, &addr, &port, &txt, &fl);
+                                   g_variant_get(r, "(ii&s&s&s&si&sqaayu)", &i0, &p0, &n0, &t0, &d0, &host, &ap, &addr,
+                                                 &port, &txt, &fl);
                                    std::string info;
                                    GVariant* item;
                                    while (txt && (item = g_variant_iter_next_value(txt))) {
@@ -242,9 +258,11 @@ struct Finder::Impl {
                                    p.seen = monoNow();
                                    int type = info.size() >= 18 ? (uint8_t(info[0]) >> 1) & 7 : 0;
                                    size_t n = info.size() >= 18 ? uint8_t(info[17]) : 0;
-                                   if (info.size() >= 18 && !(uint8_t(info[0]) & 0x10) && info.size() >= 18 + n) p.name = cleanName(info.substr(18, n));
+                                   if (info.size() >= 18 && !(uint8_t(info[0]) & 0x10) && info.size() >= 18 + n)
+                                       p.name = cleanName(info.substr(18, n));
                                    p.kind = type == 1 || type == 5 ? "phone" : type == 2 ? "tablet" : "laptop";
-                                   p.device = type == 1 || type == 5 ? tr("Phone") : type == 2 ? tr("Tablet") : tr("Computer");
+                                   p.device = type == 1 || type == 5 ? tr("Phone") : type == 2 ? tr("Tablet")
+                                       : tr("Computer");
                                    if (p.name.empty()) p.name = p.device;
                                    g_variant_unref(r);
                                    if (ap != 0) return;   // (IPv4 only)
@@ -258,7 +276,8 @@ struct Finder::Impl {
     // ---- Bluetooth LE: what phones listen for while they look (service FE2C, "fast initiation")
     void advertise() {
         if (advertising || registering || !bus) return;
-        GVariant* r = call(bus, "org.bluez", "/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects", nullptr, "(a{oa{sa{sv}}})", 2000);
+        GVariant* r = call(bus, "org.bluez", "/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects", nullptr,
+                           "(a{oa{sa{sv}}})", 2000);
         if (!r) return;   // (no BlueZ)
         adapter.clear();
         GVariantIter* objs;
@@ -301,12 +320,15 @@ struct Finder::Impl {
             nullptr, {}};
         if (!advObj) {
             advPath = "/org/velocityos/nearby/advertisement" + std::to_string(getpid());
-            advObj = g_dbus_connection_register_object(bus, advPath.c_str(), node->interfaces[0], &vt, this, nullptr, nullptr);
+            advObj = g_dbus_connection_register_object(bus, advPath.c_str(), node->interfaces[0], &vt, this, nullptr,
+                                                       nullptr);
             if (!advObj) return;
         }
         registering = true;
-        g_dbus_connection_call(bus, "org.bluez", adapter.c_str(), "org.bluez.LEAdvertisingManager1", "RegisterAdvertisement",
-                               g_variant_new("(o@a{sv})", advPath.c_str(), g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0)),
+        g_dbus_connection_call(bus, "org.bluez", adapter.c_str(), "org.bluez.LEAdvertisingManager1",
+                               "RegisterAdvertisement",
+                               g_variant_new("(o@a{sv})", advPath.c_str(),
+                                             g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0)),
                                nullptr, G_DBUS_CALL_FLAGS_NO_AUTO_START, 5000, nullptr,
                                [](GObject* src, GAsyncResult* res, gpointer d) {
                                    auto* self = static_cast<Impl*>(d);
@@ -314,7 +336,10 @@ struct Finder::Impl {
                                    GVariant* r = g_dbus_connection_call_finish(G_DBUS_CONNECTION(src), res, &err);
                                    self->registering = false;
                                    if (r) { g_variant_unref(r); self->advertising = true; }
-                                   else if (err) { g_message("[nearby] no Bluetooth broadcast: %s", err->message); g_error_free(err); }
+                                   else if (err) {
+                                       g_message("[nearby] no Bluetooth broadcast: %s", err->message);
+                                       g_error_free(err);
+                                   }
                                },
                                this);
     }

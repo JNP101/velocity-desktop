@@ -92,7 +92,8 @@ std::vector<std::pair<pid_t, std::string>> windowFiles() {
     std::error_code ec;
     for (auto it = fs::directory_iterator(dir(), ec); !ec && it != fs::directory_iterator(); it.increment(ec)) {
         std::string n = it->path().filename().string();
-        if (n.rfind("w-", 0) == 0 && n.find('.') == std::string::npos) out.push_back({(pid_t)atoi(n.c_str() + 2), it->path().string()});
+        if (n.rfind("w-", 0) == 0 && n.find('.') == std::string::npos)
+            out.push_back({(pid_t)atoi(n.c_str() + 2), it->path().string()});
     }
     return out;
 }

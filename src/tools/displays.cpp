@@ -59,7 +59,9 @@ Head* headOf(zwlr_output_head_v1* h) {
 }
 
 // ---- mode
-void m_size(void* d, zwlr_output_mode_v1*, int32_t w, int32_t h) { static_cast<Mode*>(d)->w = w, static_cast<Mode*>(d)->h = h; }
+void m_size(void* d, zwlr_output_mode_v1*, int32_t w, int32_t h) {
+    static_cast<Mode*>(d)->w = w, static_cast<Mode*>(d)->h = h;
+}
 void m_refresh(void* d, zwlr_output_mode_v1*, int32_t r) { static_cast<Mode*>(d)->refresh = r; }
 void m_preferred(void* d, zwlr_output_mode_v1*) { static_cast<Mode*>(d)->preferred = true; }
 void m_finished(void*, zwlr_output_mode_v1*) {}
@@ -105,7 +107,8 @@ const zwlr_output_manager_v1_listener kMgr = {mg_head, mg_done, mg_finished};
 
 void reg_global(void*, wl_registry* r, uint32_t name, const char* iface, uint32_t ver) {
     if (!strcmp(iface, zwlr_output_manager_v1_interface.name)) {
-        S.mgr = (zwlr_output_manager_v1*)wl_registry_bind(r, name, &zwlr_output_manager_v1_interface, std::min(ver, 4u));
+        S.mgr = (zwlr_output_manager_v1*)wl_registry_bind(r, name, &zwlr_output_manager_v1_interface,
+                                                          std::min(ver, 4u));
         zwlr_output_manager_v1_add_listener(S.mgr, &kMgr, nullptr);
     }
 }
@@ -220,7 +223,8 @@ int apply(wl_display* dpy) {
         Mode* mode = nullptr;
         if (w.w)
             for (auto& m : h->modes)
-                if (m->w == w.w && m->h == w.h && (w.hz == 0 || (int)std::lround(m->refresh / 1000.0) == w.hz)) mode = m.get();
+                if (m->w == w.w && m->h == w.h && (w.hz == 0 || (int)std::lround(m->refresh / 1000.0) == w.hz))
+                    mode = m.get();
         if (!mode && !w.w) mode = h->current;
         if (!mode && !w.w)
             for (auto& m : h->modes)
@@ -236,7 +240,8 @@ int apply(wl_display* dpy) {
 
         zwlr_output_configuration_head_v1* ch = zwlr_output_configuration_v1_enable_head(cfg, h->obj);
         if (mode) zwlr_output_configuration_head_v1_set_mode(ch, mode->obj);
-        else zwlr_output_configuration_head_v1_set_custom_mode(ch, w.w, w.h, w.hz * 1000);   // scaled by the panel fitter
+        // scaled by the panel fitter
+        else zwlr_output_configuration_head_v1_set_custom_mode(ch, w.w, w.h, w.hz * 1000);
         zwlr_output_configuration_head_v1_set_scale(ch, wl_fixed_from_double(scale));
         zwlr_output_configuration_head_v1_set_transform(ch, tr);
         bool rot = tr % 2 == 1;
@@ -248,7 +253,8 @@ int apply(wl_display* dpy) {
             x += (int)std::lround((rot ? height : width) / scale);
         }
         fprintf(stderr, "[displays] %s: %dx%d@%d%s scale %.2f %s\n", h->name.c_str(), width, height,
-                mode ? (int)std::lround(mode->refresh / 1000.0) : w.hz, mode ? "" : " (custom)", scale, kTransforms[tr & 3]);
+                mode ? (int)std::lround(mode->refresh / 1000.0) : w.hz, mode ? "" : " (custom)", scale,
+                    kTransforms[tr & 3]);
     }
     zwlr_output_configuration_v1_apply(cfg);
     while (S.result < 0 && wl_display_dispatch(dpy) >= 0) {}

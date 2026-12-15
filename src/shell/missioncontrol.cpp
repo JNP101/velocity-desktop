@@ -50,7 +50,8 @@ void Shell::openMissionControl() {
     mcOpen_ = true;
     for (auto& c : clients_) {
         if (c.appId.empty() || !c.conn) continue;
-        std::string path = runtimeDir() + "/velocity-snap-" + std::to_string(c.pid) + "-" + std::to_string(++snapSeq_) + ".png";
+        std::string path = runtimeDir() + "/velocity-snap-" + std::to_string(c.pid) + "-" + std::to_string(++snapSeq_) +
+            ".png";
         c.snapPending = true;
         c.conn->send({"snapshot", path});
     }

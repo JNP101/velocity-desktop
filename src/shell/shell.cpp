@@ -86,7 +86,8 @@ int Shell::run(int argc, char** argv) {
             return 0;
         }
         else if (!strcmp(argv[i], "--pick-screen")) return pickScreenClient();   // screen sharing chooser
-        else if (!strcmp(argv[i], "--ask-access")) return askAccessClient(argc, argv, i);   // the portal's Access dialog
+        // the portal's Access dialog
+        else if (!strcmp(argv[i], "--ask-access")) return askAccessClient(argc, argv, i);
         else if (!strcmp(argv[i], "--askpass")) {   // SUDO_ASKPASS / SSH_ASKPASS: prompt in the running shell
             std::string prompt;
             for (int k = i + 1; k < argc; k++) prompt += (prompt.empty() ? "" : " ") + std::string(argv[k]);
@@ -137,7 +138,8 @@ int Shell::run(int argc, char** argv) {
     if (!(single_ ? setupSingle(fw, fh) : setupLayers())) return 1;
     fprintf(stderr, "[shell] %.0fx%.0f @%dx, %s, on %s\n", W_, H_, scale_,
             single_ ? "one fullscreen surface (no layer-shell)"
-                    : dpy_.isWestonShell() ? "Weston desktop-shell client (background + panel)" : "layer-shell surfaces",
+                    : dpy_.isWestonShell() ? "Weston desktop-shell client (background + panel)"
+                        : "layer-shell surfaces",
             views_[PWall].r->glRendererName().c_str());
     fprintf(stderr, "[shell] UI font: %s\n", ts_.fontPath(Regular).c_str());
     if (!icons_.symbolDir().empty()) fprintf(stderr, "[shell] symbols: %s\n", icons_.symbolDir().c_str());
@@ -378,7 +380,8 @@ void Shell::graphicsChanged() {
 void Shell::layoutViews() {
     views_[PWall].rect = {0, 0, W_, H_};
     if (View& b = views_[PBar]; b.surf) b.rect = {0, 0, (float)b.surf->width(), (float)b.surf->height()};
-    if (View& d = views_[PDock]; d.surf) d.rect = {0, H_ - d.surf->height(), (float)d.surf->width(), (float)d.surf->height()};
+    if (View& d = views_[PDock]; d.surf)
+        d.rect = {0, H_ - d.surf->height(), (float)d.surf->width(), (float)d.surf->height()};
     if (View& o = views_[POverlay]; o.surf) o.rect = {0, 0, (float)o.surf->width(), (float)o.surf->height()};
 }
 
@@ -454,10 +457,13 @@ void Shell::updateOverlay() {
         ScreenWall* s = screenOf(activeScreen_);
         c.output = s ? s->output : nullptr;
         overlayScreen_ = s ? s->global : 0;
-        c.keyboard = lpOpen_ || spOpen_ || cbOpen_ || alert_.open || auth_.open || share_.open || !asks_.empty() || mcOpen_ ? 1 : 0;   // typing / Esc / Return
+        // typing / Esc / Return
+        c.keyboard = lpOpen_ || spOpen_ || cbOpen_ || alert_.open || auth_.open || share_.open || !asks_.empty() ||
+            mcOpen_ ? 1 : 0;
         attach(POverlay, dpy_.create(c));
     } else if (need && o.surf) {
-        o.surf->setKeyboardInteractivity(lpOpen_ || spOpen_ || cbOpen_ || alert_.open || auth_.open || share_.open || !asks_.empty() || mcOpen_ ? 1 : 0);
+        o.surf->setKeyboardInteractivity(lpOpen_ || spOpen_ || cbOpen_ || alert_.open || auth_.open || share_.open ||
+                                         !asks_.empty() || mcOpen_ ? 1 : 0);
     } else if (!need && o.surf) {
         dpy_.destroy(o.surf);
         o.surf = nullptr;   // (the renderer stays for the next time)
@@ -582,7 +588,8 @@ void Shell::renderPart(Part p) {
         case PWall:
             r.beginFrame(false);
             r.drawWallpaper();
-            r.readSceneBand(std::max(0, (int)std::floor(H_) - 220), 220, wallBandW_, wallBandH_, wallBandPy0_, wallBand_);
+            r.readSceneBand(std::max(0, (int)std::floor(H_) - 220), 220, wallBandW_, wallBandH_, wallBandPy0_,
+                            wallBand_);
             introWallpaper(r, W_, H_);
             break;
         case PBar:
@@ -668,7 +675,8 @@ void Shell::renderPart(Part p) {
                 }
             }
         } else if (p == POverlay) {
-            if (menuOpen_ >= 0 || !dockMenuFor_.empty() || ccOpen_ || ncOpen_ || alert_.open || auth_.open || share_.open || !asks_.empty() || spOpen_ || cbOpen_ || dlOpen_)
+            if (menuOpen_ >= 0 || !dockMenuFor_.empty() || ccOpen_ || ncOpen_ || alert_.open || auth_.open ||
+                share_.open || !asks_.empty() || spOpen_ || cbOpen_ || dlOpen_)
                 v.surf->setInputRegionAll();
             else if (!wpFor_.empty() && wpRect_.w > 0) {
                 // the window picker and the gap down to its icon (the Dock keeps the rest)
@@ -680,7 +688,8 @@ void Shell::renderPart(Part p) {
             else if (lpOpen_ || mcOpen_) {
                 // everything but the Dock, which stays clickable under Launchpad
                 Rect d = dockRect_;
-                std::vector<Rect> rs = {{0, 0, W_, d.y}, {0, d.y, d.x, H_ - d.y}, {d.x + d.w, d.y, W_ - d.x - d.w, H_ - d.y}};
+                std::vector<Rect> rs =
+                    {{0, 0, W_, d.y}, {0, d.y, d.x, H_ - d.y}, {d.x + d.w, d.y, W_ - d.x - d.w, H_ - d.y}};
                 if (d.w <= 0) rs = {{0, 0, W_, H_}};
                 for (auto& r : rs) r = r.offset(-v.rect.x, -v.rect.y);
                 v.surf->setInputRegion(rs);
@@ -770,7 +779,9 @@ void Shell::tick() {
         for (auto& m : menus()) {
             all += "  [" + m.title + "]";
             for (auto& e : m.items)
-                all += e.separator ? std::string(" |") : " " + std::string(e.header ? "#" : "") + e.label + (e.disabled ? "(-)" : "") + (e.checked ? "(v)" : "") + (e.shortcut.empty() ? "" : "[" + e.shortcut + "]");
+                all += e.separator ? std::string(" |")
+                    : " " + std::string(e.header ? "#" : "") + e.label + (e.disabled ? "(-)" : "") +
+                    (e.checked ? "(v)" : "") + (e.shortcut.empty() ? "" : "[" + e.shortcut + "]");
             all += "\n";
         }
         static std::string last;
@@ -785,7 +796,8 @@ void Shell::tick() {
         screenCastChecked_ = true;
         const char *desk = getenv("XDG_CURRENT_DESKTOP"), *test = getenv("VELOCITY_TEST");   // headless tests set it
         if (!(test && *test) && desk && !strncmp(desk, "Velocity OS", 8))
-            if (std::string why = screenCastProblem(); !why.empty()) notify(tr("Screen Sharing Isn't Set Up"), why, 101, "");
+            if (std::string why = screenCastProblem(); !why.empty())
+                notify(tr("Screen Sharing Isn't Set Up"), why, 101, "");
     }
     if (!audioRestored_ && now() > 2) {   // the output / input picked last time, if the server lost them
         audioRestored_ = true;
@@ -808,7 +820,8 @@ void Shell::tick() {
     bool moving = false;
     for (auto& v : views_) moving |= v.surf && v.animated;
     bool waiting = wifiBusy();   // joining a network: looked at every second, moving or not
-    if ((now() - statusChecked_ > 3 && (!moving || now() - statusChecked_ > 10)) || (waiting && now() - statusChecked_ > 1)) {
+    if ((now() - statusChecked_ > 3 && (!moving || now() - statusChecked_ > 10)) ||
+        (waiting && now() - statusChecked_ > 1)) {
         statusChecked_ = now();
         sys::Wifi w0 = sys::wifi();
         bool bt0 = sys::bluetooth().powered;

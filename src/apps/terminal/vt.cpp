@@ -14,8 +14,17 @@ namespace {
 void appendUtf8(std::string& s, char32_t c) {
     if (c < 0x80) s += (char)c;
     else if (c < 0x800) { s += (char)(0xC0 | (c >> 6)); s += (char)(0x80 | (c & 0x3F)); }
-    else if (c < 0x10000) { s += (char)(0xE0 | (c >> 12)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
-    else { s += (char)(0xF0 | (c >> 18)); s += (char)(0x80 | ((c >> 12) & 0x3F)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
+    else if (c < 0x10000) {
+        s += (char)(0xE0 | (c >> 12));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
+    else {
+        s += (char)(0xF0 | (c >> 18));
+        s += (char)(0x80 | ((c >> 12) & 0x3F));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
 }
 
 // DEC special graphics (ESC ( 0): what line-drawing programs mean by 0x60..0x7e
@@ -88,7 +97,8 @@ std::string base64Decode(const std::string& in) {
 
 // ------------------------------------------------------------------ setup
 
-Terminal::Terminal(int cols, int rows, size_t scrollback) : cols_(std::max(2, cols)), rows_(std::max(1, rows)), maxHistory_(scrollback) {
+Terminal::Terminal(int cols, int rows, size_t scrollback) : cols_(std::max(2, cols)), rows_(std::max(1, rows)),
+    maxHistory_(scrollback) {
     static const Rgb basic[16] = {{58, 58, 60},   {255, 105, 97}, {48, 209, 88},  {255, 214, 10},
                                   {64, 156, 255}, {191, 90, 242}, {100, 210, 255}, {229, 229, 234},
                                   {99, 99, 102},  {255, 138, 128}, {91, 229, 132}, {255, 224, 102},
@@ -681,10 +691,12 @@ void Terminal::csiDispatch(char f) {
         break;
     }
     case 'A': cy_ = std::max(cy_ >= top_ ? top_ : 0, cy_ - n); cur_.pendingWrap = false; touch(); break;
-    case 'B': case 'e': cy_ = std::min(cy_ <= bot_ ? bot_ : rows_ - 1, cy_ + n); cur_.pendingWrap = false; touch(); break;
+    case 'B': case 'e': cy_ = std::min(cy_ <= bot_ ? bot_ : rows_ - 1, cy_ + n); cur_.pendingWrap = false; touch();
+        break;
     case 'C': case 'a': cx_ = std::min(cols_ - 1, cx_ + n); cur_.pendingWrap = false; touch(); break;
     case 'D': cx_ = std::max(0, cx_ - n); cur_.pendingWrap = false; touch(); break;
-    case 'E': cy_ = std::min(cy_ <= bot_ ? bot_ : rows_ - 1, cy_ + n); cx_ = 0; cur_.pendingWrap = false; touch(); break;
+    case 'E': cy_ = std::min(cy_ <= bot_ ? bot_ : rows_ - 1, cy_ + n); cx_ = 0; cur_.pendingWrap = false; touch();
+        break;
     case 'F': cy_ = std::max(cy_ >= top_ ? top_ : 0, cy_ - n); cx_ = 0; cur_.pendingWrap = false; touch(); break;
     case 'G': case '`': cx_ = std::clamp(n - 1, 0, cols_ - 1); cur_.pendingWrap = false; touch(); break;
     case 'H': case 'f': moveTo(param(1, 1) - 1, param(0, 1) - 1); break;
@@ -758,7 +770,8 @@ void Terminal::csiDispatch(char f) {
         if (priv == '>') reply("\x1b[>1;10;0c");      // DA2: a VT220-ish, version 10
         else if (!priv) reply("\x1b[?62;22c");        // DA1: VT220 with ANSI colour
         break;
-    case 'd': cy_ = std::clamp(n - 1 + (cur_.origin ? top_ : 0), 0, rows_ - 1); cur_.pendingWrap = false; touch(); break;
+    case 'd': cy_ = std::clamp(n - 1 + (cur_.origin ? top_ : 0), 0, rows_ - 1); cur_.pendingWrap = false; touch();
+        break;
     case 'g': {
         int m = param(0, 0);
         if (m == 0 && cx_ < cols_) tabs_[cx_] = false;
@@ -777,7 +790,8 @@ void Terminal::csiDispatch(char f) {
         if (param(0, 0) == 5) reply("\x1b[0n");
         else if (param(0, 0) == 6) {
             int y = cy_ - (cur_.origin ? top_ : 0);
-            reply("\x1b[" + std::string(priv == '?' ? "?" : "") + std::to_string(y + 1) + ";" + std::to_string(cx_ + 1) + "R");
+            reply("\x1b[" + std::string(priv == '?' ? "?" : "") + std::to_string(y + 1) + ";" +
+                  std::to_string(cx_ + 1) + "R");
         }
         break;
     case 'r':
@@ -877,7 +891,8 @@ void Terminal::sgr() {
         case 3: p.attrs |= AttrItalic; break;
         case 4:
             p.attrs &= ~(AttrUnderline | AttrDoubleUnderline);
-            if (sp.size() < 2 || sp[1] != 0) p.attrs |= (sp.size() > 1 && sp[1] == 2) ? AttrDoubleUnderline : AttrUnderline;
+            if (sp.size() < 2 || sp[1] != 0)
+                p.attrs |= (sp.size() > 1 && sp[1] == 2) ? AttrDoubleUnderline : AttrUnderline;
             break;
         case 5: case 6: p.attrs |= AttrBlink; break;
         case 7: p.attrs |= AttrInverse; break;
@@ -938,7 +953,9 @@ void Terminal::oscDispatch() {
         }
         break;
     case 10: case 11: case 12:
-        if (reply && arg == "?") reply("\x1b]" + std::to_string(code) + ";" + oscRgb(code == 10 ? defaultFg : code == 11 ? defaultBg : cursorColor) + "\x1b\\");
+        if (reply && arg == "?")
+            reply("\x1b]" + std::to_string(code) + ";" +
+                  oscRgb(code == 10 ? defaultFg : code == 11 ? defaultBg : cursorColor) + "\x1b\\");
         break;
     case 52: {   // 52;c;base64 : set the clipboard (reading it is not offered)
         size_t s2 = arg.find(';');
@@ -997,7 +1014,8 @@ std::string Terminal::encodeKey(uint32_t ks, uint32_t utf32, bool ctrl, bool alt
     case XKB_KEY_Escape: return std::string(alt ? "\x1b" : "") + "\x1b";
     default: break;
     }
-    if (appKeypad_ && ks >= XKB_KEY_KP_0 && ks <= XKB_KEY_KP_9) return std::string("\x1bO") + (char)('p' + (ks - XKB_KEY_KP_0));
+    if (appKeypad_ && ks >= XKB_KEY_KP_0 && ks <= XKB_KEY_KP_9)
+        return std::string("\x1bO") + (char)('p' + (ks - XKB_KEY_KP_0));
     std::string out;
     if (ctrl) {
         // Ctrl + a letter / @[\]^_ / space / ? : the C0 control
@@ -1028,7 +1046,8 @@ std::string Terminal::encodeKey(uint32_t ks, uint32_t utf32, bool ctrl, bool alt
     return "";
 }
 
-std::string Terminal::encodeMouse(int button, int col, int row, bool press, bool motion, bool shift, bool alt, bool ctrl) const {
+std::string Terminal::encodeMouse(int button, int col, int row, bool press, bool motion, bool shift, bool alt,
+                                  bool ctrl) const {
     if (mouseMode_ == MouseMode::Off) return "";
     if (motion) {
         if (mouseMode_ == MouseMode::Click) return "";
@@ -1042,7 +1061,8 @@ std::string Terminal::encodeMouse(int button, int col, int row, bool press, bool
     col = std::clamp(col, 0, cols_ - 1) + 1;
     row = std::clamp(row, 0, rows_ - 1) + 1;
     if (mouseSgr_)
-        return "\x1b[<" + std::to_string(b) + ";" + std::to_string(col) + ";" + std::to_string(row) + (press || motion ? "M" : "m");
+        return "\x1b[<" + std::to_string(b) + ";" + std::to_string(col) + ";" + std::to_string(row) +
+            (press || motion ? "M" : "m");
     if (!press && !motion) b = 3 + (b & ~3 & ~64);   // X10: a release is button 3
     if (col > 223 || row > 223) return "";
     std::string s = "\x1b[M";

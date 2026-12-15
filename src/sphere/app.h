@@ -237,14 +237,17 @@ protected:
     // The pointer carries a w x h picture of it, held at (hotX, hotY): paint draws it into the box it gets
     // (window coordinates, on a transparent background); none if paint is empty. done gets what the
     // target did (DndCopy / DndMove), DndNone if it was dropped nowhere. No release() follows.
-    bool startDrag(std::vector<std::pair<std::string, std::string>> data, uint32_t actions, float w, float h, float hotX,
+    bool startDrag(std::vector<std::pair<std::string, std::string>> data, uint32_t actions, float w, float h,
+                   float hotX,
                    float hotY, const std::function<void(const Rect&)>& paint, std::function<void(uint32_t)> done);
     bool dragging() const { return dpy_.dragging(); }
     std::string hitAt(float x, float y) const;   // the hit id under (x, y) in the last frame
     // modifiers of the latest pointer button press (shift-click, ⌘-click)
     bool clickShift() const { return clickShift_; }
     bool clickCmd() const { return clickCmd_; }
-    void symbol(const Rect& box, const std::string& name, Color c, int fallback) { icons_.symbol(r_, box, name, c, fallback); }
+    void symbol(const Rect& box, const std::string& name, Color c, int fallback) {
+        icons_.symbol(r_, box, name, c, fallback);
+    }
     gfx::Texture themeIcon(const std::string& file) { return icons_.themeIcon(r_, file); }
     const AppDesc& desc() const { return desc_; }
 

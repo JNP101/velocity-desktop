@@ -164,7 +164,8 @@ std::vector<Op> DiskUtility::pedOps() const {
     auto fm = formats();
     for (auto& p : ped_.removed) {
         std::string id = p.id;
-        ops.push_back({trf("Delete “%1” (%2)", nm(p), sizeStr(p.origSize)), [id](dk::Done d) { dk::deletePartition(id, d); }});
+        ops.push_back({trf("Delete “%1” (%2)", nm(p), sizeStr(p.origSize)),
+                       [id](dk::Done d) { dk::deletePartition(id, d); }});
     }
     for (auto& p : ped_.parts)   // shrink first: room for what comes after
         if (p.kept() && p.size < p.origSize) {
@@ -186,8 +187,10 @@ std::vector<Op> DiskUtility::pedOps() const {
             std::string fs = p.fmt >= 0 && p.fmt < (int)fm.size() ? fm[p.fmt].fs : "";
             std::string label = p.label;
             u64 off = p.offset, sz = p.size;
-            ops.push_back({trf("Create “%1” (%2, %3)", nm(p), fs.empty() ? tr("Unformatted") : fsName(fs), sizeStr(p.size)),
-                           [disk, off, sz, fs, label](dk::Done d) { dk::createPartition(disk, off, sz, fs, label, d); }});
+            ops.push_back({trf("Create “%1” (%2, %3)", nm(p), fs.empty() ? tr("Unformatted") : fsName(fs),
+                               sizeStr(p.size)),
+                           [disk, off, sz, fs,
+                            label](dk::Done d) { dk::createPartition(disk, off, sz, fs, label, d); }});
         }
     for (auto& p : ped_.parts)
         if (p.kept() && p.size > p.origSize) {
@@ -324,7 +327,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
 
     if (ped_.confirm) {
         // the queued changes, then their progress
-        std::string msg = ped_.applying || ped_.finished ? (ped_.finished ? (ped_.failed ? tr("Partitioning stopped.") : tr("Partitioning is complete."))
+        std::string msg = ped_.applying || ped_.finished
+            ? (ped_.finished ? (ped_.failed ? tr("Partitioning stopped.") : tr("Partitioning is complete."))
                                                                           : tr("Partitioning…"))
                                                          : tr("These changes will be made in this order. Deleting or formatting a partition erases what is on it, and this can't be undone.");
         {
@@ -389,7 +393,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
             int ci = 0;
             for (size_t i = 0; i < segs.size(); i++) {
                 const Seg& s = segs[i];
-                float x0 = f.x + f.w * (float)((double)s.offset / total), x1 = f.x + f.w * (float)((double)(s.offset + s.size) / total);
+                float x0 = f.x + f.w * (float)((double)s.offset / total),
+                    x1 = f.x + f.w * (float)((double)(s.offset + s.size) / total);
                 if (i == 0) x0 = std::min(x0, f.x);
                 if (i + 1 == segs.size()) x1 = std::max(x1, f.right());
                 x1 = std::max(x1, x0 + 3);
@@ -401,15 +406,19 @@ void DiskUtility::buildPartEd(ui::Node& root) {
                     const PItem& p = parts[s.part];
                     std::string nm = p.label.empty() ? p.device.substr(p.device.rfind('/') + 1) : p.label;
                     if (nm.empty()) nm = tr("Untitled");
-                    ts().drawIn(R, Semibold, 12, {r.x + 6, f.y + 8, r.w - 12, 16}, ts().ellipsize(Semibold, 12, nm, r.w - 12), Color::white());
-                    ts().drawIn(R, Regular, 11, {r.x + 6, f.y + 26, r.w - 12, 15}, ts().ellipsize(Regular, 11, sizeStr(p.size), r.w - 12),
+                    ts().drawIn(R, Semibold, 12, {r.x + 6, f.y + 8, r.w - 12, 16},
+                                ts().ellipsize(Semibold, 12, nm, r.w - 12), Color::white());
+                    ts().drawIn(R, Regular, 11, {r.x + 6, f.y + 26, r.w - 12, 15},
+                                ts().ellipsize(Regular, 11, sizeStr(p.size), r.w - 12),
                                 Color::white(0.85f));
                     if (p.fmt < 0)
-                        ts().drawIn(R, Regular, 10.5f, {r.x + 6, f.y + 43, r.w - 12, 15}, ts().ellipsize(Regular, 10.5f, fsName(p.fs), r.w - 12),
+                        ts().drawIn(R, Regular, 10.5f, {r.x + 6, f.y + 43, r.w - 12, 15},
+                                    ts().ellipsize(Regular, 10.5f, fsName(p.fs), r.w - 12),
                                     Color::white(0.75f));
                 } else if (s.free && r.w > 60) {
                     ts().drawIn(R, Regular, 11, {r.x + 6, f.y + 8, r.w - 12, 15}, tr("Free"), fg(0.55f));
-                    ts().drawIn(R, Regular, 11, {r.x + 6, f.y + 26, r.w - 12, 15}, ts().ellipsize(Regular, 11, sizeStr(s.size), r.w - 12), fg(0.45f));
+                    ts().drawIn(R, Regular, 11, {r.x + 6, f.y + 26, r.w - 12, 15},
+                                ts().ellipsize(Regular, 11, sizeStr(s.size), r.w - 12), fg(0.45f));
                 }
                 if (s.offset == selOff) R.rectBorder(r.inset(1.5f), 6, Color::black(0), 2.5f, Color::white(0.95f));
             }
@@ -463,7 +472,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
             name = tr("Free Space");
         } else {
             const PItem& p = ped_.parts[s.part];
-            name = p.label.empty() ? (p.device.empty() ? tr("Untitled") : p.device.substr(p.device.rfind('/') + 1)) : p.label;
+            name = p.label.empty() ? (p.device.empty() ? tr("Untitled") : p.device.substr(p.device.rfind('/') + 1))
+                : p.label;
             auto fm = formats();
             fs = p.fmt >= 0 && p.fmt < (int)fm.size() ? tr(fm[p.fmt].name) : fsName(p.fs, p.fsVer);
             changed = !p.kept() || p.fmt >= 0 || p.size != p.origSize || p.label != p.origLabel;
@@ -480,7 +490,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
     ui::Node& seg = L.box().row().h(26);
     seg.onPaint([&R](const Rect& f) { glassControl(R, f, 7); });
     bool canAddP = sel && (sel->free || pedMax(sel->part) > ped_.parts[sel->part].size + 64 * MiB ||
-                           (pedResizable(ped_.parts[sel->part], true) && ped_.parts[sel->part].size / 2 >= pedMin(ped_.parts[sel->part])));
+                           (pedResizable(ped_.parts[sel->part], true) &&
+                            ped_.parts[sel->part].size / 2 >= pedMin(ped_.parts[sel->part])));
     bool canDel = sel && !sel->free && !ped_.parts[sel->part].locked;
     for (int k = 0; k < 2; k++) {
         std::string hid = k ? "ped:del" : "ped:add";
@@ -496,7 +507,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
     pm.add(seg);
     pm.add(L.spacer());
     int pending = (int)pedOps().size();
-    pm.add(L.label(pending ? trf("%1 pending changes", std::to_string(pending)) : tr("No changes"), Regular, 11.5f, kInk2));
+    pm.add(L.label(pending ? trf("%1 pending changes", std::to_string(pending)) : tr("No changes"), Regular, 11.5f,
+                   kInk2));
     left.add(pm);
     mid.add(left);
 
@@ -526,7 +538,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
     }
     {
         auto fm = formats();
-        std::string cur = !sp ? "—" : sp->fmt >= 0 && sp->fmt < (int)fm.size() ? tr(fm[sp->fmt].name) : fsName(sp->fs, sp->fsVer);
+        std::string cur = !sp ? "—" : sp->fmt >= 0 && sp->fmt < (int)fm.size() ? tr(fm[sp->fmt].name)
+            : fsName(sp->fs, sp->fsVer);
         bool en = selPart && !locked, hot = en && hover() == "ped:format";
         ui::Node& fb = L.box().h(26).wPct(100).row().align(YGAlignCenter).pad(10, 0).hit(en ? "ped:format" : "");
         fb.onPaint([this, &R, hot, en](const Rect& r) {
@@ -556,7 +569,8 @@ void DiskUtility::buildPartEd(ui::Node& root) {
     }
     if (sp && sp->kept() && sp->fmt >= 0)
         right.add(L.label(tr("Everything on it will be erased."), Regular, 11, Color::rgb(255, 159, 10)).shrink(1));
-    if (sel && sel->free) right.add(L.label(tr("Free space: click + to make a partition in it."), Regular, 11, kInk2).shrink(1));
+    if (sel && sel->free)
+        right.add(L.label(tr("Free space: click + to make a partition in it."), Regular, 11, kInk2).shrink(1));
     mid.add(right);
     sh.add(mid);
     if (!ped_.error.empty()) {

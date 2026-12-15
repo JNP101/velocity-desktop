@@ -16,7 +16,8 @@ public:
 
     // starts argv[0] (looked up on PATH) in `cwd` on a new PTY of cols x rows; argv0 is what the
     // program sees as its name ("-zsh" for a login shell). false with *error set if it can't.
-    bool spawn(const std::vector<std::string>& argv, const std::string& argv0, const std::string& cwd, int cols, int rows,
+    bool spawn(const std::vector<std::string>& argv, const std::string& argv0, const std::string& cwd, int cols,
+               int rows,
                std::string* error);
     int fd() const { return fd_; }
     pid_t pid() const { return pid_; }

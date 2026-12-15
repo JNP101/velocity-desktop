@@ -61,7 +61,8 @@ public:
         std::vector<Group> groups;
     };
     static Row switchRow(std::string label, std::string key, std::string detail = "");
-    static Row popupRow(std::string label, std::string key, std::vector<std::string> options, std::vector<std::string> values);
+    static Row popupRow(std::string label, std::string key, std::vector<std::string> options,
+                        std::vector<std::string> values);
     static Row checkRow(std::string label, std::string key, std::string symbol = "");
 
     PrefsWindow(const AppDesc& desc, AppPrefs& prefs);

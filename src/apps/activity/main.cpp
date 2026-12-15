@@ -32,7 +32,8 @@ enum Tab { TCpu, TMemory, TDisk, TNetwork, TGpu, TabCount };
 // English (N_): shown through tr()
 const char* const kTabNames[] = {"CPU", N_("Memory"), N_("Disk"), N_("Network"), "GPU"};
 
-enum Col { CName, CCpu, CCpuTime, CThreads, CPid, CUser, CMem, CPrivate, CSwap, CWritten, CRead, CSockets, CGpu, CGpuMem, CGpuTime };
+enum Col { CName, CCpu, CCpuTime, CThreads, CPid, CUser, CMem, CPrivate, CSwap, CWritten, CRead, CSockets, CGpu,
+          CGpuMem, CGpuTime };
 struct Column {
     Col id;
     const char* title;
@@ -45,10 +46,12 @@ std::vector<Column> columnsFor(int tab) {
         thr{CThreads, N_("Threads"), 64, 2};
     switch (tab) {
     case TMemory:
-        return {name, {CMem, N_("Memory"), 88, 2}, {CPrivate, N_("Private Memory"), 112, 2}, {CSwap, N_("Swap"), 80, 2}, thr, pid, user};
+        return {name, {CMem, N_("Memory"), 88, 2}, {CPrivate, N_("Private Memory"), 112, 2}, {CSwap, N_("Swap"), 80, 2},
+                thr, pid, user};
     case TDisk: return {name, {CWritten, N_("Bytes Written"), 112, 2}, {CRead, N_("Bytes Read"), 112, 2}, pid, user};
     case TNetwork: return {name, {CSockets, N_("Sockets"), 72, 2}, thr, pid, user};
-    case TGpu: return {name, {CGpu, "% GPU", 70, 2}, {CGpuMem, N_("GPU Memory"), 104, 2}, {CGpuTime, N_("GPU Time"), 92, 2}, pid, user};
+    case TGpu: return {name, {CGpu, "% GPU", 70, 2}, {CGpuMem, N_("GPU Memory"), 104, 2},
+                       {CGpuTime, N_("GPU Time"), 92, 2}, pid, user};
     default: return {name, {CCpu, "% CPU", 70, 2}, {CCpuTime, N_("CPU Time"), 92, 2}, thr, pid, user};
     }
 }
@@ -61,7 +64,8 @@ enum View { VAll, VTree, VMine, VSystem, VOthers, VActive, ViewCount };
 const char* const kViewNames[] = {N_("All Processes"), N_("All Processes, Hierarchically"), N_("My Processes"),
                                   N_("System Processes"), N_("Other User Processes"), N_("Active Processes")};
 const int kEvery[] = {1, 2, 5};
-const char* const kEveryNames[] = {N_("Update Very Often (1 sec)"), N_("Update Often (2 sec)"), N_("Update Normally (5 sec)")};
+const char* const kEveryNames[] = {N_("Update Very Often (1 sec)"), N_("Update Often (2 sec)"),
+                                   N_("Update Normally (5 sec)")};
 
 enum Act {
     ActQuitProcess = 1, ActInspect, ActFind,
@@ -83,8 +87,17 @@ std::string utf8(uint32_t c) {
     std::string s;
     if (c < 0x80) s += (char)c;
     else if (c < 0x800) { s += (char)(0xC0 | (c >> 6)); s += (char)(0x80 | (c & 0x3F)); }
-    else if (c < 0x10000) { s += (char)(0xE0 | (c >> 12)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
-    else { s += (char)(0xF0 | (c >> 18)); s += (char)(0x80 | ((c >> 12) & 0x3F)); s += (char)(0x80 | ((c >> 6) & 0x3F)); s += (char)(0x80 | (c & 0x3F)); }
+    else if (c < 0x10000) {
+        s += (char)(0xE0 | (c >> 12));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
+    else {
+        s += (char)(0xF0 | (c >> 18));
+        s += (char)(0x80 | ((c >> 12) & 0x3F));
+        s += (char)(0x80 | ((c >> 6) & 0x3F));
+        s += (char)(0x80 | (c & 0x3F));
+    }
     return s;
 }
 
@@ -199,7 +212,8 @@ private:
     struct CItem { std::string label; int act = 0; bool disabled = false, sep = false, checked = false; };
     struct { bool open = false; float x = 0, y = 0; std::vector<CItem> items; } menu_;
     struct { bool open = false; std::string title, msg; std::vector<std::pair<std::string, int>> buttons; } alert_;
-    void alert(const std::string& title, const std::string& msg, std::vector<std::pair<std::string, int>> buttons = {}) {
+    void alert(const std::string& title, const std::string& msg,
+               std::vector<std::pair<std::string, int>> buttons = {}) {
         if (buttons.empty()) buttons = {{tr("OK"), 0}};
         alert_ = {true, title, msg, std::move(buttons)};
         menu_.open = false;
@@ -343,7 +357,8 @@ void ActivityMonitor::quitProcess() {
     const am::Proc* p = selected();
     if (!p) return;
     if (p->kernel || p->pid == 1) {
-        alert(trf("“%1” can't be quit.", p->name), tr("It is part of the system: quitting it would stop the computer."));
+        alert(trf("“%1” can't be quit.", p->name),
+              tr("It is part of the system: quitting it would stop the computer."));
         return;
     }
     pendingPid_ = p->pid;
@@ -364,7 +379,8 @@ void ActivityMonitor::signalProcess(int pid, int sig, bool admin) {
         const char* argv[] = {"pkexec", "kill", "-s", sig == SIGKILL ? "KILL" : "TERM", spid.c_str(), nullptr};
         GError* err = nullptr;
         if (!g_spawn_async(nullptr, (gchar**)argv, nullptr, G_SPAWN_SEARCH_PATH, nullptr, nullptr, nullptr, &err)) {
-            alert(tr("The process couldn't be quit."), err && err->message ? std::string(err->message) : trf("%1 couldn't be started.", "pkexec"));
+            alert(tr("The process couldn't be quit."),
+                  err && err->message ? std::string(err->message) : trf("%1 couldn't be started.", "pkexec"));
             if (err) g_error_free(err);
             return;
         }
@@ -509,7 +525,8 @@ bool ActivityMonitor::key(const platform::InputEvent& e) {
     if (cmd && searching_) {   // the field's own: select all, the clipboard, deleting / moving to the ends
         uint32_t k = e.latin ? e.latin : e.keysym;
         if (k >= 'A' && k <= 'Z') k += 'a' - 'A';
-        if ((k == 'a' || k == 'c' || k == 'x' || k == 'v' || e.keysym == XKB_KEY_BackSpace || e.keysym == XKB_KEY_Left ||
+        if ((k == 'a' || k == 'c' || k == 'x' || k == 'v' || e.keysym == XKB_KEY_BackSpace ||
+             e.keysym == XKB_KEY_Left ||
              e.keysym == XKB_KEY_Right) &&
             textKey(query_, e, [this] { scroll_ = 0; rebuild(); })) {
             caretT0_ = now();
@@ -550,7 +567,8 @@ bool ActivityMonitor::key(const platform::InputEvent& e) {
     case XKB_KEY_Home: select(rows_.empty() ? -1 : 0); return true;
     case XKB_KEY_End: select((int)rows_.size() - 1); return true;
     case XKB_KEY_Page_Up: select(std::max(0, r - (int)((table_.h - topPad_) / kRowH))); return true;
-    case XKB_KEY_Page_Down: select(std::min((int)rows_.size() - 1, r + (int)((table_.h - topPad_) / kRowH))); return true;
+    case XKB_KEY_Page_Down: select(std::min((int)rows_.size() - 1, r + (int)((table_.h - topPad_) / kRowH)));
+        return true;
     case XKB_KEY_Return: case XKB_KEY_KP_Enter: action(ActInspect); return true;
     case XKB_KEY_Escape: selPid_ = -1; redraw(); return true;
     }
@@ -579,7 +597,8 @@ std::vector<Menu> ActivityMonitor::menus() {
     view.push_back(item(tr("Quit Process"), "⌥⌘Q", ActQuitProcess, !p || p->kernel));
     view.push_back(item(tr("Inspect Process"), "⌘I", ActInspect, !p));
     view.push_back(sep);
-    for (int t = 0; t < TabCount; t++) view.push_back(item(tr(kTabNames[t]), "⌘" + std::to_string(t + 1), ActTab + t, false, tab_ == t));
+    for (int t = 0; t < TabCount; t++)
+        view.push_back(item(tr(kTabNames[t]), "⌘" + std::to_string(t + 1), ActTab + t, false, tab_ == t));
     view.push_back(sep);
     for (int v = 0; v < ViewCount; v++) view.push_back(item(tr(kViewNames[v]), "", ActView + v, false, view_ == v));
     view.push_back(sep);
@@ -662,7 +681,8 @@ std::vector<std::pair<float, float>> ActivityMonitor::columnGeometry(float width
 void ActivityMonitor::drawProcIcon(const am::Proc& p, const Rect& f) {
     auto& R = r();
     if (p.kernel) {
-        symbol(f.inset(f.w > 24 ? 3 : 2), f.w > 24 ? "logo.velocity" : "logo.velocity-small", fg(0.65f), 0);   // the system itself
+        // the system itself
+        symbol(f.inset(f.w > 24 ? 3 : 2), f.w > 24 ? "logo.velocity" : "logo.velocity-small", fg(0.65f), 0);
         return;
     }
     const auto& all = apps::all();
@@ -827,15 +847,18 @@ void ActivityMonitor::buildPanel(ui::Node& content) {
         Color lc = me.level() == 2 ? kRed : me.level() == 1 ? kYellow : kGreen;
         stats({{tr("Physical Memory:"), am::bytes(me.total), kInk}, {tr("Memory Used:"), am::bytes(me.used), kInk},
                {tr("Cached Files:"), am::bytes(me.cached), kInk}, {tr("Swap Used:"), am::bytes(me.swapUsed), kInk}});
-        graphBox(me.pressure >= 0 ? trf("MEMORY PRESSURE  %1", am::percent(me.pressure)) : tr("MEMORY PRESSURE"), TMemory);
+        graphBox(me.pressure >= 0 ? trf("MEMORY PRESSURE  %1", am::percent(me.pressure)) : tr("MEMORY PRESSURE"),
+                 TMemory);
         stats({{tr("App Memory:"), am::bytes(me.app), kInk}, {tr("Wired Memory:"), am::bytes(me.wired), kInk},
                {tr("Compressed:"), am::bytes(me.compressed), kInk},
-               {tr("Pressure:"), me.level() == 2 ? tr("Critical") : me.level() == 1 ? tr("Warning") : tr("Normal"), lc}});
+               {tr("Pressure:"), me.level() == 2 ? tr("Critical") : me.level() == 1 ? tr("Warning") : tr("Normal"),
+                lc}});
         break;
     }
     case TDisk:
         stats({{tr("Reads in:"), am::count(m.disk.a), kInk}, {tr("Writes out:"), am::count(m.disk.b), kInk},
-               {tr("Reads in/sec:"), am::count(m.diskRate.a), kBlue}, {tr("Writes out/sec:"), am::count(m.diskRate.b), kRed}});
+               {tr("Reads in/sec:"), am::count(m.diskRate.a), kBlue},
+               {tr("Writes out/sec:"), am::count(m.diskRate.b), kRed}});
         graphBox(tr("DATA READ / WRITTEN"), TDisk);
         stats({{tr("Data read:"), am::bytes((long long)m.disk.bytesA), kInk},
                {tr("Data written:"), am::bytes((long long)m.disk.bytesB), kInk},
@@ -852,19 +875,22 @@ void ActivityMonitor::buildPanel(ui::Node& content) {
         }
         char temp[32] = "—";
         if (g->temp >= 0) snprintf(temp, sizeof temp, "%.0f °C", g->temp);
-        stats({{g->busyFromProcs ? tr("Your apps:") : tr("Utilization:"), g->busy < 0 ? "—" : am::percent(g->busy), kPurple},
+        stats({{g->busyFromProcs ? tr("Your apps:") : tr("Utilization:"), g->busy < 0 ? "—" : am::percent(g->busy),
+                kPurple},
                {tr("Clock:"), am::mhz(g->freq), kInk}, {tr("Max clock:"), am::mhz(g->maxFreq), kInk},
                {tr("Temperature:"), temp, kInk}});
         graphBox(tr("GPU LOAD") + "  " + g->name, TGpu);
         std::string memTotal = g->memTotal > 0 ? am::bytes(g->memTotal) : g->integrated ? tr("Shared") : "—";
-        stats({{g->integrated ? tr("Used by your apps:") : tr("Memory used:"), am::bytes(g->memUsed), g->memTotal > 0 ? kYellow : kInk},
+        stats({{g->integrated ? tr("Used by your apps:") : tr("Memory used:"), am::bytes(g->memUsed),
+                g->memTotal > 0 ? kYellow : kInk},
                {tr("GPU memory:"), memTotal, kInk}, {tr("Processes:"), std::to_string(g->clients), kInk},
                {tr("Driver:"), g->driver, kInk}});
         break;
     }
     default:
         stats({{tr("Packets in:"), am::count(m.net.a), kInk}, {tr("Packets out:"), am::count(m.net.b), kInk},
-               {tr("Packets in/sec:"), am::count(m.netRate.a), kBlue}, {tr("Packets out/sec:"), am::count(m.netRate.b), kRed}});
+               {tr("Packets in/sec:"), am::count(m.netRate.a), kBlue},
+               {tr("Packets out/sec:"), am::count(m.netRate.b), kRed}});
         graphBox(tr("DATA RECEIVED / SENT"), TNetwork);
         stats({{tr("Data received:"), am::bytes((long long)m.net.bytesA), kInk},
                {tr("Data sent:"), am::bytes((long long)m.net.bytesB), kInk},
@@ -906,7 +932,8 @@ void ActivityMonitor::build(ui::Node& root, bool focused) {
         R.rect({f.x + 8, f.bottom() - 1, f.w - 16, 1}, 0, kLine);
         R.captureBackdrop();   // the capsules refract the rows under them
     });
-    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, 84).padEdge(YGEdgeRight, 12).gap(10).align(YGAlignCenter).hit("title");
+    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, 84).padEdge(YGEdgeRight, 12).gap(10)
+        .align(YGAlignCenter).hit("title");
     // fixed widths left and right of the tabs, so they stay put whatever the view or the search; a narrow
     // window (or long tab names) takes it from the search field first, then from the title
     bool fieldShown = searching_ || !query_.text.empty();
@@ -978,12 +1005,14 @@ void ActivityMonitor::build(ui::Node& root, bool focused) {
         bool active = searching_;
         sf.onPaint([this, &R, active](const Rect& f) {
             capsule(R, f);
-            if (active) R.rectBorder(f.inset(-1.5f), 19.5f, Color::black(0), 2.f, Color{kAccent.r, kAccent.g, kAccent.b, 0.7f});
+            if (active)
+                R.rectBorder(f.inset(-1.5f), 19.5f, Color::black(0), 2.f, Color{kAccent.r, kAccent.g, kAccent.b, 0.7f});
             symbol({f.x + 10, f.cy() - 6.5f, 13, 13}, "magnifyingglass", fg(0.6f), 103);
         });
         sf.add(L.box().w(16));
         const std::string& qt = query_.text;
-        ui::Node& q = L.label(qt.empty() ? tr("Search") : qt, Regular, 13, qt.empty() ? fg(0.35f) : kInk).grow().shrink(1);
+        ui::Node& q = L.label(qt.empty() ? tr("Search") : qt, Regular, 13, qt.empty() ? fg(0.35f) : kInk).grow()
+            .shrink(1);
         if (active)
             q.onPaintAfter([this, &R](const Rect& f) {
                 const std::string& t = query_.text;
@@ -1024,7 +1053,9 @@ void ActivityMonitor::build(ui::Node& root, bool focused) {
             h.add(L.label(tr(cols[c].title), on ? Semibold : Medium, 11.5f, on ? kInk : kInk2).shrink(1));
             if (on) {
                 ui::Node& ch = L.box().size(9, 9);
-                ch.onPaint([this, desc](const Rect& f) { symbol(f, desc ? "chevron.down" : "chevron.up", kInk2, desc ? 102 : 104); });
+                ch.onPaint([this, desc](const Rect& f) {
+                    symbol(f, desc ? "chevron.down" : "chevron.up", kInk2, desc ? 102 : 104);
+                });
                 h.add(ch);
             }
             head.add(h);
@@ -1098,7 +1129,8 @@ void ActivityMonitor::buildInfo(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
     const Rect W = window();
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-info").fade(infoP_.alpha).inert(!infoP_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-info").fade(infoP_.alpha)
+        .inert(!infoP_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     const float cardW = 440;
     ui::Node& card = L.box().column().w(cardW).pad(20, 18).gap(4).hit("info:card");
@@ -1133,7 +1165,8 @@ void ActivityMonitor::buildInfo(ui::Node& root) {
             }
         };
         std::string parent = "—";
-        if (const am::Proc* pp = mon_.find(copy.ppid); pp && copy.ppid != copy.pid) parent = pp->name + " (" + std::to_string(pp->pid) + ")";
+        if (const am::Proc* pp = mon_.find(copy.ppid); pp && copy.ppid != copy.pid)
+            parent = pp->name + " (" + std::to_string(pp->pid) + ")";
         long hz = sysconf(_SC_CLK_TCK);
         std::string started = "—";
         if (!copy.kernel) {
@@ -1223,14 +1256,16 @@ void ActivityMonitor::buildAlert(ui::Node& root) {
     auto& L = layout();
     auto& R = r();
     const Rect W = window();
-    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha).inert(!alertShown_.open);
+    ui::Node& dim = L.box().absolute(0, 0).size(W.w, W.h).center().hit("dismiss-alert").fade(alertShown_.alpha)
+        .inert(!alertShown_.open);
     dim.onPaint([&R](const Rect& f) { R.rect(f, kWinR, Color::black(0.25f)); });
     // the last button is the default (Force Quit in red)
     std::vector<AlertButton> btns;
     for (size_t i = 0; i < alert_.buttons.size(); i++) {
         const std::string& label = alert_.buttons[i].first;
         bool def = i + 1 == alert_.buttons.size();
-        btns.push_back({label, "alert:" + std::to_string(i), def, label == tr("Cancel"), true, def && label == tr("Force Quit")});
+        btns.push_back({label, "alert:" + std::to_string(i), def, label == tr("Cancel"), true,
+                        def && label == tr("Force Quit")});
     }
     ui::Node& card = alertCard(alert_.title, alert_.msg, btns, {}, alert_.buttons.size() > 2 ? 320 : 280);
     card.zoom(alertShown_.zoom);

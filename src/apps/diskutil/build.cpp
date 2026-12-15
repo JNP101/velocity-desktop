@@ -39,7 +39,8 @@ void DiskUtility::build(ui::Node& root, bool focused) {
         scrollEdge(R, {f.x, f.y, f.w, f.h + 8}, kContent, 0);
         R.captureBackdrop();
     });
-    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, 10).padEdge(YGEdgeRight, 12).gap(10).align(YGAlignCenter).hit("title");
+    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, 10).padEdge(YGEdgeRight, 12).gap(10)
+        .align(YGAlignCenter).hit("title");
     buildToolbar(tb, t);
     overlay.add(tb);
     stack.add(overlay);
@@ -73,7 +74,8 @@ void DiskUtility::buildSidebar(ui::Node& root, bool focused, float toolbarH) {
     for (size_t i = 0; i < items_.size(); i++) {
         const Item& it = items_[i];
         if (it.kind == K::Header) {
-            ui::Node& hd = L.box().h(19).padEdge(YGEdgeLeft, 8).justify(YGJustifyCenter).margin(YGEdgeTop, firstHeader ? 2 : 13);
+            ui::Node& hd = L.box().h(19).padEdge(YGEdgeLeft, 8).justify(YGJustifyCenter)
+                .margin(YGEdgeTop, firstHeader ? 2 : 13);
             hd.key(it.key);
             hd.add(L.label(it.label, Semibold, 11, fg(0.38f)));
             side.add(hd);
@@ -100,14 +102,17 @@ void DiskUtility::buildSidebar(ui::Node& root, bool focused, float toolbarH) {
             bool open = !folded_.count(it.key);
             bool white = sel && focused;
             tri.onPaint([this, open, white](const Rect& f) {
-                symbol(f.inset(2), open ? "chevron.down" : "chevron.right", white ? Color::white(0.85f) : fg(0.45f), open ? 102 : 107);
+                symbol(f.inset(2), open ? "chevron.down" : "chevron.right", white ? Color::white(0.85f) : fg(0.45f),
+                       open ? 102 : 107);
             });
         }
         row.add(tri);
         ui::Node& ic = L.box().size(18, 18);
         std::string sym = it.sym;
         bool white = sel && focused;
-        ic.onPaint([this, sym, white](const Rect& f) { symbol(f.inset(1), sym, white ? Color::white() : kAccent, 116); });
+        ic.onPaint([this, sym, white](const Rect& f) {
+            symbol(f.inset(1), sym, white ? Color::white() : kAccent, 116);
+        });
         if (it.dim) ic.fade(0.5f);
         row.add(ic);
         Color tc = white ? Color::white() : it.dim ? fg(0.5f) : kInk;
@@ -172,7 +177,8 @@ void DiskUtility::buildToolbar(ui::Node& tb, const Target& t) {
     };
     bool mounted = isMounted(t);
     bool luks = t.kind == K::Volume && t.vol->fs == "crypto_LUKS";
-    const char* mountSym = luks ? (t.vol->clearId.empty() ? "lock.open" : "lock") : mounted ? "eject.fill" : "arrow.down.circle";
+    const char* mountSym = luks ? (t.vol->clearId.empty() ? "lock.open" : "lock") : mounted ? "eject.fill"
+        : "arrow.down.circle";
     group({{"tb:add", "plus", 0, canAdd(t), ""}, {"tb:del", "minus", 0, canDelete(t), ""}});
     group({{"tb:aid", "stethoscope", 0, canFirstAid(t), ""},
            {"tb:part", "chart.pie", 0, canPartition(t), ""},
@@ -383,18 +389,23 @@ void DiskUtility::buildPartList(ui::Node& col, const dk::Disk& d) {
         }
         box.add(r);
     };
-    row({{tr("Name"), 0}, {tr("Device"), 90}, {tr("Format"), 150}, {tr("Mount Point"), 130}, {tr("Size"), 80}}, true, "", false,
+    row({{tr("Name"), 0}, {tr("Device"), 90}, {tr("Format"), 150}, {tr("Mount Point"), 130}, {tr("Size"), 80}}, true,
+        "", false,
         Color::black(0));
     int i = 0;
     for (auto& v : d.vols) {
         if (v.kind == dk::VKind::Extended) continue;
         if (v.kind == dk::VKind::Free) {
-            row({{tr("Free Space"), 0}, {"", 90}, {"", 150}, {"", 130}, {sizeStr(v.size), 80}}, false, "", false, freeColor());
+            row({{tr("Free Space"), 0}, {"", 90}, {"", 150}, {"", 130}, {sizeStr(v.size), 80}}, false, "", false,
+                freeColor());
             continue;
         }
-        std::string fs = v.fs == "crypto_LUKS" && !v.clearFs.empty() ? fsName(v.clearFs) + " 🔒" : fsName(v.fs, v.fsVersion);
-        std::string mp = !v.clearMounts.empty() ? v.clearMounts[0] : !v.mounts.empty() ? v.mounts[0] : v.swapOn ? "[SWAP]" : "";
-        row({{v.name().empty() ? tr("Untitled") : v.name(), 0}, {v.device.substr(v.device.rfind('/') + 1), 90}, {fs, 150},
+        std::string fs = v.fs == "crypto_LUKS" && !v.clearFs.empty() ? fsName(v.clearFs) + " 🔒"
+            : fsName(v.fs, v.fsVersion);
+        std::string mp = !v.clearMounts.empty() ? v.clearMounts[0] : !v.mounts.empty() ? v.mounts[0] : v.swapOn
+            ? "[SWAP]" : "";
+        row({{v.name().empty() ? tr("Untitled") : v.name(), 0}, {v.device.substr(v.device.rfind('/') + 1), 90},
+             {fs, 150},
              {mp, 130}, {sizeStr(v.size), 80}},
             false, "pick:v:" + v.id, false, segColor(i++));
     }
@@ -437,12 +448,15 @@ void DiskUtility::buildActions(ui::Node& col, const Target& t) {
         break;
     case K::Volume:
         if (t.vol->fs == "crypto_LUKS")
-            acts.push_back({t.vol->clearId.empty() ? "act:unlock" : "act:lock", t.vol->clearId.empty() ? tr("Unlock…") : tr("Lock")});
-        if (labelOk(t.vol->clearId.empty() ? t.vol->fs : t.vol->clearFs) && t.vol->fs != "LVM2_member" && t.vol->fs != "zfs_member")
+            acts.push_back({t.vol->clearId.empty() ? "act:unlock" : "act:lock",
+                            t.vol->clearId.empty() ? tr("Unlock…") : tr("Lock")});
+        if (labelOk(t.vol->clearId.empty() ? t.vol->fs : t.vol->clearFs) && t.vol->fs != "LVM2_member" &&
+            t.vol->fs != "zfs_member")
             acts.push_back({"act:rename", tr("Rename…")});
         if (t.vol->fs == "LVM2_member" && !t.vol->vg.empty()) acts.push_back({"act:showvg", tr("Show Volume Group")});
         if (t.vol->fs == "zfs_member" && !t.vol->pool.empty()) acts.push_back({"act:showpool", tr("Show Pool")});
-        if (t.vol->kind == dk::VKind::Partition && !t.vol->system && t.vol->fs != "LVM2_member" && t.vol->fs != "zfs_member" &&
+        if (t.vol->kind == dk::VKind::Partition && !t.vol->system && t.vol->fs != "LVM2_member" &&
+            t.vol->fs != "zfs_member" &&
             t.vol->fs != "crypto_LUKS" && !t.vol->mounted() && !t.vol->swapOn &&
             dk::state().lvmModule)
             acts.push_back({"act:newvg", tr("Use for a Volume Group…")});
@@ -630,7 +644,8 @@ void DiskUtility::buildSheet(ui::Node& root) {
     ui::Node& ic = L.box().size(44, 44);
     bool warn = s.risky || s.failed;
     ic.onPaint([this, warn](const Rect& f) {
-        symbol(f.inset(4), warn ? "exclamationmark.triangle.fill" : "internaldrive", warn ? Color::rgb(255, 159, 10) : kAccent, 116);
+        symbol(f.inset(4), warn ? "exclamationmark.triangle.fill" : "internaldrive",
+               warn ? Color::rgb(255, 159, 10) : kAccent, 116);
     });
     top.add(ic);
     ui::Node& words = L.box().column().grow().shrink(1).gap(5);
@@ -672,7 +687,8 @@ void DiskUtility::buildSheet(ui::Node& root) {
                     if (idx < 12) fieldRects_[idx] = r;
                     symbol({r.right() - 20, r.cy() - 6, 10, 12}, "chevron.up.chevron.down", fg(0.6f), 0);
                 });
-                box.add(L.label(f.sel >= 0 && f.sel < (int)f.options.size() ? f.options[f.sel] : "", Regular, 13, kInk).shrink(1));
+                box.add(L.label(f.sel >= 0 && f.sel < (int)f.options.size() ? f.options[f.sel] : "", Regular, 13, kInk)
+                        .shrink(1));
                 row.add(box);
             } else {
                 bool on = f.on;

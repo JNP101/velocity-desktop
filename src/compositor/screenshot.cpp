@@ -300,7 +300,8 @@ void savePictures(Server* s, std::vector<Picture> pics, bool clipboard) {
                 if (!copied) delete png;
             }
         }
-        run("canberra-gtk-play -i screen-capture & " + quote(shell) + " --send screenshot " + quote(first) + (copied ? " copied" : ""));
+        run("canberra-gtk-play -i screen-capture & " + quote(shell) + " --send screenshot " + quote(first) +
+            (copied ? " copied" : ""));
     }).detach();
 }
 
@@ -474,7 +475,8 @@ static void drawBar(Server* s, Shot* sh) {
     sh->drawnMode = sh->mode;
     float scale = sh->out->out->scale;
     const int W = barWidth() + 2 * kBarShadow, H = kBarH + 2 * kBarShadow;
-    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(W * scale), (int)std::ceil(H * scale));
+    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(W * scale),
+                                                       (int)std::ceil(H * scale));
     cairo_t* cr = cairo_create(surf);
     cairo_scale(cr, scale, scale);
     cairo_translate(cr, kBarShadow, kBarShadow);
@@ -555,7 +557,8 @@ static void drawLabel(Server* s, Shot* sh, const wlr_box& b) {
     const int W = tw + 16, H = th + 8;
     if (text != sh->labelText || !sh->label) {
         sh->labelText = text;
-        cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(W * scale), (int)std::ceil(H * scale));
+        cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(W * scale),
+                                                           (int)std::ceil(H * scale));
         cairo_t* cr = cairo_create(surf);
         cairo_scale(cr, scale, scale);
         roundRect(cr, 0, 0, W, H, H / 2.0);
@@ -603,7 +606,8 @@ static void refresh(Server* s) {
             wlr_scene_node_set_position(&sh->dim[i]->node, d[i].x, d[i].y);
             wlr_scene_node_set_enabled(&sh->dim[i]->node, d[i].width > 0 && d[i].height > 0);
         }
-        wlr_box e[4] = {{b.x, b.y, b.width, 1}, {b.x, b.y + b.height - 1, b.width, 1}, {b.x, b.y, 1, b.height}, {b.x + b.width - 1, b.y, 1, b.height}};
+        wlr_box e[4] = {{b.x, b.y, b.width, 1}, {b.x, b.y + b.height - 1, b.width, 1}, {b.x, b.y, 1, b.height},
+                        {b.x + b.width - 1, b.y, 1, b.height}};
         for (int i = 0; i < 4; i++) {
             wlr_scene_rect_set_size(sh->edge[i], e[i].width, e[i].height);
             wlr_scene_node_set_position(&sh->edge[i]->node, e[i].x, e[i].y);
@@ -746,7 +750,8 @@ static void captureBox(Server* s, wlr_box b) {
 // Alt held when picking: the frame alone, no shadow .
 constexpr double kCornerR = 10;   // deco.cpp kRadius: the frame's corners
 
-static bool renderItems(Server* s, const std::vector<SceneItem>& items, const wlr_box& box, int bw, int bh, Picture& out) {
+static bool renderItems(Server* s, const std::vector<SceneItem>& items, const wlr_box& box, int bw, int bh,
+                        Picture& out) {
     const wlr_drm_format* fmt = argbFormat(s);
     wlr_buffer* buf = fmt ? wlr_allocator_create_buffer(s->allocator, bw, bh, fmt) : nullptr;
     if (!buf) return false;
@@ -811,7 +816,8 @@ static bool windowPicture(Server* s, View* v, bool shadow, Picture& out) {
     }
     if (box.width < 2 || box.height < 2) return false;
     float scale = v->lastOutput ? v->lastOutput->out->scale : s->maxScale();
-    int bw = std::min(8192, (int)std::lround(box.width * scale)), bh = std::min(8192, (int)std::lround(box.height * scale));
+    int bw = std::min(8192, (int)std::lround(box.width * scale)),
+        bh = std::min(8192, (int)std::lround(box.height * scale));
     double kx = (double)bw / box.width, ky = (double)bh / box.height;
 
     Picture top;
@@ -964,7 +970,8 @@ bool Server::shotKey(uint32_t mods, xkb_keysym_t sym, bool pressed) {
     case XKB_KEY_Escape: destroyShot(this); return true;
     case XKB_KEY_space:   // portion <-> window (Space while picking)
         if (sh->oneWindow) return true;
-        if (sh->drag == Shot::None && !recMode(sh->mode)) setMode(this, sh->mode == Mode::Window ? Mode::Area : Mode::Window);
+        if (sh->drag == Shot::None && !recMode(sh->mode))
+            setMode(this, sh->mode == Mode::Window ? Mode::Area : Mode::Window);
         return true;
     case XKB_KEY_Return:
     case XKB_KEY_KP_Enter:

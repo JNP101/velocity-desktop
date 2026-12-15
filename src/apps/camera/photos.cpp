@@ -41,7 +41,9 @@ std::vector<std::string> list() {
         if (!e.is_regular_file(ec)) continue;
         found.push_back({e.last_write_time(ec), e.path().string()});
     }
-    std::sort(found.begin(), found.end(), [](auto& a, auto& b) { return a.first != b.first ? a.first > b.first : a.second > b.second; });
+    std::sort(found.begin(), found.end(), [](auto& a, auto& b) {
+        return a.first != b.first ? a.first > b.first : a.second > b.second;
+    });
     std::vector<std::string> out;
     for (auto& f : found) out.push_back(f.second);
     return out;

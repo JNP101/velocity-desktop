@@ -43,7 +43,8 @@ static std::string switchShortcut() {
 
 // a codepoint that sticks to the one before it (Thai vowel / tone marks, other combining marks)
 static bool attached(uint32_t c) {
-    return (c >= 0x0300 && c <= 0x036F) || c == 0x0E31 || (c >= 0x0E34 && c <= 0x0E3A) || (c >= 0x0E47 && c <= 0x0E4E) ||
+    return (c >= 0x0300 && c <= 0x036F) || c == 0x0E31 || (c >= 0x0E34 && c <= 0x0E3A) ||
+        (c >= 0x0E47 && c <= 0x0E4E) ||
            c == 0x200D || (c >= 0xFE00 && c <= 0xFE0F);
 }
 
@@ -64,7 +65,8 @@ std::vector<std::string> wrapLines(TextSystem& ts, Font f, float size, const std
                 if (j >= word.size()) break;
                 unsigned char n0 = (unsigned char)word[j];
                 uint32_t cp = n0 < 0x80 ? n0 : n0 < 0xE0 ? ((n0 & 0x1F) << 6) | (word[j + 1] & 0x3F)
-                            : n0 < 0xF0 && j + 2 < word.size() ? ((n0 & 0x0F) << 12) | ((word[j + 1] & 0x3F) << 6) | (word[j + 2] & 0x3F)
+                            : n0 < 0xF0 && j + 2 < word.size()
+                                ? ((n0 & 0x0F) << 12) | ((word[j + 1] & 0x3F) << 6) | (word[j + 2] & 0x3F)
                             : 0;
                 if (!attached(cp)) break;
             } while (true);
@@ -143,12 +145,15 @@ std::vector<Menu> Shell::desktopMenus() const {
     empty.disabled = !trashFull_;
     // made again whenever the bar is drawn or a menu opens (nothing compares these labels): follows the language
     return {
-        {tr("Files"), {{trf("About %1", "Velocity OS"), "", SAbout}, sep, {tr("Settings…"), "⌘,", SSettings}, sep, empty, sep,
+        {tr("Files"), {{trf("About %1", "Velocity OS"), "", SAbout}, sep, {tr("Settings…"), "⌘,", SSettings}, sep,
+                       empty, sep,
                        {trf("Quit %1", "Velocity Shell"), "⌘Q", SQuitShell}}},
         {tr("File"), {{tr("New Files Window"), "⌘N", SNewFiles}, {tr("New Terminal"), "⌘T", SNewTerminal}}},
-        {tr("Edit"), {{tr("Undo"), "⌘Z", 0, false, true}, {tr("Copy"), "⌘C", 0, false, true}, {tr("Paste"), "⌘V", 0, false, true}}},
+        {tr("Edit"), {{tr("Undo"), "⌘Z", 0, false, true}, {tr("Copy"), "⌘C", 0, false, true},
+                      {tr("Paste"), "⌘V", 0, false, true}}},
         {trc("menu", "View"), {{tr("as Icons"), "⌘1", 0, false, true}, {tr("as List"), "⌘2", 0, false, true}}},
-        {tr("Go"), {{tr("Home"), "⇧⌘H", SGoHome}, {tr("Desktop"), "⇧⌘D", SGoDesktop}, {tr("Documents"), "⇧⌘O", SGoDocuments},
+        {tr("Go"), {{tr("Home"), "⇧⌘H", SGoHome}, {tr("Desktop"), "⇧⌘D", SGoDesktop},
+                    {tr("Documents"), "⇧⌘O", SGoDocuments},
                     {tr("Downloads"), "⌥⌘L", SGoDownloads}, {tr("Applications"), "⇧⌘A", SLaunchpad}}},
         {tr("Window"), {{tr("Minimize"), "⌘M", 0, false, true}, {tr("Zoom"), "", 0, false, true}, sep,
                         {"Mission Control", "F3", SMissionControl}}},
@@ -196,7 +201,8 @@ void Shell::shellAction(int action) {
     case SLogOut: {
         auto act = action == SRestart ? sys::SessionAction::Restart
                  : action == SShutDown ? sys::SessionAction::ShutDown : sys::SessionAction::LogOut;
-        const std::string& what = action == SRestart ? tr("Restart") : action == SShutDown ? tr("Shut Down") : tr("Log Out");
+        const std::string& what = action == SRestart ? tr("Restart") : action == SShutDown ? tr("Shut Down")
+            : tr("Log Out");
         if (sys::hasSessionManager()) {   // GNOME shows its own confirmation (and a 60 s countdown)
             sys::sessionAction(act, failed(what));
         } else {
@@ -231,13 +237,16 @@ void Shell::shellAction(int action) {
                 std::string uri = "file://" + std::string(real ? real : p.c_str());
                 free(real);
                 platform::Surface* from = views_[single_ ? PWall : PBar].surf;
-                dpy_.activationToken(from, "org.velocityos.help", [uri](std::string token) { apps::openUri(uri, token); });
+                dpy_.activationToken(from, "org.velocityos.help", [uri](std::string token) {
+                    apps::openUri(uri, token);
+                });
                 return;
             }
         notify(trf("%1 Help", "Velocity"), tr("The README wasn't found next to velocity-shell."), 8, "Settings");
         break;
     }
-    case SUnavailable: notify(tr("Not in this preview"), tr("That command isn't implemented yet."), 8, "Settings"); break;
+    case SUnavailable: notify(tr("Not in this preview"), tr("That command isn't implemented yet."), 8, "Settings");
+        break;
     }
 }
 
@@ -286,7 +295,9 @@ void Shell::openTrayMenu(const std::string& h) {
             m.checked = e.checked;
             dockMenu_.push_back(m);
             int id = e.id;
-            dockMenuFns_.push_back(e.header || !e.enabled ? std::function<void()>() : [this, key, id] { tray_.menuEvent(key, id); });
+            dockMenuFns_.push_back(e.header || !e.enabled ? std::function<void()>() : [this, key, id] {
+                tray_.menuEvent(key, id);
+            });
         }
         dockMenuFor_ = h;
         redrawAll();
@@ -298,8 +309,10 @@ static std::string btSymbol(const std::string& icon) {
     if (icon.find("headset") != std::string::npos || icon.find("headphones") != std::string::npos) return "headphones";
     if (icon.find("audio") != std::string::npos) return "hifispeaker.fill";
     if (icon.find("keyboard") != std::string::npos) return "keyboard.fill";
-    if (icon.find("mouse") != std::string::npos || icon.find("tablet") != std::string::npos) return "computermouse.fill";
-    if (icon.find("gaming") != std::string::npos || icon.find("joystick") != std::string::npos) return "gamecontroller.fill";
+    if (icon.find("mouse") != std::string::npos || icon.find("tablet") != std::string::npos)
+        return "computermouse.fill";
+    if (icon.find("gaming") != std::string::npos || icon.find("joystick") != std::string::npos)
+        return "gamecontroller.fill";
     if (icon.find("phone") != std::string::npos) return "smartphone";
     if (icon.find("computer") != std::string::npos) return "desktopcomputer";
     if (icon.find("printer") != std::string::npos) return "printer.fill";
@@ -346,7 +359,8 @@ void Shell::checkWifiJoin() {
     } else if ((t > 4 && !w.connecting) || t > 45 || !w.enabled) {
         std::string ssid = wifiJoining_;
         wifiJoining_.clear();
-        if (w.enabled) notify(trf("Couldn't join “%1”", ssid), tr("The network didn't accept the connection."), 101, "");
+        if (w.enabled)
+            notify(trf("Couldn't join “%1”", ssid), tr("The network didn't accept the connection."), 101, "");
         redrawAll();
     }
 }
@@ -357,7 +371,8 @@ void Shell::openStatusMenu(const std::string& h) {
     menuOpen_ = -1;
     ccOpen_ = false;
     ncOpen_ = false;
-    auto add = [&](const std::string& label, std::function<void()> fn, bool checked = false, const std::string& right = "") {
+    auto add = [&](const std::string& label, std::function<void()> fn, bool checked = false, const std::string& right =
+                   "") {
         MenuEntry e{label, right, fn ? 1 : 0, false, !fn};
         e.checked = checked;
         dockMenu_.push_back(e);
@@ -444,7 +459,8 @@ void Shell::openStatusMenu(const std::string& h) {
         for (auto& v : vs) {
             std::string path = v.path;
             bool on = v.active || v.connecting;
-            add(v.connecting ? trf("%1 (Connecting…)", v.name) : v.name, [this, path, on] { vpnSwitch(path, !on); }, v.active,
+            add(v.connecting ? trf("%1 (Connecting…)", v.name) : v.name, [this, path, on] { vpnSwitch(path, !on); },
+                v.active,
                 v.kind);
         }
         sep();
@@ -484,8 +500,10 @@ void Shell::openStatusMenu(const std::string& h) {
                         btBusy_.insert(path);
                         sys::btConnect(path, !conn, [this, path, name](bool ok, const std::string& err) {
                             btBusy_.erase(path);
-                            if (!ok) notify(trf("Couldn't connect to “%1”", name), err.empty() ? tr("The request failed.") : err, 121, "");
-                            if (dockMenuFor_ == "status:bt") openStatusMenu("status:bt");   // how it went, in the open menu
+                            if (!ok) notify(trf("Couldn't connect to “%1”", name),
+                                            err.empty() ? tr("The request failed.") : err, 121, "");
+                            // how it went, in the open menu
+                            if (dockMenuFor_ == "status:bt") openStatusMenu("status:bt");
                             redrawAll();
                         });
                         redrawAll();
@@ -507,7 +525,8 @@ void Shell::openStatusMenu(const std::string& h) {
                 char mm[8];
                 snprintf(mm, sizeof mm, "%02lld", (long long)(m % 60));
                 // %1:%2 is hours:minutes
-                state = p.charging ? trf("%1:%2 until full", (long long)(m / 60), mm) : trf("%1:%2 remaining", (long long)(m / 60), mm);
+                state = p.charging ? trf("%1:%2 until full", (long long)(m / 60), mm)
+                    : trf("%1:%2 remaining", (long long)(m / 60), mm);
             } else state = p.charging ? tr("Charging") : tr("Calculating…");
             info(state);
             info(trf("Power Source: %1", p.onAC ? tr("Power Adapter") : tr("Battery")));
@@ -542,7 +561,9 @@ void Shell::openStatusMenu(const std::string& h) {
                 layoutBadge(i));
         }
         sep();
-        add(tr("Next Input Source"), [this] { setInputLayout((inputLayout_ + 1) % std::max<int>(1, (int)inputLayouts_.size())); },
+        add(tr("Next Input Source"), [this] {
+            setInputLayout((inputLayout_ + 1) % std::max<int>(1, (int)inputLayouts_.size()));
+        },
             false, switchShortcut());
         add(tr("Keyboard Settings…"), settingsPane("keyboard"));
     } else if (h == "status:desktops") {
@@ -732,7 +753,8 @@ void Shell::drawNotificationCenter() {
         float h = 14 + 17 + lines.size() * 16 + 12;
         Rect f{x0 + dx, cy, PW, h};
         std::string sfx = stackKey.empty() ? ":" + std::to_string(n.id) : ":" + stackKey;
-        bool hot = !ghost && (stackKey.empty() ? hotFor(sfx) : (hover_ == "nc:grp:" + stackKey || hover_ == "nc:gx:" + stackKey));
+        bool hot = !ghost && (stackKey.empty() ? hotFor(sfx)
+                              : (hover_ == "nc:grp:" + stackKey || hover_ == "nc:gx:" + stackKey));
         size_t hits0 = hits.size();
         if (!ghost) ncLast_[stackKey.empty() ? "n:" + std::to_string(n.id) : "g:" + stackKey] = f;
         R().shadow(f.offset(0, 6), 20, 16, Color::black(0.25f));
@@ -824,7 +846,8 @@ void Shell::drawNotificationCenter() {
         float from = ncY_.count("g:" + key) ? ncY_["g:" + key] : y;
         float hy = glide("h:" + key, y, from), hdx2 = enter(ncFade_["h:" + key]);
         Rect hdr{x0 + hdx2, hy, PW, 24};
-        ts_.drawIn(R(), Semibold, 12.5f, {hdr.x + 6, hdr.y, PW - 150, 24}, ts_.ellipsize(Semibold, 12.5f, name, PW - 150),
+        ts_.drawIn(R(), Semibold, 12.5f, {hdr.x + 6, hdr.y, PW - 150, 24},
+                   ts_.ellipsize(Semibold, 12.5f, name, PW - 150),
                    fg(0.9f), 0);
         Rect gx{hdr.x + PW - 24, hdr.y + 1, 22, 22};
         R().rect(gx, 11, fg(hover_ == "nc:gx:" + key ? 0.24f : 0.12f));
@@ -869,7 +892,9 @@ void Shell::ncLeave(const std::function<bool(const Note&)>& which) {
         std::string g = n.groupKey();   // the top of a closed stack
         auto gs = ncLast_.find("g:" + g);
         if (gs != ncLast_.end() && ncY_.count(gs->first) && stacks.insert(g).second) {
-            size_t count = std::count_if(history_.begin(), history_.end(), [&](const Note& x) { return x.groupKey() == g; });
+            size_t count = std::count_if(history_.begin(), history_.end(), [&](const Note& x) {
+                return x.groupKey() == g;
+            });
             const Note* top = nullptr;
             for (const Note& x : history_)
                 if (x.groupKey() == g) top = &x;   // the newest
@@ -906,7 +931,8 @@ void Shell::showAlert(const std::string& title, const std::string& message, cons
 void Shell::alertClick(const std::string& h) {
     if (!alert_.buttons.empty()) {   // an app's dialog: one of its buttons, Return (its default), Esc
         if (h.rfind("alert:btn:", 0) == 0) answerDialog(std::stoi(h.substr(10)));
-        else if (h == "alert:ok" && (alert_.def >= 0 || alert_.buttons.size() == 1)) answerDialog(std::max(0, alert_.def));
+        else if (h == "alert:ok" && (alert_.def >= 0 || alert_.buttons.size() == 1))
+            answerDialog(std::max(0, alert_.def));
         else if (h == "alert:cancel") answerDialog(alert_.cancel);   // none: closed (GTK's delete-event)
         redrawAll();
         return;
@@ -990,7 +1016,8 @@ void Shell::drawAlert() {
     const bool app = !alert_.buttons.empty();
     if (app) {
         int n = (int)alert_.buttons.size();
-        for (int i = 0; i < n; i++) btns.push_back({alert_.buttons[i], "alert:btn:" + std::to_string(i), i == alert_.def});
+        for (int i = 0; i < n; i++)
+            btns.push_back({alert_.buttons[i], "alert:btn:" + std::to_string(i), i == alert_.def});
         if (n == 1 && alert_.def < 0) btns[0].main = true;   // the only answer
     } else {
         btns = {{tr("Cancel"), "alert:cancel", false}, {alert_.ok, "alert:ok", true}};
@@ -998,7 +1025,8 @@ void Shell::drawAlert() {
     const float halfW = (AW - 2 * pad - 10) / 2;
     bool side = btns.size() <= 2;
     for (auto& b : btns) side = side && ts_.measure(Semibold, 13, b.label) <= halfW - 16;
-    if (side && btns.size() == 2 && btns[0].main && !btns[1].main) std::swap(btns[0], btns[1]);   // default on the right
+    // default on the right
+    if (side && btns.size() == 2 && btns[0].main && !btns[1].main) std::swap(btns[0], btns[1]);
     if (!side) {   // stacked: the default on top, the rest as the app ordered them
         std::stable_partition(btns.begin(), btns.end(), [](const Btn& b) { return b.main; });
         if (alert_.cancel >= 0) {   // Cancel last
@@ -1027,7 +1055,8 @@ void Shell::drawAlert() {
         if (alert_.kind == "warning" || alert_.kind == "error") {   // a caution badge on the app's icon
             Rect bd{ic.right() - 26, ic.bottom() - 26, 28, 28};
             R().shadow(bd.offset(0, 1), 6, 4, Color::black(0.25f));
-            symbol(bd, "exclamationmark.triangle.fill", alert_.kind == "error" ? Color::rgb(255, 69, 58) : Color::rgb(255, 204, 0), -1);
+            symbol(bd, "exclamationmark.triangle.fill",
+                   alert_.kind == "error" ? Color::rgb(255, 69, 58) : Color::rgb(255, 204, 0), -1);
         }
     } else {
         appIcon(ic, 8, "Settings");
@@ -1039,13 +1068,15 @@ void Shell::drawAlert() {
     y += 16;
     for (size_t i = 0; i < btns.size(); i++) {
         const Btn& b = btns[i];
-        Rect r = side ? (btns.size() == 1 ? Rect{P.x + pad, y, AW - 2 * pad, bh} : Rect{P.x + pad + i * (halfW + 10), y, halfW, bh})
+        Rect r = side ? (btns.size() == 1 ? Rect{P.x + pad, y, AW - 2 * pad, bh}
+                         : Rect{P.x + pad + i * (halfW + 10), y, halfW, bh})
                       : Rect{P.x + pad, y + i * (bh + bgap), AW - 2 * pad, bh};
         bool hot = hover_ == b.id;
         if (b.main) {
             R().rect(r, 15, !app && alert_.destructive ? Color::rgb(235, 64, 52) : kMenuAccent);
             if (hot) R().rect(r, 15, Color::white(0.10f));
-            ts_.drawIn(R(), Semibold, 13, r.inset(8, 0), ts_.ellipsize(Semibold, 13, b.label, r.w - 16), Color::white(), 1);
+            ts_.drawIn(R(), Semibold, 13, r.inset(8, 0), ts_.ellipsize(Semibold, 13, b.label, r.w - 16), Color::white(),
+                       1);
         } else {
             R().rect(r, 15, fg(hot ? 0.22f : 0.14f));
             ts_.drawIn(R(), Medium, 13, r.inset(8, 0), ts_.ellipsize(Medium, 13, b.label, r.w - 16), panelInk(), 1);
@@ -1113,7 +1144,8 @@ void Shell::drawAuth() {
         size_t n = 0;
         for (unsigned char c : auth_.password) n += (c & 0xC0) != 0x80;
         float x = text.x + 4;
-        for (size_t i = 0; i < n && x < text.right() - 6; i++, x += 10) r.rect({x - 3.5f, text.cy() - 3.5f, 7, 7}, 3.5f, fg(0.9f));
+        for (size_t i = 0; i < n && x < text.right() - 6; i++, x += 10)
+            r.rect({x - 3.5f, text.cy() - 3.5f, 7, 7}, 3.5f, fg(0.9f));
         text.x = x - 6;
     }
     if (!auth_.busy && std::fmod(now(), 1.0f) < 0.55f)   // caret
@@ -1122,7 +1154,10 @@ void Shell::drawAuth() {
     y = pf.bottom() + 8;
     if (!err.empty()) {
         y += 8;
-        for (auto& l : err) { ts_.drawIn(r, Regular, 11.5f, {P.x + pad, y, AW - 2 * pad, 15}, l, Color::rgb(255, 105, 97), 1); y += 15; }
+        for (auto& l : err) {
+            ts_.drawIn(r, Regular, 11.5f, {P.x + pad, y, AW - 2 * pad, 15}, l, Color::rgb(255, 105, 97), 1);
+            y += 15;
+        }
     }
     y += 16;
     float bw = (AW - 2 * pad - 10) / 2;
@@ -1154,7 +1189,8 @@ void Shell::drawSharePicker() {
     float textW = AW - 2 * pad - iconS - 14;
     auto title = wrapLines(ts_, Bold, 13, trf("“%1” wants to share your screen", app), textW);
     auto msg = wrapLines(ts_, Regular, 11.5f,
-                         trf("Choose what %1 can see. It sees everything shown there until you stop sharing.", app), textW);
+                         trf("Choose what %1 can see. It sees everything shown there until you stop sharing.", app),
+                             textW);
     float headH = std::max(iconS, title.size() * 17.f + 4 + msg.size() * 15.f);
 
     // one tile per screen, with that screen's picture
@@ -1191,7 +1227,8 @@ void Shell::drawSharePicker() {
     Rect badge{ic.right() - 20, ic.bottom() - 20, 24, 24};
     r.rect(badge, 12, Color::rgb(142, 68, 230));
     symbol(badge.inset(5.5f), "rectangle.on.rectangle", Color::white(), 0);
-    float tx = ic.right() + 14, y = P.y + pad + std::max(0.f, (iconS - (title.size() * 17.f + 4 + msg.size() * 15.f)) / 2);
+    float tx = ic.right() + 14, y = P.y + pad +
+        std::max(0.f, (iconS - (title.size() * 17.f + 4 + msg.size() * 15.f)) / 2);
     for (auto& l : title) { ts_.drawIn(r, Bold, 13, {tx, y, textW, 17}, l, panelInk(), 0); y += 17; }
     y += 4;
     for (auto& l : msg) { ts_.drawIn(r, Regular, 11.5f, {tx, y, textW, 15}, l, fg(0.70f), 0); y += 15; }
@@ -1199,7 +1236,8 @@ void Shell::drawSharePicker() {
 
     Color accent = kMenuAccent;
     if (!screens.empty()) {
-        ts_.drawIn(r, Semibold, 11.5f, {P.x + pad, y, AW - 2 * pad, 16}, screens.size() == 1 ? tr("Entire Screen") : tr("Entire Screens"),
+        ts_.drawIn(r, Semibold, 11.5f, {P.x + pad, y, AW - 2 * pad, 16},
+                   screens.size() == 1 ? tr("Entire Screen") : tr("Entire Screens"),
                    fg(0.55f), 0);
         y += 22;
         float gridW = cols * tileW + (cols - 1) * 18;
@@ -1228,7 +1266,8 @@ void Shell::drawSharePicker() {
             float cw = std::min(cap.w, ts_.measure(Medium, 12, caption) + 18);
             Rect pill{cap.cx() - cw / 2, cap.y, cw, cap.h};
             if (sel) r.rect(pill, 11, accent);
-            ts_.drawIn(r, Medium, 12, pill, ts_.ellipsize(Medium, 12, caption, cw - 12), sel ? Color::white() : panelInk(), 1);
+            ts_.drawIn(r, Medium, 12, pill, ts_.ellipsize(Medium, 12, caption, cw - 12),
+                       sel ? Color::white() : panelInk(), 1);
             hits.push_back({"share:src:" + std::to_string(i), {t.x - 4, t.y - 4, t.w + 8, t.h + 38}});
         }
         y += screensH - 22;

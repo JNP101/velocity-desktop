@@ -59,7 +59,9 @@ std::vector<std::string> families(const std::string& lang, bool mono) {
     FcObjectSetDestroy(os);
     FcPatternDestroy(pat);
     std::vector<std::string> out(names.begin(), names.end());
-    std::sort(out.begin(), out.end(), [](const std::string& a, const std::string& b) { return strcasecmp(a.c_str(), b.c_str()) < 0; });
+    std::sort(out.begin(), out.end(), [](const std::string& a, const std::string& b) {
+        return strcasecmp(a.c_str(), b.c_str()) < 0;
+    });
     return out;
 }
 

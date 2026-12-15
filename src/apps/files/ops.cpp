@@ -117,7 +117,8 @@ static std::string trashInfo(const std::string& trashed) {
 static std::vector<std::string> trashesFor(const std::string& path) {
     std::vector<std::string> out = {std::string(g_get_user_data_dir()) + "/Trash"};
     struct stat st, home;
-    if (lstat(path.c_str(), &st) != 0 || stat(g_get_user_data_dir(), &home) != 0 || st.st_dev == home.st_dev) return out;
+    if (lstat(path.c_str(), &st) != 0 || stat(g_get_user_data_dir(), &home) != 0 || st.st_dev == home.st_dev)
+        return out;
     std::string top = path;   // the disk's top folder: up while still on the same disk
     for (std::string up = parentOf(top); up != top; up = parentOf(top)) {
         struct stat su;
@@ -179,7 +180,8 @@ std::string trashOrigin(const std::string& trashed) {
             gchar* u = g_uri_unescape_string(line.c_str() + 5, nullptr);
             std::string r = u ? u : "";
             g_free(u);
-            // a disk's own Trash names it from the disk's top folder (<top>/.Trash-UID/files/x, <top>/.Trash/UID/files/x)
+            // a disk's own Trash names it from the disk's top folder (<top>/.Trash-UID/files/x,
+            // <top>/.Trash/UID/files/x)
             if (!r.empty() && r[0] != '/') {
                 std::string trash = parentOf(parentOf(trashed));
                 std::string top = parentOf(trash);
@@ -239,7 +241,8 @@ std::string emptyTrash() {
 size_t trashCount() {
     std::error_code ec;
     size_t n = 0;
-    for (auto it = fs::directory_iterator(trashFiles(), ec); !ec && it != fs::directory_iterator(); it.increment(ec)) n++;
+    for (auto it = fs::directory_iterator(trashFiles(), ec); !ec && it != fs::directory_iterator(); it.increment(ec))
+        n++;
     return n;
 }
 
@@ -418,7 +421,8 @@ void keepTimes(const std::string& to, const struct stat& st) {
 std::string copyFile(Transfer& t, const std::string& src, const std::string& to, const struct stat& st) {
     int in = ::open(src.c_str(), O_RDONLY | O_CLOEXEC);
     if (in < 0) return strerror(errno);
-    int out = ::open(to.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, st.st_mode & 07777 ? st.st_mode & 07777 : 0644);
+    int out = ::open(to.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC,
+                     st.st_mode & 07777 ? st.st_mode & 07777 : 0644);
     if (out < 0) {
         int e = errno;
         ::close(in);
@@ -438,7 +442,8 @@ std::string copyFile(Transfer& t, const std::string& src, const std::string& to,
         ssize_t n = -1;
         if (kernel) {
             n = copy_file_range(in, nullptr, out, nullptr, 4 << 20, 0);
-            if (n < 0 && (errno == EXDEV || errno == ENOSYS || errno == EINVAL || errno == EOPNOTSUPP || errno == EPERM)) {
+            if (n < 0 && (errno == EXDEV || errno == ENOSYS || errno == EINVAL || errno == EOPNOTSUPP ||
+                          errno == EPERM)) {
                 kernel = false;
                 continue;
             }
@@ -533,7 +538,8 @@ void runTransfer(std::shared_ptr<Transfer> t, std::vector<std::string> paths) {
             continue;
         }
         if (dir == src || dir.rfind(src + "/", 0) == 0) {
-            fail(t->move ? trf("“%1” can't be moved into itself.", name) : trf("“%1” can't be copied into itself.", name));
+            fail(t->move ? trf("“%1” can't be moved into itself.", name)
+                 : trf("“%1” can't be copied into itself.", name));
             t->finished++;
             continue;
         }
@@ -616,7 +622,9 @@ void runTransfer(std::shared_ptr<Transfer> t, std::vector<std::string> paths) {
         }
         // dragged out of the Trash: it no longer needs its "where from" note
         if (err.empty() && t->move && from == trashFiles()) unlink(trashInfo(src).c_str());
-        if (!err.empty()) fail(t->move ? trf("“%1” couldn't be moved: %2", name, err) : trf("“%1” couldn't be copied: %2", name, err));
+        if (!err.empty())
+            fail(t->move ? trf("“%1” couldn't be moved: %2", name, err)
+                 : trf("“%1” couldn't be copied: %2", name, err));
         if (exists(to) && (err.empty() || !t->move)) {
             std::lock_guard<std::mutex> l(t->m);
             t->created.push_back(to);

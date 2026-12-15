@@ -41,7 +41,8 @@ const KeyDef kBasic[5][4] = {
     {{"7", "7", "", Kind::Digit}, {"8", "8", "", Kind::Digit}, {"9", "9", "", Kind::Digit}, {"mul", "×", "", Kind::Op}},
     {{"4", "4", "", Kind::Digit}, {"5", "5", "", Kind::Digit}, {"6", "6", "", Kind::Digit}, {"sub", "−", "", Kind::Op}},
     {{"1", "1", "", Kind::Digit}, {"2", "2", "", Kind::Digit}, {"3", "3", "", Kind::Digit}, {"add", "+", "", Kind::Op}},
-    {{"mode", "", "", Kind::Digit}, {"0", "0", "", Kind::Digit}, {".", ".", "", Kind::Digit}, {"eq", "=", "", Kind::Op}},
+    {{"mode", "", "", Kind::Digit}, {"0", "0", "", Kind::Digit}, {".", ".", "", Kind::Digit},
+     {"eq", "=", "", Kind::Op}},
 };
 
 // mathematical notation, the same in every language (Thai too)
@@ -307,7 +308,8 @@ std::vector<Menu> CalculatorApp::menus() {
     };
     return {{tr("Edit"), {item(tr("Copy"), "⌘C", CmdCopy, eng_.error()), item(tr("Paste"), "⌘V", CmdPaste)}},
             {trc("menu", "View"),
-             {item(tr("Basic"), "⌘1", CmdBasic, false, !scientific_), item(tr("Scientific"), "⌘2", CmdScientific, false, scientific_),
+             {item(tr("Basic"), "⌘1", CmdBasic, false, !scientific_),
+              item(tr("Scientific"), "⌘2", CmdScientific, false, scientific_),
               separator(), item(tr("Show Thousands Separators"), "", CmdSeparators, false, eng_.separators)}}};
 }
 
@@ -360,7 +362,8 @@ void CalculatorApp::drawKey(const KeyDef& k, const Rect& f) {
     if (second_ && id == "ln") mine = Op::LogBase;
     bool on = wait != Op::None && wait == mine;
     bool lit = (id == "2nd" && second_) || (k.kind == Kind::Sci && on);
-    Color fill = k.kind == Kind::Op ? (on ? P.opOn : P.op) : k.kind == Kind::Top || lit ? P.top : k.kind == Kind::Sci ? P.sci : P.digit;
+    Color fill = k.kind == Kind::Op ? (on ? P.opOn : P.op) : k.kind == Kind::Top || lit ? P.top : k.kind == Kind::Sci
+        ? P.sci : P.digit;
     Color ink = k.kind == Kind::Op ? (on ? P.opOnInk : P.opInk) : P.ink;
     float rad = std::min(f.w, f.h) / 2;
     R.rect(f, rad, fill);
@@ -469,7 +472,9 @@ void CalculatorApp::build(ui::Node& root, bool focused) {
 
     // the display, which also moves the window
     ui::Node& disp = L.box().absolute(0, 0).size(W.w, padTop).hit("title");
-    disp.onPaint([this, pad](const Rect& f) { drawDisplay({f.x + pad, f.y + kTitleH, f.w - 2 * pad, f.h - kTitleH - 6}); });
+    disp.onPaint([this, pad](const Rect& f) {
+        drawDisplay({f.x + pad, f.y + kTitleH, f.w - 2 * pad, f.h - kTitleH - 6});
+    });
     root.add(disp);
 
     bool fading = false;

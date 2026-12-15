@@ -185,7 +185,8 @@ static void stopMirror(Server* s, Output* o) {
 }
 
 static void startMirror(Server* s, Output* o) {
-    if (wlr_output_layout_get(s->layout, o->out)) wlr_output_layout_remove(s->layout, o->out);   // its windows go to the main display
+    // its windows go to the main display
+    if (wlr_output_layout_get(s->layout, o->out)) wlr_output_layout_remove(s->layout, o->out);
     o->mirroring = true;
     if (!o->so) {
         o->so = wlr_scene_output_create(s->scene, o->out);
@@ -289,7 +290,8 @@ void Server::syncMirrors() {
             wlr_output_state_finish(&st);
         }
         double w = pw / k, h = ph / k;
-        wlr_scene_output_set_position(o->so, (int)std::lround(L.x - (w - L.width) / 2), (int)std::lround(L.y - (h - L.height) / 2));
+        wlr_scene_output_set_position(o->so, (int)std::lround(L.x - (w - L.width) / 2),
+                                      (int)std::lround(L.y - (h - L.height) / 2));
         o->mirrorCursorKey.clear();   // the pointer at the new scale
         wlr_output_schedule_frame(o->out);
     }
@@ -327,7 +329,8 @@ void Server::mirrorCursors() {
                     cairo_surface_flush(cs);
                     unsigned char* dst = cairo_image_surface_get_data(cs);
                     int stride = cairo_image_surface_get_stride(cs);
-                    for (uint32_t y = 0; y < img->height; y++) memcpy(dst + y * stride, img->buffer + y * img->width * 4, img->width * 4);
+                    for (uint32_t y = 0; y < img->height; y++)
+                        memcpy(dst + y * stride, img->buffer + y * img->width * 4, img->width * 4);
                     cairo_surface_mark_dirty(cs);
                     buf = cairoBuffer(cs);
                     own = true;
@@ -354,7 +357,8 @@ static void drawChooser(Server* s) {
     float scale = c->out ? c->out->out->scale : 1;
     const wlr_box& pb = c->box;
     const int M = kShadow;
-    int pw = std::max(1, (int)std::ceil((pb.width + 2 * M) * scale)), ph = std::max(1, (int)std::ceil((pb.height + 2 * M) * scale));
+    int pw = std::max(1, (int)std::ceil((pb.width + 2 * M) * scale)),
+        ph = std::max(1, (int)std::ceil((pb.height + 2 * M) * scale));
     cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, pw, ph);
     cairo_t* cr = cairo_create(surf);
     cairo_scale(cr, scale, scale);
@@ -388,7 +392,8 @@ static void drawChooser(Server* s) {
         pango_cairo_show_layout(cr, lay);
         g_object_unref(lay);
     }
-    static const char* kLabels[kModes] = {N_("Main Display Only"), NC_("screen mode", "Mirror"), N_("Extend"), N_("Other Screens Only")};
+    static const char* kLabels[kModes] =
+        {N_("Main Display Only"), NC_("screen mode", "Mirror"), N_("Extend"), N_("Other Screens Only")};
     Server::ScreenMode now = s->screenMode();
     for (int i = 0; i <= kSettings; i++) {
         wlr_box cb = c->cells[i];
@@ -455,7 +460,8 @@ static void drawChooser(Server* s) {
                 }
         }
         // the name (two lines at most), the key that picks it, and a check on the one in use
-        PangoLayout* lay = textLayout(cr, i == 1 ? trc("screen mode", "Mirror") : tr(kLabels[i]), 12.5, on, cb.width - 16);
+        PangoLayout* lay = textLayout(cr, i == 1 ? trc("screen mode", "Mirror") : tr(kLabels[i]), 12.5, on,
+                                      cb.width - 16);
         int tw, th;
         pango_layout_get_pixel_size(lay, &tw, &th);
         cairo_move_to(cr, x + 8, oy + sh + 16);
@@ -551,7 +557,8 @@ void Server::screenModeChooser() {
     const int kCardW = c->cardW;
     int pw = kModes * kCardW + 2 * kPad, ph = kTitleH + kCardH + kLinkH + 2 * kPad;
     c->box = {u.x + std::max(0, (u.width - pw) / 2), u.y + std::max(0, (u.height - ph) * 2 / 5), pw, ph};
-    for (int i = 0; i < kModes; i++) c->cells[i] = {c->box.x + kPad + i * kCardW, c->box.y + kPad + kTitleH, kCardW, kCardH};
+    for (int i = 0; i < kModes; i++)
+        c->cells[i] = {c->box.x + kPad + i * kCardW, c->box.y + kPad + kTitleH, kCardW, kCardH};
     c->cells[kSettings] = {c->box.x + kPad, c->box.y + kPad + kTitleH + kCardH + 4, kModes * kCardW, kLinkH - 4};
     c->tree = wlr_scene_tree_create(lDrag);
     c->panel = wlr_scene_buffer_create(c->tree, nullptr);

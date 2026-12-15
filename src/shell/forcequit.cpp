@@ -49,7 +49,8 @@ std::vector<int> flatpakPids(const std::string& appId) {
         if (e->d_name[0] == '.') continue;
         std::string inst = dir + "/" + e->d_name;
         std::string info = readFile(inst + "/info");
-        if (info.find("\nname=" + appId + "\n") == std::string::npos && info.rfind("[Application]\nname=" + appId + "\n", 0) != 0)
+        if (info.find("\nname=" + appId + "\n") == std::string::npos &&
+            info.rfind("[Application]\nname=" + appId + "\n", 0) != 0)
             continue;
         std::string bw = readFile(inst + "/bwrapinfo.json");
         size_t k = bw.find("\"child-pid\"");

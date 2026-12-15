@@ -53,7 +53,8 @@ bool parsePort(const std::string& s, Rule& r) {   // "8080", "8080/tcp", "8000:8
     } else {
         return false;
     }
-    if (a < 1 || a > 65535 || b < 0 || b > 65535 || p.find_first_not_of("0123456789:") != std::string::npos) return false;
+    if (a < 1 || a > 65535 || b < 0 || b > 65535 || p.find_first_not_of("0123456789:") != std::string::npos)
+        return false;
     r.port = a;
     r.portTo = b;
     r.proto = proto;
@@ -108,7 +109,8 @@ void readFiles(State& s) {   // what anyone can read: is it on, and the default 
     s.incoming = "deny";
     while (std::getline(d, l))
         if (l.rfind("DEFAULT_INPUT_POLICY=", 0) == 0)
-            s.incoming = l.find("ACCEPT") != std::string::npos ? "allow" : l.find("REJECT") != std::string::npos ? "reject" : "deny";
+            s.incoming = l.find("ACCEPT") != std::string::npos ? "allow" : l.find("REJECT") != std::string::npos
+                ? "reject" : "deny";
 }
 
 void parseStatus(const std::string& out, State& s) {
@@ -155,12 +157,15 @@ void fakeChange(std::function<void(State&)> change, Done done) {
 }
 
 // pkexec HELPER ARGS...: done with stdout, or the error (stderr's last line, or why it didn't start)
-void run(std::vector<std::string> argv, std::function<void(bool, const std::string& out, const std::string& err)> done) {
+void run(std::vector<std::string> argv,
+         std::function<void(bool, const std::string& out, const std::string& err)> done) {
     std::vector<const char*> a;
     for (auto& s : argv) a.push_back(s.c_str());
     a.push_back(nullptr);
     GError* e = nullptr;
-    GSubprocess* p = g_subprocess_newv(a.data(), GSubprocessFlags(G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_PIPE), &e);
+    GSubprocess* p = g_subprocess_newv(a.data(),
+                                       GSubprocessFlags(G_SUBPROCESS_FLAGS_STDOUT_PIPE |
+                                                        G_SUBPROCESS_FLAGS_STDERR_PIPE), &e);
     if (!p) {
         std::string m = e ? e->message : "pkexec";
         if (e) g_error_free(e);
@@ -230,7 +235,8 @@ bool fake() { return fakeDir() != nullptr; }
 bool policyInstalled() {
     if (fake()) return true;
     std::string h = helper("velocity-firewall-status");
-    return !h.empty() && readAll("/usr/share/polkit-1/actions/org.velocityos.firewall.policy").find(h) != std::string::npos;
+    return !h.empty() && readAll("/usr/share/polkit-1/actions/org.velocityos.firewall.policy")
+        .find(h) != std::string::npos;
 }
 
 void refreshQuick() {
@@ -289,7 +295,8 @@ void add(const std::string& action, const std::string& port, const std::string& 
     if (!name.empty()) args.push_back(name);
     change(args, [action, port, name](State& s) {
         Rule n = parseRule(action + " " + port + "\t" + name);
-        s.rules.erase(std::remove_if(s.rules.begin(), s.rules.end(), [&](const Rule& o) { return o.text() == n.text(); }), s.rules.end());
+        s.rules.erase(std::remove_if(s.rules.begin(), s.rules.end(),
+                                     [&](const Rule& o) { return o.text() == n.text(); }), s.rules.end());
         s.rules.push_back(n);
     }, std::move(done));
 }
@@ -303,7 +310,8 @@ void remove(const Rule& r, Done done) {
     }
     std::string key = r.action + " " + r.text();
     change(args, [key](State& s) {
-        s.rules.erase(std::remove_if(s.rules.begin(), s.rules.end(), [&](const Rule& o) { return o.action + " " + o.text() == key; }), s.rules.end());
+        s.rules.erase(std::remove_if(s.rules.begin(), s.rules.end(),
+                                     [&](const Rule& o) { return o.action + " " + o.text() == key; }), s.rules.end());
     }, std::move(done));
 }
 
@@ -354,10 +362,12 @@ std::vector<Listener> listeners(bool tcp, bool udp) {
             unsigned long long inode = 0;
             int sl = 0;
             // sl local rem st tx:rx tr:when retrnsmt uid timeout inode
-            if (sscanf(l.c_str(), " %d: %63s %63s %x %*s %*s %*s %u %*d %llu", &sl, local, remote, &st, &uid, &inode) < 6) continue;
+            if (sscanf(l.c_str(), " %d: %63s %63s %x %*s %*s %*s %u %*d %llu", &sl, local, remote, &st, &uid,
+                       &inode) < 6) continue;
             bool isTcp = !strcmp(proto, "tcp");
             if (isTcp ? st != 0x0A : st != 0x07) continue;   // LISTEN; UDP: unconnected (bound)
-            if (!isTcp && strncmp(remote, v6 ? "00000000000000000000000000000000" : "00000000", v6 ? 32 : 8) != 0) continue;
+            if (!isTcp && strncmp(remote, v6 ? "00000000000000000000000000000000" : "00000000", v6 ? 32 : 8) != 0)
+                continue;
             char* colon = strchr(local, ':');
             if (!colon) continue;
             *colon = 0;
@@ -370,7 +380,8 @@ std::vector<Listener> listeners(bool tcp, bool udp) {
             if (!v6) {
                 uint32_t a = (uint32_t)strtoul(local, nullptr, 16);   // in the kernel's byte order (little-endian)
                 unsigned o1 = a & 0xff, o2 = (a >> 8) & 0xff, o3 = (a >> 16) & 0xff, o4 = a >> 24;
-                x.addr = std::to_string(o1) + "." + std::to_string(o2) + "." + std::to_string(o3) + "." + std::to_string(o4);
+                x.addr = std::to_string(o1) + "." + std::to_string(o2) + "." + std::to_string(o3) + "." +
+                    std::to_string(o4);
                 x.loopback = o1 == 127;
             } else {
                 std::string h = local;
@@ -386,7 +397,9 @@ std::vector<Listener> listeners(bool tcp, bool udp) {
             }
             // one per port and protocol (v4 and v6 sockets alike); one reachable from outside wins
             // over the same port on loopback only
-            auto it = std::find_if(out.begin(), out.end(), [&](const Listener& o) { return o.port == port && o.proto == proto; });
+            auto it = std::find_if(out.begin(), out.end(), [&](const Listener& o) {
+                return o.port == port && o.proto == proto;
+            });
             if (it != out.end()) {
                 if (it->loopback && !x.loopback) *it = x;
                 continue;
@@ -422,11 +435,14 @@ static std::string scopeAppId(int pid) {
     if (unit.empty()) return "";
     std::string u = unit.substr(4);
     for (const char* suf : {".scope", ".service"})
-        if (u.size() > strlen(suf) && u.compare(u.size() - strlen(suf), strlen(suf), suf) == 0) u.resize(u.size() - strlen(suf));
+        if (u.size() > strlen(suf) && u.compare(u.size() - strlen(suf), strlen(suf), suf) == 0)
+            u.resize(u.size() - strlen(suf));
     if (auto at = u.find('@'); at != std::string::npos) u.resize(at);
     if (u.rfind("flatpak-", 0) == 0) u = u.substr(8);
-    else if (auto dash = u.find('-'); dash != std::string::npos && u.find('.') > dash) u = u.substr(dash + 1);   // the launcher's prefix
-    if (auto dash = u.rfind('-'); dash != std::string::npos && u.find_first_not_of("0123456789", dash + 1) == std::string::npos) u.resize(dash);
+    // the launcher's prefix
+    else if (auto dash = u.find('-'); dash != std::string::npos && u.find('.') > dash) u = u.substr(dash + 1);
+    if (auto dash = u.rfind('-'); dash != std::string::npos &&
+        u.find_first_not_of("0123456789", dash + 1) == std::string::npos) u.resize(dash);
     return u;
 }
 

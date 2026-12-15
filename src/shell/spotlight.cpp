@@ -44,7 +44,8 @@ constexpr int kMaxRows = 9;
 // names in English (N_), shown with tr(); a query matches the English and the translation
 struct Mode { const char* name; const char* sym; const char* ctx = nullptr; };
 constexpr Mode kModes[4] = {
-    {N_("Applications"), "square.grid.2x2"}, {NC_("search results", "Files"), "folder", "search results"}, {N_("Actions"), "bolt.fill"},
+    {N_("Applications"), "square.grid.2x2"}, {NC_("search results", "Files"), "folder", "search results"},
+    {N_("Actions"), "bolt.fill"},
     {N_("Clipboard"), "list.clipboard"}};
 
 // kw: more words that find the pane, English and Thai (matched as they are, never shown)
@@ -59,13 +60,16 @@ constexpr Pane kPanes[] = {
     {N_("Appearance"), "appearance", "circle.lefthalf.filled", "dark light theme accent ลักษณะ โหมดมืด ธีม สี"},
     {N_("Control Center"), "controlcenter", "switch.2", "menu bar ศูนย์ควบคุม แถบเมนู"},
     {N_("Desktop & Dock"), "dock", "dock.rectangle", "dock desktop เดสก์ท็อป ด็อก"},
-    {N_("Displays"), "displays", "sun.max.fill", "monitor screen resolution brightness night จอ หน้าจอ ความละเอียด ความสว่าง"},
+    {N_("Displays"), "displays", "sun.max.fill",
+     "monitor screen resolution brightness night จอ หน้าจอ ความละเอียด ความสว่าง"},
     {N_("Wallpaper"), "wallpaper", "camera.macro", "background desktop picture ภาพพื้นหลัง วอลเปเปอร์"},
     {N_("Notifications"), "notifications", "bell.badge.fill", "alerts banners การแจ้งเตือน"},
-    {N_("Sound"), "sound", "speaker.wave.3.fill", "volume audio output input microphone เสียง ระดับเสียง ลำโพง ไมโครโฟน"},
+    {N_("Sound"), "sound", "speaker.wave.3.fill",
+     "volume audio output input microphone เสียง ระดับเสียง ลำโพง ไมโครโฟน"},
     {N_("Focus"), "focus", "moon.fill", "do not disturb โฟกัส ห้ามรบกวน"},
     {N_("Lock Screen"), "lock", "lock.fill", "screen saver sleep password ล็อก หน้าจอ รหัสผ่าน"},
-    {N_("Privacy & Security"), "privacy", "hand.raised.fill", "permissions camera location ความเป็นส่วนตัว ความปลอดภัย สิทธิ์"},
+    {N_("Privacy & Security"), "privacy", "hand.raised.fill",
+     "permissions camera location ความเป็นส่วนตัว ความปลอดภัย สิทธิ์"},
     {N_("Users & Groups"), "users", "person.2.fill", "account login ผู้ใช้ กลุ่ม บัญชี"},
     {N_("Keyboard"), "keyboard", "keyboard.fill", "shortcuts input sources layout แป้นพิมพ์ คีย์บอร์ด ทางลัด"},
     {N_("Mouse"), "mouse", "computermouse.fill", "pointer เมาส์ ตัวชี้"},
@@ -318,7 +322,8 @@ std::vector<Shell::SpResult> Shell::computeSpotlightResults() const {
             bool first = true;
             for (const auto& it : clips_.items()) {
                 if (it.image || (!q.empty() && lower(it.text).find(q) == std::string::npos)) continue;
-                out.push_back({SpResult::Clip, firstLine(it.text), first ? tr("On the clipboard") : tr("Clipboard history · Return to copy"),
+                out.push_back({SpResult::Clip, firstLine(it.text),
+                               first ? tr("On the clipboard") : tr("Clipboard history · Return to copy"),
                                "list.clipboard", std::to_string(it.id)});
                 first = false;
             }
@@ -328,7 +333,8 @@ std::vector<Shell::SpResult> Shell::computeSpotlightResults() const {
         return out;
     }
     std::string val;
-    if (all && calculate(spQuery_, val)) out.push_back({SpResult::Calc, "= " + val, tr("Calculator · Return to copy"), "plus.forwardslash.minus", val});
+    if (all && calculate(spQuery_, val))
+        out.push_back({SpResult::Calc, "= " + val, tr("Calculator · Return to copy"), "plus.forwardslash.minus", val});
 
     if (all || spMode_ == 0) {
         const auto& apps = apps::all();
@@ -339,7 +345,8 @@ std::vector<Shell::SpResult> Shell::computeSpotlightResults() const {
             int r = q.empty() ? 0 : rankOf(a.name, q);
             if (r < 0 && !q.empty() && !a.nameTh.empty()) r = rankOf(a.nameTh, q);
             // `search` (lower case): the English name first, then generic names, keywords, the Thai names
-            if (r < 0 && !q.empty() && (rankOf(a.search, q) == 0 || (thaiQ && a.search.find(q) != std::string::npos))) r = 3;
+            if (r < 0 && !q.empty() && (rankOf(a.search, q) == 0 || (thaiQ && a.search.find(q) != std::string::npos)))
+                r = 3;
             if (r >= 0) hits.push_back({r, i});
         }
         std::stable_sort(hits.begin(), hits.end(), [](auto& a, auto& b) { return a.first < b.first; });
@@ -571,7 +578,8 @@ void Shell::drawSpotlight() {
     // at most kMaxRows rows, and clear of the Dock
     float room = (dockRect_.w > 0 ? dockRect_.y : H_) - (std::round(H_ * 0.2f) + kBarH + kPanelGap) - 24;
     float panelTarget =
-        panel ? std::min({contentH, kMaxRows * kRowH + 2 * kHeadH, std::max(room - 16 - kFootH, 2 * kRowH)}) + 16 + kFootH : 0;
+        panel ? std::min({contentH, kMaxRows * kRowH + 2 * kHeadH, std::max(room - 16 - kFootH, 2 * kRowH)}) + 16 +
+            kFootH : 0;
     spPanelH_.go(panelTarget, mo::kMove, mo::kQuick);
     spPanelGap_.go(panel ? kPanelGap : -kBarH * 0.6f, mo::kMove, mo::kQuick);
 
@@ -651,7 +659,8 @@ void Shell::drawSpotlight() {
     symbol({x, B.cy() - 10, 20, 20}, "magnifyingglass", fg(0.62f), 103);
     x += 34;
     if (spMode_ >= 0) {   // the chosen mode, as a token
-        const std::string& nm = kModes[spMode_].ctx ? trc(kModes[spMode_].ctx, kModes[spMode_].name) : tr(kModes[spMode_].name);
+        const std::string& nm = kModes[spMode_].ctx ? trc(kModes[spMode_].ctx, kModes[spMode_].name)
+            : tr(kModes[spMode_].name);
         float tw = ts_.measure(Semibold, 13, nm) + 34;
         Rect tok{x, B.cy() - 14, tw, 28};
         R().rect(tok, 14, kMenuAccent.alpha(0.9f));
@@ -661,7 +670,8 @@ void Shell::drawSpotlight() {
     }
     float tx = x;
     if (spQuery_.empty()) {
-        const std::string& ph0 = spMode_ < 0 ? tr("Spotlight Search") : spMode_ == 3 ? tr("Search Clipboard") : tr("Search");
+        const std::string& ph0 = spMode_ < 0 ? tr("Spotlight Search") : spMode_ == 3 ? tr("Search Clipboard")
+            : tr("Search");
         ts_.drawIn(R(), Regular, 21, {x, B.y, B.right() - x - 16, B.h}, ph0, fg(0.4f), 0);
     } else {
         std::string shown = ts_.ellipsize(Regular, 21, spQuery_, B.right() - x - 20);
@@ -715,7 +725,8 @@ void Shell::drawSpotlight() {
         R().pushClip(clip);
         if (rows.empty() && panel) {
             const std::string& msg = spMode_ == 3 ? tr("The clipboard is empty") : tr("No Results");
-            symbol({clip.cx() - 11, clip.y + kHeadH - 14, 22, 22}, spMode_ == 3 ? "list.clipboard" : "magnifyingglass", fg(0.3f), 0);
+            symbol({clip.cx() - 11, clip.y + kHeadH - 14, 22, 22}, spMode_ == 3 ? "list.clipboard" : "magnifyingglass",
+                   fg(0.3f), 0);
             ts_.drawIn(R(), Medium, 14, {clip.x, clip.y + kHeadH + 8, clip.w, kRowH - 8}, msg, fg(0.45f), 1);
         }
         int lastGroup = -1;
@@ -757,7 +768,8 @@ void Shell::drawSpotlight() {
                            : r.kind == SpResult::Setting ? Color::rgb(142, 142, 147)
                            : r.kind == SpResult::Clip ? Color::rgb(52, 199, 89) : kAccent;
                 Rect t = ic.inset(1);
-                R().rectGradient(t, 7, Color{std::min(1.f, tile.r * 1.15f + 0.04f), std::min(1.f, tile.g * 1.15f + 0.04f),
+                R().rectGradient(t, 7,
+                                 Color{std::min(1.f, tile.r * 1.15f + 0.04f), std::min(1.f, tile.g * 1.15f + 0.04f),
                                              std::min(1.f, tile.b * 1.15f + 0.04f), 1}, tile);
                 R().rim(t, 7, 0.6f, Color::white(0.25f), 1.f, 0.3f);
                 symbol(t.inset(6), r.icon, Color::white(), 0);
@@ -768,12 +780,14 @@ void Shell::drawSpotlight() {
             float vw = sel ? ts_.measure(Medium, 11.5f, verb) + 34 : 0;
             float tx = ic.right() + 12, tw = row.right() - tx - 12 - (sel ? vw + 8 : 0);
             // a second line: where a file is, what a clipboard item is
-            bool two = (r.kind == SpResult::File || r.kind == SpResult::Folder || r.kind == SpResult::Clip) && !r.sub.empty();
+            bool two = (r.kind == SpResult::File || r.kind == SpResult::Folder || r.kind == SpResult::Clip) &&
+                !r.sub.empty();
             Font f1 = r.kind == SpResult::Calc ? Semibold : Regular;
             float s1 = r.kind == SpResult::Calc ? 17 : 14.5f;
             if (two) {
                 ts_.drawIn(R(), f1, s1, {tx, row.y + 4, tw, 21}, ts_.ellipsize(f1, s1, r.title, tw), t1, 0);
-                ts_.drawIn(R(), Regular, 11.5f, {tx, row.y + 24, tw, 15}, ts_.ellipsize(Regular, 11.5f, r.sub, tw), t2, 0);
+                ts_.drawIn(R(), Regular, 11.5f, {tx, row.y + 24, tw, 15}, ts_.ellipsize(Regular, 11.5f, r.sub, tw), t2,
+                           0);
             } else {
                 ts_.drawIn(R(), f1, s1, {tx, row.y, tw, row.h}, ts_.ellipsize(f1, s1, r.title, tw), t1, 0);
             }
@@ -801,7 +815,8 @@ void Shell::drawSpotlight() {
         hints.push_back({"⇥", tr("Category")});
         float hx = foot.right() - 20;
         for (auto it = hints.rbegin(); it != hints.rend(); ++it) {
-            float lw = ts_.measure(Regular, 11.5f, it->second), kw2 = std::max(18.f, ts_.measure(Medium, 11, it->first) + 10);
+            float lw = ts_.measure(Regular, 11.5f, it->second),
+                kw2 = std::max(18.f, ts_.measure(Medium, 11, it->first) + 10);
             hx -= lw;
             ts_.drawIn(R(), Regular, 11.5f, {hx, foot.y, lw + 2, foot.h}, it->second, fg(0.5f), 0);
             hx -= kw2 + 6;

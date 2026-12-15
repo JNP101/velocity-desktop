@@ -95,7 +95,8 @@ void refresh() {
     if (!bus) return;
     GVariant* r = g_dbus_connection_call_sync(bus, "org.freedesktop.UDisks2", "/org/freedesktop/UDisks2",
                                               "org.freedesktop.DBus.ObjectManager", "GetManagedObjects", nullptr,
-                                              G_VARIANT_TYPE("(a{oa{sa{sv}}})"), G_DBUS_CALL_FLAGS_NONE, 2000, nullptr, nullptr);
+                                              G_VARIANT_TYPE("(a{oa{sa{sv}}})"), G_DBUS_CALL_FLAGS_NONE, 2000, nullptr,
+                                                  nullptr);
     if (!r) return;
     GVariant* objs = g_variant_get_child_value(r, 0);
     // the drives first: is a block on a removable one (USB)?
@@ -141,7 +142,8 @@ void refresh() {
             d.size = u64(block, "Size");
             d.removable = removable.count(str(block, "Drive")) > 0;
             std::string label = str(block, "IdLabel");
-            bool skip = mounted || flag(block, "HintIgnore") || str(block, "IdUsage") != "filesystem" || d.size < (16ull << 20) ||
+            bool skip = mounted || flag(block, "HintIgnore") || str(block, "IdUsage") != "filesystem" ||
+                d.size < (16ull << 20) ||
                         d.device.rfind("/dev/loop", 0) == 0 || d.fs == "swap" ||
                         (part && skipParts.count(str(part, "Type")));
             if (!skip) {
@@ -207,7 +209,8 @@ void callMount(MountCall* c) {
     GVariantBuilder opts;
     g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
     if (c->readOnly) g_variant_builder_add(&opts, "{sv}", "options", g_variant_new_string("ro"));
-    g_dbus_connection_call(systemBus(), "org.freedesktop.UDisks2", c->d.id.c_str(), "org.freedesktop.UDisks2.Filesystem",
+    g_dbus_connection_call(systemBus(), "org.freedesktop.UDisks2", c->d.id.c_str(),
+                           "org.freedesktop.UDisks2.Filesystem",
                            "Mount", g_variant_new("(a{sv})", &opts), G_VARIANT_TYPE("(s)"),
                            G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION, 120000, nullptr, mounted, c);
 }
@@ -248,7 +251,8 @@ std::string diskKind(const std::string& pathOrDevice) {
     struct stat st{};
     if (dev.rfind("/dev/", 0) != 0 || stat(dev.c_str(), &st) != 0 || !S_ISBLK(st.st_mode)) return "";
     std::error_code ec;
-    fs::path p = fs::canonical("/sys/dev/block/" + std::to_string(major(st.st_rdev)) + ":" + std::to_string(minor(st.st_rdev)), ec);
+    fs::path p = fs::canonical("/sys/dev/block/" + std::to_string(major(st.st_rdev)) + ":" +
+                               std::to_string(minor(st.st_rdev)), ec);
     for (int depth = 0; !ec && depth < 4; depth++) {
         if (fs::exists(p / "partition", ec)) p = p.parent_path();   // a partition: its disk
         if (fs::is_directory(p / "slaves", ec) && !fs::is_empty(p / "slaves", ec)) {   // LUKS, LVM: the disk below
@@ -267,7 +271,8 @@ std::string diskKind(const std::string& pathOrDevice) {
 }
 
 bool fake() {
-    static bool f = getenv("VELOCITY_FAKE_DRIVES") && *getenv("VELOCITY_FAKE_DRIVES") && strcmp(getenv("VELOCITY_FAKE_DRIVES"), "0");
+    static bool f = getenv("VELOCITY_FAKE_DRIVES") && *getenv("VELOCITY_FAKE_DRIVES") &&
+        strcmp(getenv("VELOCITY_FAKE_DRIVES"), "0");
     return f;
 }
 

@@ -191,7 +191,9 @@ static wlr_buffer* scaledCopy(Server* s, wlr_buffer* src, const wlr_fbox& box, i
 }
 
 // for overview.cpp's blurred backdrop
-wlr_buffer* scaledBuffer(Server* s, wlr_buffer* src, const wlr_fbox& box, int dw, int dh) { return scaledCopy(s, src, box, dw, dh); }
+wlr_buffer* scaledBuffer(Server* s, wlr_buffer* src, const wlr_fbox& box, int dw, int dh) {
+    return scaledCopy(s, src, box, dw, dh);
+}
 
 // The window's frame (titlebar and content, no shadow), at most maxSide pixels a side (0: as it is).
 wlr_buffer* Server::framePicture(View* v, int maxSide, int* bwOut, int* bhOut) {
@@ -260,7 +262,8 @@ void Server::saveMinimizedPicture(View* v) {
     snprintf(name, sizeof name, "%06u-", ++seq);
     std::string path = minimizedDir + "/" + name + app + ".png", tmp = path + ".tmp";
     // DRM ARGB8888 and cairo's ARGB32 are the same premultiplied, native-endian words
-    cairo_surface_t* cs = cairo_image_surface_create_for_data((unsigned char*)px.data(), CAIRO_FORMAT_ARGB32, dw, dh, dw * 4);
+    cairo_surface_t* cs = cairo_image_surface_create_for_data((unsigned char*)px.data(), CAIRO_FORMAT_ARGB32, dw, dh,
+                                                              dw * 4);
     if (cairo_surface_write_to_png(cs, tmp.c_str()) == CAIRO_STATUS_SUCCESS) rename(tmp.c_str(), path.c_str());
     else unlink(tmp.c_str());
     cairo_surface_destroy(cs);
@@ -342,7 +345,8 @@ static Anim* start(Server* s, Anim::Kind kind, View* v, Snap snap, double dur, i
     s->anims.push_back(a);
     scheduleAll(s);
     if (getenv("VELOCITY_ANIM_DEBUG"))
-        fprintf(stderr, "[anim] %.3f start %s %.2fs box %d,%d %dx%d\n", a->t0, (const char*[]){"open", "close", "zoom", "genie"}[kind],
+        fprintf(stderr, "[anim] %.3f start %s %.2fs box %d,%d %dx%d\n", a->t0,
+                (const char*[]){"open", "close", "zoom", "genie"}[kind],
                 a->dur, snap.box.x, snap.box.y, snap.box.width, snap.box.height);
     return a;
 }
@@ -393,7 +397,8 @@ static void placeScaled(Anim* a, wlr_scene_buffer* n, const wlr_box& f, double t
     const wlr_box& b = a->snap.box;
     double x = tx + (b.x - f.x) * sx, y = ty + (b.y - f.y) * sy;
     int ix = (int)std::lround(x), iy = (int)std::lround(y);
-    int w = std::max(1, (int)std::lround(x + b.width * sx) - ix), h = std::max(1, (int)std::lround(y + b.height * sy) - iy);
+    int w = std::max(1, (int)std::lround(x + b.width * sx) - ix),
+        h = std::max(1, (int)std::lround(y + b.height * sy) - iy);
     wlr_scene_node_set_position(&n->node, ix, iy);
     wlr_scene_buffer_set_dest_size(n, w, h);
 }
@@ -505,7 +510,8 @@ void main() {
 )";
 
 static GLuint meshProgram(bool external) {
-    std::string head = external ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
+    std::string head = external
+        ? "#extension GL_OES_EGL_image_external : require\nprecision highp float;\n#define SAMPLER samplerExternalOES\n"
                                 : "precision highp float;\n#define SAMPLER sampler2D\n";
     auto compile = [](GLenum type, const std::string& src) -> GLuint {
         GLuint sh = glCreateShader(type);
@@ -633,7 +639,8 @@ static void drawGenieMesh(Server* s, Anim* a, float p, const std::function<float
             double gb[4];
             float gf;
             genieMesh(a, shapeAt(pg), l.m, gf, gb);
-            double d = std::max({std::fabs(gb[0] - mb[0]), std::fabs(gb[1] - mb[1]), std::fabs(gb[2] - mb[2]), std::fabs(gb[3] - mb[3])});
+            double d = std::max({std::fabs(gb[0] - mb[0]), std::fabs(gb[1] - mb[1]), std::fabs(gb[2] - mb[2]),
+                                 std::fabs(gb[3] - mb[3])});
             l.alpha = gf * a->ghostAlpha[k] * mo::clamp01((float)((d - 1.5) / 10.0));
             if (l.alpha >= 0.01f) layers.push_back(std::move(l));
         }
@@ -774,7 +781,8 @@ void Server::tickAnims() {
         if (a->soft) {   // cross-fade with the out-of-focus copy, keeping the total opacity
             wlr_scene_buffer* n = a->nodes[0];
             float op = n->opacity;
-            float b = a->kind == Anim::Open ? 1 - mo::easeInOut(mo::clamp01(p / 0.9f)) : mo::easeInOut(mo::clamp01(p * 1.25f));
+            float b = a->kind == Anim::Open ? 1 - mo::easeInOut(mo::clamp01(p / 0.9f))
+                : mo::easeInOut(mo::clamp01(p * 1.25f));
             setOpacity(n, op * (1 - b));
             setOpacity(a->soft, op * b / std::max(1e-3f, 1 - op * (1 - b)));
             wlr_scene_node_set_position(&a->soft->node, n->node.x, n->node.y);
@@ -801,12 +809,14 @@ void Server::tickAnims() {
                 hideLayer(layer);
                 continue;
             }
-            for (wlr_scene_buffer* n : layer) wlr_scene_node_set_enabled(&n->node, true);   // (genie hides empty strips again)
+            // (genie hides empty strips again)
+            for (wlr_scene_buffer* n : layer) wlr_scene_node_set_enabled(&n->node, true);
             pose(a, layer, pg, 1);
             double gx0, gy0, gx1, gy1;
             if (!layerBox(layer, gx0, gy0, gx1, gy1)) continue;
             // how far its edges are from the window's: a few px is no motion worth smearing
-            double d = std::max({std::fabs(gx0 - mx0), std::fabs(gy0 - my0), std::fabs(gx1 - mx1), std::fabs(gy1 - my1)});
+            double d = std::max({std::fabs(gx0 - mx0), std::fabs(gy0 - my0), std::fabs(gx1 - mx1),
+                                 std::fabs(gy1 - my1)});
             float w = a->ghostAlpha[g] * mo::clamp01((float)((d - 1.5) / 10.0));
             static bool dbg = getenv("VELOCITY_ANIM_DEBUG") != nullptr;
             if (dbg && g == 0) fprintf(stderr, "[anim] p %.3f ghost at %.3f, %.1f px, alpha %.2f\n", p, pg, d, w);
@@ -915,7 +925,8 @@ void Server::animMinimize(View* v, bool on) {
     if (icon.y + icon.height / 2 > snap.box.y + snap.box.height / 2 && meshGL(this)) {
         // the mesh: one node showing a buffer redrawn every frame over the window and the icon
         wlr_box area = snap.box;
-        int x1 = std::max(area.x + area.width, icon.x + icon.width), y1 = std::max(area.y + area.height, icon.y + icon.height);
+        int x1 = std::max(area.x + area.width, icon.x + icon.width),
+            y1 = std::max(area.y + area.height, icon.y + icon.height);
         area.x = std::min(area.x, icon.x) - 2;
         area.y = std::min(area.y, icon.y) - 2;
         area.width = x1 + 2 - area.x;

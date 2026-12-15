@@ -27,7 +27,8 @@
 #include <unistd.h>
 
 // GTK's response ids (gtk/gtkdialog.h)
-enum { RESP_NONE = -1, RESP_REJECT = -2, RESP_ACCEPT = -3, RESP_DELETE = -4, RESP_OK = -5, RESP_CANCEL = -6, RESP_CLOSE = -7,
+enum { RESP_NONE = -1, RESP_REJECT = -2, RESP_ACCEPT = -3, RESP_DELETE = -4, RESP_OK = -5, RESP_CANCEL = -6,
+      RESP_CLOSE = -7,
        RESP_YES = -8, RESP_NO = -9 };
 
 typedef GType (*TypeFn)(void);
@@ -95,7 +96,8 @@ static int shellSocket(void) {
     const char* rt = getenv("XDG_RUNTIME_DIR");
     const char* wd = getenv("WAYLAND_DISPLAY");
     char path[sizeof(((struct sockaddr_un*)0)->sun_path)];
-    if (snprintf(path, sizeof path, "%s/velocity-shell-%s.sock", rt ? rt : "/tmp", wd ? wd : "wayland-0") >= (int)sizeof path)
+    if (snprintf(path, sizeof path, "%s/velocity-shell-%s.sock", rt ? rt : "/tmp",
+                 wd ? wd : "wayland-0") >= (int)sizeof path)
         return -1;
     int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
     if (fd < 0) return -1;
@@ -165,7 +167,8 @@ static gboolean onReply(gint fd, GIOCondition cond, gpointer data) {
 }
 
 static gboolean isCancelLabel(const char* s) {
-    static const char* kCancel[] = {"cancel", "close", "no", "not now", "ยกเลิก", "ปิด", "ไม่", "ไม่ใช่ตอนนี้", "abbrechen",
+    static const char* kCancel[] = {"cancel", "close", "no", "not now", "ยกเลิก", "ปิด", "ไม่", "ไม่ใช่ตอนนี้",
+                                    "abbrechen",
                                     "annuler", "cancelar", "annulla", "キャンセル", "取消", "취소", "отмена", NULL};
     char* l = g_utf8_strdown(s, -1);
     gboolean yes = FALSE;
@@ -199,7 +202,8 @@ static gboolean askShell(gpointer dlg) {
         if (!visible) { g_free(label); continue; }
         int id = gtk.responseFor(dlg, b);
         if (isDefault) def = (int)ids->len;
-        if (cancel < 0 && (id == RESP_CANCEL || id == RESP_CLOSE || id == RESP_NO || id == RESP_REJECT)) cancel = (int)ids->len;
+        if (cancel < 0 && (id == RESP_CANCEL || id == RESP_CLOSE || id == RESP_NO || id == RESP_REJECT))
+            cancel = (int)ids->len;
         char* text = noMnemonic(label ? label : "");
         if (cancel < 0 && isCancelLabel(text)) cancel = (int)ids->len;   // Electron: response ids are indexes
         g_array_append_val(ids, id);

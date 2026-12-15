@@ -26,8 +26,17 @@ static std::string row(const Terminal& t, int y, int offset = 0) {
         for (char32_t ch : t.cluster(c.ch)) {
             if (ch < 0x80) s += (char)ch;
             else if (ch < 0x800) { s += (char)(0xC0 | (ch >> 6)); s += (char)(0x80 | (ch & 0x3F)); }
-            else if (ch < 0x10000) { s += (char)(0xE0 | (ch >> 12)); s += (char)(0x80 | ((ch >> 6) & 0x3F)); s += (char)(0x80 | (ch & 0x3F)); }
-            else { s += (char)(0xF0 | (ch >> 18)); s += (char)(0x80 | ((ch >> 12) & 0x3F)); s += (char)(0x80 | ((ch >> 6) & 0x3F)); s += (char)(0x80 | (ch & 0x3F)); }
+            else if (ch < 0x10000) {
+                s += (char)(0xE0 | (ch >> 12));
+                s += (char)(0x80 | ((ch >> 6) & 0x3F));
+                s += (char)(0x80 | (ch & 0x3F));
+            }
+            else {
+                s += (char)(0xF0 | (ch >> 18));
+                s += (char)(0x80 | ((ch >> 12) & 0x3F));
+                s += (char)(0x80 | ((ch >> 6) & 0x3F));
+                s += (char)(0x80 | (ch & 0x3F));
+            }
         }
     }
     while (!s.empty() && s.back() == ' ') s.pop_back();
@@ -117,7 +126,8 @@ int main() {
         Terminal t(20, 2);
         feed(t, "\xf0\x9f\x91\xa8\xe2\x80\x8d\xf0\x9f\x91\xa9\xe2\x80\x8d\xf0\x9f\x91\xa7|");   // family, ZWJ
         CHECK(t.cursorX() == 3 && t.visible(0, 0).cells[2].ch == '|');
-        feed(t, "\r\n\xf0\x9f\x91\x8d\xf0\x9f\x8f\xbd|\xf0\x9f\x87\xb9\xf0\x9f\x87\xad|");   // thumbs + skin tone, flag TH
+        // thumbs + skin tone, flag TH
+        feed(t, "\r\n\xf0\x9f\x91\x8d\xf0\x9f\x8f\xbd|\xf0\x9f\x87\xb9\xf0\x9f\x87\xad|");
         CHECK(t.visible(1, 0).cells[2].ch == '|' && t.visible(1, 0).cells[5].ch == '|');
         CHECK(t.cluster(t.visible(1, 0).cells[3].ch).size() == 2);
     }

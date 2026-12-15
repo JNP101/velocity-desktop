@@ -26,7 +26,9 @@ static void h_parent(void*, zwlr_foreign_toplevel_handle_v1*, zwlr_foreign_tople
 static const zwlr_foreign_toplevel_handle_v1_listener kHandle = {h_title, h_appid, h_out_enter, h_out_leave,
                                                                  h_state, h_done, h_closed, h_parent};
 
-static void m_toplevel(void* d, zwlr_foreign_toplevel_manager_v1*, zwlr_foreign_toplevel_handle_v1* h) { DPY(d)->ftNew(h); }
+static void m_toplevel(void* d, zwlr_foreign_toplevel_manager_v1*, zwlr_foreign_toplevel_handle_v1* h) {
+    DPY(d)->ftNew(h);
+}
 static void m_finished(void*, zwlr_foreign_toplevel_manager_v1*) {}
 static const zwlr_foreign_toplevel_manager_v1_listener kManager = {m_toplevel, m_finished};
 

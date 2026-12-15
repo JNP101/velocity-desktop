@@ -32,7 +32,8 @@ static const char* nmState(uint32_t s) {
 // SSIDs that have a saved NetworkManager profile -> profile path
 static std::map<std::string, std::string> nmKnownWifi() {
     std::map<std::string, std::string> known;
-    GVariant* r = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings",
+    GVariant* r = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings",
+                       "org.freedesktop.NetworkManager.Settings",
                        "ListConnections", nullptr, "(ao)", true);
     for (auto& p : paths(r)) {
         GVariant* s = call(sysbus(), NM, p.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "GetSettings",
@@ -102,7 +103,8 @@ void refreshNetwork() {
                 n.connection = vStr(a, "Id");
                 g_variant_unref(a);
             }
-        if (type == 32 || type == 14 || type == 30 || type == 29) continue;   // loopback, generic, Wi-Fi P2P, WireGuard (a VPN)
+        // loopback, generic, Wi-Fi P2P, WireGuard (a VPN)
+        if (type == 32 || type == 14 || type == 30 || type == 29) continue;
         if (type == 2) {
             gWifi.present = true;
             gWifi.device = n.iface;
@@ -230,7 +232,8 @@ void wifiConnect(const std::string& ssid, const std::string& password, Done done
 
 void wifiDisconnect() {
     if (gWifiDevPath.empty()) return;
-    GVariant* r = call(sysbus(), NM, gWifiDevPath.c_str(), "org.freedesktop.NetworkManager.Device", "Disconnect", nullptr);
+    GVariant* r = call(sysbus(), NM, gWifiDevPath.c_str(), "org.freedesktop.NetworkManager.Device", "Disconnect",
+                       nullptr);
     if (r) g_variant_unref(r);
     refreshNetwork();
 }
@@ -238,7 +241,8 @@ void wifiDisconnect() {
 void wifiForget(const std::string& ssid) {
     auto known = nmKnownWifi();
     if (auto it = known.find(ssid); it != known.end()) {
-        GVariant* r = call(sysbus(), NM, it->second.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "Delete", nullptr);
+        GVariant* r = call(sysbus(), NM, it->second.c_str(), "org.freedesktop.NetworkManager.Settings.Connection",
+                           "Delete", nullptr);
         if (r) g_variant_unref(r);
     }
     refreshNetwork();
@@ -257,15 +261,19 @@ static void fakeVpnInit() {
     static bool done = false;
     if (done) return;
     done = true;
-    gVpns = {{"/fake/1", "11111111-1111-1111-1111-111111111111", "Office", "WireGuard", "vpn.example.com:51820", "", false, false, false},
-             {"/fake/2", "22222222-2222-2222-2222-222222222222", "Travel", "OpenVPN", "nl.example.net", "alex", false, false, true}};
+    gVpns = {{"/fake/1", "11111111-1111-1111-1111-111111111111", "Office", "WireGuard", "vpn.example.com:51820", "",
+              false, false, false},
+             {"/fake/2", "22222222-2222-2222-2222-222222222222", "Travel", "OpenVPN", "nl.example.net", "alex", false,
+              false, true}};
 }
 
 static std::string vpnLabel(const std::string& name) {
     static const std::map<std::string, std::string> labels = {
         {"openvpn", "OpenVPN"}, {"pptp", "PPTP"}, {"l2tp", "L2TP/IPsec"}, {"vpnc", "Cisco IPsec (vpnc)"},
-        {"openconnect", "OpenConnect (AnyConnect)"}, {"strongswan", "IPsec (strongSwan)"}, {"libreswan", "IPsec (Libreswan)"},
-        {"fortisslvpn", "Fortinet SSL"}, {"sstp", "SSTP"}, {"ssh", "SSH"}, {"iodine", "Iodine (DNS)"}, {"wireguard", "WireGuard"}};
+        {"openconnect", "OpenConnect (AnyConnect)"}, {"strongswan", "IPsec (strongSwan)"},
+        {"libreswan", "IPsec (Libreswan)"},
+        {"fortisslvpn", "Fortinet SSL"}, {"sstp", "SSTP"}, {"ssh", "SSH"}, {"iodine", "Iodine (DNS)"},
+        {"wireguard", "WireGuard"}};
     auto it = labels.find(name);
     if (it != labels.end()) return it->second;
     std::string l = name;
@@ -275,7 +283,8 @@ static std::string vpnLabel(const std::string& name) {
 
 std::vector<VpnPlugin> vpnPlugins() {
     std::vector<VpnPlugin> out;
-    for (const char* dir : {"/usr/lib/NetworkManager/VPN", "/etc/NetworkManager/VPN", "/usr/lib64/NetworkManager/VPN"}) {
+    for (const char* dir : {"/usr/lib/NetworkManager/VPN", "/etc/NetworkManager/VPN",
+                            "/usr/lib64/NetworkManager/VPN"}) {
         std::error_code ec;
         for (auto& e : fs::directory_iterator(dir, ec)) {
             if (e.path().extension() != ".name") continue;
@@ -309,7 +318,8 @@ static std::map<std::string, std::string> strDict(GVariant* d, const char* k) {
 void refreshVpns() {
     if (fakeVpn()) { fakeVpnInit(); return; }
     std::vector<Vpn> out;
-    GVariant* r = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings",
+    GVariant* r = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings",
+                       "org.freedesktop.NetworkManager.Settings",
                        "ListConnections", nullptr, "(ao)", true);
     for (auto& p : paths(r)) {
         GVariant* s = call(sysbus(), NM, p.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "GetSettings",
@@ -343,7 +353,8 @@ void refreshVpns() {
                 for (const char* k : {"remote", "gateway", "host"})
                     if (v.server.empty() && data.count(k)) v.server = data[k];
                 v.user = vStr(vpn, "user-name");
-                if (v.user.empty()) v.user = data.count("username") ? data["username"] : data.count("user") ? data["user"] : "";
+                if (v.user.empty())
+                    v.user = data.count("username") ? data["username"] : data.count("user") ? data["user"] : "";
                 std::string ct = data.count("connection-type") ? data["connection-type"] : "";
                 bool usesPassword = ct == "password" || ct == "password-tls" || svc.find("pptp") != std::string::npos ||
                                     svc.find("l2tp") != std::string::npos || svc.find("sstp") != std::string::npos ||
@@ -505,7 +516,8 @@ void vpnAddWireGuard(const WireGuardConf& c, Done done) {
         return;
     }
     if (fakeVpn()) {
-        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 10), "33333333-3333-3333-3333-33333333333" + std::to_string(gVpns.size() % 10),
+        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 10),
+                         "33333333-3333-3333-3333-33333333333" + std::to_string(gVpns.size() % 10),
                          c.name, "WireGuard", c.endpoint, "", false, false, false});
         if (done) done(true, gVpns.back().uuid);
         return;
@@ -580,7 +592,8 @@ void vpnAddWireGuard(const WireGuardConf& c, Done done) {
     g_variant_builder_add(&v4, "{sv}", "method", g_variant_new_string(any4 ? "manual" : "disabled"));
     g_variant_builder_add(&v4, "{sv}", "address-data", g_variant_builder_end(&a4));
     g_variant_builder_add(&v4, "{sv}", "dns", g_variant_builder_end(&d4));
-    if (dns4) g_variant_builder_add(&v4, "{sv}", "dns-priority", g_variant_new_int32(-50));   // its DNS wins while it is up
+    // its DNS wins while it is up
+    if (dns4) g_variant_builder_add(&v4, "{sv}", "dns-priority", g_variant_new_int32(-50));
     g_variant_builder_add(&all, "{s@a{sv}}", "ipv4", g_variant_builder_end(&v4));
     g_variant_builder_init(&v6, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&v6, "{sv}", "method", g_variant_new_string(any6 ? "manual" : "disabled"));
@@ -589,8 +602,10 @@ void vpnAddWireGuard(const WireGuardConf& c, Done done) {
     if (dns6) g_variant_builder_add(&v6, "{sv}", "dns-priority", g_variant_new_int32(-50));
     g_variant_builder_add(&all, "{s@a{sv}}", "ipv6", g_variant_builder_end(&v6));
 
-    callAsync(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings", "AddConnection",
-              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&all)), [done](bool ok, const std::string& e, GVariant*) {
+    callAsync(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings",
+              "AddConnection",
+              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&all)),
+                  [done](bool ok, const std::string& e, GVariant*) {
                   refreshVpns();
                   if (done) done(ok, e);
               });
@@ -599,7 +614,8 @@ void vpnAddWireGuard(const WireGuardConf& c, Done done) {
 void vpnAdd(const VpnSettings& c, Done done) {
     if (c.server.empty()) { if (done) done(false, tr("Enter the server's address.")); return; }
     if (fakeVpn()) {
-        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 30), "55555555-5555-5555-5555-55555555555" + std::to_string(gVpns.size() % 10),
+        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 30),
+                         "55555555-5555-5555-5555-55555555555" + std::to_string(gVpns.size() % 10),
                          c.name.empty() ? c.server : c.name, vpnLabel(c.plugin), c.server, c.user, false, false, true});
         if (done) done(true, gVpns.back().uuid);
         return;
@@ -641,8 +657,10 @@ void vpnAdd(const VpnSettings& c, Done done) {
     g_variant_builder_init(&v4, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&v4, "{sv}", "method", g_variant_new_string("auto"));
     g_variant_builder_add(&all, "{s@a{sv}}", "ipv4", g_variant_builder_end(&v4));
-    callAsync(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings", "AddConnection",
-              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&all)), [done](bool ok, const std::string& e, GVariant*) {
+    callAsync(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings",
+              "AddConnection",
+              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&all)),
+                  [done](bool ok, const std::string& e, GVariant*) {
                   refreshVpns();
                   if (done) done(ok, e);
               });
@@ -726,7 +744,9 @@ static void runAsync(std::vector<std::string> argv, std::function<void(bool ok, 
     for (auto& s : argv) a.push_back(s.c_str());
     a.push_back(nullptr);
     GError* err = nullptr;
-    GSubprocess* p = g_subprocess_newv(a.data(), (GSubprocessFlags)(G_SUBPROCESS_FLAGS_STDOUT_PIPE | G_SUBPROCESS_FLAGS_STDERR_MERGE), &err);
+    GSubprocess* p = g_subprocess_newv(a.data(),
+                                       (GSubprocessFlags)(G_SUBPROCESS_FLAGS_STDOUT_PIPE |
+                                                          G_SUBPROCESS_FLAGS_STDERR_MERGE), &err);
     if (!p) {
         std::string m = err ? err->message : "failed";
         if (err) g_error_free(err);
@@ -757,13 +777,17 @@ void vpnImport(const std::string& file, Done done) {
     // WireGuard: read here (nmcli would name the interface after the file and connect it at once)
     if (text.find("[Interface]") != std::string::npos) {
         WireGuardConf c;
-        if (!parseWireGuard(text, c)) { if (done) done(false, tr("This WireGuard file has no private key or no peer.")); return; }
+        if (!parseWireGuard(text, c)) {
+            if (done) done(false, tr("This WireGuard file has no private key or no peer."));
+            return;
+        }
         c.name = stem;
         vpnAddWireGuard(c, done);
         return;
     }
     if (fakeVpn()) {
-        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 20), "44444444-4444-4444-4444-444444444444", stem, "OpenVPN", "", "", false, false, true});
+        gVpns.push_back({"/fake/" + std::to_string(gVpns.size() + 20), "44444444-4444-4444-4444-444444444444", stem,
+                         "OpenVPN", "", "", false, false, true});
         if (done) done(true, gVpns.back().uuid);
         return;
     }
@@ -771,7 +795,8 @@ void vpnImport(const std::string& file, Done done) {
     std::vector<std::string> types;
     std::string ext = fs::path(file).extension().string();
     for (auto& c : ext) c = (char)tolower((unsigned char)c);
-    if (ext == ".ovpn" || text.find("\nremote ") != std::string::npos || text.rfind("remote ", 0) == 0) types.push_back("openvpn");
+    if (ext == ".ovpn" || text.find("\nremote ") != std::string::npos || text.rfind("remote ", 0) == 0)
+        types.push_back("openvpn");
     if (ext == ".pcf") types.push_back("vpnc");
     for (auto& p : vpnPlugins())
         if (std::find(types.begin(), types.end(), p.name) == types.end()) types.push_back(p.name);
@@ -781,7 +806,8 @@ void vpnImport(const std::string& file, Done done) {
     *tryNext = [types, file, done, weak](size_t i, std::string lastErr) {
         if (i >= types.size()) { if (done) done(false, lastErr); return; }
         auto self = weak.lock();
-        runAsync({"nmcli", "connection", "import", "type", types[i], "file", file}, [types, i, done, self](bool ok, const std::string& out) {
+        runAsync({"nmcli", "connection", "import", "type", types[i], "file", file},
+                 [types, i, done, self](bool ok, const std::string& out) {
             if (ok) {
                 // "Connection 'x' (uuid) successfully added."
                 std::string uuid;
@@ -810,14 +836,16 @@ void vpnSetPassword(const std::string& uuid, const std::string& user, const std:
         if (done) done(true, "");
         return;
     }
-    GVariant* pr = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings", "org.freedesktop.NetworkManager.Settings",
+    GVariant* pr = call(sysbus(), NM, "/org/freedesktop/NetworkManager/Settings",
+                        "org.freedesktop.NetworkManager.Settings",
                         "GetConnectionByUuid", g_variant_new("(s)", uuid.c_str()), "(o)");
     if (!pr) { if (done) done(false, tr("The VPN connection wasn't found.")); return; }
     const char* path = nullptr;
     g_variant_get(pr, "(&o)", &path);
     std::string cpath = path;
     g_variant_unref(pr);
-    GVariant* s = call(sysbus(), NM, cpath.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "GetSettings", nullptr,
+    GVariant* s = call(sysbus(), NM, cpath.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "GetSettings",
+                       nullptr,
                        "(a{sa{sv}})");
     if (!s) { if (done) done(false, tr("The VPN connection wasn't found.")); return; }
     GVariant* all = g_variant_get_child_value(s, 0);
@@ -841,7 +869,8 @@ void vpnSetPassword(const std::string& uuid, const std::string& user, const std:
         const char* k;
         GVariant* v;
         while (g_variant_iter_next(&vi, "{&sv}", &k, &v)) {
-            if (strcmp(k, "data") && strcmp(k, "secrets") && strcmp(k, "user-name")) g_variant_builder_add(&vb, "{sv}", k, v);
+            if (strcmp(k, "data") && strcmp(k, "secrets") && strcmp(k, "user-name"))
+                g_variant_builder_add(&vb, "{sv}", k, v);
             g_variant_unref(v);
         }
         auto data = strDict(gv, "data");
@@ -863,7 +892,8 @@ void vpnSetPassword(const std::string& uuid, const std::string& user, const std:
     }
     g_variant_unref(all);
     callAsync(sysbus(), NM, cpath.c_str(), "org.freedesktop.NetworkManager.Settings.Connection", "Update",
-              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&out)), [done](bool ok, const std::string& e, GVariant*) {
+              g_variant_new("(@a{sa{sv}})", g_variant_builder_end(&out)),
+                  [done](bool ok, const std::string& e, GVariant*) {
                   refreshVpns();
                   if (done) done(ok, e);
               });
