@@ -1220,6 +1220,86 @@ void Shell::activateForeignApp(const std::string& appId) {
 // halo (a blurred shadow, not an offset copy); over a bright one it turns dark and needs none.
 // The halo is drawn as faint copies on two rings around a point 0.5 px down: about a Gaussian blur
 // of 1.3 px at ~30 % black where they all overlap.
+template <class F> static void softShadow(bool dark, F&& draw);
+
+void Shell::drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charge, bool inside, bool dark) {
+    auto& r = R();
+    // the shape of the battery symbols: a rounded body, a small terminal a gap to its right
+    float tw = std::round(f.w * 0.07f * 2) / 2, gap = std::max(1.f, std::round(f.w * 0.045f));
+    Rect body{f.x, f.y, f.w - tw - gap, f.h};
+    float rad = f.h * 0.30f;
+    Rect term{body.right() + gap, f.cy() - f.h * 0.2f, tw, f.h * 0.4f};
+    softShadow(dark, [&](float dx, float dy, Color sc) {
+        r.rect(body.offset(dx, dy), rad, sc);
+        r.rect(term.offset(dx, dy), tw / 2, sc);
+    });
+    Color dim = ink.alpha(ink.a * 0.32f);
+    r.rect(body, rad, dim);
+    r.rect(term, tw / 2, dim);
+    // the charge: from the left, never less than the rounded end (so an empty one still shows its colour)
+    float frac = std::clamp(pct / 100.f, 0.f, 1.f);
+    float lw = std::max(rad * 1.4f, body.w * frac);
+    Rect lvl{body.x, body.y, lw, body.h};
+    r.pushClip(lvl);
+    r.rect(body, rad, charge);
+    r.popClip();
+
+    // the charger: plugged in, the bolt springs in and a light sweeps across the charge once; out, it shrinks
+    const bool still = motion::reduceMotion();
+    float t = now();
+    float boltK = chg ? 1.f : 0.f;   // its size (1: at rest)
+    if (!still && chg && t - batPlugAt_ < 1.4f) boltK = std::max(0.f, motion::spring(t - batPlugAt_, 0.42f, 0.55f));
+    if (!still && !chg && t - batUnplugAt_ < 0.25f) boltK = 1 - motion::outCubic((t - batUnplugAt_) / 0.25f);
+    if (!still && chg && t - batPlugAt_ < 1.1f) {
+        float k = motion::outCubic((t - batPlugAt_ - 0.15f) / 0.95f);   // (after the bolt has begun)
+        float bandW = body.h * 1.6f, x = body.x - bandW + (lw + bandW) * k;
+        r.pushClip(lvl);
+        for (int i = 0; i < 8; i++) {   // a soft band: brightest in its middle
+            float a = 1 - std::abs(i - 3.5f) / 4.f;
+            r.rect({x + bandW * i / 8, body.y, bandW / 8 + 0.5f, body.h}, 0, Color::white(0.55f * a * (1 - k * 0.6f)));
+        }
+        r.popClip();
+    }
+
+    // what reads on the charge, and what reads on the empty part
+    Color onCharge = dark || charge.r + charge.g + charge.b < 1.6f ? Color::white(0.97f) : Color::black(0.82f);
+    auto bolt = [&](Rect b, Color c, Color halo) {
+        if (boltK <= 0.01f) return;
+        b = {b.cx() - b.w * boltK / 2, b.cy() - b.h * boltK / 2, b.w * boltK, b.h * boltK};
+        if (halo.a > 0)
+            for (float dx : {-0.9f, 0.9f})
+                for (float dy : {-0.9f, 0.9f}) symbol(b.offset(dx, dy), "bolt.fill", halo, -1);
+        symbol(b, "bolt.fill", c, -1);
+    };
+    if (!inside) {
+        if (boltK > 0.01f) {   // over the middle, outlined in what's behind it
+            float bh = body.h + 2, bw = bh * 0.63f;
+            Color halo = dark ? Color::white(0.75f) : Color::black(0.45f);
+            bolt({body.cx() - bw / 2, body.cy() - bh / 2, bw, bh}, dark ? Color::black(0.86f) : Color::white(0.97f), halo);
+        }
+        return;
+    }
+    // the number in it (and the bolt after it while charging): one colour on the charge, another past it
+    std::string num = std::to_string(pct);
+    float fs = body.h * (pct >= 100 ? 0.70f : 0.76f);
+    float nw = ts_.measure(Bold, fs, num);
+    float bw = boltK > 0.01f ? body.h * 0.5f * boltK + 1 : 0;
+    float x0 = std::round(body.cx() - (nw + bw) / 2);
+    Rect numBox{x0, body.y, nw + 1, body.h}, boltBox{x0 + nw + 1, body.y + body.h * 0.14f, body.h * 0.5f, body.h * 0.72f};
+    auto content = [&](Color c) {
+        ts_.drawIn(r, Bold, fs, numBox, num, c, 0);
+        if (bw > 0) bolt(boltBox, c, Color::black(0));
+    };
+    r.pushClip(lvl);
+    content(onCharge);
+    r.popClip();
+    if (lvl.right() < body.right()) {
+        r.pushClip({lvl.right(), body.y, body.right() - lvl.right(), body.h});
+        content(ink);
+        r.popClip();
+    }
+}
+
 template <class F> static void softShadow(bool dark, F&& draw) {
     if (dark) return;
     draw(0.f, 0.5f, Color::black(0.10f));
@@ -1368,13 +1448,13 @@ void Shell::drawMenuBar() {
     int bat = batPct_;
     if (bat >= 0) {
         bool chg = batChg_;
-        const char* lv = bat >= 88 ? "100" : bat >= 63 ? "75" : bat >= 38 ? "50" : bat >= 13 ? "25" : "0";
-        std::string sym = chg ? "battery.100percent.bolt" : std::string("battery.") + lv + "percent";
+        // the percentage beside the battery, in it (menubar.battery = inside), or not at all
+        bool pct = sys::gsBool("org.gnome.desktop.interface", "show-battery-percentage", true);
+        bool inside = pct && settings_.str("menubar.battery") == "inside";
         ui::Node& b = L.box().row().h(kMenuBarH).pad(8, 0).center().gap(5).hit("status:battery");
         bool bopen = dockMenuFor_ == "status:battery";
         b.onPaint([this, bopen, openBg, pill](const Rect& f) { if (bopen) R().rect(pill(f), 6, openBg); });
-        if (sys::gsBool("org.gnome.desktop.interface", "show-battery-percentage", true))
-            b.add(label(std::to_string(bat) + "%", Regular, 12, ink));
+        if (pct && !inside) b.add(label(std::to_string(bat) + "%", Regular, 12, ink));
         // the charge in a colour of its own: green while charging, red when low (from the first warning,
         // 20 %), yellow in Low Power Mode; the dim body and the terminal stay in the bar's ink. Deeper
         // shades over a bright wallpaper (dark ink), the bright ones over a dark one.
@@ -1384,17 +1464,13 @@ void Shell::drawMenuBar() {
         else if (bat <= 20) charge = dark ? Color::rgb(230, 45, 35) : Color::rgb(255, 69, 58);
         else if (sys::power().profile == "power-saver") charge = dark ? Color::rgb(214, 160, 0) : Color::rgb(255, 214, 10);
         else tinted = false;
-        // (the empty battery's charge is its rounded end, so a low one still shows some red)
-        std::string level = chg ? "battery.100percent.bolt.level" : std::string("battery.") + lv + "percent.level";
-        ui::Node& ic = L.box().size(27, 13);
-        ic.onPaint([this, sym, level, ink, charge, tinted, dark](const Rect& f) {
-            softShadow(dark, [&](float dx, float dy, Color sc) { symbol(f.offset(dx, dy), sym, sc, 102); });
-            if (!tinted) return symbol(f, sym, ink, 102);
-            symbol(f, "battery.0percent", ink, 102);   // the body and terminal, dim
-            symbol(f, level, charge, -1);
-        });
+        if (!tinted) charge = ink;
+        ui::Node& ic = L.box().size(inside ? 31 : 27, inside ? 14 : 13);
+        ic.onPaint([this, bat, chg, ink, charge, inside, dark](const Rect& f) { drawBattery(f, bat, chg, ink, charge, inside, dark); });
         b.add(ic);
         root.add(b);
+        float t = now();
+        if (!motion::reduceMotion() && (t - batPlugAt_ < 1.4f || t - batUnplugAt_ < 0.4f)) animating_ = true;
     }
     // the desktop shown, once there are two or more: its number in an outlined square
     if (desktops_.size() >= 2 && desktop_ >= 0 && desktop_ < (int)desktops_.size()) {
@@ -4190,6 +4266,7 @@ bool Shell::readBattery() {
     bool c = p >= 0 && sysinfo::batteryCharging();
     bool s = sys::power().profile == "power-saver";   // Low Power Mode turned on or off elsewhere: the charge's colour
     if (p == batPct_ && c == batChg_ && s == batSaver_) return false;
+    if (batPct_ >= 0 && c != batChg_) (c ? batPlugAt_ : batUnplugAt_) = now();   // (not on the first read)
     batPct_ = p;
     batChg_ = c;
     batSaver_ = s;

@@ -86,6 +86,12 @@ touched. See [Screenshots](#screenshots-1) under Development.
 - **Menu bar.** The active app's menus, the Velocity menu (About, Software Update, Recent Items, Force
   Quit, Sleep, Lock, Restart, Shut Down, Log Out), tray icons and status menus (Wi-Fi, Bluetooth,
   Battery, Focus, input source). Its text turns dark or light to match the wallpaper under it.
+  - The battery's percentage goes beside it or inside it, or is hidden (Battery percentage, in
+    System Settings > Battery and > Control Center). The charge is green while charging, red when
+    low and yellow in Low Power Mode. Plugging a charger in springs a bolt in and sweeps a light
+    across the charge; unplugging shrinks the bolt away. With Reduce Motion on, it changes in place.
+
+    ![The battery's two styles, plugging a charger in](art/menubar/battery-charging.svg)
 - **Dock.**
   - Pinned and running apps, Downloads and the Trash. Icons magnify, bounce on launch and show tooltips.
   - Right-click lists an app's windows and offers New Window, Hide and Quit.

@@ -595,6 +595,10 @@ private:
     bool batSaver_ = false;   // Low Power Mode, as last read (a change redraws the menu bar)
     float batReadAt_ = -100;
     bool readBattery();   // true: it changed
+    // a charger plugged in / out (now()): the bolt springs in and a light sweeps the charge, or it shrinks away
+    float batPlugAt_ = -100, batUnplugAt_ = -100;
+    // the battery drawn at its level, in `f` (the terminal included); inside: the percentage in it
+    void drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charge, bool inside, bool dark);
     float blur_ = 1;
 
     std::vector<DockItem> dock_;

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="96" viewBox="0 0 440 96" font-family="Inter, sans-serif">
+  <!-- Velocity OS menu bar: the battery's two styles (the percentage beside it, and in it) and what
+       plugging a charger in does: the charge turns green, the bolt springs in, a light sweeps across.
+       Drawn in the shell by Shell::drawBattery (src/shell/shell.cpp); this loops every 5 s. -->
+  <defs>
+    <linearGradient id="band" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lvl1"><rect x="0" y="0" width="38" height="26"/></clipPath>
+    <clipPath id="lvl2"><rect x="0" y="0" width="45" height="30"/></clipPath>
+    <clipPath id="rest2"><rect x="45" y="0" width="40" height="30"/></clipPath>
+    <path id="bolt" d="M13 3.5 L7 13.5 L11.5 13.5 L10.5 20.5 L17 10.5 L12.5 10.5Z"/>
+  </defs>
+  <rect width="440" height="96" rx="20" fill="#1c1c1e"/>
+
+  <!-- beside: "64%" then the battery -->
+  <text x="40" y="57" font-size="24" fill="#fff" fill-opacity=".97">64%</text>
+  <g transform="translate(112 35)">
+    <rect width="58" height="26" rx="8" fill="#fff" fill-opacity=".32"/>
+    <rect x="61" y="8" width="4" height="10" rx="2" fill="#fff" fill-opacity=".32"/>
+    <g clip-path="url(#lvl1)">
+      <rect width="58" height="26" rx="8" fill="#fff">
+        <animate attributeName="fill" values="#fff;#fff;#30d158;#30d158;#fff" keyTimes="0;.3;.31;.92;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="-40" width="40" height="26" fill="url(#band)" opacity="0">
+        <animate attributeName="x" values="-40;-40;60;60" keyTimes="0;.31;.5;1" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.31;.32;.5;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <g transform="translate(29 13)">
+      <g transform="scale(0)">
+        <animateTransform attributeName="transform" type="scale" dur="5s" repeatCount="indefinite"
+          values="0;0;1.25;.92;1;1;0;0" keyTimes="0;.31;.38;.44;.5;.92;.97;1"/>
+        <use href="#bolt" transform="translate(-14.5 -14.5) scale(1.2)" fill="#fff" stroke="#000" stroke-opacity=".45" stroke-width="1.6" paint-order="stroke"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- in it: the number on the charge, the bolt after it -->
+  <g transform="translate(262 33)">
+    <rect width="88" height="30" rx="9" fill="#fff" fill-opacity=".32"/>
+    <rect x="91" y="10" width="4" height="10" rx="2" fill="#fff" fill-opacity=".32"/>
+    <g clip-path="url(#lvl2)">
+      <rect width="88" height="30" rx="9" fill="#fff">
+        <animate attributeName="fill" values="#fff;#fff;#30d158;#30d158;#fff" keyTimes="0;.3;.31;.92;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="-40" width="40" height="30" fill="url(#band)" opacity="0">
+        <animate attributeName="x" values="-40;-40;60;60" keyTimes="0;.31;.5;1" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.31;.32;.5;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
+      <text x="44" y="23" font-size="21" font-weight="700" text-anchor="middle" fill="#000" fill-opacity=".82">
+        <animate attributeName="fill" values="#000;#000;#fff;#fff;#000" keyTimes="0;.3;.31;.92;1" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="44;44;36;36;44" keyTimes="0;.31;.38;.95;1" dur="5s" repeatCount="indefinite"/>64</text>
+    </g>
+    <g clip-path="url(#rest2)">
+      <text x="44" y="23" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">
+        <animate attributeName="x" values="44;44;36;36;44" keyTimes="0;.31;.38;.95;1" dur="5s" repeatCount="indefinite"/>64</text>
+    </g>
+    <g transform="translate(60 15)">
+      <g transform="scale(0)">
+        <animateTransform attributeName="transform" type="scale" dur="5s" repeatCount="indefinite"
+          values="0;0;1.25;.92;1;1;0;0" keyTimes="0;.31;.38;.44;.5;.92;.97;1"/>
+        <use href="#bolt" transform="translate(-9 -9) scale(.75)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

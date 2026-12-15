@@ -387,8 +387,8 @@ msgid "Options"
 msgstr "ตัวเลือก"
 
 #: src/apps/settings/main.cpp:760
-msgid "Show battery percentage in the menu bar"
-msgstr "แสดงเปอร์เซ็นต์แบตเตอรี่ในแถบเมนู"
+msgid "Battery percentage in the menu bar"
+msgstr "เปอร์เซ็นต์แบตเตอรี่ในแถบเมนู"
 
 #: src/apps/settings/main.cpp:761
 msgid "Slightly dim the display when idle"
@@ -3870,3 +3870,9 @@ msgstr "ติดตั้งภาษาไม่ได้"
 
 msgid "Velocity OS's own apps use it already. Other apps need its locale (locale-gen)."
 msgstr "แอปของ Velocity OS ใช้ภาษานี้ได้แล้ว แต่แอปอื่นต้องมี locale ของภาษานี้ก่อน (locale-gen)"
+
+msgid "Beside the Icon"
+msgstr "ข้างไอคอน"
+
+msgid "Inside the Icon"
+msgstr "ในไอคอน"

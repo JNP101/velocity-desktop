@@ -566,6 +566,7 @@ private:
     Page accessibility();
     Page appearance();
     Page controlCenter();
+    Row batteryPercentRow(const std::string& label);
     Page dock();
     Page displays();
     void graphicsGroup(Page& p);
@@ -1763,7 +1764,7 @@ Page SystemSettings::batteryPage() {
         p.groups.push_back(e);
     }
     Group o{tr("Options")};
-    o.rows.push_back(gsToggle(tr("Show battery percentage in the menu bar"), IFACE, "show-battery-percentage"));
+    o.rows.push_back(batteryPercentRow(tr("Battery percentage in the menu bar")));
     o.rows.push_back(gsToggle(tr("Slightly dim the display when idle"), POWER, "idle-dim"));
     const std::vector<std::pair<std::string, std::string>> idle = {
         {"suspend", tr("Sleep")}, {"hibernate", tr("Hibernate")}, {"blank", tr("Turn Display Off")}, {"nothing", tr("Do Nothing")}};
@@ -4207,6 +4208,19 @@ Page SystemSettings::fontList(int which) {
     return p;
 }
 
+// the menu bar's battery percentage: off, beside the battery (GNOME's key), or in it (menubar.battery)
+Row SystemSettings::batteryPercentRow(const std::string& label) {
+    bool on = S::gsBool(IFACE, "show-battery-percentage", true);
+    int sel = !on ? 0 : settings().str("menubar.battery") == "inside" ? 2 : 1;
+    Row r = popup(label, {tr("Off"), tr("Beside the Icon"), tr("Inside the Icon")}, sel, [this](int i) {
+        settings().setStr("menubar.battery", i == 2 ? "inside" : "");
+        saveSettings();   // (the shell reads it again)
+        S::gsSetBool(IFACE, "show-battery-percentage", i != 0);
+    });
+    r.enabled = S::gsHas(IFACE, "show-battery-percentage");
+    return r;
+}
+
 // ------------------------------------------------------ Control Center
 Page SystemSettings::controlCenter() {
     Page p;
@@ -4217,7 +4231,7 @@ Page SystemSettings::controlCenter() {
         cc.rows.push_back(withIcon(value(tr(label), tr("Show in Control Center")), sym, col));
     p.groups.push_back(cc);
     Group mb{tr("Menu Bar")};
-    mb.rows.push_back(withIcon(gsToggle(tr("Battery percentage"), IFACE, "show-battery-percentage"), "battery.100percent", cGreen));
+    mb.rows.push_back(withIcon(batteryPercentRow(tr("Battery percentage")), "battery.100percent", cGreen));
     mb.rows.push_back(withIcon(toggle(tr("Spotlight"), settings().flag("menubar.spotlight"), [this](bool v) {
         settings().set("menubar.spotlight", v ? 1 : 0);
         saveSettings();
