@@ -29,4 +29,8 @@ struct Color {
     static constexpr Color black(float A = 1.f) { return {0, 0, 0, A}; }
     constexpr Color alpha(float A) const { return {r, g, b, A}; }
     constexpr Color mul(float k) const { return {r * k, g * k, b * k, a}; }
+    // from a (k = 0) to b (k = 1), alpha too
+    static constexpr Color lerp(Color a, Color b, float k) {
+        return {a.r + (b.r - a.r) * k, a.g + (b.g - a.g) * k, a.b + (b.b - a.b) * k, a.a + (b.a - a.a) * k};
+    }
 };

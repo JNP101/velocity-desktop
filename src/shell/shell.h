@@ -753,6 +753,12 @@ private:
     void refreshDesktops();
     void setInputLayout(int index);
     std::string layoutBadge(int index) const;
+    // the input source switcher: a glass card in the middle of the screen with every layout, the
+    // accent sliding from the one that was on to the one now on; held a moment, then gone
+    struct { float at = -10; int from = -1, to = -1; } layoutHud_;
+    static constexpr float kLayoutHudHold = 1.1f, kLayoutHudOut = 0.3f;
+    void showLayoutHud(int from, int to);
+    void drawLayoutHud();
     float flashTime_ = -10;   // screenshot flash
     struct { float at = -10; int kind = 0; float level = 0, shown = -1; bool muted = false; } hud_;   // kind 0 sound, 1 display
     static constexpr float kHudHold = 1.5f;

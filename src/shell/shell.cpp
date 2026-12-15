@@ -682,7 +682,7 @@ bool Shell::overlayNeeded() const {
            share_.open || shareAppear_ > 0 || !asks_.empty() || askAppear_ > 0 || mcOpen_ || mcAppear_ > 0 ||
            !wpFor_.empty() || wpTw_.value() > 0.001f || dlOpen_ || dlTw_.value() > 0.001f ||
            noteShowing() || now() - flashTime_ < 0.3f * sphere::motion::slow() ||
-           now() - hud_.at < kHudHold + 0.4f;
+           now() - hud_.at < kHudHold + 0.4f || now() - layoutHud_.at < kLayoutHudHold + kLayoutHudOut;
 }
 
 // Creates / removes the fullscreen overlay layer surface on demand (only
@@ -870,6 +870,7 @@ void Shell::renderPart(Part p) {
             }
             drawMissionControl();
             drawLevelHud();
+            drawLayoutHud();
             drawNotification();
             drawNotificationCenter();
             drawLaunchpad();
@@ -4378,7 +4379,7 @@ void Shell::tick() {
         fwChecked_ = now();
         checkFirewall();
     }
-    if (now() - layoutChecked_ > 0.2f) {   // Super+Space switched the keyboard layout
+    if (now() - layoutChecked_ > 0.1f) {   // Super+Space switched the keyboard layout
         layoutChecked_ = now();
         refreshInputLayouts();
         refreshDesktops();
@@ -4634,8 +4635,11 @@ void Shell::refreshInputLayouts() {
         all.push_back({line.substr(0, tab), line.substr(tab + 1)});
     }
     if (all != inputLayouts_ || active != inputLayout_) {
+        int was = inputLayout_;
+        bool same = all == inputLayouts_;
         inputLayouts_ = all;
         inputLayout_ = active;
+        if (same && was >= 0 && active >= 0) showLayoutHud(was, active);   // switched (not just read at the start)
         redrawAll();
     }
 }
@@ -4709,8 +4713,84 @@ bool compositorCtl(const std::string& line) {
 }
 
 void Shell::setInputLayout(int index) {
+    int was = inputLayout_;
     if (compositorCtl("layout " + std::to_string(index))) inputLayout_ = index;
+    if (inputLayout_ != was && was >= 0) showLayoutHud(was, inputLayout_);
     redrawAll();
+}
+
+void Shell::showLayoutHud(int from, int to) {
+    if (inputLayouts_.size() < 2 || to < 0 || to >= (int)inputLayouts_.size()) return;
+    float t = now() - layoutHud_.at;
+    if (t >= 0 && t < kLayoutHudHold) {   // switched again while up: the accent goes on from where it is
+        layoutHud_.from = layoutHud_.to;
+        layoutHud_.at = now() - 0.06f;   // (already in: no second zoom)
+    } else {
+        layoutHud_.from = from;
+        layoutHud_.at = now();
+    }
+    layoutHud_.to = to;
+    updateOverlay();
+    redrawAll();
+}
+
+// The input source switcher: zooms in (a spring) in the middle of the screen, the accent pill glides
+// from the layout that was on to the new one (a quicker spring of its own) and the new one's badge
+// lights up; then it holds a moment and fades out, settling a little smaller.
+void Shell::drawLayoutHud() {
+    const int n = (int)inputLayouts_.size();
+    float t = now() - layoutHud_.at;
+    if (n < 2 || t < 0 || t > kLayoutHudHold + kLayoutHudOut || layoutHud_.to < 0 || layoutHud_.to >= n) return;
+    animating_ = true;
+    const float sl = motion::slow();
+    float in = motion::spring(t / sl, 0.34f, 0.74f);
+    float out = t > kLayoutHudHold ? motion::easeIn(std::min(1.f, (t - kLayoutHudHold) / (kLayoutHudOut * sl))) : 0.f;
+    float a = std::min(1.f, t / (0.1f * sl)) * (1 - out);
+    if (a <= 0.01f) return;
+    float glide = motion::spring(std::max(0.f, t - 0.04f) / sl, 0.28f, 0.80f);
+
+    gfx::Renderer& r = R();
+    const bool dark = isDark();
+    const float rowH = 36, pad = 8, chipW = 34;
+    float nameW = 0;
+    for (auto& l : inputLayouts_) nameW = std::max(nameW, ts_.measure(Medium, 14, l.second.empty() ? l.first : l.second));
+    const int shown = std::min(n, 8);
+    const float w = std::clamp(pad * 2 + 12 + chipW + 12 + nameW + 18, 240.f, 380.f), h = pad * 2 + shown * rowH;
+    Rect f{std::round((W_ - w) / 2), std::round(H_ * 0.40f - h / 2), w, h};
+    // the rows on show: from the first, or scrolled so the new one is in them
+    int first = std::clamp(layoutHud_.to - shown + 1, 0, n - shown);
+    first = std::min(first, layoutHud_.to);
+
+    r.setOpacity(a);
+    r.pushTransform(0.92f + 0.08f * in - 0.03f * out, f.cx(), f.cy());
+    r.shadow(f.offset(0, 16), kMenuR + 4, 36, Color::black(dark ? 0.38f : 0.18f));
+    r.glass(f, kMenuR + 4, menuGlass());
+    popoverBorder(r, f, kMenuR + 4);
+    const Color ink = menuInk();
+    // the accent pill, gliding between the rows
+    int from = std::clamp(layoutHud_.from, 0, n - 1);
+    float yFrom = f.y + pad + std::clamp(from - first, -1, shown) * rowH, yTo = f.y + pad + (layoutHud_.to - first) * rowH;
+    float py = yFrom + (yTo - yFrom) * glide;
+    Rect pill{f.x + pad, py, w - 2 * pad, rowH};
+    r.pushClip(f.inset(pad, pad));
+    r.rect(pill, rowH / 2, kMenuAccent);
+    r.popClip();
+    for (int i = first; i < first + shown; i++) {
+        Rect row{f.x + pad, f.y + pad + (i - first) * rowH, w - 2 * pad, rowH};
+        // how much the pill is over this row: its text turns white as it arrives
+        float over = std::clamp(1 - std::abs(py - row.y) / rowH, 0.f, 1.f);
+        Color txt = Color::lerp(ink, Color::white(), over);
+        Rect chip{row.x + 12, row.cy() - 11, chipW, 22};
+        if (over > 0.01f) r.rect(chip, 7, Color::white(0.95f * over));
+        r.rectBorder(chip, 7, Color::black(0), 1.2f, Color::lerp(fg(0.45f), Color::white(0), over));
+        ts_.drawIn(r, text::Bold, 11.5f, chip, layoutBadge(i), Color::lerp(ink, kMenuAccent, over), 1);
+        const auto& l = inputLayouts_[i];
+        Rect name{chip.right() + 12, row.y, row.right() - chip.right() - 24, rowH};
+        ts_.drawIn(r, i == layoutHud_.to ? text::Semibold : Medium, 14, name,
+                   ts_.ellipsize(Medium, 14, l.second.empty() ? l.first : l.second, name.w), txt, 0);
+    }
+    r.popTransform();
+    r.setOpacity(1);
 }
 
 // what the menu bar shows: EN for the English layouts, else the code ("TH")

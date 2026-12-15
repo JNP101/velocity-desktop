@@ -426,7 +426,8 @@ and the shell doesn't ask about apps.
   - Super+T: Terminal. Super+E: Files.
   - Super+Shift+3 / 4 / 5: screenshots (5: recordings too). Ctrl+Super+Esc: stop recording. Super+V: the
     clipboard's history.
-  - Super+Space switches the keyboard layout.
+  - Super+Space switches the keyboard layout: a card in the middle of the screen shows every layout,
+    the accent gliding to the one now on.
   - Trackpad: three fingers up for Mission Control, left / right to switch apps; pinch for Launchpad.
 - **Logs** go to `~/.local/state/velocityos/session.log`.
 - **Remove** it with `sudo /opt/velocityos/bin/uninstall.sh`, which keeps `~/.config/velocityos`.
