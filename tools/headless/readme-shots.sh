@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The README's screenshots (screenshots/*.png): the desktop only (shell and apps), on a headless
+# The README's screenshots (screenshots/*.webp): the desktop only (shell and apps), on a headless
 # velocity-compositor, so nothing appears on your screen. A scratch home and config: the default
 # wallpaper (data/wallpapers/resonance-glass.jpg, the project's own), generic folders, fake disks.
 # The Velocity OS installer and Setup Assistant (os/) are not in them.
@@ -34,14 +34,17 @@ unset LANGUAGE $(env | sed -n 's/^\(LC_[A-Z_]*\)=.*/\1/p')
 export LANG=en_US.UTF-8
 export VELOCITY_APPEARANCE=light   # (the dark pictures say so; else Auto would follow the hour)
 SEND="$B/velocity-shell --send"
+# PNG to WebP (ffmpeg's libwebp)
+webp() { ffmpeg -loglevel error -y -i "$1" -c:v libwebp -quality 92 -compression_level 6 "$2"; }
 
-# shot NAME "apps" "actions" [env...]: apps start in the scratch home; actions run before the picture
+# shot NAME "apps" "actions" [env...]: apps start in the scratch home; actions run before the picture.
+# Taken as PNG in the scratch folder, kept as WebP (quality 92: text stays crisp, a tenth of the size)
 shot() {
   local name="$1" apps="$2" actions="$3"; shift 3
   case "$ONLY" in "  ") ;; *" $name "*) ;; *) return ;; esac
-  env "$@" ACTIONS="$actions" dbus-run-session -- "$ROOT/tools/headless/comp-shot.sh" "$OUT/$name.png" \
+  env "$@" ACTIONS="$actions" dbus-run-session -- "$ROOT/tools/headless/comp-shot.sh" "$W/$name.png" \
     "cd $HOME; $apps" 4 >/dev/null 2>&1
-  echo "screenshot: $OUT/$name.png"
+  webp "$W/$name.png" "$OUT/$name.webp" && echo "screenshot: $OUT/$name.webp"
 }
 # Files up and left, Terminal down and right: Files first (so Terminal opens on top), then Super+drag
 TWO="$B/velocity-files & sleep 2.5; $B/velocity-terminal & sleep 1; wait"

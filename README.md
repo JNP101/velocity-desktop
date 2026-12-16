@@ -26,7 +26,7 @@
 >
 > Bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-![The desktop: Files and Terminal on the default wallpaper](screenshots/desktop.png)
+![The desktop: Files and Terminal on the default wallpaper](screenshots/desktop.webp)
 
 ## Contents
 
@@ -69,13 +69,13 @@ touched. See [Screenshots](#screenshots-1) under Development.
 
 | | |
 |---|---|
-| ![Dark appearance](screenshots/desktop-dark.png) **Dark appearance**: follows the system color scheme, live | ![Menus](screenshots/menu.png) **Global menu bar**: the active app's menus |
-| ![Control Center](screenshots/control-center.png) **Control Center**: Wi-Fi, Bluetooth, media, display and sound | ![Notification Center](screenshots/notifications.png) **Notification Center**: calendar and notifications |
-| ![Launchpad](screenshots/launchpad.png) **Launchpad**: every installed app, by category | ![Spotlight](screenshots/spotlight.png) **Spotlight**: apps, files, settings, actions, a calculator |
-| ![Mission Control](screenshots/mission-control.png) **Mission Control**: every window side by side | ![System Settings](screenshots/settings.png) **System Settings**: talks to the real system |
-| ![Thai](screenshots/thai.png) **English and ไทย**: the whole desktop, switched live | ![Preview and Calculator](screenshots/apps.png) **Apps**: Preview and Calculator |
-| ![Disk Utility](screenshots/diskutil.png) **Disk Utility**: disks, partitions, LVM and ZFS | ![Battery](screenshots/battery.png) **Battery**: level, power draw and a week of use |
-| ![Firewall](screenshots/firewall.png) **Firewall**: ufw on and off, rules, and "Allow incoming connections?" when an app starts listening | |
+| ![Dark appearance](screenshots/desktop-dark.webp) **Dark appearance**: follows the system color scheme, live | ![Menus](screenshots/menu.webp) **Global menu bar**: the active app's menus |
+| ![Control Center](screenshots/control-center.webp) **Control Center**: Wi-Fi, Bluetooth, media, display and sound | ![Notification Center](screenshots/notifications.webp) **Notification Center**: calendar and notifications |
+| ![Launchpad](screenshots/launchpad.webp) **Launchpad**: every installed app, by category | ![Spotlight](screenshots/spotlight.webp) **Spotlight**: apps, files, settings, actions, a calculator |
+| ![Mission Control](screenshots/mission-control.webp) **Mission Control**: every window side by side | ![System Settings](screenshots/settings.webp) **System Settings**: talks to the real system |
+| ![Thai](screenshots/thai.webp) **English and ไทย**: the whole desktop, switched live | ![Preview and Calculator](screenshots/apps.webp) **Apps**: Preview and Calculator |
+| ![Disk Utility](screenshots/diskutil.webp) **Disk Utility**: disks, partitions, LVM and ZFS | ![Battery](screenshots/battery.webp) **Battery**: level, power draw and a week of use |
+| ![Firewall](screenshots/firewall.webp) **Firewall**: ufw on and off, rules, and "Allow incoming connections?" when an app starts listening | |
 
 ## Features
 
@@ -292,7 +292,7 @@ The whole desktop is in **English** and **ไทย** (Thai): the shell, every a
 | Motion | Wall-clock animations (`src/sphere/motion.h`): 120 ms to dismiss, 180 ms to open, 240 ms to travel |
 | Symbols | **Velocity OS Symbols**: 167 SVG glyphs in `data/symbols/`, tinted on the GPU |
 
-![Velocity OS Symbols](screenshots/symbols.png)
+![Velocity OS Symbols](screenshots/symbols.webp)
 
 The default wallpaper is **Resonance Glass**, flowing glass tubes lit with copper light. The project
 rendered it in Blender from scripts in `tools/wallpaper/`, with no third-party assets (see
@@ -537,7 +537,7 @@ tools/headless/readme-shots.sh                      # every picture into screens
 tools/headless/readme-shots.sh /tmp/out desktop menu   # only some, somewhere else
 ```
 
-The script makes the pictures repeatable and private:
+The script makes the pictures repeatable and private, and saves them as WebP (ffmpeg with libwebp):
 
 - a scratch home folder with generic folders, the account `velocity` and a plain prompt;
 - only the project's own apps;
@@ -547,7 +547,8 @@ The script makes the pictures repeatable and private:
 The desktop alone is pictured, not the installer or the ISO. The symbol sheet comes from:
 
 ```bash
-python3 tools/symbols/sheet.py data/symbols screenshots/symbols.png 14 --dark
+python3 tools/symbols/sheet.py data/symbols /tmp/symbols.png 14 --dark
+ffmpeg -i /tmp/symbols.png -c:v libwebp -quality 92 screenshots/symbols.webp
 ```
 
 ### Symbols and wallpaper
