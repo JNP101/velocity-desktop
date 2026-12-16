@@ -505,6 +505,7 @@ struct Server {
     wlr_scene_tree* lLock = nullptr;
     struct LockState* lockState = nullptr;
     void setupLock();
+    void setupSecurity();   // security.cpp: sandboxed apps don't see the privileged protocols
     bool lockOwns(wlr_surface* surf) const;   // one of the lock client's surfaces (or a subsurface of one)
     void lockCovers();                       // after the screens changed
     void lockFocus();

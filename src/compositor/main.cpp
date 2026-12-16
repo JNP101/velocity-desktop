@@ -137,6 +137,7 @@ int main(int argc, char** argv) {
     s->chooseGraphics();   // full, or lite (no blur) for GPUs that can't keep up
     s->setupBlur();
     s->setupLock();
+    s->setupSecurity();
     s->loadBindings(keys);
     if (greeter) s->bindings.clear();   // no window switcher, screenshots or launchers at the login screen
     s->loadRules();
