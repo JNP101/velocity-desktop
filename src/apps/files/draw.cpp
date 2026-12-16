@@ -17,7 +17,7 @@ void Files::build(ui::Node& root, bool focused) {
     // drag strip across the whole top edge (below the buttons)
     root.add(L.box().absolute(0, 0).size(W.w, toolbarH).hit("title"));
 
-    // ---- sidebar: floating panel inset from the window edge
+    // ---- sidebar: a pane flush with the window's left edge, the places 8 px inside it
     ui::Node& sideOuter = L.box().w(kSideFull).shrink(0).margin(YGEdgeLeft, sideW - kSideFull).pad(kSideInset);
     if (sideW < 1) sideOuter.fade(0);
     // shrinks to the window (the places scroll inside it), never past its bottom edge
@@ -116,7 +116,7 @@ void Files::build(ui::Node& root, bool focused) {
     }
     std::string title = placeName(cwd_);
     // (clear of the lights and the sidebar button while the sidebar is away)
-    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, std::max(6.f, 84 + 44 + 10 - sideW))
+    ui::Node& tb = L.box().row().h(toolbarH).padEdge(YGEdgeLeft, std::max(6.f, 84 + 36 + 10 - sideW))
         .padEdge(YGEdgeRight, 12)
                        .gap(10).align(YGAlignCenter).hit("title");
     struct Btn { std::string part; int glyph; std::string sym; };
@@ -544,14 +544,16 @@ void Files::build(ui::Node& root, bool focused) {
         });
         root.add(box);
     }
-    // the sidebar button, beside the window's lights (over the sidebar when it shows; on top of
-    // the sidebar and the toolbar, under sheets and alerts)
+    // the sidebar button: a round one at the sidebar's top-right corner while it shows, beside the
+    // window's lights when it is away (it rides in with the sidebar; on top of the sidebar and the
+    // toolbar, under sheets and alerts)
     {
         bool hot = hover() == "sidebartoggle";
-        ui::Node& b = L.box().absolute(84, (toolbarH - 36) / 2).size(44, 36).center().hit("sidebartoggle");
+        float bx = std::max(84.f, sideW - kSideInset - 36);
+        ui::Node& b = L.box().absolute(bx, (toolbarH - 36) / 2).size(36, 36).center().hit("sidebartoggle");
         b.onPaint([this, &R, hot](const Rect& f) {
             capsule(R, f, hot);
-            symbol(f.inset(13, 10.5f), "sidebar.left", fg(0.92f), 0);
+            symbol(f.inset(9, 10.5f), "sidebar.left", fg(0.92f), 0);
         });
         root.add(b);
     }

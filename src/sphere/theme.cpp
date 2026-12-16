@@ -291,30 +291,25 @@ void toggleSwitch(gfx::Renderer& r, const Rect& f, bool on) {
     r.rect({x, f.y + 2, d, d}, d / 2, Color::white());
 }
 
-// The sidebar: see-through, frosted, light dark
-// tint, a 1 px light rim fading from the top-left to the bottom-right and a
-// 1 px dark line just outside.
+// The sidebar: a pane flush with the window's left, top and bottom edges, from its corner curve
+// to a square right edge, a shade off the content (darker in the light, deeper in the dark) and
+// no line between them. f is the panel the apps lay out kSideInset inside that column; the pane
+// fills the column. Neutral grey, leaning a touch to the accent; paler when the window is in the
+// background. With compositor blur (`seeThrough`) it is nearly opaque: the blurred desktop only
+// shows through faintly; without, the same grey, solid.
 void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough) {
-    if (seeThrough) {
-        // the compositor blurs what is behind the window: cut through the
-        // window body under the panel, then only tint it
-        r.erase(f, kSideR);
-        // a calm, near-neutral tint (the wallpaper only shows through a little), leaning to the accent
-        Color t = gDark ? Color{0.118f, 0.116f, 0.124f, focused ? 0.74f : 0.84f}
-                        : Color{0.952f, 0.952f, 0.962f, focused ? 0.78f : 0.86f};
-        float k = 0.05f;
-        r.rect(f, kSideR, Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k,
-                                t.a});
-    } else if (gDark) {
-        // no compositor blur: an opaque panel of the average frosted tone
-        r.rectGradient(f, kSideR, Color{0.200f, 0.192f, 0.196f, 1}, Color{0.168f, 0.162f, 0.168f, 1});
-    } else {
-        r.rectGradient(f, kSideR, Color::rgb(238, 238, 242), Color::rgb(228, 228, 233));
-    }
-    const float inner[4] = {0.34f, 0.08f, 0.05f, 0.22f};
-    const float innerLight[4] = {0.9f, 0.45f, 0.3f, 0.7f};
-    r.rimGradient(f, kSideR, 1, Color::white(), gDark ? inner : innerLight, 0.25f, 0.75f, true);
-    r.rectBorder(f.inset(-1), kSideR + 1, Color::black(0), 1, Color::black(gDark ? 0.40f : 0.10f));
+    Rect col = f.inset(-kSideInset);
+    Color t = gDark ? (focused ? Color::rgb(22, 22, 24) : Color::rgb(20, 20, 22))
+                    : (focused ? Color::rgb(230, 230, 232) : Color::rgb(243, 243, 244));
+    const float k = focused ? 0.03f : 0.015f;
+    t = Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k, 1};
+    if (seeThrough) t.a = gDark ? (focused ? 0.86f : 0.92f) : (focused ? 0.84f : 0.92f);
+    // rounded on the left only: drawn a corner wider than the column, under a clip to it
+    Rect pane{col.x, col.y, col.w + kWinR, col.h};
+    r.pushClip(col);
+    if (seeThrough) r.erase(pane, kWinR);   // through the window body, down to the compositor's blur
+    r.rect(pane, kWinR, t);
+    r.popClip();
 }
 
 void windowShadow(gfx::Renderer& r, const Rect& f, bool focused, bool around) {

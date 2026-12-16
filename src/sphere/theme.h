@@ -58,8 +58,8 @@ Color fg(float a);
 // Window corner: 26 px continuous (squircle) curve, the
 // toolbar-window radius.
 constexpr float kWinR = 26;
-// sidebar: a glass panel floating 8 px inside the window, concentric with its corner.
-constexpr float kSideInset = 8, kSideR = kWinR - kSideInset;
+// sidebar: a solid pane flush with the window's left edge (sidebarPanel); what is in it sits 8 px in.
+constexpr float kSideInset = 8;
 // Menus: 18 px corners, highlight 6 px in and concentric (18 - 6 = 12).
 constexpr float kMenuR = 18, kMenuPad = 6, kMenuHiR = kMenuR - kMenuPad;
 // Alerts: 26 px corners around 30 px pill buttons (15 px ends), 20 px in from the edge
@@ -120,8 +120,9 @@ void glassControl(gfx::Renderer& r, const Rect& f, float radius, bool hot = fals
 void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor = 0, bool roundLeft = false);
 // switch
 void toggleSwitch(gfx::Renderer& r, const Rect& f, bool on);
-// sidebar panel. With compositor blur (`see-through`) only a light
-// tint is drawn so the blurred desktop shows; otherwise an opaque panel.
+// sidebar pane: f is the panel laid out kSideInset inside the sidebar's column; the pane fills the
+// column, flush with the window's edges. With compositor blur (`seeThrough`) the blurred desktop
+// shows faintly through it; otherwise it is solid.
 void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough);
 // window outline: dark contour outside the corner, light rim inside
 void windowFrame(gfx::Renderer& r, const Rect& f, bool focused);

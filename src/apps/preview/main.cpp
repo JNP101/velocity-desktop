@@ -1127,7 +1127,7 @@ void Preview::build(ui::Node& root, bool focused) {
     });
     root.add(pic);
 
-    // ---- the sidebar: a floating glass panel of thumbnails, under the window's lights
+    // ---- the sidebar: a pane of thumbnails flush with the window's left edge, under its lights
     if (sideW > 0.5f) {
         ui::Node& outer = L.box().absolute(sideW - kSideW, 0).size(kSideW, W.h).pad(kSideInset);
         ui::Node& panel = L.box().grow().column().padEdge(YGEdgeTop, kToolbarH - kSideInset);
