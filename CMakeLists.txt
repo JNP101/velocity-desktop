@@ -153,6 +153,7 @@ sphere_program(velocity-camera src/apps/camera/main.cpp src/apps/camera/capture.
 sphere_program(velocity-forcequit src/apps/forcequit/main.cpp)
 sphere_program(velocity-about src/apps/about/main.cpp)   # About This Computer
 sphere_program(velocity-systeminfo src/apps/systeminfo/main.cpp src/apps/systeminfo/report.cpp)
+sphere_program(velocity-hosts src/apps/hosts/main.cpp src/apps/hosts/hostsfile.cpp)
 sphere_program(velocity-packages src/apps/packages/main.cpp)
 sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to computers close by, and its service
 sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
@@ -251,7 +252,7 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
   set(CMAKE_INSTALL_PREFIX /opt/velocityos CACHE PATH "install prefix" FORCE)
 endif()
 install(TARGETS velocity-shell velocity-files velocity-terminal velocity-settings velocity-activity velocity-preview velocity-calculator
-                velocity-camera velocity-forcequit velocity-about velocity-systeminfo velocity-packages velocity-displays velocity-screenshot velocity-diskutil
+                velocity-camera velocity-forcequit velocity-about velocity-systeminfo velocity-hosts velocity-packages velocity-displays velocity-screenshot velocity-diskutil
                 velocity-installer velocity-setup velocity-greeter velocity-nearby RUNTIME DESTINATION bin)
 install(PROGRAMS session/velocityos-session session/velocityos-shell-start session/velocityos-shell-loop
                  session/velocityos-askpass session/velocityos-greeter session/velocity-browser scripts/uninstall.sh
@@ -266,6 +267,9 @@ install(FILES session/polkit/org.velocityos.boot.policy DESTINATION share/veloci
 # Memory Compression (zram-generator's config, swappiness) through pkexec: org.velocityos.zram.policy
 install(PROGRAMS session/velocity-zram DESTINATION libexec/velocityos)
 install(FILES session/polkit/org.velocityos.zram.policy DESTINATION share/velocityos/polkit)
+# Hosts saving /etc/hosts through pkexec: org.velocityos.hosts.policy
+install(PROGRAMS session/velocity-hosts-save DESTINATION libexec/velocityos)
+install(FILES session/polkit/org.velocityos.hosts.policy DESTINATION share/velocityos/polkit)
 install(FILES session/velocityos-portals.conf DESTINATION share/xdg-desktop-portal)
 # folders opened from other apps (xdg-open, "Open Containing Folder") open in Files in the Velocity OS session
 # (the entry names the prefix installed to, which `cmake --install --prefix` may change: written then)

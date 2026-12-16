@@ -118,6 +118,8 @@ protected:
     // process is killed or the compositor goes away.
     enum Closing { CloseWindow, QuitApp, QuitTold };
     virtual void closing(Closing why) {}
+    // ⌘W, ⌘Q, the close button: false keeps the window (it asks about unsaved changes first, say)
+    virtual bool mayClose(Closing why) { return true; }
     // the user-interface language changed (sphere/i18n.h); settingsChanged() and a redraw follow.
     // Text built with tr() at draw time needs nothing here; text kept from before does.
     virtual void languageChanged() {}

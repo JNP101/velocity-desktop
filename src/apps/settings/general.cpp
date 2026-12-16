@@ -48,6 +48,9 @@ Page SystemSettings::generalPage() {
     adv.rows.push_back(withIcon(link(tr("Memory Compression"), [this] {
         push(N_("Memory Compression"), [this] { return memoryCompression(); });
     }), "square.stack.3d.up", cPurple));
+    adv.rows.push_back(withIcon(link(tr("Hosts File"), [this] {
+        withToken([](std::string token) { launch("hosts", {}, token); });
+    }), "network", cBlue));
     p.groups = {a, b, c, adv};
     return p;
 }

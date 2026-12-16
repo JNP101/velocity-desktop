@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Hosts
+Name[th]=ไฟล์ Hosts
+Comment=Edit the names this computer looks up in /etc/hosts, and block websites
+Comment[th]=แก้ไขชื่อที่เครื่องนี้ค้นหาใน /etc/hosts และบล็อกเว็บไซต์
+Exec=@PREFIX@/bin/velocity-hosts
+Icon=@PREFIX@/share/velocityos/appicons/network.png
+Categories=System;Settings;Network;
+Keywords=hosts;etc/hosts;dns;block;domain;ip address;
+StartupNotify=true

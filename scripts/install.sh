@@ -187,6 +187,11 @@ if [ "$SESSION" = 1 ]; then
   sed "s|@PREFIX@|$PREFIX|g" "$ROOT/session/polkit/org.velocityos.zram.policy" |
     run tee "$actions/org.velocityos.zram.policy" >/dev/null
   run chmod 644 "$actions/org.velocityos.zram.policy"
+  # Hosts: pkexec runs libexec/velocityos/velocity-hosts-save (an administrator)
+  say "hosts: $actions/org.velocityos.hosts.policy"
+  sed "s|@PREFIX@|$PREFIX|g" "$ROOT/session/polkit/org.velocityos.hosts.policy" |
+    run tee "$actions/org.velocityos.hosts.policy" >/dev/null
+  run chmod 644 "$actions/org.velocityos.hosts.policy"
   # the colour emoji font (SphereColorEmoji, in <prefix>/share/fonts/velocityos): fontconfig finds it and
   # ranks it ahead of the other emoji fonts for every app through a rule in /etc/fonts/conf.d
   fcconf="$DEST/etc/fonts/conf.d"

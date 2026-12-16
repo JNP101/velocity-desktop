@@ -27,7 +27,7 @@ if [ -f "$autostart" ]; then
 fi
 policy=/usr/share/polkit-1/actions/org.velocityos.firewall.policy
 if [ -f "$policy" ] && grep -q "$PREFIX/libexec/velocityos/velocity-firewall" "$policy"; then rm -f "$policy"; fi
-for name in boot zram; do
+for name in boot zram hosts; do
   policy=/usr/share/polkit-1/actions/org.velocityos.$name.policy
   if [ -f "$policy" ] && grep -q "$PREFIX/libexec/velocityos/velocity-$name" "$policy"; then rm -f "$policy"; fi
 done

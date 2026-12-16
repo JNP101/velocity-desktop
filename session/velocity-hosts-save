@@ -1,0 +1,59 @@
+#!/bin/bash
+# Hosts (velocity-hosts): saves /etc/hosts. Runs as root through pkexec: polkit asks for an
+# administrator (org.velocityos.hosts.write, kept for a few minutes).
+#   velocity-hosts-save write OLD-SHA256 NEW-SHA256
+#        The new file comes on standard input, NEW-SHA256 its checksum: what came is written only when it is
+#        all there (an editor that went away half way leaves the file as it was). OLD-SHA256 is the file as
+#        the editor read it: when /etc/hosts has changed since (another program, another editor), nothing
+#        is written. It must still name localhost. Every line is checked:
+#        blank, a comment, or an address and host names (with a comment after them); at most 1 MiB, text
+#        only. The file before is kept as /etc/hosts.velocityos-previous, the new one put in its place in
+#        one step (root's, 644), and the name caches are emptied (systemd-resolved, nscd).
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+die() { echo "velocity-hosts-save: $*" >&2; exit 2; }
+R=""
+if [ "$(id -u)" != 0 ]; then
+  # tests: a pretend system under VELOCITY_HOSTS_ROOT, nothing run
+  R="${VELOCITY_HOSTS_ROOT:-}"
+  [ -n "$R" ] || die "needs root (run it through pkexec)"
+fi
+run() { if [ -n "$R" ]; then echo "would run: $*" >> "$R/ran.log"; else "$@"; fi; }
+HOSTS="$R/etc/hosts"
+
+case "${1:-}" in
+write)
+  [ $# -eq 3 ] || die "usage: write OLD-SHA256 NEW-SHA256"
+  [[ "$2" =~ ^([0-9a-f]{64}|none)$ ]] && [[ "$3" =~ ^[0-9a-f]{64}$ ]] || die "bad checksum"
+  tmp="$(mktemp "$HOSTS.velocityos-XXXXXX")"
+  trap 'rm -f "$tmp"' EXIT
+  head -c 1048577 > "$tmp"
+  [ "$(stat -c %s "$tmp")" -le 1048576 ] || die "the file is too big"
+  [ "$(sha256sum "$tmp" | cut -d' ' -f1)" = "$3" ] || die "the new file didn't arrive whole"
+  grep -qE '^[[:space:]]*[0-9A-Fa-f.:]+[[:space:]]+([^#]*[[:space:]])?localhost([[:space:]]|#|$)' "$tmp" ||
+    die "the new file has no localhost entry"
+  # text only: no control characters but tabs (and the line ends)
+  if LC_ALL=C grep -q $'[\x01-\x08\x0b-\x1f\x7f]' "$tmp"; then die "the file has control characters"; fi
+  if ! iconv -f UTF-8 -t UTF-8 "$tmp" >/dev/null 2>&1; then die "the file isn't UTF-8 text"; fi
+  n=0
+  while IFS= read -r line || [ -n "$line" ]; do
+    n=$((n + 1))
+    l="${line%%#*}"
+    [[ "$l" =~ ^[[:space:]]*$ ]] && continue
+    entry='^[[:space:]]*[0-9A-Fa-f.:]+(%[A-Za-z0-9_.-]+)?([[:space:]]+[A-Za-z0-9_][A-Za-z0-9_.-]*)+[[:space:]]*$'
+    [[ "$l" =~ $entry ]] ||
+      die "line $n isn't an address and host names: $line"
+  done < "$tmp"
+  current=none
+  [ -f "$HOSTS" ] && current="$(sha256sum "$HOSTS" | cut -d' ' -f1)"
+  [ "$current" = "$2" ] || die "the hosts file was changed by another program"
+  [ -f "$HOSTS" ] && cp -p "$HOSTS" "$HOSTS.velocityos-previous"
+  chmod 644 "$tmp"
+  [ -z "$R" ] && chown root:root "$tmp"
+  mv "$tmp" "$HOSTS"
+  trap - EXIT
+  if command -v resolvectl >/dev/null; then run resolvectl flush-caches 2>/dev/null || true; fi
+  if command -v nscd >/dev/null; then run nscd -i hosts 2>/dev/null || true; fi
+  ;;
+*) die "usage: velocity-hosts-save write OLD-SHA256 NEW-SHA256 < NEW-FILE" ;;
+esac

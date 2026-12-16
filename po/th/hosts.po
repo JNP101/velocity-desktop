@@ -1,0 +1,130 @@
+# Velocity OS: th (hosts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+#: src/apps/hosts/main.cpp:96
+#: src/apps/hosts/main.cpp:381
+#: src/sphere/app.cpp:35
+msgid "Hosts"
+msgstr "ไฟล์ Hosts"
+
+#: src/apps/hosts/main.cpp:303
+msgid "The hosts file couldn't be saved."
+msgstr "บันทึกไฟล์ hosts ไม่ได้"
+
+#: src/apps/hosts/main.cpp:306
+msgid "Another program changed the hosts file after it was opened here. Choose Revert to Saved to see it, then make your changes again."
+msgstr "โปรแกรมอื่นเปลี่ยนไฟล์ hosts หลังจากเปิดไว้ที่นี่ เลือก “กลับไปที่บันทึกไว้” เพื่อดู แล้วแก้ไขใหม่อีกครั้ง"
+
+#: src/apps/hosts/main.cpp:308
+msgid "Try again."
+msgstr "ลองอีกครั้ง"
+
+#: src/apps/hosts/main.cpp:317
+msgid "Block a Website"
+msgstr "บล็อกเว็บไซต์"
+
+#: src/apps/hosts/main.cpp:318
+msgid "This computer won't reach it: its name and its www. go to 0.0.0.0. Apps that look names up on their own may still reach it."
+msgstr "เครื่องนี้จะเข้าเว็บนี้ไม่ได้ ชื่อเว็บและ www. ของมันจะชี้ไปที่ 0.0.0.0 แต่แอปที่ค้นหาชื่อเองอาจยังเข้าได้"
+
+#: src/apps/hosts/main.cpp:328
+msgid "Type a website's name, such as example.com"
+msgstr "พิมพ์ชื่อเว็บไซต์ เช่น example.com"
+
+#: src/apps/hosts/main.cpp:365
+msgid "Don't Save"
+msgstr "ไม่บันทึก"
+
+#: src/apps/hosts/main.cpp:383
+msgid "Edited"
+msgstr "แก้ไขแล้ว"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Host Names"
+msgstr "ชื่อโฮสต์"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Comment"
+msgstr "หมายเหตุ"
+
+#: src/apps/hosts/main.cpp:465
+msgid "The hosts file can't be read."
+msgstr "อ่านไฟล์ hosts ไม่ได้"
+
+#: src/apps/hosts/main.cpp:466
+msgid "No Entries"
+msgstr "ไม่มีรายการ"
+
+#: src/apps/hosts/main.cpp:510
+msgid "Host names"
+msgstr "ชื่อโฮสต์"
+
+#: src/apps/hosts/main.cpp:550
+msgid "“%1” has no address"
+msgstr "“%1” ยังไม่มีที่อยู่"
+
+#: src/apps/hosts/main.cpp:551
+msgid "“%1” isn't an IP address"
+msgstr "“%1” ไม่ใช่ที่อยู่ IP"
+
+#: src/apps/hosts/main.cpp:552
+msgid "%1 has no host names"
+msgstr "%1 ยังไม่มีชื่อโฮสต์"
+
+#: src/apps/hosts/main.cpp:553
+msgid "“%1”: a host name is letters, digits, dots and hyphens"
+msgstr "“%1”: ชื่อโฮสต์ใช้ได้แค่ตัวอักษร ตัวเลข จุด และขีด"
+
+#: src/apps/hosts/main.cpp:556
+msgid "%1 entries, %2 off"
+msgstr "%1 รายการ ปิดอยู่ %2"
+
+#: src/apps/hosts/main.cpp:557
+msgid "Changed by another program: Revert to Saved to see it"
+msgstr "โปรแกรมอื่นเปลี่ยนไฟล์นี้ เลือก “กลับไปที่บันทึกไว้” เพื่อดู"
+
+#: src/apps/hosts/main.cpp:757
+msgid "Save the changes to the hosts file?"
+msgstr "บันทึกการเปลี่ยนแปลงในไฟล์ hosts ไหม"
+
+#: src/apps/hosts/main.cpp:758
+msgid "If you don't save, your changes are lost."
+msgstr "ถ้าไม่บันทึก สิ่งที่แก้ไว้จะหายไป"
+
+#: src/apps/hosts/main.cpp:759
+msgid "Some entries aren't complete: fix them to save, or close without saving."
+msgstr "บางรายการยังไม่ครบ แก้ให้ครบเพื่อบันทึก หรือปิดโดยไม่บันทึก"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn On"
+msgstr "เปิด"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn Off"
+msgstr "ปิด"
+
+#: src/apps/hosts/main.cpp:768
+msgid "New Entry"
+msgstr "รายการใหม่"
+
+#: src/apps/hosts/main.cpp:769
+msgid "Block Website…"
+msgstr "บล็อกเว็บไซต์…"
+
+#: src/apps/hosts/main.cpp:772
+msgid "Revert to Saved"
+msgstr "กลับไปที่บันทึกไว้"
+
+#: src/apps/hosts/main.cpp:779
+msgid "Delete Entry"
+msgstr "ลบรายการ"
+
+#: src/apps/hosts/main.cpp:783
+msgid "Show System Entries"
+msgstr "แสดงรายการของระบบ"
+
+#: src/apps/settings/general.cpp:51
+msgid "Hosts File"
+msgstr "ไฟล์ Hosts"
+

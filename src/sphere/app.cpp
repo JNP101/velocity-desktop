@@ -32,6 +32,7 @@ const std::vector<AppDesc>& knownApps() {
         {"forcequit", N_("Force Quit Applications"), 12, ""},   // ⌥⌘⎋, the Velocity menu: not in Launchpad
         {"about", N_("About This Computer"), 8, ""},             // the Velocity menu: not in Launchpad
         {"systeminfo", N_("System Information"), 12, "computer"},   // ⌥ in the Velocity menu, Settings > About
+        {"hosts", N_("Hosts"), 14, "network"},                       // /etc/hosts; Settings > General > Advanced
         // the live medium's (os/archiso); no icon of its own yet
         {"installer", N_("Install Velocity OS"), 14, "Installer"},
         {"setup", N_("Setup Assistant"), 8, "Setup Assistant"},     // a new account's first login
@@ -471,10 +472,12 @@ void App::baseAction(int id) {
         if (resizable()) surf_->toggleFullscreen();
         break;
     case ActQuit:
+        if (!mayClose(QuitApp)) break;
         closing(QuitApp);
         quit();
         break;
     case ActClose:
+        if (!mayClose(CloseWindow)) break;
         closing(CloseWindow);
         quit();
         break;
