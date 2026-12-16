@@ -198,7 +198,7 @@ Each app is its own process, drawn by libsphere's `App` class, and talks to the 
 | **Hosts** | `velocity-hosts` | An editor for `/etc/hosts`: each entry's address, host names and comment edited in place, turned off and on (commented out), searched; Block Website… points a name and its www. at 0.0.0.0. The system's own entries are shown locked. Saved through polkit (an administrator), rewriting only the lines that changed, never over a file another program changed meanwhile, the one before kept as `hosts.velocityos-previous`. Opened from Launchpad and System Settings ▸ General ▸ Advanced |
 | **System Information** | `velocity-systeminfo` | Everything about the computer, section by section, read from `/sys`, `/proc` and udev without administrator rights. Hardware: overview and firmware (UEFI, Secure Boot), processor (cores, caches, instruction sets), memory and each module in its slot, graphics cards and the screens' EDID, disks with their partitions, PCI, USB, sound, Bluetooth, power, cameras, input devices, printers. Network: interfaces and Wi-Fi. Software: the release and kernel, applications, kernel modules, fonts, login items, language and region. Copy a line, a section or the whole report; `velocity-systeminfo --report` prints it. Opened from System Settings ▸ General ▸ About ▸ System Report…, or the Velocity menu with Option held |
 | **Package Installer** | `velocity-packages` | Opens `.deb` files (from Files, the Dock's Downloads stack, a browser, or dropped on its window) on Debian-based systems: the app's own name and icon from inside the package, its version, description, size and maintainer, whether it (or another version) is installed, and what else apt would install with it (`apt-get -s`, run as you). Install, Upgrade, Reinstall, Downgrade and Remove run `apt-get` through pkexec, with its progress in a bar and its own words under Details if it fails; Open starts the app it installed. A package for another architecture, or one whose dependencies can't be met, says so before anything runs. `VELOCITY_FAKE_APT=1` (or `fail`, `installed`, `older`, `unmet`) for testing: nothing then runs as root |
-| **Login screen** | `velocity-greeter` | A greetd greeter: clock, accounts, password, power. It fades into the session |
+| **Login screen** | `velocity-greeter` | A greetd greeter: clock, accounts, password, power. It fades into the session. With `--lock` it is the lock screen (`ext-session-lock-v1`, the password checked with PAM) |
 
 Apps share the same pieces:
 
@@ -303,7 +303,8 @@ rendered it in Blender from scripts in `tools/wallpaper/`, with no third-party a
 
 This list is incomplete; the project is still in development.
 
-- **Session:** no lock screen, no Night Shift, no screen mirroring.
+- **Session:** no Night Shift, no screen mirroring; the screen doesn't lock by itself after a while idle
+  (only from Lock Screen, `loginctl lock-session` and before sleeping).
 - **Compositor:**
   - rounded bottom window corners;
   - window capture for screen sharing (whole screens work).

@@ -396,6 +396,10 @@ private:
     void authFailed(const std::string& error);
     void drawAuth();
     void startPolkitAgent();
+    // locking the screen (lock.cpp)
+    void lockScreen();
+    void startLockWatch();
+    bool hasLoginSession_ = false;
     void askpass(Client& c, const std::string& prompt);
     static int askpassClient(const std::string& prompt);   // velocity-shell --askpass
     // screen sharing (screenshare.cpp)

@@ -50,6 +50,7 @@ struct Hook {
 };
 
 struct Server;
+struct LockState;
 struct View;
 struct BlurSurf;
 struct BlurGL;
@@ -498,6 +499,17 @@ struct Server {
     std::string mainName;                    // connector of the main display ("" = automatic)
     void loadDisplayPrefs();
     float maxScale();
+    // lock.cpp: ext-session-lock-v1. While locked, an opaque cover over every screen (lLock, over all the
+    // other layers) with the lock client's surfaces on it, which alone get the keyboard and the pointer
+    bool locked = false;
+    wlr_scene_tree* lLock = nullptr;
+    struct LockState* lockState = nullptr;
+    void setupLock();
+    bool lockOwns(wlr_surface* surf) const;   // one of the lock client's surfaces (or a subsurface of one)
+    void lockCovers();                       // after the screens changed
+    void lockFocus();
+    void lockMotion(uint32_t timeMs);
+    void lockStartClient();                  // the lock client went away while locked: start it again
     // view.cpp
     void setupShell();
     void focusView(View* v, bool raise = true);

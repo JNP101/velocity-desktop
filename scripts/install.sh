@@ -192,6 +192,9 @@ if [ "$SESSION" = 1 ]; then
   sed "s|@PREFIX@|$PREFIX|g" "$ROOT/session/polkit/org.velocityos.hosts.policy" |
     run tee "$actions/org.velocityos.hosts.policy" >/dev/null
   run chmod 644 "$actions/org.velocityos.hosts.policy"
+  # the lock screen (velocity-greeter --lock) checks passwords through PAM, as logging in does
+  say "lock screen: $DEST/etc/pam.d/velocity-lock"
+  run install -Dm644 "$ROOT/session/pam/velocity-lock" "$DEST/etc/pam.d/velocity-lock"
   # the colour emoji font (SphereColorEmoji, in <prefix>/share/fonts/velocityos): fontconfig finds it and
   # ranks it ahead of the other emoji fonts for every app through a rule in /etc/fonts/conf.d
   fcconf="$DEST/etc/fonts/conf.d"

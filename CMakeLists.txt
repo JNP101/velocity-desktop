@@ -56,6 +56,7 @@ wl_protocol(xdg-shell ${WAYLAND_PROTOCOLS_DIR}/stable/xdg-shell/xdg-shell.xml)
 wl_protocol(xdg-activation-v1 ${WAYLAND_PROTOCOLS_DIR}/staging/xdg-activation/xdg-activation-v1.xml)
 wl_protocol(ext-background-effect-v1 ${EBE_XML})
 wl_protocol(xdg-output-unstable-v1 ${WAYLAND_PROTOCOLS_DIR}/unstable/xdg-output/xdg-output-unstable-v1.xml)
+wl_protocol(ext-session-lock-v1 ${WAYLAND_PROTOCOLS_DIR}/staging/ext-session-lock/ext-session-lock-v1.xml)
 # vendored (wlr-protocols, MIT-style licence in the files)
 wl_protocol(wlr-layer-shell-unstable-v1 ${CMAKE_SOURCE_DIR}/protocols/wlr-layer-shell-unstable-v1.xml)
 wl_protocol(wlr-screencopy-unstable-v1 ${CMAKE_SOURCE_DIR}/protocols/wlr-screencopy-unstable-v1.xml)
@@ -131,7 +132,7 @@ function(sphere_program name)
   target_link_libraries(${name} PRIVATE sphere)
   target_compile_options(${name} PRIVATE ${VELOCITY_WARNINGS})
 endfunction()
-sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/screens.cpp src/shell/menubar.cpp src/shell/dock.cpp src/shell/controlcenter.cpp src/shell/notifications.cpp src/shell/ipc.cpp src/shell/input.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp)
+sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/screens.cpp src/shell/menubar.cpp src/shell/dock.cpp src/shell/controlcenter.cpp src/shell/notifications.cpp src/shell/ipc.cpp src/shell/input.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp src/shell/lock.cpp)
 sphere_program(velocity-files src/apps/files/main.cpp src/apps/files/commands.cpp src/apps/files/input.cpp src/apps/files/dragdrop.cpp
                src/apps/files/draw.cpp src/apps/files/servers.cpp src/apps/files/ops.cpp src/apps/files/undo.cpp src/apps/files/state.cpp src/apps/files/common.cpp
                src/apps/files/quicklook.cpp src/apps/files/info.cpp src/apps/files/portal.cpp src/apps/files/network.cpp
@@ -159,7 +160,8 @@ sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to co
 sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
 sphere_program(velocity-installer src/apps/installer/main.cpp src/apps/installer/common.cpp)   # Install Velocity OS (live medium)
 sphere_program(velocity-setup src/apps/setup/main.cpp src/apps/installer/common.cpp)   # Setup Assistant (first login)
-sphere_program(velocity-greeter src/greeter/main.cpp src/greeter/greetd.cpp src/greeter/users.cpp)   # the login screen (greetd)
+sphere_program(velocity-greeter src/greeter/main.cpp src/greeter/greetd.cpp src/greeter/users.cpp src/greeter/pam.cpp)   # the login screen (greetd), and the lock screen (--lock)
+target_link_libraries(velocity-greeter PRIVATE ${CMAKE_DL_LIBS})
 sphere_program(velocity-displays src/tools/displays.cpp)
 sphere_program(velocity-screenshot src/tools/screenshot.cpp)
 sphere_program(velocity-vinput tools/headless/vinput.cpp)
@@ -222,7 +224,7 @@ if(WLROOTS_FOUND)
   list(APPEND SPROTO_HDRS ${SPROTO_DIR}/kde-appmenu-protocol.h ${SPROTO_DIR}/kde-appmenu-protocol.c)
   add_executable(velocity-compositor src/compositor/main.cpp src/compositor/output.cpp src/compositor/view.cpp
                  src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp
-                 src/compositor/record.cpp src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
+                 src/compositor/record.cpp src/compositor/lock.cpp src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
   target_include_directories(velocity-compositor PRIVATE ${SPROTO_DIR} ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}/generated)
   target_link_libraries(velocity-compositor PRIVATE PkgConfig::WLROOTS m)
   # screen recordings (record.cpp): H.264 through libavcodec; without it the Record buttons say so

@@ -167,6 +167,7 @@ int Shell::run(int argc, char** argv) {
         tray_.start();                // tray icons (StatusNotifierItem)
         startPolkitAgent();   // only where no other agent serves this session (not under GNOME)
     }
+    if (!single_ && script.empty()) startLockWatch();   // logind's Lock, and locking before sleep
     if (!single_) clips_.start(dpy_.display());   // the clipboard's history (Super+V)
     // the menu bar's settings changed in System Settings (Show battery percentage...): shown at once
     sys::gsWatch("org.gnome.desktop.interface", [this] { redrawAll(); });

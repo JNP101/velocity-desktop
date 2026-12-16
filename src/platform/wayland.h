@@ -21,6 +21,7 @@ struct wl_callback; struct wl_egl_window; struct wl_cursor_theme; struct wl_buff
 struct wl_subcompositor; struct wl_subsurface; struct weston_desktop_shell;
 struct xdg_wm_base; struct xdg_surface; struct xdg_toplevel;
 struct zwlr_layer_shell_v1; struct zwlr_layer_surface_v1;
+struct ext_session_lock_manager_v1; struct ext_session_lock_v1; struct ext_session_lock_surface_v1;
 struct xdg_activation_v1; struct ext_background_effect_manager_v1; struct ext_background_effect_surface_v1;
 struct xkb_context; struct xkb_keymap; struct xkb_state;
 struct zwlr_foreign_toplevel_manager_v1; struct zwlr_foreign_toplevel_handle_v1;
@@ -45,7 +46,9 @@ struct InputEvent {
     bool touch = false;          // from a finger (a touch screen), not the mouse
 };
 
-enum class Role { Fullscreen, Toplevel, Layer };
+// Lock: a lock screen's surface (ext-session-lock-v1), on SurfaceConfig::output (required), after
+// Display::lockSession(); the compositor sizes it to the whole screen
+enum class Role { Fullscreen, Toplevel, Layer, Lock };
 enum class Layer { Background = 0, Bottom = 1, Top = 2, Overlay = 3 };
 enum Anchor : uint32_t { AnchorTop = 1, AnchorBottom = 2, AnchorLeft = 4, AnchorRight = 8,
                          AnchorAll = 15 };
@@ -202,6 +205,7 @@ private:
     xdg_surface* xdgSurface_ = nullptr;
     xdg_toplevel* toplevel_ = nullptr;
     zwlr_layer_surface_v1* layer_ = nullptr;
+    ext_session_lock_surface_v1* lockSurf_ = nullptr;
     wl_subsurface* sub_ = nullptr;   // Weston shell: surfaces riding on the panel
     int westonRole_ = 0;             // 1 background, 2 panel, 3 panel subsurface
     void placeOnPanel();
@@ -232,6 +236,17 @@ public:
     bool waitConfigured(Surface* s);
 
     bool hasLayerShell() const { return layerShell_ != nullptr || westonShell_ != nullptr; }
+    // ---- locking the screen (ext-session-lock-v1)
+    bool hasSessionLock() const { return lockMgr_ != nullptr; }
+    // asks to lock and waits for the answer: true when locked; false without the protocol, or when the
+    // compositor refused (another lock screen holds the lock: lockState() is Refused)
+    bool lockSession();
+    enum class LockState { None, Waiting, Locked, Refused };
+    LockState lockState() const { return lockState_; }
+    // the screen unlocked (the lock surfaces should be destroyed first); the lock is gone
+    void unlockSession();
+    // (plumbing)
+    void handleLocked(bool ok) { lockState_ = ok ? LockState::Locked : LockState::Refused; }
     bool isWestonShell() const { return westonShell_ != nullptr; }
     bool canBlur() const { return blurCaps_ != 0; }
     // Lite graphics (weak GPUs): no blur of our own either; glass is drawn as flat frosted panels.
@@ -371,6 +386,9 @@ private:
     wl_touch* touch_ = nullptr;
     xdg_wm_base* wmBase_ = nullptr;
     zwlr_layer_shell_v1* layerShell_ = nullptr;
+    ext_session_lock_manager_v1* lockMgr_ = nullptr;
+    ext_session_lock_v1* lock_ = nullptr;
+    LockState lockState_ = LockState::None;
     wl_subcompositor* subcompositor_ = nullptr;
     weston_desktop_shell* westonShell_ = nullptr;
     bool wantWestonShell_ = false, westonReady_ = false;

@@ -119,6 +119,10 @@ void Server::cursorImageSet(const char* shape, wlr_surface* surf, int32_t hx, in
 void Server::processMotion(uint32_t timeMs) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
     if (mirrorOn) mirrorCursors();
+    if (locked) {   // only the lock screen is there
+        lockMotion(timeMs);
+        return;
+    }
     if (chooserMotion()) return;
     if (dragIcon)
         wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
@@ -241,6 +245,14 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
     wlr_idle_notifier_v1_notify_activity(s->idle, s->seat);
     s->superAlone = false;
     bool press = ev->state == WL_POINTER_BUTTON_STATE_PRESSED;
+    if (s->locked) {   // the lock screen's, or nobody's
+        if (s->lockOwns(s->seat->pointer_state.focused_surface)) {
+            if (press && s->seat->keyboard_state.focused_surface != s->seat->pointer_state.focused_surface)
+                s->lockFocus();   // (a click on another screen's lock surface: the keyboard goes along)
+            wlr_seat_pointer_notify_button(s->seat, ev->time_msec, ev->button, ev->state);
+        }
+        return;
+    }
     if (s->shotButton(press)) return;
     if (s->chooserButton(press)) return;
     if (s->mode == CursorMode::Passthrough && s->overviewButton(press)) return;
@@ -362,6 +374,7 @@ static Server::TouchPt* findTouch(Server* s, int32_t id) {
 
 void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
+    if (locked) return;   // (the lock screen takes the keyboard and the pointer, not touch yet)
     superAlone = false;
     if (findTouch(this, id)) return;
     TouchPt p;
@@ -659,6 +672,23 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
                                                          WLR_MODIFIER_SHIFT);
     bool handled = false;
 
+    if (s->locked) {   // only the lock screen gets keys; switching VTs and the media keys still work
+        if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED)
+            for (int i = 0; i < n; i++) {
+                if (syms[i] >= XKB_KEY_XF86Switch_VT_1 && syms[i] <= XKB_KEY_XF86Switch_VT_12) {
+                    if (s->session) wlr_session_change_vt(s->session, syms[i] - XKB_KEY_XF86Switch_VT_1 + 1);
+                    return;
+                }
+                // volume, brightness, play... (the XF86 media range)
+                if (syms[i] >= 0x1008FF00 && syms[i] <= 0x1008FFFF && s->runBinding(mods, syms[i], false, true)) return;
+            }
+        s->superAlone = false;
+        s->lockFocus();
+        wlr_seat_set_keyboard(s->seat, k->kb);
+        wlr_seat_keyboard_notify_key(s->seat, ev->time_msec, ev->keycode, ev->state);
+        return;
+    }
+
     if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
         bool superKey = false;
         for (int i = 0; i < n; i++) {
@@ -866,6 +896,7 @@ void Server::setupInput() {
     cursorAxis.on(&cursor->events.axis, [this](void* d) {
         auto* ev = static_cast<wlr_pointer_axis_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
+        if (locked && !lockOwns(seat->pointer_state.focused_surface)) return;
         wlr_seat_pointer_notify_axis(seat, ev->time_msec, ev->orientation, ev->delta, ev->delta_discrete, ev->source,
                                      ev->relative_direction);
     });
@@ -982,6 +1013,15 @@ void Server::setupControl(const char* socket) {
         if (getenv("VELOCITY_CTL_DEBUG")) fprintf(stderr, "[compositor] ctl: %s", buf);
         char* save = nullptr;
         for (char* line = strtok_r(buf, "\n", &save); line; line = strtok_r(nullptr, "\n", &save)) {
+            // locked: only settings (keyboard layouts, appearance, the pointer's...), nothing that acts on
+            // the desktop under the cover or sends keys
+            if (s->locked) {
+                static const char* const settings[] = {"keymap ", "layout ", "graphics ", "appearance ", "blur-scale ",
+                                                       "pointer ", "titlebar-dbl ", "double-click "};
+                bool ok = false;
+                for (const char* p : settings) ok |= !strncmp(line, p, strlen(p));
+                if (!ok) continue;
+            }
             if (!strncmp(line, "keymap ", 7)) {
                 std::string rest = line + 7, f[3];
                 for (int i = 0; i < 3; i++) {

@@ -216,7 +216,12 @@ void Shell::shellAction(int action) {
     case SSoftwareUpdate: startApp("settings", "softwareupdate"); break;
     case SForceQuit: openForceQuit(); break;
     case SSleep: sys::sessionAction(sys::SessionAction::Sleep, failed(tr("Sleep"))); break;
-    case SLock: sys::sessionAction(sys::SessionAction::Lock, failed(tr("Lock Screen"))); break;
+    case SLock:   // through logind (which tells everyone; its Lock signal starts the lock screen), else directly
+        if (hasLoginSession_)
+            sys::sessionAction(sys::SessionAction::Lock, [this](bool ok, const std::string&) { if (!ok) lockScreen(); });
+        else
+            lockScreen();
+        break;
     case SRestart:
     case SShutDown:
     case SLogOut: {

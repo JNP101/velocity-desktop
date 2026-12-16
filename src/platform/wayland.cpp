@@ -1,5 +1,6 @@
 #include "platform/wayland.h"
 #include "ext-background-effect-v1-client-protocol.h"
+#include "ext-session-lock-v1-client-protocol.h"
 // the generated header names an argument "namespace"
 #define namespace namespace_
 #include "wlr-layer-shell-unstable-v1-client-protocol.h"
@@ -56,6 +57,14 @@ static void layer_configure(void* d, zwlr_layer_surface_v1*, uint32_t serial, ui
 }
 static void layer_closed(void* d, zwlr_layer_surface_v1*) { SURF(d)->handleClosed(); }
 static const zwlr_layer_surface_v1_listener kLayer = {layer_configure, layer_closed};
+
+static void lock_surf_configure(void* d, ext_session_lock_surface_v1*, uint32_t serial, uint32_t w, uint32_t h) {
+    SURF(d)->handleLayerConfigure(serial, (int)w, (int)h);
+}
+static const ext_session_lock_surface_v1_listener kLockSurf = {lock_surf_configure};
+static void lock_locked(void* d, ext_session_lock_v1*) { static_cast<platform::Display*>(d)->handleLocked(true); }
+static void lock_finished(void* d, ext_session_lock_v1*) { static_cast<platform::Display*>(d)->handleLocked(false); }
+static const ext_session_lock_v1_listener kLock = {lock_locked, lock_finished};
 
 static void surf_enter(void* d, wl_surface*, wl_output* o) { SURF(d)->handleEnter(o, true); }
 static void surf_leave(void* d, wl_surface*, wl_output* o) { SURF(d)->handleEnter(o, false); }
@@ -209,6 +218,8 @@ void Display::bindGlobal(wl_registry* r, uint32_t name, const char* iface, uint3
         dataMgr_ = (wl_data_device_manager*)wl_registry_bind(r, name, &wl_data_device_manager_interface,
                                                              std::min(ver, 3u));
         makeDataDevice();
+    } else if (!strcmp(iface, ext_session_lock_manager_v1_interface.name)) {
+        lockMgr_ = (ext_session_lock_manager_v1*)wl_registry_bind(r, name, &ext_session_lock_manager_v1_interface, 1);
     } else if (!strcmp(iface, zwlr_layer_shell_v1_interface.name)) {
         layerShell_ = (zwlr_layer_shell_v1*)wl_registry_bind(r, name, &zwlr_layer_shell_v1_interface,
                                                              std::min(ver, 4u));
@@ -519,6 +530,14 @@ Surface* Display::create(const SurfaceConfig& cfg) {
         } else {
             fprintf(stderr, "[wl] weston shell: create the panel (top bar) before other layer surfaces\n");
         }
+    } else if (cfg.role == Role::Lock) {
+        if (lock_ && cfg.output) {
+            s->lockSurf_ = ext_session_lock_v1_get_lock_surface(lock_, s->surface_, cfg.output);
+            ext_session_lock_surface_v1_add_listener(s->lockSurf_, &kLockSurf, s.get());
+        } else {
+            fprintf(stderr, "[wl] a lock surface needs the lock (lockSession) and a screen\n");
+            s->closed_ = true;
+        }
     } else if (cfg.role == Role::Layer && layerShell_) {
         s->layer_ = zwlr_layer_shell_v1_get_layer_surface(layerShell_, s->surface_, cfg.output,
                                                           (uint32_t)cfg.layer, cfg.ns.c_str());
@@ -544,7 +563,9 @@ Surface* Display::create(const SurfaceConfig& cfg) {
         }
     }
     if (s->scale_ > 1) wl_surface_set_buffer_scale(s->surface_, s->scale_);
-    wl_surface_commit(s->surface_);
+    // (a lock surface waits for its configure: committing it without a picture is a protocol error)
+    if (!s->lockSurf_) wl_surface_commit(s->surface_);
+    else wl_display_flush(display_);
     surfaces_.push_back(std::move(s));
     return surfaces_.back().get();
 }
@@ -568,6 +589,7 @@ void Display::destroy(Surface* s) {
     if (s->eglWindow_) wl_egl_window_destroy(s->eglWindow_);
     if (s->blur_) ext_background_effect_surface_v1_destroy(s->blur_);
     if (s->layer_) zwlr_layer_surface_v1_destroy(s->layer_);
+    if (s->lockSurf_) ext_session_lock_surface_v1_destroy(s->lockSurf_);
     if (s->sub_) wl_subsurface_destroy(s->sub_);
     if (westonPanel_ == s) westonPanel_ = nullptr;
     if (s->toplevel_) xdg_toplevel_destroy(s->toplevel_);
@@ -575,6 +597,24 @@ void Display::destroy(Surface* s) {
     if (s->surface_) wl_surface_destroy(s->surface_);
     surfaces_.erase(it);
     wl_display_flush(display_);
+}
+
+bool Display::lockSession() {
+    if (!lockMgr_ || lock_) return false;
+    lock_ = ext_session_lock_manager_v1_lock(lockMgr_);
+    ext_session_lock_v1_add_listener(lock_, &kLock, this);
+    lockState_ = LockState::Waiting;
+    while (lockState_ == LockState::Waiting && wl_display_dispatch(display_) != -1) {}
+    return lockState_ == LockState::Locked;
+}
+
+void Display::unlockSession() {
+    if (!lock_) return;
+    if (lockState_ == LockState::Locked) ext_session_lock_v1_unlock_and_destroy(lock_);
+    else ext_session_lock_v1_destroy(lock_);
+    lock_ = nullptr;
+    lockState_ = LockState::None;
+    wl_display_roundtrip(display_);
 }
 
 bool Display::waitConfigured(Surface* s) {
@@ -1141,7 +1181,8 @@ void Surface::handleAck(uint32_t serial) {
 }
 
 void Surface::handleLayerConfigure(uint32_t serial, int w, int h) {
-    zwlr_layer_surface_v1_ack_configure(layer_, serial);
+    if (lockSurf_) ext_session_lock_surface_v1_ack_configure(lockSurf_, serial);
+    else zwlr_layer_surface_v1_ack_configure(layer_, serial);
     if (w <= 0) w = cfg_.width;
     if (h <= 0) h = cfg_.height;
     bool changed = w != width_ || h != height_ || !configured_;

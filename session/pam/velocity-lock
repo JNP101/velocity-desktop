@@ -1,0 +1,3 @@
+#%PAM-1.0
+# velocity-greeter --lock (the lock screen) checks the password the way logging in on a console does
+auth    include  login

@@ -205,7 +205,10 @@ void Server::setPointerPrefs(const char* line) {
 // ------------------------------------------------------------------ gestures
 
 // the desktop takes gestures only when nothing else holds the pointer
-static bool desktopFree(Server* s) { return !s->shot && !s->seat->drag && s->mode == CursorMode::Passthrough; }
+// (locked: no gestures of the desktop's; the lock screen gets them as an app would)
+static bool desktopFree(Server* s) {
+    return !s->locked && !s->shot && !s->seat->drag && s->mode == CursorMode::Passthrough;
+}
 
 static void launchpad(Server* s, bool open) {
     s->spawn(shellPath() + " --send launchpad " + (open ? "open" : "close"));

@@ -405,6 +405,7 @@ void Server::outputsChanged() {
         pointerRefocus();
     }
     syncMirrors();
+    lockCovers();   // (locked: a cover over each screen as they are now)
     for (Output* o : outputs)
         if (o->out->enabled) wlr_output_schedule_frame(o->out);
 }

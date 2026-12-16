@@ -12,15 +12,23 @@
 //   language  = en | th                              (default: the locale)
 //   hide-users = name, name                          accounts not to list
 //   sleep = systemctl suspend / restart = systemctl reboot / shutdown = systemctl poweroff
+// velocity-greeter --lock: the lock screen. It locks the session (ext-session-lock-v1: velocity-compositor
+// covers every screen and gives only this the keyboard and the pointer), shows the same clock with the
+// person who is logged in, and unlocks once PAM says the password is theirs (pam.h). The desktop's own
+// picture and language. Started by the shell (Lock Screen, logind's Lock, before sleeping) and by the
+// compositor when the lock screen went away while locked. A second one, while locked, just ends.
+// Tests: VELOCITY_TEST=1 with VELOCITY_LOCK_TEST_PASSWORD=pw checks against that instead of PAM.
 // Tests: GREETD_SOCK=<socket of a fake greetd> (tools/headless/fake-greetd.py), VELOCITY_GREETER_USERS=
 // "name:Full Name,..." instead of the real accounts, VELOCITY_GREETER_SHOT=out.png: SIGUSR1 saves the
 // main display's next frame as out-1.png, out-2.png...
 #include "greeter/greetd.h"
+#include "greeter/pam.h"
 #include "greeter/users.h"
 #include "gfx/renderer.h"
 #include "platform/wayland.h"
 #include "sphere/i18n.h"
 #include "sphere/motion.h"
+#include "sphere/settings.h"
 #include "sphere/sysinfo.h"
 #include "sphere/theme.h"
 #include "sphere/wallpaper.h"
@@ -38,8 +46,11 @@
 #include <map>
 #include <memory>
 #include <sstream>
+#include <fcntl.h>
+#include <pwd.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <thread>
 #include <unistd.h>
 
 using i18n::tr;
@@ -160,6 +171,10 @@ private:
         bool black = false;    // its last frame was all black (leaving)
     };
     enum class Phase { Typing, Asking, Leaving };
+    bool lock_ = false;          // --lock: the lock screen (this account only; PAM, not greetd)
+    int pamPipe_[2] = {-1, -1};  // the PAM thread's answer: '1' the password is right, '0' it isn't
+    std::string pamSaid_;        // what PAM said (written by that thread before it answers)
+    bool pamBusy_ = false;
 
     platform::Display dpy_;
     text::TextSystem ts_;
@@ -201,7 +216,11 @@ private:
     bool multi() const { return users_.size() > 1; }
 
     void syncScreens();
+    void syncLockScreens();
     Screen* addScreen(const platform::OutputInfo* o);
+    void makeMain(Screen* s);
+    int runLock();
+    void lockAnswer();
     void redrawAll() { for (auto& s : screens_) s->surf->requestRedraw(); }
     void tick();
 
@@ -229,10 +248,36 @@ private:
 };
 
 int Greeter::run(int argc, char** argv) {
+    for (int i = 1; i < argc; i++)
+        if (!strcmp(argv[i], "--lock")) lock_ = true;
     cfg_ = loadConfig();
+    if (lock_) {   // the desktop's picture and language, not the login screen's
+        sphere::Settings st;
+        st.load();
+        cfg_.wallpaper = sphere::resolveWallpaper(st).path;
+        cfg_.language.clear();
+    }
     if (cfg_.language == "th") i18n::setLang(i18n::Lang::Th);
     else if (cfg_.language == "en") i18n::setLang(i18n::Lang::En);
-    if (const char* t = getenv("VELOCITY_GREETER_USERS")) {   // tests: "name:Full Name,..."
+    if (lock_) {   // the person who is logged in
+        greeter::User me;
+        for (auto& u : greeter::loadUsers({}))
+            if (u.uid == getuid()) me = u;
+        if (me.name.empty()) {
+            if (passwd* pw = getpwuid(getuid())) {
+                me.name = pw->pw_name;
+                std::string g = pw->pw_gecos ? pw->pw_gecos : "";
+                me.real = g.substr(0, g.find(','));
+                if (me.real.empty()) me.real = me.name;
+                me.uid = getuid();
+            }
+        }
+        if (me.name.empty()) {
+            fprintf(stderr, "[lock] who is logged in? (no account for uid %u)\n", getuid());
+            return 1;
+        }
+        users_ = {me};
+    } else if (const char* t = getenv("VELOCITY_GREETER_USERS")) {   // tests: "name:Full Name,..."
         std::stringstream ss(t);
         std::string item;
         while (std::getline(ss, item, ',')) {
@@ -246,7 +291,7 @@ int Greeter::run(int argc, char** argv) {
         users_ = greeter::loadUsers(cfg_.hidden);
     }
     // the last one who logged in comes first
-    if (std::string f = lastUserFile(); !f.empty()) {
+    if (std::string f = lock_ ? "" : lastUserFile(); !f.empty()) {
         std::ifstream in(f);
         std::string last;
         if (std::getline(in, last))
@@ -257,6 +302,7 @@ int Greeter::run(int argc, char** argv) {
     else if (users_.empty()) sel_ = shown_ = -2;
     else shown_ = focus_;
     selE_.from = selE_.to = sel_ == -1 ? 0.f : 1.f;
+    if (lock_) return runLock();
     fprintf(stderr, "[greeter] %zu %s; session: %s\n", users_.size(), users_.size() == 1 ? "person" : "people",
             cfg_.session.c_str());
 
@@ -287,7 +333,7 @@ int Greeter::run(int argc, char** argv) {
 
 Greeter::Screen* Greeter::addScreen(const platform::OutputInfo* o) {
     platform::SurfaceConfig c;
-    c.role = platform::Role::Layer;
+    c.role = lock_ ? platform::Role::Lock : platform::Role::Layer;
     c.layer = platform::Layer::Overlay;
     c.anchor = platform::AnchorAll;
     c.exclusive = -1;
@@ -297,7 +343,7 @@ Greeter::Screen* Greeter::addScreen(const platform::OutputInfo* o) {
     c.output = o ? o->output : nullptr;
     auto s = std::make_unique<Screen>();
     s->global = o ? o->global : 0;
-    s->main = !o;
+    s->main = !o && !lock_;   // (the lock screen picks its main screen once they are all there)
     s->surf = dpy_.create(c);
     if (!s->main) {
         // (the main one is waited for in run(), the others come and go with the screens)
@@ -329,6 +375,10 @@ Greeter::Screen* Greeter::addScreen(const platform::OutputInfo* o) {
 
 // a wallpaper (with the same fades) on every other screen
 void Greeter::syncScreens() {
+    if (lock_) {
+        syncLockScreens();
+        return;
+    }
     if (!main_ || !main_->surf->shownAnywhere()) return;
     const auto& outs = dpy_.outputs();
     for (auto it = screens_.begin(); it != screens_.end();) {
@@ -426,7 +476,7 @@ void Greeter::render(Screen& s) {
             if (!r.lite()) r.captureBackdrop();
             drawClock(r, W, H, widgets, rise - leaveE * 18);
             drawPeople(r, W, H, widgets, rise * 0.6f + leaveE * 14);
-            drawPower(r, W, H, widgets);
+            if (!lock_) drawPower(r, W, H, widgets);   // (the lock screen: no Restart / Shut Down)
             drawStatus(r, W, widgets);
         }
     }
@@ -773,6 +823,32 @@ void Greeter::key(const platform::InputEvent& e) {
 
 void Greeter::submit() {
     if (phase_ != Phase::Typing) return;
+    if (lock_) {   // PAM, on a thread of its own (it waits after a wrong password)
+        const greeter::User* u = who();
+        if (!u || text_.empty() || pamBusy_ || pamPipe_[1] < 0) return;
+        message_.clear();
+        phase_ = Phase::Asking;
+        pamBusy_ = true;
+        std::string user = u->name, pw = text_;
+        wipe(text_);
+        int out = pamPipe_[1];
+        std::thread([this, user, pw, out]() mutable {
+            std::string said;
+            bool ok;
+            const char* test = getenv("VELOCITY_LOCK_TEST_PASSWORD");
+            if (test && getenv("VELOCITY_TEST")) {   // tests
+                usleep(300000);
+                ok = pw == test;
+            } else {
+                ok = greeter::pamCheck(user, pw, &said);
+            }
+            wipe(pw);
+            pamSaid_ = said;
+            char c = ok ? '1' : '0';
+            if (write(out, &c, 1) != 1) {}
+        }).detach();
+        return;
+    }
     if (!gd_.connected()) {
         failed(tr("Can't reach the login service (greetd)."));
         return;
@@ -830,7 +906,86 @@ void Greeter::failed(const std::string& why) {
     wipe(text_);
     phase_ = Phase::Typing;
     if (sel_ == -2) otherName_.clear();
-    main_->surf->requestRedraw();
+    if (main_) main_->surf->requestRedraw();
+}
+
+// ---------------------------------------------------------------- the lock screen
+
+int Greeter::runLock() {
+    if (!dpy_.connect(0)) return 1;
+    if (!dpy_.hasSessionLock()) {
+        fprintf(stderr, "[lock] the compositor can't lock the screen (no ext-session-lock-v1)\n");
+        return 1;
+    }
+    if (!ts_.init(1.f)) {
+        fprintf(stderr, "[lock] no usable font found (fontconfig)\n");
+        return 1;
+    }
+    if (pipe2(pamPipe_, O_CLOEXEC) != 0) return 1;
+    if (!dpy_.lockSession()) {   // locked already (another lock screen has it): nothing to do
+        fprintf(stderr, "[lock] the screen is locked already\n");
+        return 0;
+    }
+    fprintf(stderr, "[lock] locked (%s)\n", users_[0].name.c_str());
+    dpy_.watch(pamPipe_[0], [this] { lockAnswer(); });
+    dpy_.onOutputsChanged = [this] { syncScreens(); };
+    syncScreens();
+    dpy_.run([this] { tick(); }, 250);
+    return 0;
+}
+
+// a lock surface on every screen; the main one (the clock, the password) at the layout's origin, else the
+// first; when it goes, another takes over
+void Greeter::syncLockScreens() {
+    const auto& outs = dpy_.outputs();
+    for (auto it = screens_.begin(); it != screens_.end();) {
+        Screen& s = **it;
+        auto o = std::find_if(outs.begin(), outs.end(), [&](auto& x) { return x.global == s.global; });
+        if (o != outs.end() && o->ready && !s.surf->closed()) {
+            ++it;
+            continue;
+        }
+        if (main_ == &s) main_ = nullptr;
+        dpy_.destroy(s.surf);
+        it = screens_.erase(it);
+    }
+    for (auto& o : outs) {
+        if (!o.ready || !o.output) continue;
+        if (std::any_of(screens_.begin(), screens_.end(), [&](auto& s) { return s->global == o.global; })) continue;
+        addScreen(&o);
+    }
+    if (!main_ && !screens_.empty()) {
+        Screen* pick = screens_.front().get();
+        for (auto& s : screens_) {
+            auto o = std::find_if(outs.begin(), outs.end(), [&](auto& x) { return x.global == s->global; });
+            if (o != outs.end() && o->x == 0 && o->y == 0) pick = s.get();
+        }
+        makeMain(pick);
+    }
+    redrawAll();
+}
+
+void Greeter::makeMain(Screen* s) {
+    s->main = true;
+    main_ = s;
+    s->surf->onInput = [this](const platform::InputEvent& e) { input(e); };
+    s->surf->setInputRegionAll();
+}
+
+void Greeter::lockAnswer() {
+    char c = 0;
+    if (read(pamPipe_[0], &c, 1) != 1) return;
+    pamBusy_ = false;
+    if (c == '1') {   // unlocked: the surfaces go, then the lock
+        fprintf(stderr, "[lock] unlocked\n");
+        main_ = nullptr;
+        for (auto& s : screens_) dpy_.destroy(s->surf);
+        screens_.clear();
+        dpy_.unlockSession();
+        dpy_.quit();
+        return;
+    }
+    failed(pamSaid_);
 }
 
 void Greeter::replies() {

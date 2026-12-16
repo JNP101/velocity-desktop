@@ -285,6 +285,9 @@ View* Server::viewFor(wlr_surface* surface) {
 
 // ================================================================== focus
 static void keyboardEnter(Server* s, wlr_surface* surf) {
+    if (s->locked) {   // only the lock screen's surfaces get the keyboard (lock.cpp); the rest waits
+        if (!s->lockOwns(surf)) return;
+    }
     wlr_keyboard* kb = wlr_seat_get_keyboard(s->seat);
     if (!surf) {
         wlr_seat_keyboard_notify_clear_focus(s->seat);
