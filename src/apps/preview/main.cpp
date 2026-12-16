@@ -1129,15 +1129,27 @@ void Preview::build(ui::Node& root, bool focused) {
 
     // ---- the sidebar: a pane of thumbnails flush with the window's left edge, under its lights
     if (sideW > 0.5f) {
+        // (sliding: a column as wide as what is left of it, clipped there, the pane full width inside it)
+        ui::Node& clip = L.box().absolute(0, 0).size(sideW, W.h).clip();
         ui::Node& outer = L.box().absolute(sideW - kSideW, 0).size(kSideW, W.h).pad(kSideInset);
         ui::Node& panel = L.box().grow().column().padEdge(YGEdgeTop, kToolbarH - kSideInset);
         bool see = seeThrough();
-        panel.onPaint([&R, focused, see](const Rect& f) { sidebarPanel(R, f, focused, see); });
+        panel.onPaint([&R, &clip, focused, see](const Rect& f) {
+            // the pane's rounded corners stay on the window's: it starts at the window's edge, not past it
+            Rect g = f;
+            float d = clip.frame.x - (f.x - kSideInset);
+            if (d > 0) {
+                g.x += d;
+                g.w -= d;
+            }
+            if (g.w + 2 * kSideInset > 0) sidebarPanel(R, g, focused, see);
+        });
         ui::Node& list = L.box().grow().hit("side");
         list.onPaint([this, focused](const Rect& f) { paintSidebar(f, focused); });
         panel.add(list);
         outer.add(panel);
-        root.add(outer);
+        clip.add(outer);
+        root.add(clip);
     }
 
     // ---- the toolbar floats over the picture, which fades out under it (the scroll edge)
