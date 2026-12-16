@@ -144,7 +144,8 @@ sphere_program(velocity-settings src/apps/settings/main.cpp src/apps/settings/ne
                src/apps/settings/general.cpp src/apps/settings/bootmanager.cpp src/apps/settings/region.cpp
                src/apps/settings/appearance.cpp src/apps/settings/displays.cpp src/apps/settings/notifications.cpp
                src/apps/settings/users.cpp src/apps/settings/draw.cpp
-               src/apps/settings/updates.cpp src/apps/settings/mirrors.cpp src/apps/settings/appaccess.cpp src/apps/settings/boot.cpp src/apps/settings/sysimage.cpp)
+               src/apps/settings/updates.cpp src/apps/settings/mirrors.cpp src/apps/settings/appaccess.cpp src/apps/settings/boot.cpp src/apps/settings/sysimage.cpp
+               src/apps/settings/zram.cpp src/apps/settings/memory.cpp)
 sphere_program(velocity-activity src/apps/activity/main.cpp src/apps/activity/procs.cpp)
 sphere_program(velocity-preview src/apps/preview/main.cpp src/apps/preview/pictures.cpp)
 sphere_program(velocity-calculator src/apps/calculator/main.cpp src/apps/calculator/engine.cpp)
@@ -262,6 +263,9 @@ install(FILES session/polkit/org.velocityos.firewall.policy DESTINATION share/ve
 # Boot Manager (GRUB, kernel modules) through pkexec: session/polkit/org.velocityos.boot.policy names these paths
 install(PROGRAMS session/velocity-boot session/velocity-boot-status session/velocity-grub-entries DESTINATION libexec/velocityos)
 install(FILES session/polkit/org.velocityos.boot.policy DESTINATION share/velocityos/polkit)
+# Memory Compression (zram-generator's config, swappiness) through pkexec: org.velocityos.zram.policy
+install(PROGRAMS session/velocity-zram DESTINATION libexec/velocityos)
+install(FILES session/polkit/org.velocityos.zram.policy DESTINATION share/velocityos/polkit)
 install(FILES session/velocityos-portals.conf DESTINATION share/xdg-desktop-portal)
 # folders opened from other apps (xdg-open, "Open Containing Folder") open in Files in the Velocity OS session
 # (the entry names the prefix installed to, which `cmake --install --prefix` may change: written then)

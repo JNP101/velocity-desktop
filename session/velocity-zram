@@ -1,0 +1,94 @@
+#!/bin/bash
+# Memory Compression (ZRAM), for System Settings ▸ General ▸ Memory Compression. Runs as root through pkexec:
+# polkit asks for an administrator (org.velocityos.zram.change, kept for a few minutes). Every argument is
+# checked against what it may be; nothing reaches a file or a command as it came.
+#   velocity-zram set on|off PERCENT ALGORITHM SWAPPINESS
+#        PERCENT: the compressed device's size, 10-200 (% of the memory); ALGORITHM: zstd, lz4, lzo-rle...;
+#        SWAPPINESS: 0-200, or "default" (the kernel's, 60)
+#        Written to /etc/systemd/zram-generator.conf (zram-generator; it overrides the distribution's file
+#        of that name, and a file of someone else's there is kept once as .velocityos-backup) and
+#        /etc/sysctl.d/99-velocityos-zram.conf, then applied now: the old device is turned off first (what it
+#        holds goes back to memory), then the new one made.
+#   velocity-zram install           zram-generator, from the distribution (apt, pacman, dnf or zypper)
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+die() { echo "velocity-zram: $*" >&2; exit 2; }
+R=""
+if [ "$(id -u)" != 0 ]; then
+  # tests: a pretend system under VELOCITY_ZRAM_ROOT, nothing run
+  R="${VELOCITY_ZRAM_ROOT:-}"
+  [ -n "$R" ] || die "needs root (run it through pkexec)"
+fi
+run() { if [ -n "$R" ]; then echo "would run: $*" >> "$R/ran.log"; else "$@"; fi; }
+
+CONF="$R/etc/systemd/zram-generator.conf"
+SYSCTL="$R/etc/sysctl.d/99-velocityos-zram.conf"
+MARK="# Velocity OS: System Settings > General > Memory Compression (made again there)"
+
+case "${1:-}" in
+set)
+  [ $# -eq 5 ] || die "usage: set on|off PERCENT ALGORITHM SWAPPINESS"
+  on="$2" pct="$3" algo="$4" sw="$5"
+  [ "$on" = on ] || [ "$on" = off ] || die "on or off"
+  [[ "$pct" =~ ^[0-9]{1,3}$ ]] && [ "$pct" -ge 10 ] && [ "$pct" -le 200 ] || die "the size is 10 to 200 (%)"
+  [[ "$algo" =~ ^[a-z0-9-]{1,20}$ ]] || die "bad compression algorithm: $algo"
+  if [ "$sw" != default ]; then
+    [[ "$sw" =~ ^[0-9]{1,3}$ ]] && [ "$sw" -le 200 ] || die "swappiness is 0 to 200, or default"
+  fi
+  mkdir -p "$(dirname "$CONF")" "$(dirname "$SYSCTL")"
+  if [ -f "$CONF" ] && ! grep -qF "$MARK" "$CONF" && [ ! -e "$CONF.velocityos-backup" ]; then
+    cp -p "$CONF" "$CONF.velocityos-backup"
+  fi
+  # the device in use goes first: it can't change size or algorithm while it is swap
+  if [ -z "$R" ]; then
+    if grep -q '^/dev/zram0 ' /proc/swaps; then
+      systemctl stop dev-zram0.swap 2>/dev/null || true
+      if grep -q '^/dev/zram0 ' /proc/swaps; then
+        swapoff /dev/zram0 || die "there isn't enough free memory to take back what is compressed: quit some apps and try again"
+      fi
+    fi
+    systemctl stop systemd-zram-setup@zram0.service 2>/dev/null || true
+  fi
+  {
+    echo "$MARK"
+    if [ "$on" = on ]; then
+      echo "[zram0]"
+      printf 'zram-size = ram * %d.%02d\n' $((pct / 100)) $((pct % 100))
+      echo "compression-algorithm = $algo"
+      echo "swap-priority = 100"
+    else
+      echo "# (no [zram0]: no compressed memory)"
+    fi
+  } > "$CONF.new"
+  chmod 644 "$CONF.new"
+  mv "$CONF.new" "$CONF"
+  if [ "$sw" = default ]; then
+    rm -f "$SYSCTL"
+    run sysctl -q -w vm.swappiness=60
+    run sysctl -q --system
+  else
+    {
+      echo "$MARK"
+      echo "vm.swappiness = $sw"
+      # pages are read one at a time from compressed memory (no read-ahead: it is fast already)
+      [ "$on" = on ] && echo "vm.page-cluster = 0"
+    } > "$SYSCTL"
+    chmod 644 "$SYSCTL"
+    run sysctl -q -p "$SYSCTL"
+  fi
+  run systemctl daemon-reload
+  if [ "$on" = on ]; then
+    run systemctl start dev-zram0.swap || die "the compressed device couldn't be started (see: journalctl -u systemd-zram-setup@zram0)"
+  fi
+  ;;
+install)
+  [ $# -eq 1 ] || die "usage: install"
+  if command -v apt-get >/dev/null; then DEBIAN_FRONTEND=noninteractive run apt-get install -y systemd-zram-generator
+  elif command -v pacman >/dev/null; then run pacman -S --needed --noconfirm zram-generator
+  elif command -v dnf >/dev/null; then run dnf install -y zram-generator
+  elif command -v zypper >/dev/null; then run zypper --non-interactive install zram-generator
+  else die "no package manager this knows (apt, pacman, dnf, zypper)"; fi
+  run systemctl daemon-reload
+  ;;
+*) die "usage: velocity-zram set on|off PERCENT ALGORITHM SWAPPINESS | install" ;;
+esac

@@ -284,6 +284,7 @@ inline const std::vector<Topic>& topics() {
         {"general", "login", N_("Login Items"), N_("startup autostart open at login apps")},
         {"general", "boot", N_("Boot Manager"),
          N_("grub boot menu startup kernel parameters modules driver blacklist timeout default entry dual boot")},
+        {"general", "zram", N_("Memory Compression"), N_("zram swap ram memory compressed swappiness zstd lz4")},
         {"general", "defaultapps", N_("Default Apps"),
          N_("default browser web email mail open with file types pictures music videos pdf text editor")},
         {"general", "language", N_("Language & Region"),
@@ -533,6 +534,7 @@ private:
     Page loginItems();
     Page defaultApps();
     Page bootManager();
+    Page memoryCompression();   // memory.cpp: ZRAM
     Page bootKernels();
     Page bootModules();
     Page moduleDetail(const std::string& name);

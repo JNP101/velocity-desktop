@@ -3876,3 +3876,117 @@ msgstr "ข้างไอคอน"
 
 msgid "Inside the Icon"
 msgstr "ในไอคอน"
+#: src/apps/settings/general.cpp:48
+#: src/apps/settings/general.cpp:49
+#: src/apps/settings/main.cpp:113
+msgid "Memory Compression"
+msgstr "การบีบอัดหน่วยความจำ"
+
+#: src/apps/settings/memory.cpp:22
+msgid "%1 (best compression)"
+msgstr "%1 (บีบอัดได้มากที่สุด)"
+
+#: src/apps/settings/memory.cpp:23
+msgid "%1 (fastest)"
+msgstr "%1 (เร็วที่สุด)"
+
+#: src/apps/settings/memory.cpp:24
+msgid "%1 (balanced)"
+msgstr "%1 (สมดุล)"
+
+#: src/apps/settings/memory.cpp:34
+msgid "Memory apps aren't using is kept compressed in RAM (ZRAM) rather than on the disk, so more apps fit before the computer slows down."
+msgstr "หน่วยความจำที่แอปไม่ได้ใช้อยู่จะถูกบีบอัดเก็บไว้ใน RAM (ZRAM) แทนการเขียนลงดิสก์ จึงเปิดแอปได้มากขึ้นก่อนเครื่องจะช้าลง"
+
+#: src/apps/settings/memory.cpp:57
+msgid "zram-generator isn't installed"
+msgstr "ยังไม่ได้ติดตั้ง zram-generator"
+
+#: src/apps/settings/memory.cpp:58
+msgid "Memory compression is set up at startup by zram-generator."
+msgstr "zram-generator เป็นตัวเตรียมการบีบอัดหน่วยความจำตอนเปิดเครื่อง"
+
+#: src/apps/settings/memory.cpp:73
+msgid "Changes apply now, with an administrator's password"
+msgstr "การเปลี่ยนแปลงมีผลทันที โดยต้องใส่รหัสผ่านผู้ดูแลระบบ"
+
+#: src/apps/settings/memory.cpp:75
+msgid "Compress Memory"
+msgstr "บีบอัดหน่วยความจำ"
+
+#: src/apps/settings/memory.cpp:80
+msgid "Using up to %1"
+msgstr "ใช้ได้สูงสุด %1"
+
+#: src/apps/settings/memory.cpp:80
+msgid "From the next start"
+msgstr "มีผลเมื่อเปิดเครื่องครั้งถัดไป"
+
+#: src/apps/settings/memory.cpp:89
+msgid "%1% of memory (%2)"
+msgstr "%1% ของหน่วยความจำ (%2)"
+
+#: src/apps/settings/memory.cpp:101
+msgid "The most it holds, before compression"
+msgstr "เก็บได้มากที่สุดเท่านี้ ก่อนบีบอัด"
+
+#: src/apps/settings/memory.cpp:118
+msgid "System Default (%1)"
+msgstr "ค่าเริ่มต้นของระบบ (%1)"
+
+#: src/apps/settings/memory.cpp:119
+msgid "%1 (recommended)"
+msgstr "%1 (แนะนำ)"
+
+#: src/apps/settings/memory.cpp:127
+msgid "Swappiness"
+msgstr "Swappiness"
+
+#: src/apps/settings/memory.cpp:132
+msgid "How soon memory is compressed: now %1"
+msgstr "ระบบจะบีบอัดหน่วยความจำเร็วแค่ไหน ตอนนี้ %1"
+
+#: src/apps/settings/memory.cpp:140
+msgid "Holding"
+msgstr "เก็บอยู่"
+
+#: src/apps/settings/memory.cpp:142
+msgid "Compressed To"
+msgstr "บีบอัดเหลือ"
+
+#: src/apps/settings/memory.cpp:144
+msgid "Memory Used"
+msgstr "ใช้หน่วยความจำ"
+
+#: src/apps/settings/memory.cpp:145
+msgid "Memory Saved"
+msgstr "ประหยัดหน่วยความจำได้"
+
+#: src/apps/settings/memory.cpp:149
+msgid "Priority"
+msgstr "ลำดับความสำคัญ"
+
+#: src/apps/settings/memory.cpp:154
+msgid "Swap on Disk"
+msgstr "Swap บนดิสก์"
+
+#: src/apps/settings/memory.cpp:157
+msgid "%1, priority %2"
+msgstr "%1 ลำดับความสำคัญ %2"
+
+#: src/apps/settings/settings.h:287
+msgid "zram swap ram memory compressed swappiness zstd lz4"
+msgstr "zram swap แรม หน่วยความจำ บีบอัด swappiness zstd lz4"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning on memory compression…"
+msgstr "กำลังเปิดการบีบอัดหน่วยความจำ…"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning off memory compression…"
+msgstr "กำลังปิดการบีบอัดหน่วยความจำ…"
+
+#: src/apps/settings/zram.cpp:247
+msgid "Installing zram-generator…"
+msgstr "กำลังติดตั้ง zram-generator…"
+

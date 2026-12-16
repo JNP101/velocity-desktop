@@ -220,7 +220,7 @@ switch changes the machine; nothing is simulated.
 | Displays | logind brightness. Modes, scale, rotation and arrangement through velocity-compositor or Mutter. Night Light |
 | Sound | PulseAudio / PipeWire. Outputs and inputs come from ALSA, named by jack, HDMI monitor or USB interface. The hardware mixer is set so headphones aren't left quiet |
 | Firewall | ufw, through two small helpers that `pkexec` runs (`libexec/velocityos/velocity-firewall{,-status}`): on and off, the default for incoming connections, rules, what is listening. Reading needs no password; changes ask for an administrator |
-| General | hostnamed, timedated, localed, login items, storage, Sharing (systemd services through polkit) |
+| General | hostnamed, timedated, localed, login items, storage, Sharing (systemd services through polkit); Advanced: Boot Manager (GRUB), Memory Compression (ZRAM through zram-generator: on or off, size, compression, swappiness, and what it holds now; installs zram-generator when it is missing) |
 | Software Update | apt or pacman through `pkexec`, with progress |
 | Users & Groups | AccountsService: add, edit and delete users, automatic login, passwords |
 | Keyboard, Language & Region | xkeyboard-config layouts by language, switching keys, glibc regions (generated with `locale-gen` when missing) |

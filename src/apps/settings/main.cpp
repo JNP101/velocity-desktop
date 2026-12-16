@@ -15,6 +15,7 @@
 //                   settings://general/about); xdg-open settings://... comes here too
 // One window: launched again while open, it shows the page in the window that is open and ends.
 #include "settings.h"
+#include "zram.h"
 
 namespace settings {
 
@@ -61,7 +62,7 @@ void SystemSettings::go(const std::vector<std::string>& words) {
     std::string sub;
     if (!args.empty()) {
         static const char* subs[] = {"about", "storage", "datetime", "login", "defaultapps", "boot", "language",
-                                     "sharing", "softwareupdate", "mirrors"};
+                                     "sharing", "softwareupdate", "mirrors", "zram"};
         for (const char* s : subs)
             if (args[0] == s) sub = s;
         if (int i = paneIndex(args[0]); sub.empty() && i >= 0) p = i;
@@ -109,6 +110,7 @@ void SystemSettings::openSub(const std::string& sub) {
     else if (sub == "language") push(N_("Language & Region"), [this] { return language(); });
     else if (sub == "sharing") push(N_("Sharing"), [this] { return sharing(); });
     else if (sub == "disks") push(N_("Disks"), [this] { return disksPage(); });
+    else if (sub == "zram") push(N_("Memory Compression"), [this] { return memoryCompression(); });
     else if (sub == "softwareupdate") {
         push(N_("Software Update"), [this] { return softwareUpdate(); });
         if (upd::status().state == upd::State::Idle) upd::check(false);
@@ -437,7 +439,7 @@ void SystemSettings::tick() {
         mirApplying_ = false;
         closeProgress();
     }
-    if (upd::busy() || mir::busy()) animate();        // the spinner
+    if (upd::busy() || mir::busy() || !zram::busy().empty()) animate();        // the spinner
     if (!pickResult_.empty() && access(pickResult_.c_str(), F_OK) == 0) {
         std::ifstream f(pickResult_);
         std::string line;

@@ -45,6 +45,9 @@ Page SystemSettings::generalPage() {
                               "square.and.arrow.up.fill", cGray));
     Group adv{tr("Advanced")};
     adv.rows.push_back(withIcon(link(tr("Boot Manager"), [this] { openBootManager(); }), "power", cGray));
+    adv.rows.push_back(withIcon(link(tr("Memory Compression"), [this] {
+        push(N_("Memory Compression"), [this] { return memoryCompression(); });
+    }), "square.stack.3d.up", cPurple));
     p.groups = {a, b, c, adv};
     return p;
 }
