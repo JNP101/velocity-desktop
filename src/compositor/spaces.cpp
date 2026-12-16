@@ -5,8 +5,11 @@
 // desktop (the Dock, Alt-Tab, a notification) goes to its desktop.
 //
 // Switching (Ctrl-Alt-Left / Right, Ctrl-Super-1..9, four fingers sideways, the menu bar's desktop menu,
-// Mission Control's desktops): the screens' windows slide sideways together - pictures of them (shadows
-// included), each clipped to its own screen, so nothing crosses onto the screen next to it. The fingers
+// Mission Control's desktops): the whole screen slides sideways - the desktop (the wallpaper and what is
+// on it: a picture of the background and bottom layers, the same on every desktop) with its windows
+// (pictures of them, shadows included), the new desktop coming in beside it. Each screen's pictures are
+// clipped to it, so nothing crosses onto the screen next to it; the menu bar, the Dock and windows on
+// every desktop stay where they are. The fingers
 // drive the slide; let go past a third of the way (or with a flick) it goes on, else it comes back.
 // At the first or last desktop the windows give a little and spring back. A capsule under the menu bar
 // shows the desktop's name and a dot for each desktop, the lit one gliding along with the slide.
@@ -103,10 +106,21 @@ struct Slide {
     bool incoming = false;       // on the desktop slid to (else on the one slid from)
 };
 
+// one screen's desktop in the slide: the picture twice, the desktop slid from and the one slid to
+struct Desk {
+    wlr_box screen{};
+    wlr_buffer* buf = nullptr;
+    int bw = 0, bh = 0;
+    wlr_scene_buffer* out = nullptr;   // the desktop slid from
+    wlr_scene_buffer* in = nullptr;    // ... and to
+};
+
 struct Spaces {
     std::vector<std::string> names;   // one per desktop ("" = "Desktop N")
     // the slide
     wlr_scene_tree* tree = nullptr;
+    wlr_scene_tree* deskTree = nullptr;   // the desktops' pictures: on top of the bottom layer, under every window
+    std::vector<Desk> desks;
     std::vector<Slide> items;
     bool active = false;
     int from = 0, to = 0, dir = 1;    // dir +1: the new desktop comes in from the right
@@ -342,6 +356,11 @@ static void dropSlide(Server* s) {
     Spaces* sp = s->sp;
     if (sp->tree) wlr_scene_node_destroy(&sp->tree->node);
     sp->tree = nullptr;
+    if (sp->deskTree) wlr_scene_node_destroy(&sp->deskTree->node);
+    sp->deskTree = nullptr;
+    for (Desk& d : sp->desks)
+        if (d.buf) wlr_buffer_drop(d.buf);
+    sp->desks.clear();
     for (Slide& it : sp->items) {
         if (it.buf) wlr_buffer_drop(it.buf);
         if (it.glassBuf) wlr_buffer_drop(it.glassBuf);
@@ -368,9 +387,33 @@ static bool placeGlass(Server* s, Slide& it) {
     return true;
 }
 
+// a screen-sized picture with its left edge at x, the part on its screen shown
+static void placeDesk(wlr_scene_buffer* n, const Desk& d, double x) {
+    if (!n) return;
+    const wlr_box& sc = d.screen;
+    int bx = (int)std::lround(x);
+    int x0 = std::max(bx, sc.x), x1 = std::min(bx + sc.width, sc.x + sc.width);
+    if (x1 <= x0) {
+        wlr_scene_node_set_enabled(&n->node, false);
+        return;
+    }
+    double k = (double)d.bw / sc.width;
+    wlr_fbox src{(x0 - bx) * k, 0, (x1 - x0) * k, (double)d.bh};
+    wlr_scene_buffer_set_source_box(n, &src);
+    wlr_scene_buffer_set_dest_size(n, x1 - x0, sc.height);
+    wlr_scene_node_set_position(&n->node, x0, sc.y);
+    wlr_scene_node_set_enabled(&n->node, true);
+}
+
 static void placeSlide(Server* s) {
     Spaces* sp = s->sp;
     float p = sp->p;
+    for (const Desk& d : sp->desks) {
+        int W = d.screen.width;
+        placeDesk(d.out, d, d.screen.x - sp->dir * p * W);
+        if (sp->bounce) wlr_scene_node_set_enabled(&d.in->node, false);
+        else placeDesk(d.in, d, d.screen.x + sp->dir * (1 - p) * W);
+    }
     for (Slide& it : sp->items) {
         if (!it.node) continue;
         int W = it.screen.width;
@@ -405,6 +448,46 @@ static void beginSlide(Server* s, int from, int to, int dir, bool bounce) {
     sp->bounce = bounce;
     sp->p = 0;
     sp->began = mo::now();
+    // each screen's desktop (the wallpaper, the desktop's icons) as it is now, over the real one and
+    // under every window: what is left of the screen during a bounce is dark
+    std::vector<SceneItem> desk;
+    sceneWalk(&s->lBackground->node, 0, 0, nullptr, desk);
+    sceneWalk(&s->lBottom->node, 0, 0, nullptr, desk);
+    const wlr_drm_format* fmt = argbFormat(s);
+    for (Output* o : s->outputs) {
+        if (!o->active() || !fmt || o->full.width < 2 || o->full.height < 2) continue;
+        Desk d;
+        d.screen = o->full;
+        d.bw = std::min(8192, (int)std::ceil(o->full.width * o->out->scale));
+        d.bh = std::min(8192, (int)std::ceil(o->full.height * o->out->scale));
+        d.buf = wlr_allocator_create_buffer(s->allocator, d.bw, d.bh, fmt);
+        wlr_render_pass* pass = d.buf ? wlr_renderer_begin_buffer_pass(s->renderer, d.buf, nullptr) : nullptr;
+        if (!pass) {
+            if (d.buf) wlr_buffer_drop(d.buf);
+            continue;
+        }
+        wlr_render_rect_options clear{};
+        clear.box = {0, 0, d.bw, d.bh};
+        clear.color = {0.06f, 0.07f, 0.10f, 1};
+        clear.blend_mode = WLR_RENDER_BLEND_MODE_NONE;
+        wlr_render_pass_add_rect(pass, &clear);
+        sceneRender(s, pass, desk, o->full.x, o->full.y, (float)d.bw / o->full.width, (float)d.bh / o->full.height);
+        wlr_render_pass_submit(pass);
+        sp->desks.push_back(d);
+    }
+    dropTempTextures(s);
+    if (!sp->desks.empty()) {
+        sp->deskTree = wlr_scene_tree_create(s->lBottom);
+        for (Desk& d : sp->desks) {
+            const float dark[4] = {0.06f, 0.07f, 0.10f, 1};
+            wlr_scene_rect* back = wlr_scene_rect_create(sp->deskTree, d.screen.width, d.screen.height, dark);
+            if (back) wlr_scene_node_set_position(&back->node, d.screen.x, d.screen.y);
+            d.out = wlr_scene_buffer_create(sp->deskTree, d.buf);
+            d.in = wlr_scene_buffer_create(sp->deskTree, d.buf);
+            for (wlr_scene_buffer* n : {d.out, d.in})
+                if (n) n->point_accepts_input = noInput;
+        }
+    }
     sp->tree = wlr_scene_tree_create(s->lAnim);
     for (auto it = s->views.rbegin(); it != s->views.rend(); ++it) {
         View* v = *it;
