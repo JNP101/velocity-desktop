@@ -18,12 +18,23 @@ void Files::build(ui::Node& root, bool focused) {
     root.add(L.box().absolute(0, 0).size(W.w, toolbarH).hit("title"));
 
     // ---- sidebar: a pane flush with the window's left edge, the places 8 px inside it
-    ui::Node& sideOuter = L.box().w(kSideFull).shrink(0).margin(YGEdgeLeft, sideW - kSideFull).pad(kSideInset);
-    if (sideW < 1) sideOuter.fade(0);
+    // (sliding: a column as wide as what is left of it, clipped there, the pane full width inside it)
+    ui::Node& sideClip = L.box().w(sideW).shrink(0).clip();
+    if (sideW < 1) sideClip.fade(0);
+    ui::Node& sideOuter = L.box().w(kSideFull).grow().shrink(0).margin(YGEdgeLeft, sideW - kSideFull).pad(kSideInset);
     // shrinks to the window (the places scroll inside it), never past its bottom edge
     ui::Node& sidePanel = L.box().column().grow().shrink(1).padEdge(YGEdgeTop, toolbarH - kSideInset);
     bool see = seeThrough();
-    sidePanel.onPaint([&R, focused, see](const Rect& f) { sidebarPanel(R, f, focused, see); });
+    sidePanel.onPaint([&R, &sideClip, focused, see](const Rect& f) {
+        // the pane's rounded corners stay on the window's: it starts at the window's edge, not past it
+        Rect g = f;
+        float d = sideClip.frame.x - (f.x - kSideInset);
+        if (d > 0) {
+            g.x += d;
+            g.w -= d;
+        }
+        if (g.w + 2 * kSideInset > 0) sidebarPanel(R, g, focused, see);
+    });
     // the places scroll when they don't fit (many drives), under the window's buttons
     ui::Node& sideView = L.box().column().grow().shrink(1).clip().hit("sidebar");
     auto pl = places();
@@ -58,7 +69,7 @@ void Files::build(ui::Node& root, bool focused) {
         if (unmounted) ic.fade(0.45f);   // not mounted: click to mount
         row.add(ic);
         row.add(L.label(ts().ellipsize(Regular, 13, p.label(),
-                                       sideW - 2 * kSideInset - 12 - 12 - 18 - 8 - (p.eject ? 22 : 0)),
+                                       kSideFull - 2 * kSideInset - 12 - 12 - 18 - 8 - (p.eject ? 22 : 0)),
                         Regular, 13, sel ? accentInk() : unmounted ? fg(0.45f) : kInk).shrink(1).grow());
         if (busy) {   // mounting
             ui::Node& sp = L.box().size(14, 14).margin(YGEdgeRight, 4);
@@ -87,7 +98,8 @@ void Files::build(ui::Node& root, bool focused) {
     });
     sidePanel.add(sideView);
     sideOuter.add(sidePanel);
-    root.add(sideOuter);
+    sideClip.add(sideOuter);
+    root.add(sideClip);
 
     // ---- content pane: the files fill it to the top and scroll under a
     // floating glass toolbar; the bars under the toolbar
