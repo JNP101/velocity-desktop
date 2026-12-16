@@ -8,7 +8,12 @@
 // or is turned off, its windows move to the main display (same place relative to the work area,
 // zoomed and full-screen ones again so), the shell's surfaces follow the main display, and the
 // layer surfaces that asked for that very screen are closed (the shell drops them).
+//
+// Motion: a screen that comes on while another is up fades in from black once the shell's wallpaper is
+// on it, under the windows. Windows moved off a screen that went away grow in where they land, and
+// remember it: when it comes back they glide back onto it (as does a window sent to another screen).
 #include "server.h"
+#include "../sphere/motion.h"
 #include <chrono>
 #include <fstream>
 #include <sstream>
@@ -107,6 +112,7 @@ Output::Output(Server* srv, wlr_output* o) : s(srv), out(o) {
         s->tickSpaces();
         s->tickFullBar();
         s->tickLineup();
+        s->tickScreenCovers();
         if (s->mirrorOn) s->mirrorCursors();
         auto t1 = std::chrono::steady_clock::now();
         s->updateBlur();
@@ -195,6 +201,18 @@ void Output::place(bool hasPos, int x, int y) {
     wlr_output_layout_output* lo = hasPos ? wlr_output_layout_add(s->layout, out, x, y)
         : wlr_output_layout_add_auto(s->layout, out);
     if (!lo || !fresh) return;
+    // another screen is up (not the first one at startup): this one fades in
+    bool others = false;
+    for (Output* x : s->outputs) others |= x != this && x->active();
+    if (others && !cover && !sphere::motion::reduceMotion()) {
+        wlr_box b{};
+        wlr_output_layout_get_box(s->layout, out, &b);
+        const float black[4] = {0, 0, 0, 1};
+        cover = wlr_scene_rect_create(s->lScreenIn, b.width, b.height, black);
+        wlr_scene_node_set_position(&cover->node, b.x, b.y);
+        coverAt = sphere::motion::now();
+        coverFade = -1;
+    }
     if (!so) {
         so = wlr_scene_output_create(s->scene, out);
         soDestroy.on(&so->events.destroy, [this](void*) {
@@ -211,6 +229,8 @@ Output::~Output() {
     s->lineupScreenGone(this);
     if (mirrorCursor) wlr_output_cursor_destroy(mirrorCursor);
     mirrorCursor = nullptr;
+    if (cover) wlr_scene_node_destroy(&cover->node);
+    cover = nullptr;
     if (so) {
         soDestroy.off();
         so = nullptr;   // wlroots destroys it with the output
@@ -223,7 +243,10 @@ Output::~Output() {
         if (!l->autoOutput) close.push_back(l->ls);
     }
     for (View* v : s->views)
-        if (v->lastOutput == this) v->lastOutput = nullptr;   // outBox still says where it was
+        if (v->lastOutput == this) {
+            v->lastOutput = nullptr;   // outBox still says where it was
+            v->home = out->name;       // and it goes back when this screen does
+        }
     for (wlr_layer_surface_v1* ls : close) wlr_layer_surface_v1_destroy(ls);
     s->outputsChanged();
     s->screenModeSoon();   // the mirrored screen went: another one shows the desktop
@@ -301,6 +324,8 @@ void Server::moveToOutput(View* v, Output* to) {
     Output* was = v->lastOutput;
     if (was == to && was->active()) return;
     endAnims(v, true);
+    wlr_box before = v->frameBox();
+    bool gone = !(was && was->active());   // its screen went away: nowhere on a screen to glide from
     wlr_box from = was && was->active() ? was->usable : v->outBox;
     wlr_box u = to->usable.width > 0 ? to->usable : to->full;
     if (from.width <= 0 || from.height <= 0) from = u;
@@ -318,15 +343,24 @@ void Server::moveToOutput(View* v, Output* to) {
         return wlr_box{fx, fy + th, c.width, c.height};
     };
     if (v->restore.width > 0) v->restore = mapBox(v->restore);
-    if (v->fullscreen) v->setFullscreen(true);
-    else if (v->maximized) v->setMaximized(true);
-    else {
+    wlr_box after{};   // the frame where it lands (its size once the client has redrawn)
+    if (v->fullscreen || v->maximized) {
+        if (v->fullscreen) v->setFullscreen(true);
+        else v->setMaximized(true);
+        after = {v->x, v->y, v->requested.width, v->requested.height + v->titleH()};
+    } else {
         wlr_box c = v->contentBox();
         wlr_box n = mapBox(c);
         if (n.width != c.width || n.height != c.height) v->setContent(n);
         else v->moveTo(n.x, n.y - v->titleH());
+        after = {v->x, v->y, n.width, n.height + v->titleH()};
     }
     v->deco.update();   // the frame's pixels follow the new screen's scale
+    if (getenv("VELOCITY_ANIM_DEBUG"))
+        fprintf(stderr, "[anim] to screen %s: %d,%d %dx%d -> %d,%d %dx%d%s\n", to->out->name, before.x, before.y,
+                before.width, before.height, after.x, after.y, after.width, after.height,
+                gone ? " (its screen went)" : "");
+    animScreenMove(v, before, after, gone);
     for (Output* o : outputs) wlr_output_schedule_frame(o->out);
 }
 
@@ -349,7 +383,10 @@ void Server::outputsChanged() {
         int dx = now.x - o->full.x, dy = now.y - o->full.y;
         if (!dx && !dy) continue;
         for (View* v : views)
-            if (v->lastOutput == o) shiftView(v, dx, dy);
+            if (v->lastOutput == o) {
+                shiftView(v, dx, dy);
+                shiftAnims(v, dx, dy);
+            }
     }
     // 2. the shell's surfaces live on the main display; those made for a screen that is off close
     Output* m = mainOutput();
@@ -381,6 +418,7 @@ void Server::outputsChanged() {
             ok = wlr_output_layout_intersects(layout, nullptr, &bar);
         }
         if (!ok && m) {
+            if (lo && !lo->active()) v->home = lo->out->name;   // turned off: back on it when it comes on
             if (lo && lo->active()) v->outBox = lo->usable;
             v->lastOutput = lo && lo->active() ? lo : nullptr;
             moveToOutput(v, lo && lo->active() ? lo : m);
@@ -395,6 +433,9 @@ void Server::outputsChanged() {
             v->outBox = lo->usable;
         }
     }
+    // 5. windows whose screen came back go back onto it (when the layout has settled: one change of
+    // screens can move them several times, a glide would start from a place that is no longer there)
+    windowsHomeSoon();
     updateOutputConfig();
     overviewScreensChanged();
     shotScreensChanged();
@@ -408,6 +449,61 @@ void Server::outputsChanged() {
     lockCovers();   // (locked: a cover over each screen as they are now)
     for (Output* o : outputs)
         if (o->out->enabled) wlr_output_schedule_frame(o->out);
+}
+
+void Server::windowsHomeSoon() {
+    bool any = false;
+    for (View* v : views) any |= !v->home.empty();
+    if (!any || homeIdle) return;
+    homeIdle = wl_event_loop_add_idle(loop, [](void* d) {
+        auto* s = static_cast<Server*>(d);
+        s->homeIdle = nullptr;
+        for (View* v : s->views) {
+            if (v->home.empty() || !v->placed || !v->mapped) continue;
+            Output* h = nullptr;
+            for (Output* o : s->outputs)
+                if (o->active() && v->home == o->out->name) h = o;
+            if (!h) continue;
+            v->home.clear();   // back where it was: it stays, wherever it goes from here
+            if (v->lastOutput != h) s->moveToOutput(v, h);
+        }
+    }, this);
+}
+
+// A screen that came on: black over its desktop until the shell's wallpaper is on it (or it has
+// waited long enough), then fading away under the windows.
+void Server::tickScreenCovers() {
+    namespace mo = sphere::motion;
+    constexpr double kMaxWait = 1.2, kSettle = 0.12, kFade = 0.45;
+    double now = mo::now();
+    for (Output* o : outputs) {
+        if (!o->cover) continue;
+        if (!o->active()) {
+            wlr_scene_node_destroy(&o->cover->node);
+            o->cover = nullptr;
+            continue;
+        }
+        if (o->coverFade < 0) {
+            bool up = now - o->coverAt > kMaxWait;
+            for (LayerSurf* l : layers)
+                up |= l->mapped && l->ls->output == o->out &&
+                    l->ls->current.layer == ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND;
+            if (up) o->coverFade = now + kSettle;   // a moment for its first picture
+        }
+        float a = 1;
+        if (o->coverFade >= 0 && now > o->coverFade)
+            a = 1 - mo::easeOut(mo::clamp01((float)((now - o->coverFade) / (kFade * mo::slow()))));
+        if (a <= 0) {
+            wlr_scene_node_destroy(&o->cover->node);
+            o->cover = nullptr;
+            continue;
+        }
+        const float black[4] = {0, 0, 0, a};
+        wlr_scene_rect_set_color(o->cover, black);
+        wlr_scene_rect_set_size(o->cover, o->full.width, o->full.height);
+        wlr_scene_node_set_position(&o->cover->node, o->full.x, o->full.y);
+        wlr_output_schedule_frame(o->out);
+    }
 }
 
 // ---------------------------------------------------------------- work area

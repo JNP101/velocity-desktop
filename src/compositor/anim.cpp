@@ -8,6 +8,8 @@
 //   close     shrinks to .94, goes out of focus and fades, 120 ms ease-in
 //   zoom      glides from the old frame to the new, 180 ms ease-in-out,
 //             cross-fading into the live window at the end
+//   screen    the same glide onto another screen, 320 ms; from a screen that went away it grows
+//             in where it lands instead (output.cpp moveToOutput)
 //   genie     minimise into the Dock icon through a funnel, 360 ms ease-in-out;
 //             the snapshot is cut into horizontal strips, the bottom ones
 //             leave first; restore plays it backwards
@@ -382,6 +384,21 @@ void Server::endAnims(View* v, bool show) {
     for (auto it = anims.begin(); it != anims.end();) {
         Anim* a = *it++;
         if (a->v == v) finish(this, a, show);
+    }
+}
+
+void Server::shiftAnims(View* v, int dx, int dy) {
+    auto move = [dx, dy](wlr_box& b) {
+        b.x += dx;
+        b.y += dy;
+    };
+    for (Anim* a : anims) {
+        if (a->v != v) continue;
+        move(a->from);
+        move(a->to);
+        move(a->ref);
+        move(a->snap.box);
+        move(a->area);
     }
 }
 
@@ -866,15 +883,15 @@ void Server::animClose(View* v) {
     }
 }
 
-void Server::animZoom(View* v, const wlr_box& fromFrame, const wlr_box& toFrame) {
-    if (!enabled() || !v->shown() || v->pendingOpen) return;
-    endAnims(v, true);
+static Anim* zoom(Server* s, View* v, const wlr_box& fromFrame, const wlr_box& toFrame, double dur) {
+    if (!enabled() || !v->shown() || v->pendingOpen) return nullptr;
+    s->endAnims(v, true);
     if (fromFrame.width == toFrame.width && fromFrame.height == toFrame.height && fromFrame.x == toFrame.x &&
         fromFrame.y == toFrame.y)
-        return;
+        return nullptr;
     Snap snap;
-    if (!snapshot(this, v, snap, true)) return;
-    Anim* a = start(this, Anim::Zoom, v, snap, 0.18);
+    if (!snapshot(s, v, snap, true)) return nullptr;
+    Anim* a = start(s, Anim::Zoom, v, snap, dur);
     // callers have already moved the tree to the new place (the size follows when the client
     // redraws): the snapshot shows the old frame size at the new position
     a->ref = {v->x, v->y, fromFrame.width, fromFrame.height};
@@ -882,6 +899,20 @@ void Server::animZoom(View* v, const wlr_box& fromFrame, const wlr_box& toFrame)
     a->to = toFrame;
     wlr_scene_node_set_enabled(&v->tree->node, false);
     placeScaled(a, a->nodes[0], a->ref, fromFrame.x, fromFrame.y, fromFrame.width, fromFrame.height);
+    return a;
+}
+
+void Server::animZoom(View* v, const wlr_box& fromFrame, const wlr_box& toFrame) {
+    zoom(this, v, fromFrame, toFrame, 0.18);
+}
+
+void Server::animScreenMove(View* v, const wlr_box& fromFrame, const wlr_box& toFrame, bool fromGone) {
+    // (hidden: minimised, on another desktop, put aside in the line-up)
+    if (!enabled() || !v->shown() || v->pendingOpen || !v->tree->node.enabled) return;
+    if (fromGone) return animOpen(v);
+    // (full screen: above the menu bar and the Dock, as the window is)
+    if (Anim* a = zoom(this, v, fromFrame, toFrame, 0.32))
+        if (v->fullscreen) wlr_scene_node_reparent(&a->tree->node, lFull);
 }
 
 void Server::animFullscreen(View* v, const wlr_box& fromFrame, const wlr_box& toFrame, bool on) {

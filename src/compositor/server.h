@@ -79,6 +79,10 @@ struct Output {
     bool mirroring = false;
     wlr_output_cursor* mirrorCursor = nullptr;
     std::string mirrorCursorKey;             // the image it has
+    // a screen that comes on: black over its desktop (under the windows) until its wallpaper is up,
+    // then fading away (output.cpp tickScreenCovers)
+    wlr_scene_rect* cover = nullptr;
+    double coverAt = 0, coverFade = -1;      // when it came; when the fade starts (-1: still waiting)
     Hook frame, requestState, destroy, soDestroy;
     bool active() const;                     // enabled and in the layout
     bool configure(bool enable);             // on (displays.conf's mode, scale, rotation) or off; not placed
@@ -176,6 +180,8 @@ struct View : Tagged {
     wlr_box requested{};                     // last content box asked for (setContent)
     wlr_box icon{};                          // its Dock icon (foreign-toplevel set_rectangle), layout coords
     wlr_box outBox{};                        // the work area of the screen it was last on (rescue after unplug)
+    std::string home;                        // the screen it was moved off when that went away (connector
+                                             // name): it goes back when that screen comes back
     // spaces.cpp: the desktop it is on (allSpaces: on every one)
     int space = 0;
     bool allSpaces = false;
@@ -248,8 +254,9 @@ struct Server {
     wlr_scene_output_layout* sceneLayout;
     wlr_output_layout* layout;
     // stacking, bottom to top
-    wlr_scene_tree *lBackground, *lBottom, *lViews, *lAnim, *lOverview, *lTop, *lFull, *lFullBar, *lOverlay, *lPopups,
-        *lUnmanaged, *lDrag;
+    // (lScreenIn: screens that came on, fading in from black under the windows)
+    wlr_scene_tree *lBackground, *lBottom, *lScreenIn, *lViews, *lAnim, *lOverview, *lTop, *lFull, *lFullBar, *lOverlay,
+        *lPopups, *lUnmanaged, *lDrag;
     std::list<Output*> outputs;
     std::list<View*> views;                  // front = top
     std::list<LayerSurf*> layers;
@@ -326,6 +333,10 @@ struct Server {
     void animOpen(View* v);                  // from onMap: shown on the next frame, growing in
     void animClose(View* v);                 // from onUnmap, before the tree goes
     void animZoom(View* v, const wlr_box& fromFrame, const wlr_box& toFrame);
+    // to another screen: a longer glide (above the Dock when it is full screen); from a screen that is
+    // gone (nowhere to glide from), growing in where it lands
+    void animScreenMove(View* v, const wlr_box& fromFrame, const wlr_box& toFrame, bool fromGone);
+    void shiftAnims(View* v, int dx, int dy);   // its screen moved in the layout: its animation goes along
     // into / out of full screen: slower, above the menu bar, the desktop going dark behind it
     void animFullscreen(View* v, const wlr_box& fromFrame, const wlr_box& toFrame, bool on);
     void animMinimize(View* v, bool on);     // genie into / out of its Dock icon
@@ -495,6 +506,9 @@ struct Server {
     Output* mainOutput();                    // the main display (displays.conf main=yes, else built-in, else first)
     Output* outputNear(Output* from, int dir);   // dir 0 left, 1 right, 2 up, 3 down, 4 next (cycles)
     void moveToOutput(View* v, Output* to);
+    void tickScreenCovers();                 // each frame: screens that came on fade in from black
+    void windowsHomeSoon();                  // once the layout has settled: windows back onto their screens
+    wl_event_source* homeIdle = nullptr;
     std::map<std::string, DisplayPrefs> displayPrefs;
     std::string mainName;                    // connector of the main display ("" = automatic)
     void loadDisplayPrefs();

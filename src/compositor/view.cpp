@@ -151,6 +151,7 @@ void View::updateOutput() {
     if (o && o->usable.width > 0) outBox = o->usable;
     if (o == lastOutput) return;
     if (ftl && lastOutput) wlr_foreign_toplevel_handle_v1_output_leave(ftl, lastOutput->out);
+    if (lastOutput && o) home.clear();   // taken to another screen: it stays there
     lastOutput = o;
     deco.update();   // dragged onto a screen of another scale: the frame is drawn for that one
     syncForeignOutput();

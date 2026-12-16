@@ -621,6 +621,7 @@ void Server::runAction(const std::string& a, const std::string& arg) {
             if (a == dirs[d]) {
                 Output* from = v->lastOutput ? v->lastOutput : outputAt(v->x + 10, v->y + 10);
                 if (Output* to = outputNear(from, d)) {
+                    v->home.clear();   // sent there: it stays when its old screen comes back
                     moveToOutput(v, to);
                     // the pointer goes along, so the window stays under it
                     if (!wlr_output_layout_contains_point(layout, to->out, cursor->x, cursor->y)) {
