@@ -12,8 +12,8 @@ easiest to review and merge.
   - `~/.local/state/velocityos/session.log` if the session is involved.
 - **Features and larger changes:** open an issue first to talk about it. Some parts are being
   rewritten, and it saves you work to know before you build on them.
-- **Security problems:** please don't open a public issue. Contact the maintainer privately through
-  GitHub first.
+- **Security problems:** please don't open a public issue. Report them privately as
+  [SECURITY.md](SECURITY.md) says.
 
 ## Building
 
