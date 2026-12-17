@@ -1,0 +1,482 @@
+# Velocity OS: zh_CN (activity). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/activity/main.cpp:31
+#: src/apps/activity/main.cpp:46
+msgid "Memory"
+msgstr "内存"
+
+#: src/apps/activity/main.cpp:31
+msgid "Disk"
+msgstr "磁盘"
+
+#: src/apps/activity/main.cpp:42
+msgid "Process Name"
+msgstr "进程名称"
+
+#: src/apps/activity/main.cpp:42
+msgid "User"
+msgstr "用户"
+
+#: src/apps/activity/main.cpp:43
+msgid "Threads"
+msgstr "线程"
+
+#: src/apps/activity/main.cpp:46
+msgid "Private Memory"
+msgstr "专用内存"
+
+#: src/apps/activity/main.cpp:46
+msgid "Swap"
+msgstr "交换"
+
+#: src/apps/activity/main.cpp:47
+msgid "Bytes Written"
+msgstr "写入字节"
+
+#: src/apps/activity/main.cpp:47
+msgid "Bytes Read"
+msgstr "读取字节"
+
+#: src/apps/activity/main.cpp:48
+msgid "Sockets"
+msgstr "套接字"
+
+#: src/apps/activity/main.cpp:49
+msgid "CPU Time"
+msgstr "CPU 时间"
+
+#: src/apps/activity/main.cpp:56
+msgid "All Processes"
+msgstr "所有进程"
+
+#: src/apps/activity/main.cpp:56
+msgid "All Processes, Hierarchically"
+msgstr "所有进程（分层）"
+
+#: src/apps/activity/main.cpp:56
+msgid "My Processes"
+msgstr "我的进程"
+
+#: src/apps/activity/main.cpp:57
+msgid "System Processes"
+msgstr "系统进程"
+
+#: src/apps/activity/main.cpp:57
+msgid "Other User Processes"
+msgstr "其他用户的进程"
+
+#: src/apps/activity/main.cpp:57
+msgid "Active Processes"
+msgstr "活跃进程"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Very Often (1 sec)"
+msgstr "非常频繁地更新（1 秒）"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Often (2 sec)"
+msgstr "频繁地更新（2 秒）"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Normally (5 sec)"
+msgstr "正常更新（5 秒）"
+
+#: src/apps/activity/main.cpp:88
+msgid "Running"
+msgstr "正在运行"
+
+#: src/apps/activity/main.cpp:89
+msgid "Sleeping"
+msgstr "睡眠中"
+
+#: src/apps/activity/main.cpp:90
+msgid "Waiting for the disk"
+msgstr "正在等待磁盘"
+
+#: src/apps/activity/main.cpp:91
+msgid "Zombie (ended, not yet collected)"
+msgstr "僵尸（已结束，尚未回收）"
+
+#: src/apps/activity/main.cpp:92
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/apps/activity/main.cpp:93
+#: src/sphere/system.cpp:1911
+msgid "Idle"
+msgstr "空闲"
+
+#: src/apps/activity/main.cpp:333
+msgid "“%1” can't be quit."
+msgstr "无法退出“%1”。"
+
+#: src/apps/activity/main.cpp:333
+msgid "It is part of the system: quitting it would stop the computer."
+msgstr "它是系统的一部分：退出它会使电脑停止运行。"
+
+#: src/apps/activity/main.cpp:338
+msgid "Do you really want to quit “%1”?"
+msgstr "确定要退出“%1”吗？"
+
+#: src/apps/activity/main.cpp:339
+msgid "(That is Activity Monitor itself.)"
+msgstr "（这是活动监视器本身。）"
+
+#: src/apps/activity/main.cpp:341
+msgid "The desktop needs it: the screen may go blank until it starts again."
+msgstr "桌面需要此进程：在它重新启动之前，屏幕可能会变黑。"
+
+#: src/apps/activity/main.cpp:342
+msgid "Are you sure you want to quit this process?"
+msgstr "确定要退出此进程吗？"
+
+#: src/apps/activity/main.cpp:354
+#: src/apps/activity/main.cpp:374
+msgid "The process couldn't be quit."
+msgstr "无法退出进程。"
+
+#: src/apps/activity/main.cpp:354
+msgid "%1 couldn't be started."
+msgstr "无法启动 %1。"
+
+#: src/apps/activity/main.cpp:367
+msgid "another user"
+msgstr "其他用户"
+
+#: src/apps/activity/main.cpp:368
+msgid "“%1” belongs to %2."
+msgstr "“%1”属于 %2。"
+
+#: src/apps/activity/main.cpp:369
+msgid "Quitting another user's process needs an administrator's password."
+msgstr "退出其他用户的进程需要管理员密码。"
+
+#: src/apps/activity/main.cpp:370
+msgid "Force Quit as Administrator"
+msgstr "以管理员身份强制退出"
+
+#: src/apps/activity/main.cpp:370
+msgid "Quit as Administrator"
+msgstr "以管理员身份退出"
+
+#: src/apps/activity/main.cpp:423
+msgid "Inspect"
+msgstr "检查"
+
+#: src/apps/activity/main.cpp:424
+#: src/apps/activity/main.cpp:1066
+msgid "Quit Process…"
+msgstr "退出进程…"
+
+#: src/apps/activity/main.cpp:552
+msgid "Quit Process"
+msgstr "退出进程"
+
+#: src/apps/activity/main.cpp:553
+msgid "Inspect Process"
+msgstr "检查进程"
+
+#: src/apps/activity/main.cpp:761
+msgid "System:"
+msgstr "系统："
+
+#: src/apps/activity/main.cpp:761
+#: src/apps/activity/main.cpp:1040
+msgid "User:"
+msgstr "用户："
+
+#: src/apps/activity/main.cpp:762
+msgid "Idle:"
+msgstr "空闲："
+
+#: src/apps/activity/main.cpp:763
+msgid "CPU LOAD"
+msgstr "CPU 负载"
+
+#: src/apps/activity/main.cpp:764
+#: src/apps/activity/main.cpp:1046
+msgid "Threads:"
+msgstr "线程："
+
+#: src/apps/activity/main.cpp:765
+msgid "Processes:"
+msgstr "进程："
+
+#: src/apps/activity/main.cpp:766
+msgid "Cores:"
+msgstr "核心："
+
+#: src/apps/activity/main.cpp:771
+msgid "Physical Memory:"
+msgstr "物理内存："
+
+#: src/apps/activity/main.cpp:771
+msgid "Memory Used:"
+msgstr "已用内存："
+
+#: src/apps/activity/main.cpp:772
+msgid "Cached Files:"
+msgstr "已缓存文件："
+
+#: src/apps/activity/main.cpp:772
+msgid "Swap Used:"
+msgstr "已用交换："
+
+#: src/apps/activity/main.cpp:773
+msgid "MEMORY PRESSURE  %1"
+msgstr "内存压力  %1"
+
+#: src/apps/activity/main.cpp:773
+msgid "MEMORY PRESSURE"
+msgstr "内存压力"
+
+#: src/apps/activity/main.cpp:774
+msgid "App Memory:"
+msgstr "应用内存："
+
+#: src/apps/activity/main.cpp:774
+msgid "Wired Memory:"
+msgstr "联动内存："
+
+#: src/apps/activity/main.cpp:775
+msgid "Compressed:"
+msgstr "已压缩："
+
+#: src/apps/activity/main.cpp:776
+msgid "Pressure:"
+msgstr "压力："
+
+#: src/apps/activity/main.cpp:776
+msgid "Critical"
+msgstr "严重"
+
+#: src/apps/activity/main.cpp:776
+msgid "Warning"
+msgstr "警告"
+
+#: src/apps/activity/main.cpp:776
+#: src/apps/settings/main.cpp:734
+msgid "Normal"
+msgstr "正常"
+
+#: src/apps/activity/main.cpp:780
+msgid "Reads in:"
+msgstr "读取次数："
+
+#: src/apps/activity/main.cpp:780
+msgid "Writes out:"
+msgstr "写入次数："
+
+#: src/apps/activity/main.cpp:781
+msgid "Reads in/sec:"
+msgstr "每秒读取次数："
+
+#: src/apps/activity/main.cpp:781
+msgid "Writes out/sec:"
+msgstr "每秒写入次数："
+
+#: src/apps/activity/main.cpp:782
+msgid "DATA READ / WRITTEN"
+msgstr "读取 / 写入的数据"
+
+#: src/apps/activity/main.cpp:783
+msgid "Data read:"
+msgstr "已读取数据："
+
+#: src/apps/activity/main.cpp:784
+msgid "Data written:"
+msgstr "已写入数据："
+
+#: src/apps/activity/main.cpp:785
+msgid "Data read/sec:"
+msgstr "每秒读取数据："
+
+#: src/apps/activity/main.cpp:786
+msgid "Data written/sec:"
+msgstr "每秒写入数据："
+
+#: src/apps/activity/main.cpp:789
+msgid "Packets in:"
+msgstr "传入数据包："
+
+#: src/apps/activity/main.cpp:789
+msgid "Packets out:"
+msgstr "传出数据包："
+
+#: src/apps/activity/main.cpp:790
+msgid "Packets in/sec:"
+msgstr "每秒传入数据包："
+
+#: src/apps/activity/main.cpp:790
+msgid "Packets out/sec:"
+msgstr "每秒传出数据包："
+
+#: src/apps/activity/main.cpp:791
+msgid "DATA RECEIVED / SENT"
+msgstr "接收 / 发送的数据"
+
+#: src/apps/activity/main.cpp:792
+msgid "Data received:"
+msgstr "已接收数据："
+
+#: src/apps/activity/main.cpp:793
+msgid "Data sent:"
+msgstr "已发送数据："
+
+#: src/apps/activity/main.cpp:794
+msgid "Data received/sec:"
+msgstr "每秒接收数据："
+
+#: src/apps/activity/main.cpp:795
+msgid "Data sent/sec:"
+msgstr "每秒发送数据："
+
+#: src/apps/activity/main.cpp:821
+msgid "No Processes"
+msgstr "无进程"
+
+#: src/apps/activity/main.cpp:1013
+msgid "Process %1"
+msgstr "进程 %1"
+
+#: src/apps/activity/main.cpp:1014
+msgid "Process ID %1"
+msgstr "进程 ID %1"
+
+#: src/apps/activity/main.cpp:1014
+msgid "This process has ended."
+msgstr "此进程已结束。"
+
+#: src/apps/activity/main.cpp:1037
+msgid "%b %e, %Y at %H:%M:%S"
+msgstr "%Y年%-m月%-d日 %H:%M:%S"
+
+#: src/apps/activity/main.cpp:1039
+msgid "Parent Process:"
+msgstr "父进程："
+
+#: src/apps/activity/main.cpp:1041
+msgid "State:"
+msgstr "状态："
+
+#: src/apps/activity/main.cpp:1042
+msgid "Started:"
+msgstr "启动时间："
+
+#: src/apps/activity/main.cpp:1045
+msgid "CPU Time:"
+msgstr "CPU 时间："
+
+#: src/apps/activity/main.cpp:1048
+msgid "Memory:"
+msgstr "内存："
+
+#: src/apps/activity/main.cpp:1049
+msgid "Private Memory:"
+msgstr "专用内存："
+
+#: src/apps/activity/main.cpp:1050
+msgid "Swap:"
+msgstr "交换："
+
+#: src/apps/activity/main.cpp:1052
+msgid "Executable:"
+msgstr "可执行文件："
+
+#: src/apps/activity/main.cpp:1052
+msgid "(not readable: another user's)"
+msgstr "（无法读取：属于其他用户）"
+
+#: src/apps/activity/main.cpp:1053
+msgid "Command:"
+msgstr "命令："
+
+#: src/apps/activity/procs.cpp:374
+#: src/apps/files/common.cpp:53
+#: src/apps/files/main.cpp:897
+msgid "%1 byte"
+msgstr "%1 字节"
+
+#: src/apps/activity/procs.cpp:374
+#: src/apps/files/common.cpp:53
+#: src/apps/files/main.cpp:897
+msgid "%1 bytes"
+msgstr "%1 字节"
+
+#: src/apps/activity/procs.cpp:389
+msgid "%1 byte/s"
+msgstr "%1 字节/秒"
+
+#: src/apps/activity/procs.cpp:389
+msgid "%1 bytes/s"
+msgstr "%1 字节/秒"
+
+#: src/apps/activity/main.cpp:51
+msgid "GPU Memory"
+msgstr "GPU 内存"
+
+#: src/apps/activity/main.cpp:51
+msgid "GPU Time"
+msgstr "GPU 时间"
+
+#: src/apps/activity/main.cpp:849
+msgid "No graphics card found"
+msgstr "未找到显卡"
+
+#: src/apps/activity/main.cpp:855
+msgid "Your apps:"
+msgstr "你的应用："
+
+#: src/apps/activity/main.cpp:855
+msgid "Utilization:"
+msgstr "利用率："
+
+#: src/apps/activity/main.cpp:856
+msgid "Clock:"
+msgstr "频率："
+
+#: src/apps/activity/main.cpp:856
+msgid "Max clock:"
+msgstr "最高频率："
+
+#: src/apps/activity/main.cpp:857
+msgid "Temperature:"
+msgstr "温度："
+
+#: src/apps/activity/main.cpp:858
+msgid "GPU LOAD"
+msgstr "GPU 负载"
+
+#: src/apps/activity/main.cpp:859
+msgid "Shared"
+msgstr "共享"
+
+#: src/apps/activity/main.cpp:860
+msgid "Used by your apps:"
+msgstr "你的应用已用："
+
+#: src/apps/activity/main.cpp:860
+msgid "Memory used:"
+msgstr "已用内存："
+
+#: src/apps/activity/main.cpp:861
+msgid "GPU memory:"
+msgstr "GPU 内存："
+
+#: src/apps/activity/main.cpp:862
+msgid "Driver:"
+msgstr "驱动程序："
+
+#: src/apps/activity/main.cpp:1159
+msgid "GPU Memory:"
+msgstr "GPU 内存："
+
+#: src/apps/activity/procs.cpp:461
+#: src/apps/activity/procs.cpp:467
+#: src/apps/activity/procs.cpp:467
+msgid "GPU"
+msgstr "GPU"
+

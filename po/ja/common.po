@@ -1,0 +1,264 @@
+# Velocity OS: Thai (common: libsphere's base menus, app names, words every part uses).
+# Glossary and style: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Files"
+msgstr "ファイル"
+
+# Spotlight: the group of file results (not the app)
+msgctxt "search results"
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "System Settings"
+msgstr "システム設定"
+
+msgid "Activity Monitor"
+msgstr "アクティビティモニタ"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Calculator"
+msgstr "計算機"
+
+msgid "Camera"
+msgstr "カメラ"
+
+msgid "About %1"
+msgstr "%1について"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Hide %1"
+msgstr "%1を隠す"
+
+msgid "Hide Others"
+msgstr "ほかを隠す"
+
+msgid "Show All"
+msgstr "すべてを表示"
+
+msgid "Quit %1"
+msgstr "%1を終了"
+
+msgid "Window"
+msgstr "ウインドウ"
+
+msgid "Minimize"
+msgstr "しまう"
+
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+msgid "Close Window"
+msgstr "ウインドウを閉じる"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "%1 Help"
+msgstr "%1ヘルプ"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Edit"
+msgstr "編集"
+
+msgctxt "menu"
+msgid "View"
+msgstr "表示"
+
+msgid "Go"
+msgstr "移動"
+
+msgid "Undo"
+msgstr "取り消す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Cut"
+msgstr "カット"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Paste"
+msgstr "ペースト"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Find"
+msgstr "検索"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Remove"
+msgstr "取り除く"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Replace"
+msgstr "置換"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Don't Allow"
+msgstr "許可しない"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Force Quit"
+msgstr "強制終了"
+
+msgid "New Window"
+msgstr "新規ウインドウ"
+
+msgid "Enter Full Screen"
+msgstr "フルスクリーンにする"
+
+msgid "Exit Full Screen"
+msgstr "フルスクリーンを解除"
+
+msgid "Trash"
+msgstr "ゴミ箱"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Documents"
+msgstr "書類"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Applications"
+msgstr "アプリケーション"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Pictures"
+msgstr "ピクチャ"
+
+msgid "Movies"
+msgstr "ムービー"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Kind"
+msgstr "種類"
+
+msgid "Date Modified"
+msgstr "変更日"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Untitled"
+msgstr "名称未設定"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "%1 item"
+msgstr "%1項目"
+
+msgid "%1 items"
+msgstr "%1項目"
+
+msgid "%1 of %2"
+msgstr "%1/%2"
+
+msgid "Today at %1"
+msgstr "今日%1"
+
+msgid "Yesterday at %1"
+msgstr "昨日%1"
+
+msgid "%b %-d, %Y at %H:%M"
+msgstr "%Y年%-m月%-d日 %H:%M"
+
+msgid "%A, %B %-d, %Y at %H:%M"
+msgstr "%Y年%-m月%-d日 %A %H:%M"
+
+msgid "English"
+msgstr "英語"
+
+msgid "Thai"
+msgstr "タイ語"
+
+msgid "Stopping…"
+msgstr "停止中…"
+
+# an app's own settings window (sphere/prefs.cpp): "Files Settings"
+msgid "%1 Settings"
+msgstr "%1設定"

@@ -140,7 +140,7 @@ msgstr "ปิดโปรเซสไม่ได้"
 
 #: src/apps/activity/main.cpp:354
 msgid "%1 couldn't be started."
-msgstr "เปิด %1 ไม่ได้"
+msgstr "เรียกใช้ %1 ไม่ได้"
 
 #: src/apps/activity/main.cpp:367
 msgid "another user"
@@ -460,7 +460,7 @@ msgstr "แอปของคุณใช้:"
 
 #: src/apps/activity/main.cpp:860
 msgid "Memory used:"
-msgstr "ใช้ไป:"
+msgstr "หน่วยความจำที่ใช้:"
 
 #: src/apps/activity/main.cpp:861
 msgid "GPU memory:"

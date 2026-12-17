@@ -1,0 +1,170 @@
+# Velocity OS: zh_CN (nearby, and Nearby in Files and System Settings). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Nearby"
+msgstr "附近共享"
+
+msgid "From %1"
+msgstr "来自 %1"
+
+msgid "“%1” is in Downloads."
+msgstr "“%1”已在“下载”中。"
+
+msgid "%1 are in Downloads."
+msgstr "%1 已在“下载”中。"
+
+msgid "Choose Files to Send"
+msgstr "选择要发送的文件"
+
+msgid "Waiting…"
+msgstr "正在等待…"
+
+msgid "Sending… %1%"
+msgstr "正在发送… %1%"
+
+msgid "Sent"
+msgstr "已发送"
+
+msgid "Declined"
+msgstr "已拒绝"
+
+msgid "Couldn't send"
+msgstr "无法发送"
+
+msgid "Choosing files…"
+msgstr "正在选择文件…"
+
+msgid "Drop files here, or on someone, to send them."
+msgstr "将文件拖放到这里或某个人上即可发送。"
+
+msgid "Drop files on someone to send them."
+msgstr "将文件拖放到某个人上即可发送。"
+
+msgid "Choose Files…"
+msgstr "选择文件…"
+
+msgid "Looking for computers nearby…"
+msgstr "正在查找附近的电脑…"
+
+msgid "They show up here when they are on this network with Nearby on."
+msgstr "当它们在此网络上并开启了附近共享时，会显示在这里。"
+
+msgid "Allow me to be discovered by:"
+msgstr "允许以下对象发现我："
+
+msgid "No One"
+msgstr "没有人"
+
+msgid "Everyone"
+msgstr "所有人"
+
+msgid "The firewall keeps others from finding this computer."
+msgstr "防火墙会阻止其他人发现这台电脑。"
+
+msgid "Allowing…"
+msgstr "正在允许…"
+
+msgid "Allow Nearby…"
+msgstr "允许附近共享…"
+
+msgid "Others see this computer as “%1” (%2)."
+msgstr "其他人看到的这台电脑名为“%1”（%2）。"
+
+msgid "Others can't see this computer. You can still send to them."
+msgstr "其他人看不到这台电脑。你仍然可以向他们发送。"
+
+msgid "%1 stopped sharing."
+msgstr "%1 已停止共享。"
+
+msgid "Nothing was saved."
+msgstr "未存储任何内容。"
+
+msgid "%1 would like to share “%2”."
+msgstr "%1 想要共享“%2”。"
+
+msgid "%1 would like to share %2."
+msgstr "%1 想要共享 %2。"
+
+msgid "From %1 · %2"
+msgstr "来自 %1 · %2"
+
+msgid "Receiving from %1…"
+msgstr "正在接收来自 %1 的内容…"
+
+msgid "“%1” from %2 is in Downloads."
+msgstr "来自 %2 的“%1”已在“下载”中。"
+
+msgid "%1 from %2 are in Downloads."
+msgstr "来自 %2 的 %1 已存入“下载”。"
+
+msgid "The transfer was cancelled."
+msgstr "传输已取消。"
+
+msgid "The files couldn't be received."
+msgstr "无法接收文件。"
+
+msgid "Decline"
+msgstr "拒绝"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "The other computer can't be reached."
+msgstr "无法连接另一台电脑。"
+
+msgid "The other computer stopped answering."
+msgstr "另一台电脑已停止响应。"
+
+msgid "The other computer stopped the transfer."
+msgstr "另一台电脑停止了传输。"
+
+msgid "The other computer couldn't save the files."
+msgstr "另一台电脑无法存储文件。"
+
+msgid "The files couldn't be saved in Downloads."
+msgstr "无法将文件存储到“下载”。"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Share Nearby…"
+msgstr "用附近共享发送…"
+
+msgid "file sharing remote login ssh screen sharing samba hostname nearby send files"
+msgstr "文件共享 远程登录 ssh 屏幕共享 samba 主机名 附近共享 nearby 发送文件"
+
+msgid "Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
+msgstr "此网络上的手机和电脑可以找到本机并向它发送文件。任何内容存入“下载”前都会先询问你。"
+
+msgid "Let others find this computer"
+msgstr "允许他人找到本机"
+
+msgid "Send Files Nearby…"
+msgstr "用附近共享发送文件…"
+
+# phones and other computers (the phone share protocol)
+msgid "Waiting… Code %1"
+msgstr "正在等待… 代码 %1"
+
+msgid "Code %1"
+msgstr "代码 %1"
+
+msgid "%1 would like to share a link."
+msgstr "%1 想要共享一个链接。"
+
+msgid "The link from %1 was opened."
+msgstr "已打开来自 %1 的链接。"
+
+msgid "The text from %1 was copied."
+msgstr "已拷贝来自 %1 的文本。"
+
+msgid "Phone"
+msgstr "手机"
+
+msgid "Computer"
+msgstr "电脑"
+
+msgid "A file couldn't be read."
+msgstr "无法读取某个文件。"

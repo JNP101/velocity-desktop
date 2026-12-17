@@ -255,7 +255,7 @@ protected:
     void started(const std::vector<std::string>&) override {
         signal(SIGPIPE, SIG_IGN);
         setTitle(tr("Install Velocity OS"));
-        th_ = i18n::thai();
+        lang_ = i18n::lang();
         disks_ = listDisks();
         for (size_t i = 0; i < disks_.size(); i++)
             if (disks_[i].usable() && !disks_[i].removable) { disk_ = (int)i; break; }
@@ -306,7 +306,8 @@ protected:
 private:
     // ---- answers
     int step_ = SWelcome, reached_ = SWelcome;
-    bool th_ = false, tryOnly_ = false;
+    i18n::Lang lang_ = i18n::Lang::En;
+    bool tryOnly_ = false;
     std::vector<const kbd::Layout*> baseLayouts_;
     std::string layout_ = "us", variant_;
     bool addUS_ = false;
@@ -349,7 +350,7 @@ private:
         return nonLatin(layout_) ? "us," + id : id + ",us";
     }
     void setLanguageDefaults() {
-        if (th_) {
+        if (lang_ == i18n::Lang::Th) {
             if (layout_ == "us") layout_ = "th", variant_.clear(), addUS_ = true;
         } else if (layout_ == "th" && variant_.empty()) {
             layout_ = "us", addUS_ = false;
@@ -662,13 +663,17 @@ void Installer::buildWelcome(ui::Node& root, const Rect& C) {
     intro.onPaint([this, s](const Rect& f) { para(Regular, 13, f.x, f.y, f.w, s, fg(0.75f)); });
     y += 48;
     // the languages
-    const char* langs[][2] = {{"en", "English"}, {"th", "ไทย (Thai)"}};
-    for (int i = 0; i < 2; i++) {
-        Rect f{C.x, y + i * 34, C.w, 30};
-        bool on = (i == 1) == th_;
-        std::string hid = std::string("lang:") + langs[i][0];
+    // each by its own name, in two columns
+    static const char* const english[i18n::kLangCount] = {"", "Thai", "Vietnamese", "Chinese, Simplified",
+                                                          "Japanese"};
+    const float lw = (C.w - 14) / 2;
+    for (int i = 0; i < i18n::kLangCount; i++) {
+        Rect f{C.x + (i % 2) * (lw + 14), y + (i / 2) * 34, lw, 30};
+        bool on = (int)lang_ == i;
+        std::string hid = std::string("lang:") + i18n::code((i18n::Lang)i);
         bool hot = hover() == hid;
-        std::string nm = langs[i][1];
+        std::string nm = i18n::nativeName((i18n::Lang)i);
+        if (*english[i]) nm += std::string(" (") + english[i] + ")";
         ui::Node& n = node(root, f, hid);
         n.onPaint([this, on, hot, nm](const Rect& r0) {
             if (on) r().rect(r0, 7, kAccent.alpha(isDark() ? 0.28f : 0.14f));
@@ -677,7 +682,7 @@ void Installer::buildWelcome(ui::Node& root, const Rect& C) {
             text(on ? Medium : Regular, 13.5f, r0.x + 36, r0.cy() - 9, nm, fg(0.9f));
         });
     }
-    y += 84;
+    y += ((i18n::kLangCount + 1) / 2) * 34 + 16;
     // install or try
     const float cw = (C.w - 14) / 2;
     struct Card { const char* hit; const char* sym; std::string title, sub; bool on, enabled; };
@@ -1061,7 +1066,7 @@ void Installer::buildTime(ui::Node& root, const Rect& C) {
 // ---------------------------------------------------------------- 8 review
 void Installer::buildReview(ui::Node& root, const Rect& C) {
     std::vector<std::pair<std::string, std::string>> rows;
-    rows.push_back({tr("Language"), th_ ? "ไทย" : "English"});
+    rows.push_back({tr("Language"), i18n::nativeName(lang_)});
     std::string kb;
     std::istringstream ks(keyboardList());
     for (std::string id; std::getline(ks, id, ',');) kb += (kb.empty() ? "" : ", ") + kbd::layoutName(id);
@@ -1316,7 +1321,7 @@ std::string Installer::config() const {
     c += "PASS=" + clean(pass_.text) + "\n";
     c += std::string("AUTOLOGIN=") + (requirePass_ ? "0" : "1") + "\n";
     c += "TZONE=" + zone_ + "\n";
-    c += std::string("LANGUAGE=") + (th_ ? "th" : "en") + "\n";
+    c += std::string("LANGUAGE=") + i18n::code(lang_) + "\n";
     c += "KEYBOARD=" + keyboardList() + "\n";
     c += std::string("FS=") + (btrfs_ ? "btrfs" : "ext4") + "\n";
     bool enc = encrypt_ && uefi();
@@ -1461,12 +1466,12 @@ void Installer::click(const std::string& hit, bool dbl) {
     else if (hit.rfind("step:", 0) == 0) {
         int s = idx("step:");
         if (s <= reached_ && step_ < SInstall) step_ = s, scrollA_ = scrollB_ = 0;
-    } else if (hit == "lang:en" || hit == "lang:th") {
-        th_ = hit == "lang:th";
-        i18n::setLang(th_ ? i18n::Lang::Th : i18n::Lang::En);
+    } else if (i18n::Lang l; hit.rfind("lang:", 0) == 0 && i18n::parse(hit.substr(5), &l)) {
+        lang_ = l;
+        i18n::setLang(l);
         setLanguageDefaults();
         if (liveMedium() && !fakeMode()) {   // the live session follows
-            settings().setStr("language", th_ ? "th" : "en");
+            settings().setStr("language", i18n::code(lang_));
             saveSettings();
         }
         languageChanged();

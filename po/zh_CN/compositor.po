@@ -1,0 +1,46 @@
+# Velocity OS: zh_CN (compositor). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/compositor/screenshot.cpp:254
+#: src/tools/screenshot.cpp:154
+msgid "Screenshot %Y-%m-%d at %H.%M.%S"
+msgstr "截屏 %Y-%m-%d %H.%M.%S"
+
+#: src/compositor/screenshot.cpp:480
+msgid "Capture"
+msgstr "截取"
+
+
+#: src/compositor/spaces.cpp
+msgid "Desktop %1"
+msgstr "桌面 %1"
+
+msgid "Screen Mode"
+msgstr "屏幕模式"
+
+msgid "Screen Mode: only one screen is connected"
+msgstr "屏幕模式：只连接了一个屏幕"
+
+msgid "Display Settings…"
+msgstr "显示器设置…"
+
+msgid "Main Display Only"
+msgstr "仅主显示器"
+
+msgid "Extend"
+msgstr "扩展"
+
+msgid "Other Screens Only"
+msgstr "仅其他显示器"
+
+msgctxt "screen mode"
+msgid "Mirror"
+msgstr "镜像"
+
+msgid "Record"
+msgstr "录制"
+
+msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
+msgstr "录屏 %Y-%m-%d %H.%M.%S"

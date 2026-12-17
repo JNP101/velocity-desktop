@@ -1,0 +1,482 @@
+# Velocity OS: ja (activity). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/activity/main.cpp:31
+#: src/apps/activity/main.cpp:46
+msgid "Memory"
+msgstr "メモリ"
+
+#: src/apps/activity/main.cpp:31
+msgid "Disk"
+msgstr "ディスク"
+
+#: src/apps/activity/main.cpp:42
+msgid "Process Name"
+msgstr "プロセス名"
+
+#: src/apps/activity/main.cpp:42
+msgid "User"
+msgstr "ユーザー"
+
+#: src/apps/activity/main.cpp:43
+msgid "Threads"
+msgstr "スレッド"
+
+#: src/apps/activity/main.cpp:46
+msgid "Private Memory"
+msgstr "専用メモリ"
+
+#: src/apps/activity/main.cpp:46
+msgid "Swap"
+msgstr "スワップ"
+
+#: src/apps/activity/main.cpp:47
+msgid "Bytes Written"
+msgstr "書き込みバイト数"
+
+#: src/apps/activity/main.cpp:47
+msgid "Bytes Read"
+msgstr "読み込みバイト数"
+
+#: src/apps/activity/main.cpp:48
+msgid "Sockets"
+msgstr "ソケット"
+
+#: src/apps/activity/main.cpp:49
+msgid "CPU Time"
+msgstr "CPU 時間"
+
+#: src/apps/activity/main.cpp:56
+msgid "All Processes"
+msgstr "すべてのプロセス"
+
+#: src/apps/activity/main.cpp:56
+msgid "All Processes, Hierarchically"
+msgstr "すべてのプロセス（階層表示）"
+
+#: src/apps/activity/main.cpp:56
+msgid "My Processes"
+msgstr "自分のプロセス"
+
+#: src/apps/activity/main.cpp:57
+msgid "System Processes"
+msgstr "システムプロセス"
+
+#: src/apps/activity/main.cpp:57
+msgid "Other User Processes"
+msgstr "ほかのユーザーのプロセス"
+
+#: src/apps/activity/main.cpp:57
+msgid "Active Processes"
+msgstr "アクティブなプロセス"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Very Often (1 sec)"
+msgstr "非常に頻繁に更新（1秒）"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Often (2 sec)"
+msgstr "頻繁に更新（2秒）"
+
+#: src/apps/activity/main.cpp:59
+msgid "Update Normally (5 sec)"
+msgstr "通常の頻度で更新（5秒）"
+
+#: src/apps/activity/main.cpp:88
+msgid "Running"
+msgstr "実行中"
+
+#: src/apps/activity/main.cpp:89
+msgid "Sleeping"
+msgstr "スリープ中"
+
+#: src/apps/activity/main.cpp:90
+msgid "Waiting for the disk"
+msgstr "ディスク待ち"
+
+#: src/apps/activity/main.cpp:91
+msgid "Zombie (ended, not yet collected)"
+msgstr "ゾンビ（終了済み、未回収）"
+
+#: src/apps/activity/main.cpp:92
+msgid "Stopped"
+msgstr "停止中"
+
+#: src/apps/activity/main.cpp:93
+#: src/sphere/system.cpp:1911
+msgid "Idle"
+msgstr "アイドル"
+
+#: src/apps/activity/main.cpp:333
+msgid "“%1” can't be quit."
+msgstr "「%1」を終了できません。"
+
+#: src/apps/activity/main.cpp:333
+msgid "It is part of the system: quitting it would stop the computer."
+msgstr "システムの一部です。終了するとコンピュータが停止します。"
+
+#: src/apps/activity/main.cpp:338
+msgid "Do you really want to quit “%1”?"
+msgstr "「%1」を本当に終了しますか？"
+
+#: src/apps/activity/main.cpp:339
+msgid "(That is Activity Monitor itself.)"
+msgstr "（アクティビティモニタ自身です。）"
+
+#: src/apps/activity/main.cpp:341
+msgid "The desktop needs it: the screen may go blank until it starts again."
+msgstr "デスクトップに必要なプロセスです。再び起動するまで画面が真っ暗になることがあります。"
+
+#: src/apps/activity/main.cpp:342
+msgid "Are you sure you want to quit this process?"
+msgstr "このプロセスを終了してもよろしいですか？"
+
+#: src/apps/activity/main.cpp:354
+#: src/apps/activity/main.cpp:374
+msgid "The process couldn't be quit."
+msgstr "プロセスを終了できませんでした。"
+
+#: src/apps/activity/main.cpp:354
+msgid "%1 couldn't be started."
+msgstr "%1を起動できませんでした。"
+
+#: src/apps/activity/main.cpp:367
+msgid "another user"
+msgstr "ほかのユーザー"
+
+#: src/apps/activity/main.cpp:368
+msgid "“%1” belongs to %2."
+msgstr "「%1」の所有者は%2です。"
+
+#: src/apps/activity/main.cpp:369
+msgid "Quitting another user's process needs an administrator's password."
+msgstr "ほかのユーザーのプロセスを終了するには、管理者のパスワードが必要です。"
+
+#: src/apps/activity/main.cpp:370
+msgid "Force Quit as Administrator"
+msgstr "管理者として強制終了"
+
+#: src/apps/activity/main.cpp:370
+msgid "Quit as Administrator"
+msgstr "管理者として終了"
+
+#: src/apps/activity/main.cpp:423
+msgid "Inspect"
+msgstr "調べる"
+
+#: src/apps/activity/main.cpp:424
+#: src/apps/activity/main.cpp:1066
+msgid "Quit Process…"
+msgstr "プロセスを終了…"
+
+#: src/apps/activity/main.cpp:552
+msgid "Quit Process"
+msgstr "プロセスを終了"
+
+#: src/apps/activity/main.cpp:553
+msgid "Inspect Process"
+msgstr "プロセスを調べる"
+
+#: src/apps/activity/main.cpp:761
+msgid "System:"
+msgstr "システム："
+
+#: src/apps/activity/main.cpp:761
+#: src/apps/activity/main.cpp:1040
+msgid "User:"
+msgstr "ユーザー："
+
+#: src/apps/activity/main.cpp:762
+msgid "Idle:"
+msgstr "アイドル："
+
+#: src/apps/activity/main.cpp:763
+msgid "CPU LOAD"
+msgstr "CPU 負荷"
+
+#: src/apps/activity/main.cpp:764
+#: src/apps/activity/main.cpp:1046
+msgid "Threads:"
+msgstr "スレッド："
+
+#: src/apps/activity/main.cpp:765
+msgid "Processes:"
+msgstr "プロセス："
+
+#: src/apps/activity/main.cpp:766
+msgid "Cores:"
+msgstr "コア："
+
+#: src/apps/activity/main.cpp:771
+msgid "Physical Memory:"
+msgstr "物理メモリ："
+
+#: src/apps/activity/main.cpp:771
+msgid "Memory Used:"
+msgstr "使用済みメモリ："
+
+#: src/apps/activity/main.cpp:772
+msgid "Cached Files:"
+msgstr "キャッシュされたファイル："
+
+#: src/apps/activity/main.cpp:772
+msgid "Swap Used:"
+msgstr "使用済みスワップ："
+
+#: src/apps/activity/main.cpp:773
+msgid "MEMORY PRESSURE  %1"
+msgstr "メモリプレッシャー  %1"
+
+#: src/apps/activity/main.cpp:773
+msgid "MEMORY PRESSURE"
+msgstr "メモリプレッシャー"
+
+#: src/apps/activity/main.cpp:774
+msgid "App Memory:"
+msgstr "アプリメモリ："
+
+#: src/apps/activity/main.cpp:774
+msgid "Wired Memory:"
+msgstr "確保されているメモリ："
+
+#: src/apps/activity/main.cpp:775
+msgid "Compressed:"
+msgstr "圧縮："
+
+#: src/apps/activity/main.cpp:776
+msgid "Pressure:"
+msgstr "プレッシャー："
+
+#: src/apps/activity/main.cpp:776
+msgid "Critical"
+msgstr "危険"
+
+#: src/apps/activity/main.cpp:776
+msgid "Warning"
+msgstr "警告"
+
+#: src/apps/activity/main.cpp:776
+#: src/apps/settings/main.cpp:734
+msgid "Normal"
+msgstr "正常"
+
+#: src/apps/activity/main.cpp:780
+msgid "Reads in:"
+msgstr "読み込み回数："
+
+#: src/apps/activity/main.cpp:780
+msgid "Writes out:"
+msgstr "書き込み回数："
+
+#: src/apps/activity/main.cpp:781
+msgid "Reads in/sec:"
+msgstr "読み込み回数/秒："
+
+#: src/apps/activity/main.cpp:781
+msgid "Writes out/sec:"
+msgstr "書き込み回数/秒："
+
+#: src/apps/activity/main.cpp:782
+msgid "DATA READ / WRITTEN"
+msgstr "読み込み / 書き込みデータ"
+
+#: src/apps/activity/main.cpp:783
+msgid "Data read:"
+msgstr "読み込みデータ："
+
+#: src/apps/activity/main.cpp:784
+msgid "Data written:"
+msgstr "書き込みデータ："
+
+#: src/apps/activity/main.cpp:785
+msgid "Data read/sec:"
+msgstr "読み込みデータ/秒："
+
+#: src/apps/activity/main.cpp:786
+msgid "Data written/sec:"
+msgstr "書き込みデータ/秒："
+
+#: src/apps/activity/main.cpp:789
+msgid "Packets in:"
+msgstr "受信パケット："
+
+#: src/apps/activity/main.cpp:789
+msgid "Packets out:"
+msgstr "送信パケット："
+
+#: src/apps/activity/main.cpp:790
+msgid "Packets in/sec:"
+msgstr "受信パケット/秒："
+
+#: src/apps/activity/main.cpp:790
+msgid "Packets out/sec:"
+msgstr "送信パケット/秒："
+
+#: src/apps/activity/main.cpp:791
+msgid "DATA RECEIVED / SENT"
+msgstr "受信 / 送信データ"
+
+#: src/apps/activity/main.cpp:792
+msgid "Data received:"
+msgstr "受信データ："
+
+#: src/apps/activity/main.cpp:793
+msgid "Data sent:"
+msgstr "送信データ："
+
+#: src/apps/activity/main.cpp:794
+msgid "Data received/sec:"
+msgstr "受信データ/秒："
+
+#: src/apps/activity/main.cpp:795
+msgid "Data sent/sec:"
+msgstr "送信データ/秒："
+
+#: src/apps/activity/main.cpp:821
+msgid "No Processes"
+msgstr "プロセスなし"
+
+#: src/apps/activity/main.cpp:1013
+msgid "Process %1"
+msgstr "プロセス%1"
+
+#: src/apps/activity/main.cpp:1014
+msgid "Process ID %1"
+msgstr "プロセス ID %1"
+
+#: src/apps/activity/main.cpp:1014
+msgid "This process has ended."
+msgstr "このプロセスは終了しました。"
+
+#: src/apps/activity/main.cpp:1037
+msgid "%b %e, %Y at %H:%M:%S"
+msgstr "%Y年%-m月%-d日 %H:%M:%S"
+
+#: src/apps/activity/main.cpp:1039
+msgid "Parent Process:"
+msgstr "親プロセス："
+
+#: src/apps/activity/main.cpp:1041
+msgid "State:"
+msgstr "状態："
+
+#: src/apps/activity/main.cpp:1042
+msgid "Started:"
+msgstr "開始："
+
+#: src/apps/activity/main.cpp:1045
+msgid "CPU Time:"
+msgstr "CPU 時間："
+
+#: src/apps/activity/main.cpp:1048
+msgid "Memory:"
+msgstr "メモリ："
+
+#: src/apps/activity/main.cpp:1049
+msgid "Private Memory:"
+msgstr "専用メモリ："
+
+#: src/apps/activity/main.cpp:1050
+msgid "Swap:"
+msgstr "スワップ："
+
+#: src/apps/activity/main.cpp:1052
+msgid "Executable:"
+msgstr "実行ファイル："
+
+#: src/apps/activity/main.cpp:1052
+msgid "(not readable: another user's)"
+msgstr "（読み取れません：ほかのユーザーのもの）"
+
+#: src/apps/activity/main.cpp:1053
+msgid "Command:"
+msgstr "コマンド："
+
+#: src/apps/activity/procs.cpp:374
+#: src/apps/files/common.cpp:53
+#: src/apps/files/main.cpp:897
+msgid "%1 byte"
+msgstr "%1バイト"
+
+#: src/apps/activity/procs.cpp:374
+#: src/apps/files/common.cpp:53
+#: src/apps/files/main.cpp:897
+msgid "%1 bytes"
+msgstr "%1バイト"
+
+#: src/apps/activity/procs.cpp:389
+msgid "%1 byte/s"
+msgstr "%1バイト/秒"
+
+#: src/apps/activity/procs.cpp:389
+msgid "%1 bytes/s"
+msgstr "%1バイト/秒"
+
+#: src/apps/activity/main.cpp:51
+msgid "GPU Memory"
+msgstr "GPU メモリ"
+
+#: src/apps/activity/main.cpp:51
+msgid "GPU Time"
+msgstr "GPU 時間"
+
+#: src/apps/activity/main.cpp:849
+msgid "No graphics card found"
+msgstr "グラフィックカードが見つかりません"
+
+#: src/apps/activity/main.cpp:855
+msgid "Your apps:"
+msgstr "自分のアプリ："
+
+#: src/apps/activity/main.cpp:855
+msgid "Utilization:"
+msgstr "使用率："
+
+#: src/apps/activity/main.cpp:856
+msgid "Clock:"
+msgstr "クロック："
+
+#: src/apps/activity/main.cpp:856
+msgid "Max clock:"
+msgstr "最大クロック："
+
+#: src/apps/activity/main.cpp:857
+msgid "Temperature:"
+msgstr "温度："
+
+#: src/apps/activity/main.cpp:858
+msgid "GPU LOAD"
+msgstr "GPU 負荷"
+
+#: src/apps/activity/main.cpp:859
+msgid "Shared"
+msgstr "共有"
+
+#: src/apps/activity/main.cpp:860
+msgid "Used by your apps:"
+msgstr "自分のアプリの使用量："
+
+#: src/apps/activity/main.cpp:860
+msgid "Memory used:"
+msgstr "使用済みメモリ："
+
+#: src/apps/activity/main.cpp:861
+msgid "GPU memory:"
+msgstr "GPU メモリ："
+
+#: src/apps/activity/main.cpp:862
+msgid "Driver:"
+msgstr "ドライバ："
+
+#: src/apps/activity/main.cpp:1159
+msgid "GPU Memory:"
+msgstr "GPU メモリ："
+
+#: src/apps/activity/procs.cpp:461
+#: src/apps/activity/procs.cpp:467
+#: src/apps/activity/procs.cpp:467
+msgid "GPU"
+msgstr "GPU"
+

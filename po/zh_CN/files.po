@@ -1,0 +1,1218 @@
+# Velocity OS: zh_CN (files). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/files/common.cpp:52
+msgid "Zero bytes"
+msgstr "0 字节"
+
+#: src/apps/files/info.cpp:40
+msgid "General:"
+msgstr "通用："
+
+#: src/apps/files/info.cpp:40
+msgid "More Info:"
+msgstr "更多信息："
+
+#: src/apps/files/info.cpp:40
+msgid "Name & Extension:"
+msgstr "名称与扩展名："
+
+#: src/apps/files/info.cpp:40
+msgid "Comments:"
+msgstr "注释："
+
+#: src/apps/files/info.cpp:41
+msgid "Open with:"
+msgstr "打开方式："
+
+#: src/apps/files/info.cpp:41
+msgid "Preview:"
+msgstr "预览："
+
+#: src/apps/files/info.cpp:41
+msgid "Sharing & Permissions:"
+msgstr "共享与权限："
+
+#: src/apps/files/info.cpp:50
+msgid "Read & Write"
+msgstr "读与写"
+
+#: src/apps/files/info.cpp:50
+msgid "Read only"
+msgstr "只读"
+
+#: src/apps/files/info.cpp:50
+msgid "Write only (Drop Box)"
+msgstr "只写（投件箱）"
+
+#: src/apps/files/info.cpp:50
+msgid "No Access"
+msgstr "无访问权限"
+
+#: src/apps/files/info.cpp:99
+msgid "%1 Info"
+msgstr "%1 简介"
+
+#: src/apps/files/info.cpp:172
+msgid "Comments can't be saved here (%1)."
+msgstr "无法在此处存储注释（%1）。"
+
+#: src/apps/files/info.cpp:238
+msgid "The item couldn't be changed: %1"
+msgstr "无法更改该项目：%1"
+
+#: src/apps/files/info.cpp:246
+msgid "All documents of the kind “%1” now open with %2."
+msgstr "现在，所有“%1”种类的文稿都将使用 %2 打开。"
+
+#: src/apps/files/info.cpp:249
+msgid "The default couldn't be changed."
+msgstr "无法更改默认应用。"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:350
+msgid "Kind:"
+msgstr "种类："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:355
+#: src/apps/files/info.cpp:360
+msgid "Size:"
+msgstr "大小："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:362
+msgid "Where:"
+msgstr "位置："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:363
+msgid "Created:"
+msgstr "创建时间："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:364
+msgid "Modified:"
+msgstr "修改时间："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:372
+msgid "Dimensions:"
+msgstr "尺寸："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:373
+msgid "Last opened:"
+msgstr "上次打开时间："
+
+#: src/apps/files/info.cpp:317
+#: src/apps/files/main.cpp:905
+msgid "Modified: %1"
+msgstr "修改时间：%1"
+
+#: src/apps/files/info.cpp:323
+msgid "Add Tags…"
+msgstr "添加标签…"
+
+#: src/apps/files/info.cpp:349
+msgid "Volume"
+msgstr "宗卷"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 item"
+msgstr "%1 个项目，占用磁盘 %2"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 items"
+msgstr "%1 个项目，占用磁盘 %2"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 byte (%2 on disk)"
+msgstr "%1 字节（占用磁盘 %2）"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 bytes (%2 on disk)"
+msgstr "%1 字节（占用磁盘 %2）"
+
+#: src/apps/files/info.cpp:366
+msgid "Stationery pad"
+msgstr "样板"
+
+#: src/apps/files/info.cpp:368
+msgid "Locked"
+msgstr "已锁定"
+
+#: src/apps/files/info.cpp:380
+msgid "Hide extension"
+msgstr "隐藏扩展名"
+
+#: src/apps/files/info.cpp:393
+#: src/apps/files/info.cpp:484
+#: src/apps/files/main.cpp:952
+msgid "%1 (default)"
+msgstr "%1（默认）"
+
+#: src/apps/files/info.cpp:401
+msgid "Use this application to open all documents like this one."
+msgstr "使用此应用打开所有此类文稿。"
+
+#: src/apps/files/info.cpp:408
+msgid "Change All…"
+msgstr "全部更改…"
+
+#: src/apps/files/info.cpp:420
+msgid "You can read and write"
+msgstr "你可以读和写"
+
+#: src/apps/files/info.cpp:420
+msgid "You can only read"
+msgstr "你只能读"
+
+#: src/apps/files/info.cpp:420
+msgid "You have no access"
+msgstr "你没有访问权限"
+
+#: src/apps/files/info.cpp:428
+msgid "Privilege"
+msgstr "权限"
+
+#: src/apps/files/info.cpp:433
+msgid "%1 (Me)"
+msgstr "%1（我）"
+
+#: src/apps/files/info.cpp:437
+msgid "everyone"
+msgstr "所有人"
+
+#: src/apps/files/main.cpp:49
+msgid "Favorites"
+msgstr "个人收藏"
+
+#: src/apps/files/main.cpp:58
+msgid "Locations"
+msgstr "位置"
+
+#: src/apps/files/main.cpp:292
+msgid "Choose a Folder"
+msgstr "选择文件夹"
+
+#: src/apps/files/main.cpp:444
+msgid "The name “%1” can't be used."
+msgstr "无法使用名称“%1”。"
+
+#: src/apps/files/main.cpp:454
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr "“%1”已存在。要替换它吗？"
+
+#: src/apps/files/main.cpp:455
+msgid "A file with the same name already exists in “%1”. Replacing it will overwrite its current contents."
+msgstr "“%1”中已存在同名文件。替换它将覆盖其当前内容。"
+
+#: src/apps/files/main.cpp:492
+msgid "Save As:"
+msgstr "存储为："
+
+#: src/apps/files/main.cpp:539
+msgid "Choose"
+msgstr "选择"
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be moved."
+msgstr "无法移动这些项目。"
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be copied."
+msgstr "无法拷贝这些项目。"
+
+#: src/apps/files/main.cpp:745
+msgid "“%1” can't be opened."
+msgstr "无法打开“%1”。"
+
+#: src/apps/files/main.cpp:752
+msgid "“%1” is in the Trash."
+msgstr "“%1”在废纸篓中。"
+
+#: src/apps/files/main.cpp:752
+msgid "To use this item, first drag it out of the Trash (or use Put Back)."
+msgstr "要使用此项目，请先将它拖出废纸篓（或使用“放回原处”）。"
+
+#: src/apps/files/main.cpp:758
+msgid "The document “%1” couldn't be opened."
+msgstr "无法打开文稿“%1”。"
+
+#: src/apps/files/main.cpp:796
+msgid "“%1” can't be renamed."
+msgstr "无法重命名“%1”。"
+
+#: src/apps/files/main.cpp:808
+#: src/apps/files/ops.cpp:87
+msgid "The folder couldn't be created."
+msgstr "无法创建文件夹。"
+
+#: src/apps/files/main.cpp:821
+#: src/apps/files/main.cpp:1571
+msgid "The items couldn't be moved to the Trash."
+msgstr "无法将这些项目移到废纸篓。"
+
+#: src/apps/files/main.cpp:830
+msgid "The item couldn't be put back."
+msgstr "无法将该项目放回原处。"
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/main.cpp:886
+#: src/apps/files/main.cpp:891
+msgid "Kind: %1"
+msgstr "种类：%1"
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/ops.cpp:189
+msgid "Folder"
+msgstr "文件夹"
+
+#: src/apps/files/main.cpp:880
+#: src/apps/files/main.cpp:896
+msgid "Contains: %1"
+msgstr "包含：%1"
+
+#: src/apps/files/main.cpp:881
+#: src/apps/files/main.cpp:900
+msgid "Where: %1"
+msgstr "位置：%1"
+
+#: src/apps/files/main.cpp:882
+msgid "Available: %1"
+msgstr "可用：%1"
+
+#: src/apps/files/main.cpp:887
+msgid "ID: %1"
+msgstr "ID：%1"
+
+#: src/apps/files/main.cpp:898
+msgid "Size: %1"
+msgstr "大小：%1"
+
+#: src/apps/files/main.cpp:903
+msgid "Originally in: %1"
+msgstr "原位置：%1"
+
+#: src/apps/files/main.cpp:906
+msgid "(and %1 more selected)"
+msgstr "（另有 %1 个已选项目）"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste Item"
+msgstr "粘贴项目"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste %1 Items"
+msgstr "粘贴 %1 个项目"
+
+#: src/apps/files/main.cpp:950
+msgid "Open With"
+msgstr "打开方式"
+
+#: src/apps/files/main.cpp:957
+#: src/apps/files/main.cpp:1025
+msgid "Put Back"
+msgstr "放回原处"
+
+#: src/apps/files/main.cpp:958
+#: src/apps/files/main.cpp:1025
+msgid "Move to Trash"
+msgstr "移到废纸篓"
+
+#: src/apps/files/main.cpp:960
+#: src/apps/files/main.cpp:978
+#: src/apps/files/main.cpp:1022
+msgid "Get Info"
+msgstr "显示简介"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look “%1”"
+msgstr "快速查看“%1”"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look %1 Items"
+msgstr "快速查看 %1 个项目"
+
+#: src/apps/files/main.cpp:964
+#: src/apps/files/main.cpp:1024
+msgid "Duplicate"
+msgstr "复制副本"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy “%1”"
+msgstr "拷贝“%1”"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy %1 Items"
+msgstr "拷贝 %1 个项目"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut “%1”"
+msgstr "剪切“%1”"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut %1 Items"
+msgstr "剪切 %1 个项目"
+
+#: src/apps/files/main.cpp:971
+#: src/apps/files/main.cpp:991
+#: src/apps/files/main.cpp:1021
+msgid "New Terminal at Folder"
+msgstr "在此文件夹打开终端"
+
+#: src/apps/files/main.cpp:975
+#: src/apps/files/main.cpp:1020
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: src/apps/files/main.cpp:984
+msgid "Sort By"
+msgstr "排序方式"
+
+#: src/apps/files/main.cpp:990
+#: src/apps/files/main.cpp:1037
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+#: src/apps/files/main.cpp:1022
+msgid "Quick Look"
+msgstr "快速查看"
+
+#: src/apps/files/main.cpp:1033
+msgid "Sort by Name"
+msgstr "按名称排序"
+
+#: src/apps/files/main.cpp:1034
+msgid "Sort by Date Modified"
+msgstr "按修改日期排序"
+
+#: src/apps/files/main.cpp:1035
+msgid "Sort by Size"
+msgstr "按大小排序"
+
+#: src/apps/files/main.cpp:1036
+msgid "Sort by Kind"
+msgstr "按种类排序"
+
+#: src/apps/files/main.cpp:1038
+msgid "Back"
+msgstr "后退"
+
+#: src/apps/files/main.cpp:1038
+msgid "Forward"
+msgstr "前进"
+
+#: src/apps/files/main.cpp:1039
+msgid "Enclosing Folder"
+msgstr "上层文件夹"
+
+#: src/apps/files/main.cpp:1064
+msgid "The document couldn't be opened."
+msgstr "无法打开文稿。"
+
+#: src/apps/files/main.cpp:1106
+msgid "Are you sure you want to permanently erase the item in the Trash?"
+msgstr "确定要永久抹掉废纸篓中的项目吗？"
+
+#: src/apps/files/main.cpp:1108
+msgid "You can't undo this action."
+msgstr "此操作无法撤销。"
+
+#: src/apps/files/main.cpp:1111
+msgid "Some items couldn't be erased."
+msgstr "某些项目无法抹掉。"
+
+#: src/apps/files/main.cpp:1581
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be moved into itself."
+msgstr "无法将“%1”移到其自身中。"
+
+#: src/apps/files/main.cpp:1582
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be copied into itself."
+msgstr "无法将“%1”拷贝到其自身中。"
+
+#: src/apps/files/main.cpp:1731
+msgid "Empty"
+msgstr "清倒"
+
+#: src/apps/files/main.cpp:1816
+msgid "The Trash is empty"
+msgstr "废纸篓为空"
+
+#: src/apps/files/main.cpp:1816
+msgid "This folder is empty"
+msgstr "此文件夹为空"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 item…"
+msgstr "正在移动 %1 个项目…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 items…"
+msgstr "正在移动 %1 个项目…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 item…"
+msgstr "正在拷贝 %1 个项目…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 items…"
+msgstr "正在拷贝 %1 个项目…"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 item, %2 available"
+msgstr "%1 个项目，%2 可用"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 items, %2 available"
+msgstr "%1 个项目，%2 可用"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected, %3 available"
+msgstr "已选择 %1 个（共 %2 个），%3 可用"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected"
+msgstr "已选择 %1 个（共 %2 个）"
+
+#: src/apps/files/ops.cpp:57
+msgid "copy"
+msgstr "副本"
+
+#: src/apps/files/ops.cpp:75
+msgid "A name can't be empty."
+msgstr "名称不能为空。"
+
+#: src/apps/files/ops.cpp:76
+msgid "The name “%1” is reserved by the system."
+msgstr "名称“%1”为系统保留。"
+
+#: src/apps/files/ops.cpp:77
+msgid "A name can't contain “/”."
+msgstr "名称不能包含“/”。"
+
+#: src/apps/files/ops.cpp:78
+msgid "The name is too long."
+msgstr "名称太长。"
+
+#: src/apps/files/ops.cpp:85
+msgid "untitled folder"
+msgstr "未命名文件夹"
+
+#: src/apps/files/ops.cpp:101
+msgid "The name “%1” is already taken. Please choose a different name."
+msgstr "名称“%1”已被使用。请选择其他名称。"
+
+#: src/apps/files/ops.cpp:122
+msgid "“%1” can't be moved to the Trash: %2"
+msgstr "无法将“%1”移到废纸篓：%2"
+
+#: src/apps/files/ops.cpp:122
+msgid "unknown error"
+msgstr "未知错误"
+
+#: src/apps/files/ops.cpp:143
+msgid "Velocity OS doesn't know where “%1” came from."
+msgstr "Velocity OS 不知道“%1”来自哪里。"
+
+#: src/apps/files/ops.cpp:144
+msgid "An item named “%1” already exists in “%2”."
+msgstr "“%2”中已存在名为“%1”的项目。"
+
+#: src/apps/files/ops.cpp:192
+#: src/apps/files/ops.cpp:198
+msgid "Document"
+msgstr "文稿"
+
+#: src/apps/files/ops.cpp:223
+msgid "The application couldn't be opened."
+msgstr "无法打开应用。"
+
+#: src/apps/files/ops.cpp:236
+msgid "There is no application set to open the document “%1”."
+msgstr "没有设置用于打开文稿“%1”的应用。"
+
+#: src/apps/files/ops.cpp:266
+msgid "The application isn't installed any more."
+msgstr "该应用已不再安装。"
+
+#: src/apps/files/ops.cpp:308
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be moved: %2"
+msgstr "无法移动“%1”：%2"
+
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be copied: %2"
+msgstr "无法拷贝“%1”：%2"
+
+#: src/apps/files/quicklook.cpp:319
+msgid "(empty document)"
+msgstr "（空文稿）"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Rendering the document…"
+msgstr "正在渲染文稿…"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Loading the movie…"
+msgstr "正在加载视频…"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open in Files"
+msgstr "在文件管理器中打开"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open with %1"
+msgstr "用 %1 打开"
+
+#: src/apps/files/quicklook.cpp:399
+msgid "Last modified %1"
+msgstr "最后修改于 %1"
+
+
+#. shown in Terminal after a program run from Files ends
+#: src/apps/files/main.cpp:789
+msgid "Process completed"
+msgstr "进程已完成"
+
+#: src/apps/files/main.cpp:794
+msgid "Terminal couldn't be opened."
+msgstr "无法打开终端。"
+
+msgid "Connect to Server…"
+msgstr "连接服务器…"
+
+msgid "Looking for shared folders…"
+msgstr "正在查找共享文件夹…"
+
+msgid "Looking for computers…"
+msgstr "正在查找电脑…"
+
+msgid "Couldn't list what this server shares"
+msgstr "无法列出此服务器共享的内容"
+
+msgid "No shared folders"
+msgstr "没有共享文件夹"
+
+msgid "No computers found"
+msgstr "未找到电脑"
+
+msgid "Connect to a share by its address instead."
+msgstr "请改用地址连接共享文件夹。"
+
+msgid "Computers and NAS that share files on this network show here (SMB, Bonjour, WS-Discovery)."
+msgstr "在此网络上共享文件的电脑和 NAS 会显示在这里（SMB、Bonjour、WS-Discovery）。"
+
+msgid "Connecting to “%1”…"
+msgstr "正在连接“%1”…"
+
+msgid "There was a problem connecting to the server “%1”."
+msgstr "连接服务器“%1”时出现问题。"
+
+msgid "The login was cancelled."
+msgstr "登录已取消。"
+
+msgid "Can't connect to that address"
+msgstr "无法连接到该地址"
+
+msgid "“%1” couldn't be disconnected."
+msgstr "无法断开“%1”的连接。"
+
+msgid "“%1” couldn't be ejected."
+msgstr "无法推出“%1”。"
+
+msgid "Connect to Server"
+msgstr "连接服务器"
+
+msgid "SMB, NFS, AFP, SFTP, FTP or WebDAV, such as smb://nas.local/share, nfs://server/export or sftp://user@host"
+msgstr "SMB、NFS、AFP、SFTP、FTP 或 WebDAV，例如 smb://nas.local/share、nfs://server/export 或 sftp://user@host"
+
+msgid "Recent Servers"
+msgstr "最近使用的服务器"
+
+msgid "Enter your name and password"
+msgstr "输入你的名称和密码"
+
+msgid "Guest"
+msgstr "客人"
+
+msgid "Registered User"
+msgstr "注册用户"
+
+msgid "Name:"
+msgstr "名称："
+
+msgid "Password:"
+msgstr "密码："
+
+msgid "Domain:"
+msgstr "域："
+
+msgid "Remember this password"
+msgstr "记住此密码"
+
+msgid "Enter a server address, such as smb://nas.local/share."
+msgstr "输入服务器地址，例如 smb://nas.local/share。"
+
+msgid "“%1” isn't a kind of server Files can connect to. Use SMB, NFS, AFP, SFTP, FTP or WebDAV."
+msgstr "文件管理器无法连接“%1”类型的服务器。请使用 SMB、NFS、AFP、SFTP、FTP 或 WebDAV。"
+
+msgid "A server address has no spaces."
+msgstr "服务器地址不能包含空格。"
+
+msgid "The server couldn't be reached."
+msgstr "无法访问服务器。"
+
+msgid "The server wasn't found. Check its name, and that this computer is on the same network."
+msgstr "找不到服务器。请检查其名称，并确认这台电脑在同一网络中。"
+
+msgid "The name or password isn't right, or this user isn't allowed on that share."
+msgstr "名称或密码不正确，或者此用户无权访问该共享。"
+
+msgid "The server didn't answer."
+msgstr "服务器没有响应。"
+
+msgid "This kind of server isn't supported here: install GVFS's backends (gvfs-backends, gvfs-smb, gvfs-nfs...)."
+msgstr "此处不支持这种服务器：请安装 GVFS 的后端（gvfs-backends、gvfs-smb、gvfs-nfs...）。"
+
+msgid "The share is connected, but it can't be opened as a folder: GVFS's FUSE helper (gvfsd-fuse) isn't running."
+msgstr "共享已连接，但无法作为文件夹打开：GVFS 的 FUSE 助手（gvfsd-fuse）未运行。"
+
+msgid "It isn't connected."
+msgstr "未连接。"
+
+msgid "Shared Folder"
+msgstr "共享文件夹"
+
+msgid "%1 Volume"
+msgstr "%1 宗卷"
+
+msgid "Delete Immediately…"
+msgstr "立即删除…"
+
+msgid "Copy “%1” as Pathname"
+msgstr "将“%1”拷贝为路径名"
+
+msgid "Copy as Pathname"
+msgstr "拷贝为路径名"
+
+msgid "Move Item Here"
+msgstr "将项目移到这里"
+
+msgid "Move Items Here"
+msgstr "将项目移到这里"
+
+msgid "as Columns"
+msgstr "分栏"
+
+msgid "as Gallery"
+msgstr "画廊"
+
+msgid "Library"
+msgstr "资源库"
+
+msgid "Are you sure you want to delete “%1”?"
+msgstr "确定要删除“%1”吗？"
+
+msgid "Are you sure you want to delete these %1 items?"
+msgstr "确定要删除这 %1 个项目吗？"
+
+msgid "This item will be deleted immediately. You can't undo this action."
+msgstr "此项目将被立即删除。此操作无法撤销。"
+
+msgid "These items will be deleted immediately. You can't undo this action."
+msgstr "这些项目将被立即删除。此操作无法撤销。"
+
+msgid "Some items couldn't be deleted."
+msgstr "某些项目无法删除。"
+
+msgid "Search:"
+msgstr "搜索："
+
+msgid "“%1”"
+msgstr "“%1”"
+
+msgid "Showing the first 2,000"
+msgstr "仅显示前 2,000 项"
+
+msgid "Empty folder"
+msgstr "空文件夹"
+
+msgid "Modified %1"
+msgstr "修改于 %1"
+
+msgid "“%1” is read-only"
+msgstr "“%1”为只读"
+
+msgid "Windows didn't shut down fully (it was hibernated, or Fast Startup is on), so this drive was opened read-only. Shut Windows down fully to change files on it."
+msgstr "Windows 未完全关机（处于休眠状态，或开启了快速启动），因此此驱动器以只读方式打开。请完全关闭 Windows 后再修改其中的文件。"
+#: src/apps/files/main.cpp:1078
+msgid "A folder named “%1” already exists in this location."
+msgstr "此位置已存在名为“%1”的文件夹。"
+
+#: src/apps/files/main.cpp:1079
+msgid "An item named “%1” already exists in this location."
+msgstr "此位置已存在名为“%1”的项目。"
+
+#: src/apps/files/main.cpp:1081
+msgid "Replacing it moves the folder that's there, and everything in it, to the Trash."
+msgstr "替换后，现有的文件夹及其中的所有内容将被移到废纸篓。"
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're moving?"
+msgstr "要用正在移动的项目替换它吗？"
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're copying?"
+msgstr "要用正在拷贝的项目替换它吗？"
+
+#: src/apps/files/main.cpp:1085
+msgid "The one there is older (%1)."
+msgstr "现有项目较旧（%1）。"
+
+#: src/apps/files/main.cpp:1086
+msgid "The one there is newer (%1)."
+msgstr "现有项目较新（%1）。"
+
+#: src/apps/files/main.cpp:1087
+msgid "What's there goes to the Trash."
+msgstr "现有项目将被移到废纸篓。"
+
+#: src/apps/files/main.cpp:1089
+msgid "Stop"
+msgstr "停止"
+
+#: src/apps/files/main.cpp:1089
+msgid "Skip"
+msgstr "跳过"
+
+#: src/apps/files/main.cpp:1089
+msgid "Keep Both"
+msgstr "保留两者"
+
+#: src/apps/files/main.cpp:1091
+msgid "Apply to All"
+msgstr "全部应用"
+
+#: src/apps/files/main.cpp:1099
+msgid "A few seconds left"
+msgstr "还剩几秒钟"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 second left"
+msgstr "还剩大约 %1 秒"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 seconds left"
+msgstr "还剩大约 %1 秒"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minute left"
+msgstr "还剩大约 %1 分钟"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minutes left"
+msgstr "还剩大约 %1 分钟"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hour left"
+msgstr "还剩大约 %1 小时"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hours left"
+msgstr "还剩大约 %1 小时"
+
+#: src/apps/files/main.cpp:1131
+msgid "Moving “%1” to “%2”"
+msgstr "正在将“%1”移到“%2”"
+
+#: src/apps/files/main.cpp:1131
+msgid "Copying “%1” to “%2”"
+msgstr "正在将“%1”拷贝到“%2”"
+
+#: src/apps/files/main.cpp:1132
+msgid "Moving %1 items to “%2”"
+msgstr "正在将 %1 个项目移到“%2”"
+
+#: src/apps/files/main.cpp:1132
+msgid "Copying %1 items to “%2”"
+msgstr "正在将 %1 个项目拷贝到“%2”"
+
+#: src/apps/files/main.cpp:1142
+msgid "Waiting for your answer…"
+msgstr "正在等待你的回应…"
+
+#: src/apps/files/main.cpp:1145
+msgid "%1 of %2 items"
+msgstr "%1/%2 个项目"
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be redone."
+msgstr "无法重做该操作。"
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be undone."
+msgstr "无法撤销该操作。"
+
+#: src/apps/files/main.cpp:1694
+msgid "Invert Selection"
+msgstr "反向选择"
+
+#: src/apps/files/ops.cpp:493
+msgid "“%1”: %2"
+msgstr "“%1”：%2"
+
+#: src/apps/files/ops.cpp:575
+msgid "“%1” couldn't be replaced: %2"
+msgstr "无法替换“%1”：%2"
+
+#: src/apps/files/undo.cpp:136
+msgid "“%1” isn't in the Trash any more."
+msgstr "“%1”已不在废纸篓中。"
+
+#: src/apps/files/undo.cpp:165
+msgid "“%1” couldn't be found."
+msgstr "找不到“%1”。"
+
+#: src/apps/files/undo.cpp:238
+msgid "Redo Rename"
+msgstr "重做重命名"
+
+#: src/apps/files/undo.cpp:238
+msgid "Undo Rename"
+msgstr "撤销重命名"
+
+#: src/apps/files/undo.cpp:239
+msgid "Redo New Folder"
+msgstr "重做新建文件夹"
+
+#: src/apps/files/undo.cpp:239
+msgid "Undo New Folder"
+msgstr "撤销新建文件夹"
+
+#: src/apps/files/undo.cpp:240
+msgid "Redo Move to Trash"
+msgstr "重做移到废纸篓"
+
+#: src/apps/files/undo.cpp:240
+msgid "Undo Move to Trash"
+msgstr "撤销移到废纸篓"
+
+#: src/apps/files/undo.cpp:241
+msgid "Redo Put Back"
+msgstr "重做放回原处"
+
+#: src/apps/files/undo.cpp:241
+msgid "Undo Put Back"
+msgstr "撤销放回原处"
+
+#: src/apps/files/undo.cpp:242
+msgid "Redo Duplicate"
+msgstr "重做复制副本"
+
+#: src/apps/files/undo.cpp:242
+msgid "Undo Duplicate"
+msgstr "撤销复制副本"
+
+#: src/apps/files/undo.cpp:244
+msgid "Redo Move of “%1”"
+msgstr "重做移动“%1”"
+
+#: src/apps/files/undo.cpp:244
+msgid "Undo Move of “%1”"
+msgstr "撤销移动“%1”"
+
+#: src/apps/files/undo.cpp:245
+msgid "Redo Move of %1 Items"
+msgstr "重做移动 %1 个项目"
+
+#: src/apps/files/undo.cpp:245
+msgid "Undo Move of %1 Items"
+msgstr "撤销移动 %1 个项目"
+
+#: src/apps/files/undo.cpp:247
+msgid "Redo Copy of “%1”"
+msgstr "重做拷贝“%1”"
+
+#: src/apps/files/undo.cpp:247
+msgid "Undo Copy of “%1”"
+msgstr "撤销拷贝“%1”"
+
+#: src/apps/files/undo.cpp:248
+msgid "Redo Copy of %1 Items"
+msgstr "重做拷贝 %1 个项目"
+
+#: src/apps/files/undo.cpp:248
+msgid "Undo Copy of %1 Items"
+msgstr "撤销拷贝 %1 个项目"
+
+#: src/apps/files/common.cpp:126
+#: src/apps/files/main.cpp:69
+#: src/apps/files/main.cpp:1806
+msgid "This Computer"
+msgstr "本机"
+
+#: src/apps/files/main.cpp:3133
+msgid "“%1”: %2 available of %3"
+msgstr "“%1”：可用 %2，共 %3"
+
+#: src/apps/files/ops.cpp:259
+msgid "Local Disk"
+msgstr "本地磁盘"
+
+#: src/apps/files/ops.cpp:260
+msgid "Removable Disk"
+msgstr "可移动磁盘"
+
+#: src/apps/files/ops.cpp:261
+msgid "Network Drive"
+msgstr "网络驱动器"
+
+#: src/apps/files/quicklook.cpp:460
+msgid "Loading…"
+msgstr "正在载入…"
+
+#: src/apps/files/quicklook.cpp:771
+msgid "No sound output"
+msgstr "无声音输出"
+
+#: src/apps/files/main.cpp:1629
+msgid "%1 alias"
+msgstr "%1 替身"
+
+#: src/apps/files/main.cpp:1641
+msgid "The alias couldn't be made."
+msgstr "无法制作替身。"
+
+#: src/apps/files/main.cpp:1660
+msgid "The alias “%1” can't be opened because the original item can't be found."
+msgstr "无法打开替身“%1”，因为找不到原始项目。"
+
+#: src/apps/files/main.cpp:1661
+msgid "It points to %1, which isn't there now: it was moved, renamed or deleted, or is on a disk that isn't connected."
+msgstr "它指向 %1，但该项目现在已不在那里：可能已被移动、重命名或删除，或者位于未连接的磁盘上。"
+
+#: src/apps/files/main.cpp:1663
+msgid "Delete Alias"
+msgstr "删除替身"
+
+#: src/apps/files/main.cpp:1798
+#: src/apps/files/main.cpp:1880
+msgid "Make Alias"
+msgstr "制作替身"
+
+#: src/apps/files/main.cpp:1802
+#: src/apps/files/main.cpp:1881
+msgid "Show Original"
+msgstr "显示原身"
+
+#: src/apps/files/common.cpp:115
+msgid "Alias"
+msgstr "替身"
+
+#: src/apps/files/info.cpp:365
+msgid "Original:"
+msgstr "原身："
+
+#: src/apps/files/info.cpp:365
+msgid "%1 (can't be found)"
+msgstr "%1（找不到）"
+
+#: src/apps/files/undo.cpp:243
+msgid "Redo Make Alias"
+msgstr "重做制作替身"
+
+#: src/apps/files/undo.cpp:243
+msgid "Undo Make Alias"
+msgstr "撤销制作替身"
+
+
+#: src/apps/files/main.cpp src/apps/files/archive.cpp (archives)
+msgid "Expand “%1”"
+msgstr "解压缩“%1”"
+
+msgid "Expand %1 Archives"
+msgstr "解压缩 %1 个压缩文件"
+
+msgid "Compress “%1”"
+msgstr "压缩“%1”"
+
+msgid "Compress %1 Items"
+msgstr "压缩 %1 个项目"
+
+msgid "Compress"
+msgstr "压缩"
+
+msgid "Expanding “%1”"
+msgstr "正在解压缩“%1”"
+
+msgid "Compressing “%1”"
+msgstr "正在压缩“%1”"
+
+msgid "Compressing %1 items"
+msgstr "正在压缩 %1 个项目"
+
+msgid "Expanding…"
+msgstr "正在解压缩…"
+
+msgid "Compressing…"
+msgstr "正在压缩…"
+
+msgid "The archive couldn't be expanded."
+msgstr "无法解压缩该压缩文件。"
+
+msgid "The items couldn't be compressed."
+msgstr "无法压缩这些项目。"
+
+msgid "Undo Expand"
+msgstr "撤销解压缩"
+
+msgid "Redo Expand"
+msgstr "重做解压缩"
+
+msgid "Undo Compress"
+msgstr "撤销压缩"
+
+msgid "Redo Compress"
+msgstr "重做压缩"
+
+msgid "Archive"
+msgstr "压缩文件"
+
+msgid "expanded"
+msgstr "已解压"
+
+msgid "Archives can't be opened: libarchive isn't installed."
+msgstr "无法打开压缩文件：未安装 libarchive。"
+
+msgid "Archives can't be made: libarchive isn't installed."
+msgstr "无法创建压缩文件：未安装 libarchive。"
+
+msgid "“%1” couldn't be expanded: %2"
+msgstr "无法解压缩“%1”：%2"
+
+msgid "It isn't an archive Files can open."
+msgstr "这不是文件管理器能打开的压缩文件。"
+
+msgid "The archive is protected by a password."
+msgstr "该压缩文件受密码保护。"
+
+msgid "The archive is damaged."
+msgstr "该压缩文件已损坏。"
+
+msgid "“%1” is empty."
+msgstr "“%1”是空的。"
+
+# Quick Look: Markdown callouts and the label under text
+msgid "Note"
+msgstr "备注"
+
+msgid "Tip"
+msgstr "提示"
+
+msgid "Important"
+msgstr "重要"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Caution"
+msgstr "注意"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Plain Text"
+msgstr "纯文本"
+
+msgid "only the start is shown"
+msgstr "仅显示开头部分"
+
+msgid "%1 line"
+msgstr "%1 行"
+
+msgid "%1 lines"
+msgstr "%1 行"
+
+# Files ▸ Settings… (prefs.cpp)
+msgid "Sidebar"
+msgstr "边栏"
+
+msgid "New windows open"
+msgstr "新窗口显示"
+
+msgid "Reopen windows from last time"
+msgstr "重新打开上次的窗口"
+
+msgid "When Files opens from the Dock, the windows open when it quit come back."
+msgstr "从 Dock 打开文件管理器时，恢复退出时打开的窗口。"
+
+msgid "When searching, look in"
+msgstr "搜索时，查找范围"
+
+msgid "The Current Folder"
+msgstr "当前文件夹"
+
+msgid "Hidden places can still be opened from the Go menu."
+msgstr "隐藏的位置仍可从“前往”菜单打开。"
+
+msgid "System Disk"
+msgstr "系统磁盘"
+
+msgid "Other Disks"
+msgstr "其他磁盘"
+
+msgid "Servers"
+msgstr "服务器"
+
+msgid "Sorting"
+msgstr "排序"
+
+msgid "Keep folders on top"
+msgstr "将文件夹保持在顶部"
+
+msgid "When Sorting by Name"
+msgstr "按名称排序时"
+
+msgid "Always"
+msgstr "始终"
+
+msgid "Ask before emptying the Trash"
+msgstr "清倒废纸篓前询问"
+
+msgid "Emptying the Trash erases its items for good."
+msgstr "清倒废纸篓会永久抹掉其中的项目。"
+
+msgid "“%1” is in use."
+msgstr "“%1”正在使用中。"
+
+msgid "These %1 items are in use."
+msgstr "这 %1 个项目正在使用中。"
+
+msgid "%1 of these items are in use."
+msgstr "其中 %1 个项目正在使用中。"
+
+msgid "%1 has “%2” open (process %3)."
+msgstr "%1 打开了“%2”（进程 %3）。"
+
+msgid "%1 is working in “%2” (process %3)."
+msgstr "%1 正在“%2”中工作（进程 %3）。"
+
+msgid "%1 is running from “%2” (process %3)."
+msgstr "%1 正从“%2”运行（进程 %3）。"
+
+msgid "%1 has “%2” open."
+msgstr "%1 打开了“%2”。"
+
+msgid "…and %1 more."
+msgstr "…以及另外 %1 个。"
+
+msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
+msgstr "未做任何更改。请在正在使用它的程序中将其关闭（或退出该程序），然后重试。"

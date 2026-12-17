@@ -725,7 +725,7 @@ struct AppMenus::Impl {
     std::vector<Probe> done;
     // per app id: its Info with the English name ("Application" when nothing is known), and the
     // entry's Thai name ("" = none); info() picks the name of the language in use
-    struct CachedInfo { Info inf; std::string nameTh; bool unknown = false; };
+    struct CachedInfo { Info inf; std::string nameIn[i18n::kLangCount]; bool unknown = false; };
     std::map<std::string, CachedInfo> infos;
 };
 
@@ -895,7 +895,7 @@ AppMenus::Info AppMenus::info(const std::string& appId) {
     auto shown = [](const Impl::CachedInfo& c) {   // the name in the language in use (it can change at any time)
         Info inf = c.inf;
         if (c.unknown) inf.name = tr("Application");
-        else if (i18n::thai() && !c.nameTh.empty()) inf.name = c.nameTh;
+        else if (const std::string& n = c.nameIn[(int)i18n::lang()]; !n.empty()) inf.name = n;
         return inf;
     };
     auto it = d_->infos.find(appId);
@@ -931,7 +931,7 @@ AppMenus::Info AppMenus::info(const std::string& appId) {
     }
     if (best) {
         inf.name = best->name;
-        c.nameTh = best->nameTh;
+        for (int l = 0; l < i18n::kLangCount; l++) c.nameIn[l] = best->nameIn[l];
         inf.desktopId = best->id;
         inf.icon = !best->themeFile.empty() ? best->themeFile : best->iconPath;
     } else {

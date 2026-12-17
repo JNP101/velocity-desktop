@@ -1,0 +1,130 @@
+# Velocity OS: zh_CN (hosts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+#: src/apps/hosts/main.cpp:96
+#: src/apps/hosts/main.cpp:381
+#: src/sphere/app.cpp:35
+msgid "Hosts"
+msgstr "Hosts 文件"
+
+#: src/apps/hosts/main.cpp:303
+msgid "The hosts file couldn't be saved."
+msgstr "无法存储 hosts 文件。"
+
+#: src/apps/hosts/main.cpp:306
+msgid "Another program changed the hosts file after it was opened here. Choose Revert to Saved to see it, then make your changes again."
+msgstr "在此处打开 hosts 文件后，另一个程序更改了它。请选取“复原到已存储版本”查看，然后重新进行更改。"
+
+#: src/apps/hosts/main.cpp:308
+msgid "Try again."
+msgstr "请重试。"
+
+#: src/apps/hosts/main.cpp:317
+msgid "Block a Website"
+msgstr "屏蔽网站"
+
+#: src/apps/hosts/main.cpp:318
+msgid "This computer won't reach it: its name and its www. go to 0.0.0.0. Apps that look names up on their own may still reach it."
+msgstr "本机将无法访问该网站：其名称及 www. 名称都会指向 0.0.0.0。自行解析域名的应用可能仍能访问它。"
+
+#: src/apps/hosts/main.cpp:328
+msgid "Type a website's name, such as example.com"
+msgstr "输入网站名称，例如 example.com"
+
+#: src/apps/hosts/main.cpp:365
+msgid "Don't Save"
+msgstr "不存储"
+
+#: src/apps/hosts/main.cpp:383
+msgid "Edited"
+msgstr "已编辑"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Host Names"
+msgstr "主机名"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Comment"
+msgstr "注释"
+
+#: src/apps/hosts/main.cpp:465
+msgid "The hosts file can't be read."
+msgstr "无法读取 hosts 文件。"
+
+#: src/apps/hosts/main.cpp:466
+msgid "No Entries"
+msgstr "无条目"
+
+#: src/apps/hosts/main.cpp:510
+msgid "Host names"
+msgstr "主机名"
+
+#: src/apps/hosts/main.cpp:550
+msgid "“%1” has no address"
+msgstr "“%1”没有地址"
+
+#: src/apps/hosts/main.cpp:551
+msgid "“%1” isn't an IP address"
+msgstr "“%1”不是 IP 地址"
+
+#: src/apps/hosts/main.cpp:552
+msgid "%1 has no host names"
+msgstr "%1 没有主机名"
+
+#: src/apps/hosts/main.cpp:553
+msgid "“%1”: a host name is letters, digits, dots and hyphens"
+msgstr "“%1”：主机名只能包含字母、数字、点和连字符"
+
+#: src/apps/hosts/main.cpp:556
+msgid "%1 entries, %2 off"
+msgstr "%1 个条目，%2 个已关闭"
+
+#: src/apps/hosts/main.cpp:557
+msgid "Changed by another program: Revert to Saved to see it"
+msgstr "已被其他程序更改：选取“复原到已存储版本”查看"
+
+#: src/apps/hosts/main.cpp:757
+msgid "Save the changes to the hosts file?"
+msgstr "要将更改存储到 hosts 文件吗？"
+
+#: src/apps/hosts/main.cpp:758
+msgid "If you don't save, your changes are lost."
+msgstr "如果不存储，你的更改将丢失。"
+
+#: src/apps/hosts/main.cpp:759
+msgid "Some entries aren't complete: fix them to save, or close without saving."
+msgstr "部分条目不完整：请修正后再存储，或者不存储直接关闭。"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn On"
+msgstr "开启"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn Off"
+msgstr "关闭"
+
+#: src/apps/hosts/main.cpp:768
+msgid "New Entry"
+msgstr "新建条目"
+
+#: src/apps/hosts/main.cpp:769
+msgid "Block Website…"
+msgstr "屏蔽网站…"
+
+#: src/apps/hosts/main.cpp:772
+msgid "Revert to Saved"
+msgstr "复原到已存储版本"
+
+#: src/apps/hosts/main.cpp:779
+msgid "Delete Entry"
+msgstr "删除条目"
+
+#: src/apps/hosts/main.cpp:783
+msgid "Show System Entries"
+msgstr "显示系统条目"
+
+#: src/apps/settings/general.cpp:51
+msgid "Hosts File"
+msgstr "Hosts 文件"
+

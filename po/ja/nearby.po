@@ -1,0 +1,170 @@
+# Velocity OS: ja (nearby, and Nearby in Files and System Settings). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Nearby"
+msgstr "Nearby"
+
+msgid "From %1"
+msgstr "%1から"
+
+msgid "“%1” is in Downloads."
+msgstr "「%1」は「ダウンロード」にあります。"
+
+msgid "%1 are in Downloads."
+msgstr "%1は「ダウンロード」にあります。"
+
+msgid "Choose Files to Send"
+msgstr "送信するファイルを選択"
+
+msgid "Waiting…"
+msgstr "待機中…"
+
+msgid "Sending… %1%"
+msgstr "送信中… %1%"
+
+msgid "Sent"
+msgstr "送信済み"
+
+msgid "Declined"
+msgstr "拒否されました"
+
+msgid "Couldn't send"
+msgstr "送信できませんでした"
+
+msgid "Choosing files…"
+msgstr "ファイルを選択中…"
+
+msgid "Drop files here, or on someone, to send them."
+msgstr "ここ、または相手の上にファイルをドロップして送信します。"
+
+msgid "Drop files on someone to send them."
+msgstr "相手の上にファイルをドロップして送信します。"
+
+msgid "Choose Files…"
+msgstr "ファイルを選択…"
+
+msgid "Looking for computers nearby…"
+msgstr "近くのコンピュータを探しています…"
+
+msgid "They show up here when they are on this network with Nearby on."
+msgstr "このネットワーク上でNearbyがオンになっているコンピュータがここに表示されます。"
+
+msgid "Allow me to be discovered by:"
+msgstr "検出を許可する相手："
+
+msgid "No One"
+msgstr "なし"
+
+msgid "Everyone"
+msgstr "全員"
+
+msgid "The firewall keeps others from finding this computer."
+msgstr "ファイアウォールにより、ほかの人はこのコンピュータを見つけられません。"
+
+msgid "Allowing…"
+msgstr "許可中…"
+
+msgid "Allow Nearby…"
+msgstr "Nearbyを許可…"
+
+msgid "Others see this computer as “%1” (%2)."
+msgstr "ほかの人にはこのコンピュータが「%1」（%2）として表示されます。"
+
+msgid "Others can't see this computer. You can still send to them."
+msgstr "ほかの人はこのコンピュータを見ることができません。こちらから送信することはできます。"
+
+msgid "%1 stopped sharing."
+msgstr "%1が共有を停止しました。"
+
+msgid "Nothing was saved."
+msgstr "何も保存されませんでした。"
+
+msgid "%1 would like to share “%2”."
+msgstr "%1が「%2」を共有しようとしています。"
+
+msgid "%1 would like to share %2."
+msgstr "%1が%2を共有しようとしています。"
+
+msgid "From %1 · %2"
+msgstr "%1から · %2"
+
+msgid "Receiving from %1…"
+msgstr "%1から受信中…"
+
+msgid "“%1” from %2 is in Downloads."
+msgstr "%2からの「%1」は「ダウンロード」にあります。"
+
+msgid "%1 from %2 are in Downloads."
+msgstr "%2からの%1は「ダウンロード」にあります。"
+
+msgid "The transfer was cancelled."
+msgstr "転送はキャンセルされました。"
+
+msgid "The files couldn't be received."
+msgstr "ファイルを受信できませんでした。"
+
+msgid "Decline"
+msgstr "拒否"
+
+msgid "Accept"
+msgstr "受け入れる"
+
+msgid "The other computer can't be reached."
+msgstr "相手のコンピュータに接続できません。"
+
+msgid "The other computer stopped answering."
+msgstr "相手のコンピュータが応答しなくなりました。"
+
+msgid "The other computer stopped the transfer."
+msgstr "相手のコンピュータが転送を中止しました。"
+
+msgid "The other computer couldn't save the files."
+msgstr "相手のコンピュータがファイルを保存できませんでした。"
+
+msgid "The files couldn't be saved in Downloads."
+msgstr "ファイルを「ダウンロード」に保存できませんでした。"
+
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+msgid "Share Nearby…"
+msgstr "Nearbyで共有…"
+
+msgid "file sharing remote login ssh screen sharing samba hostname nearby send files"
+msgstr "ファイル共有 リモートログイン ssh 画面共有 samba ホスト名 nearby ファイル送信"
+
+msgid "Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
+msgstr "このネットワーク上の電話やコンピュータがこのコンピュータを見つけて、ファイルを送ることができます。「ダウンロード」に保存する前に確認されます。"
+
+msgid "Let others find this computer"
+msgstr "ほかの人がこのコンピュータを見つけられるようにする"
+
+msgid "Send Files Nearby…"
+msgstr "Nearbyでファイルを送信…"
+
+# phones and other computers (the phone share protocol)
+msgid "Waiting… Code %1"
+msgstr "待機中… コード%1"
+
+msgid "Code %1"
+msgstr "コード%1"
+
+msgid "%1 would like to share a link."
+msgstr "%1がリンクを共有しようとしています。"
+
+msgid "The link from %1 was opened."
+msgstr "%1からのリンクを開きました。"
+
+msgid "The text from %1 was copied."
+msgstr "%1からのテキストをコピーしました。"
+
+msgid "Phone"
+msgstr "電話"
+
+msgid "Computer"
+msgstr "コンピュータ"
+
+msgid "A file couldn't be read."
+msgstr "ファイルを読み込めませんでした。"

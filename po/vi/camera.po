@@ -1,0 +1,110 @@
+# Velocity OS: vi (camera). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# the synthetic camera of VELOCITY_CAMERA_TEST=1 (src/apps/camera/capture.h)
+msgid "Test Camera"
+msgstr "Camera thử nghiệm"
+
+# file name of a photo (i18n::strftime), as compositor.po's screenshot names
+msgid "Photo %Y-%m-%d at %H.%M.%S"
+msgstr "Ảnh %Y-%m-%d lúc %H.%M.%S"
+
+# ---- menus and buttons
+msgid "Take Photo"
+msgstr "Chụp ảnh"
+
+msgid "Show in Files"
+msgstr "Hiện trong Tệp"
+
+msgid "Show Photos Folder"
+msgstr "Hiện thư mục ảnh"
+
+msgid "Mirror"
+msgstr "Lật ngang"
+
+msgid "3-Second Countdown"
+msgstr "Đếm ngược 3 giây"
+
+# the menu that lists the cameras (FaceTime's Video menu)
+msgid "Video"
+msgstr "Video"
+
+msgid "No Camera"
+msgstr "Không có camera"
+
+msgid "Choose a Camera"
+msgstr "Chọn camera"
+
+msgid "Open Privacy & Security"
+msgstr "Mở Quyền riêng tư & Bảo mật"
+
+# ---- the toolbar's subtitle and the photo strip
+msgid "%1 photo"
+msgstr "%1 ảnh"
+
+msgid "%1 photos"
+msgstr "%1 ảnh"
+
+msgid "No Photos"
+msgstr "Chưa có ảnh"
+
+msgid "The photos you take appear here."
+msgstr "Ảnh bạn chụp sẽ hiện ở đây."
+
+# ---- what the preview says without a picture
+msgid "No Camera Connected"
+msgstr "Chưa kết nối camera"
+
+msgid "Starting “%1”…"
+msgstr "Đang khởi động “%1”…"
+
+msgid "Connect a camera to your computer. It appears here as soon as it is plugged in."
+msgstr "Hãy kết nối camera với máy tính. Camera sẽ hiện ở đây ngay khi được cắm vào."
+
+msgid "“%1” was disconnected. Connect a camera to your computer to continue."
+msgstr "“%1” đã bị ngắt kết nối. Hãy kết nối camera với máy tính để tiếp tục."
+
+msgid "The Camera Is in Use"
+msgstr "Camera đang được sử dụng"
+
+msgid "Another app is using “%1”. Quit that app, then try again."
+msgstr "Một ứng dụng khác đang dùng “%1”. Hãy thoát ứng dụng đó rồi thử lại."
+
+msgid "Camera Access Denied"
+msgstr "Bị từ chối truy cập camera"
+
+msgid "You don't have permission to use “%1”. An administrator can add you to the “video” group."
+msgstr "Bạn không có quyền sử dụng “%1”. Quản trị viên có thể thêm bạn vào nhóm “video”."
+
+msgid "Camera Access Is Turned Off"
+msgstr "Quyền truy cập camera đang tắt"
+
+msgid "This app isn't allowed to use the camera. You can allow it in System Settings ▸ Privacy & Security ▸ Camera."
+msgstr "Ứng dụng này không được phép dùng camera. Bạn có thể cho phép trong Cài đặt hệ thống ▸ Quyền riêng tư & Bảo mật ▸ Camera."
+
+msgid "This Camera Isn't Supported"
+msgstr "Camera này không được hỗ trợ"
+
+msgid "“%1” doesn't offer a picture format Camera can show (YUYV)."
+msgstr "“%1” không có định dạng hình ảnh mà Camera có thể hiển thị (YUYV)."
+
+msgid "The Camera Isn't Sending Pictures"
+msgstr "Camera không gửi hình ảnh"
+
+msgid "“%1” is on but sends nothing. If it has a privacy shutter or switch, open it."
+msgstr "“%1” đang bật nhưng không gửi gì. Nếu camera có nắp che hoặc công tắc riêng tư, hãy mở ra."
+
+msgid "The Camera Couldn't Be Started"
+msgstr "Không thể khởi động camera"
+
+# ---- alerts
+msgid "The photo couldn't be saved."
+msgstr "Không thể lưu ảnh."
+
+msgid "“%1” couldn't be written: %2"
+msgstr "Không thể ghi “%1”: %2"
+
+msgid "The photo couldn't be moved to the Trash."
+msgstr "Không thể chuyển ảnh vào Thùng rác."

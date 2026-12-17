@@ -4,7 +4,7 @@
 namespace settings {
 
 void SystemSettings::setLanguage(const std::string& code) {
-    settings().setStr("language", code);   // "" (follow the system), "en", "th"
+    settings().setStr("language", code);   // "" (follow the system), or i18n::code(): "en", "th", "vi", ...
     saveSettings();                        // the shell tells the other apps; not this one
     if (i18n::reload()) languageChanged();
     redraw();
@@ -15,21 +15,27 @@ Page SystemSettings::language() {
     Page p;
     Group g{tr("Preferred Languages"), tr("The language of menus, dialogs and apps.")};
     // each language by its own name, whatever the language of the moment
-    static const char* codes[] = {"", "en", "th"};
     std::string cur = i18n::setting();
-    int sel = cur == "en" ? 1 : cur == "th" ? 2 : 0;
-    Row lr = withIcon(popup(tr("Language"), {tr("Automatic"), "English", "ไทย"}, sel,
-                            [this](int i) { setLanguage(codes[std::clamp(i, 0, 2)]); }),
+    i18n::Lang curLang = i18n::Lang::En;
+    bool chosen = !cur.empty() && i18n::parse(cur, &curLang);
+    std::vector<std::string> names = {tr("Automatic")};
+    for (int l = 0; l < i18n::kLangCount; l++) names.push_back(i18n::nativeName((i18n::Lang)l));
+    int sel = chosen ? 1 + (int)curLang : 0;
+    Row lr = withIcon(popup(tr("Language"), names, sel,
+                            [this](int i) {
+                                i = std::clamp(i, 0, i18n::kLangCount);
+                                setLanguage(i == 0 ? "" : i18n::code((i18n::Lang)(i - 1)));
+                            }),
                       "globe", cBlue);
-    lr.detail = sel == 0 ? trf("Automatic: the system's language (%1)", i18n::thai() ? "ไทย" : "English") : "";
+    lr.detail = sel == 0 ? trf("Automatic: the system's language (%1)", i18n::nativeName(i18n::lang())) : "";
     g.rows.push_back(lr);
     const char* lang = getenv("LANG");
     g.rows.push_back(value(tr("System language"), m.locale.empty() ? (lang ? lang : "C") : m.locale));
     // apps from outside Velocity OS take the language at login (the session sets LANGUAGE, LC_MESSAGES)
     if (!cur.empty()) {
-        std::string loc = cur == "th" ? "th_TH.UTF-8" : "en_US.UTF-8";
+        std::string loc = i18n::locale(curLang);
         if (!kbd::localeInstalled(loc)) {
-            Row in = button(trf("%1 isn't installed for other apps", cur == "th" ? "ไทย" : "English"),
+            Row in = button(trf("%1 isn't installed for other apps", i18n::nativeName(curLang)),
                             installingLocale_ ? tr("Installing…") : tr("Install…"), [this, loc] {
                 installingLocale_ = true;
                 redraw();
@@ -161,7 +167,8 @@ Page SystemSettings::addSourceLanguages() {
     Page p;
     auto langs = kbd::layoutLanguages();
     // first: the languages of the interface and the region, and English
-    std::vector<std::string> want = {i18n::thai() ? "tha" : "eng", "eng", "tha"};
+    static const char* iso3[i18n::kLangCount] = {"eng", "tha", "vie", "zho", "jpn"};
+    std::vector<std::string> want = {iso3[(int)i18n::lang()], "eng", "tha"};
     std::string reg = kbd::region();
     if (!reg.empty()) {
         std::string l2 = reg.substr(0, reg.find('_'));

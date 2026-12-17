@@ -1,0 +1,683 @@
+# Velocity OS: zh_CN (shell). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/main.cpp:556
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:662
+msgid "Connected"
+msgstr "已连接"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:362
+msgid "Known Networks"
+msgstr "已知网络"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:367
+msgid "Other Networks"
+msgstr "其他网络"
+
+#: src/apps/settings/main.cpp:729
+#: src/shell/topbar.cpp:419
+msgid "Charging"
+msgstr "正在充电"
+
+#: src/apps/settings/main.cpp:729
+#: src/apps/settings/main.cpp:739
+#: src/shell/topbar.cpp:421
+msgid "Power Adapter"
+msgstr "电源适配器"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:431
+msgid "Low Power"
+msgstr "低电量"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:433
+msgid "High Power"
+msgstr "高性能"
+
+#: src/apps/settings/main.cpp:754
+#: src/shell/topbar.cpp:425
+msgid "Energy Mode"
+msgstr "能耗模式"
+
+#: src/apps/settings/main.cpp:762
+#: src/apps/settings/main.cpp:769
+#: src/shell/topbar.cpp:126
+msgid "Sleep"
+msgstr "睡眠"
+
+#: src/shell/launchpad.cpp:107
+msgid "Results"
+msgstr "结果"
+
+#: src/shell/launchpad.cpp:117
+msgid "Suggestions"
+msgstr "建议"
+
+#: src/shell/launchpad.cpp:226
+#: src/shell/shell.cpp:119
+msgid "Apps"
+msgstr "应用"
+
+#: src/shell/launchpad.cpp:248
+#: src/shell/topbar.cpp:672
+msgid "Show Less"
+msgstr "显示更少"
+
+#: src/shell/launchpad.cpp:248
+msgid "Show More"
+msgstr "显示更多"
+
+#: src/shell/launchpad.cpp:312
+msgid "Couldn't open the application."
+msgstr "无法打开该应用。"
+
+#: src/shell/missioncontrol.cpp:135
+msgid "No Windows"
+msgstr "无窗口"
+
+#: src/shell/shell.cpp:120
+msgid "Browser"
+msgstr "浏览器"
+
+#: src/shell/shell.cpp:120
+msgid "Mail"
+msgstr "邮件"
+
+#: src/shell/shell.cpp:121
+msgid "Maps"
+msgstr "地图"
+
+#: src/shell/shell.cpp:121
+msgid "Photos"
+msgstr "照片"
+
+#: src/shell/shell.cpp:122
+msgid "Calendar"
+msgstr "日历"
+
+#: src/shell/shell.cpp:122
+msgid "Notes"
+msgstr "备忘录"
+
+#: src/shell/shell.cpp:167
+msgid "Velocity OS wants to make changes."
+msgstr "Velocity OS 想要进行更改。"
+
+#: src/shell/shell.cpp:1356
+msgid "%1 isn't part of Velocity OS yet."
+msgstr "Velocity OS 中还没有 %1。"
+
+#: src/shell/shell.cpp:1393
+#: src/shell/shell.cpp:1409
+msgid "Hide"
+msgstr "隐藏"
+
+#: src/shell/shell.cpp:1421
+msgid "Show Window"
+msgstr "显示窗口"
+
+#: src/shell/shell.cpp:1425
+msgid "Open in Files"
+msgstr "在文件管理器中打开"
+
+#: src/shell/shell.cpp:1429
+#: src/shell/topbar.cpp:213
+msgid "Empty Trash"
+msgstr "清倒废纸篓"
+
+#: src/shell/shell.cpp:1592
+msgid "Output"
+msgstr "输出"
+
+#: src/shell/shell.cpp:1592
+msgid "No output devices"
+msgstr "没有输出设备"
+
+#: src/shell/shell.cpp:1594
+msgid "Input"
+msgstr "输入"
+
+#: src/shell/shell.cpp:1594
+msgid "No microphones"
+msgstr "没有麦克风"
+
+#: src/shell/shell.cpp:1600
+msgid "Audio Settings…"
+msgstr "声音设置…"
+
+#: src/shell/shell.cpp:1643
+msgid "Not Playing"
+msgstr "未在播放"
+
+#: src/shell/shell.cpp:2007
+#: src/shell/shell.cpp:2012
+msgid "Screenshot"
+msgstr "截屏"
+
+#: src/shell/shell.cpp:2007
+msgid "Saved to Pictures ▸ Screenshots"
+msgstr "已存储到 图片 ▸ Screenshots"
+
+#: src/shell/shell.cpp:2012
+msgid "Copied to the clipboard"
+msgstr "已拷贝到剪贴板"
+
+#: src/shell/shell.cpp:2441
+msgid "Screen Sharing Isn't Set Up"
+msgstr "屏幕共享尚未设置"
+
+#: src/shell/shell.cpp:2480
+msgid "%a %b %-d"
+msgstr "%b%-d日 %a"
+
+#: src/shell/shell.cpp:2480
+msgid "%b %-d"
+msgstr "%b%-d日"
+
+#: src/shell/topbar.cpp:108
+msgid "About This Computer"
+msgstr "关于本机"
+
+#: src/shell/topbar.cpp:108
+msgid "System Settings…"
+msgstr "系统设置…"
+
+#: src/shell/topbar.cpp:109
+msgid "Software Update…"
+msgstr "软件更新…"
+
+#: src/shell/topbar.cpp:113
+msgid "Recent Items"
+msgstr "最近使用的项目"
+
+#: src/shell/topbar.cpp:122
+msgid "No Recent Items"
+msgstr "没有最近使用的项目"
+
+#: src/shell/topbar.cpp:124
+msgid "Force Quit…"
+msgstr "强制退出…"
+
+#: src/shell/topbar.cpp:127
+msgid "Restart…"
+msgstr "重新启动…"
+
+#: src/shell/topbar.cpp:128
+msgid "Shut Down…"
+msgstr "关机…"
+
+#: src/shell/topbar.cpp:132
+msgid "Log Out %1…"
+msgstr "退出登录 %1…"
+
+#: src/shell/topbar.cpp:139
+msgid "Empty Trash…"
+msgstr "清倒废纸篓…"
+
+#: src/shell/topbar.cpp:145
+msgid "New Files Window"
+msgstr "新建文件管理器窗口"
+
+#: src/shell/topbar.cpp:145
+msgid "New Terminal"
+msgstr "新建终端"
+
+#: src/shell/topbar.cpp:147
+msgid "as Icons"
+msgstr "作为图标"
+
+#: src/shell/topbar.cpp:147
+msgid "as List"
+msgstr "作为列表"
+
+#: src/shell/topbar.cpp:161
+#: src/shell/topbar.cpp:326
+msgid "The request failed."
+msgstr "请求失败。"
+
+#: src/shell/topbar.cpp:196
+msgid "Restart"
+msgstr "重新启动"
+
+#: src/shell/topbar.cpp:196
+msgid "Shut Down"
+msgstr "关机"
+
+#: src/shell/topbar.cpp:196
+msgid "Log Out"
+msgstr "退出登录"
+
+#: src/shell/topbar.cpp:200
+msgid "Are you sure you want to restart your computer now?"
+msgstr "确定要立即重新启动电脑吗？"
+
+#: src/shell/topbar.cpp:201
+msgid "Are you sure you want to shut down your computer now?"
+msgstr "确定要立即关闭电脑吗？"
+
+#: src/shell/topbar.cpp:202
+msgid "Are you sure you want to quit all applications and log out now?"
+msgstr "确定要立即退出所有应用并退出登录吗？"
+
+#: src/shell/topbar.cpp:203
+msgid "Applications that are open will be closed."
+msgstr "打开的应用将会关闭。"
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 item in the Trash?"
+msgstr "确定要永久抹掉废纸篓中的 %1 个项目吗？"
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 items in the Trash?"
+msgstr "确定要永久抹掉废纸篓中的 %1 个项目吗？"
+
+#: src/shell/topbar.cpp:213
+msgid "You can't undo this action."
+msgstr "此操作无法撤销。"
+
+#: src/shell/topbar.cpp:234
+msgid "The README wasn't found next to velocity-shell."
+msgstr "在 velocity-shell 旁边找不到 README。"
+
+#: src/shell/topbar.cpp:237
+msgid "Not in this preview"
+msgstr "此预览版中尚未提供"
+
+#: src/shell/topbar.cpp:237
+msgid "That command isn't implemented yet."
+msgstr "该命令尚未实现。"
+
+#: src/shell/topbar.cpp:337
+msgid "No Wi-Fi hardware found"
+msgstr "未找到 Wi-Fi 硬件"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi Off"
+msgstr "关闭 Wi-Fi"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi On"
+msgstr "打开 Wi-Fi"
+
+#: src/shell/topbar.cpp:370
+msgid "Looking for networks…"
+msgstr "正在查找网络…"
+
+#: src/shell/topbar.cpp:373
+msgid "Disconnect from %1"
+msgstr "断开与 %1 的连接"
+
+#: src/shell/topbar.cpp:378
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi 设置…"
+
+#: src/shell/topbar.cpp:384
+msgid "No Bluetooth hardware found"
+msgstr "未找到蓝牙硬件"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth Off"
+msgstr "关闭蓝牙"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth On"
+msgstr "打开蓝牙"
+
+#: src/shell/topbar.cpp:395
+msgid "Devices"
+msgstr "设备"
+
+#: src/shell/topbar.cpp:405
+msgid "Bluetooth Settings…"
+msgstr "蓝牙设置…"
+
+#: src/shell/topbar.cpp:412
+msgid "Fully Charged"
+msgstr "已充满"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 until full"
+msgstr "%1:%2 后充满"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 remaining"
+msgstr "剩余 %1:%2"
+
+#: src/shell/topbar.cpp:419
+msgid "Calculating…"
+msgstr "正在计算…"
+
+#: src/shell/topbar.cpp:421
+msgid "Power Source: %1"
+msgstr "电源：%1"
+
+#: src/shell/topbar.cpp:436
+msgid "Battery Settings…"
+msgstr "电池设置…"
+
+#: src/shell/topbar.cpp:438
+msgid "Screen Sharing"
+msgstr "屏幕共享"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing your screen"
+msgstr "%1 正在共享你的屏幕"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing “%2”"
+msgstr "%1 正在共享“%2”"
+
+#: src/shell/topbar.cpp:444
+msgid "Stop Sharing"
+msgstr "停止共享"
+
+#: src/shell/topbar.cpp:446
+msgid "Input Sources"
+msgstr "输入法"
+
+#: src/shell/topbar.cpp:453
+msgid "Next Input Source"
+msgstr "下一个输入法"
+
+#: src/shell/topbar.cpp:455
+msgid "Keyboard Settings…"
+msgstr "键盘设置…"
+
+#: src/shell/topbar.cpp:458
+msgid "Do Not Disturb"
+msgstr "勿扰模式"
+
+#: src/shell/topbar.cpp:460
+msgid "Focus Settings…"
+msgstr "专注模式设置…"
+
+#: src/shell/topbar.cpp:462
+msgid "Force Quit Applications"
+msgstr "强制退出应用"
+
+#: src/shell/topbar.cpp:469
+msgid "Do you want to force “%1” to quit?"
+msgstr "要强制退出“%1”吗？"
+
+#: src/shell/topbar.cpp:469
+msgid "You will lose any unsaved changes."
+msgstr "你将丢失所有未存储的更改。"
+
+#: src/shell/topbar.cpp:474
+msgid "No Velocity OS apps are open"
+msgstr "没有打开的 Velocity OS 应用"
+
+#: src/shell/topbar.cpp:478
+msgid "Open %1…"
+msgstr "打开 %1…"
+
+#: src/shell/topbar.cpp:542
+msgid "Clear"
+msgstr "清除"
+
+#: src/shell/topbar.cpp:555
+msgid "No Notifications"
+msgstr "没有通知"
+
+#: src/shell/topbar.cpp:803
+msgid "Password"
+msgstr "密码"
+
+#: src/shell/topbar.cpp:827
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: src/shell/topbar.cpp:847
+msgid "“%1” wants to share your screen"
+msgstr "“%1”想要共享你的屏幕"
+
+#: src/shell/topbar.cpp:849
+msgid "Choose what %1 can see. It sees everything shown there until you stop sharing."
+msgstr "选择 %1 可以看到的内容。在你停止共享之前，它能看到那里显示的一切。"
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screen"
+msgstr "整个屏幕"
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screens"
+msgstr "所有屏幕"
+
+#: src/shell/topbar.cpp:947
+msgid "Share"
+msgstr "共享"
+
+
+#: src/shell/dockpop.cpp:159
+msgid "Minimized"
+msgstr "已最小化"
+
+#: src/shell/dockpop.cpp:331
+msgid "No Items"
+msgstr "没有项目"
+
+#: src/shell/shell.cpp
+msgid "Hide Others"
+msgstr "隐藏其他"
+
+msgid "Battery Fully Charged"
+msgstr "电池已充满"
+
+msgid "You can unplug the power adapter."
+msgstr "你可以拔下电源适配器了。"
+
+msgid "%1%% battery left. Your computer will turn off soon unless you plug it in."
+msgstr "电池电量剩余 %1%%。如果不接通电源，电脑将很快关机。"
+
+msgid "%1%% battery left. Plug in your computer, or save your work."
+msgstr "电池电量剩余 %1%%。请接通电脑电源，或存储你的工作。"
+
+msgid "%1%% battery left. Plug in your computer soon."
+msgstr "电池电量剩余 %1%%。请尽快接通电脑电源。"
+
+msgid "About %1 min left."
+msgstr "大约还剩 %1 分钟。"
+
+msgid "Battery Critically Low"
+msgstr "电池电量严重不足"
+
+msgid "Battery Very Low"
+msgstr "电池电量很低"
+
+msgid "Low Battery"
+msgstr "电池电量低"
+
+msgid "VPN · %1"
+msgstr "VPN · %1"
+
+msgid "The VPN server didn't accept the connection."
+msgstr "VPN 服务器未接受连接。"
+
+msgid "VPN disconnected"
+msgstr "VPN 已断开连接"
+
+msgid "“%1” is no longer connected."
+msgstr "“%1”已断开连接。"
+
+msgid "%1 (Connecting…)"
+msgstr "%1（正在连接…）"
+
+msgid "VPN Settings…"
+msgstr "VPN 设置…"
+#: src/shell/access.cpp:362
+msgid "Allow “%1” to accept incoming network connections?"
+msgstr "要允许“%1”接受传入的网络连接吗？"
+
+#: src/shell/access.cpp:363
+msgid "port %1"
+msgstr "端口 %1"
+
+#: src/shell/access.cpp:364
+msgid "It is waiting for other computers to connect on %1."
+msgstr "它正在等待其他电脑通过 %1 连接。"
+
+#: src/shell/access.cpp:365
+msgid "It was started from %1 and is waiting for other computers to connect on %2."
+msgstr "它从 %1 启动，正在等待其他电脑通过 %2 连接。"
+
+#: src/shell/access.cpp:366
+msgid "Allowing opens this port in the firewall. You can change it in System Settings ▸ Firewall."
+msgstr "允许后，防火墙中会打开此端口。你可以在“系统设置 ▸ 防火墙”中更改。"
+
+#: src/shell/access.cpp:379
+msgid "Couldn't open the port for “%1”: %2"
+msgstr "无法为“%1”打开端口：%2"
+
+#: src/shell/shell.cpp:1875
+msgid "Close All Minimized Windows"
+msgstr "关闭所有最小化的窗口"
+
+#: src/shell/shell.cpp:1903
+msgid "Open in Terminal"
+msgstr "在终端中打开"
+
+#: src/shell/shell.cpp:1908
+msgid "Empty Trash Now"
+msgstr "立即清倒废纸篓"
+
+#: src/shell/clipboard.cpp:33
+msgid "Just now"
+msgstr "刚刚"
+
+#: src/shell/clipboard.cpp:34
+msgid "%1 min ago"
+msgstr "%1 分钟前"
+
+#: src/shell/clipboard.cpp:35
+msgid "%1 hr ago"
+msgstr "%1 小时前"
+
+#: src/shell/clipboard.cpp:216
+msgid "Clear All"
+msgstr "全部清除"
+
+#: src/shell/clipboard.cpp:233
+msgid "Nothing copied yet"
+msgstr "尚未拷贝任何内容"
+
+#: src/shell/clipboard.cpp:233
+msgid "No clipboard history here"
+msgstr "此处没有剪贴板历史记录"
+
+#: src/shell/clipboard.cpp:234
+msgid "What you copy shows up here."
+msgstr "你拷贝的内容会显示在这里。"
+
+#: src/shell/clipboard.cpp:235
+msgid "The compositor doesn't let the shell watch the clipboard."
+msgstr "合成器不允许 shell 监视剪贴板。"
+
+#: src/shell/clipboard.cpp:295
+msgid "Super+V opens this list"
+msgstr "按 Super+V 打开此列表"
+
+#: src/shell/clipboard.cpp:295
+msgid "Return copies · Delete removes · Esc closes"
+msgstr "Return 拷贝 · Delete 删除 · Esc 关闭"
+
+#: src/shell/spotlight.cpp:285
+msgid "On the clipboard"
+msgstr "在剪贴板上"
+
+#: src/shell/spotlight.cpp:285
+msgid "Clipboard history · Return to copy"
+msgstr "剪贴板历史记录 · 按 Return 拷贝"
+
+#: src/shell/shell.cpp:2836
+msgid "Saved and copied to the clipboard"
+msgstr "已存储并拷贝到剪贴板"
+
+
+#: src/shell/topbar.cpp (desktops)
+msgid "Desktops"
+msgstr "桌面"
+
+msgid "%1 window"
+msgstr "%1 个窗口"
+
+msgid "%1 windows"
+msgstr "%1 个窗口"
+
+msgid "New Desktop"
+msgstr "新建桌面"
+
+msgid "Move Window To"
+msgstr "将窗口移到"
+
+msgid "All Desktops"
+msgstr "所有桌面"
+
+msgid "Lineup"
+msgstr "Lineup"
+
+msgid "On · other apps wait on the left"
+msgstr "开 · 其他应用在左侧等待"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Category"
+msgstr "类别"
+
+msgid "%1 result"
+msgstr "%1 个结果"
+
+msgid "%1 results"
+msgstr "%1 个结果"
+
+msgid "Screen Recording"
+msgstr "录屏"
+
+msgid "Saved to Videos ▸ Screen Recordings"
+msgstr "已存储到“视频 ▸ 录屏”"
+
+msgid "The recording couldn't be saved."
+msgstr "无法存储录屏。"
+
+# the menu bar's menus with ⌥ held
+msgid "System Information…"
+msgstr "系统信息…"
+
+msgid "Log Out %1"
+msgstr "退出登录 %1"
+
+msgid "Interface Name"
+msgstr "接口名称"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "IP Address"
+msgstr "IP 地址"
+
+msgid "Router"
+msgstr "路由器"
+
+msgid "Channel"
+msgstr "信道"
+
+msgid "%1 (%2 GHz)"
+msgstr "%1（%2 GHz）"
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Transmit Rate"
+msgstr "传输速率"
+
+msgid "%1 Mb/s"
+msgstr "%1 Mb/s"
+
+msgid "Condition"
+msgstr "状况"

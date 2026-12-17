@@ -1445,7 +1445,7 @@ Section locale() {
     sys::refreshMachine();
     const sys::Machine& m = sys::machine();
     Group g;
-    g.rows.push_back({tr("Language"), i18n::thai() ? "ไทย" : "English"});
+    g.rows.push_back({tr("Language"), i18n::nativeName(i18n::lang())});
     if (!m.locale.empty()) g.rows.push_back({tr("System Locale"), m.locale});
     if (const char* l = getenv("LANG")) g.rows.push_back({"LANG", l});
     if (!m.timezone.empty()) g.rows.push_back({tr("Time Zone"), m.timezone});

@@ -1,0 +1,166 @@
+# Velocity OS: zh_CN (terminal). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/terminal/main.cpp:189
+msgid "There is nothing to run."
+msgstr "没有可运行的内容。"
+
+#: src/apps/terminal/main.cpp:191
+msgid "%1: command not found"
+msgstr "%1: 找不到命令"
+
+#: src/apps/terminal/main.cpp:430
+msgid "%1 — Terminal"
+msgstr "%1 — 终端"
+
+#: src/apps/terminal/main.cpp:661
+#: src/apps/terminal/main.cpp:789
+msgid "Clear Scrollback"
+msgstr "清除回滚内容"
+
+#: src/apps/terminal/main.cpp:780
+msgid "New Tab"
+msgstr "新建标签页"
+
+#: src/apps/terminal/main.cpp:782
+msgid "New %1 Tab"
+msgstr "新建 %1 标签页"
+
+#: src/apps/terminal/main.cpp:784
+msgid "Close Tab"
+msgstr "关闭标签页"
+
+#: src/apps/terminal/main.cpp:787
+msgid "Shell"
+msgstr "Shell"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Next Tab"
+msgstr "显示下一个标签页"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Previous Tab"
+msgstr "显示上一个标签页"
+
+#: src/apps/terminal/main.cpp:791
+msgid "Reset Terminal"
+msgstr "重置终端"
+
+#: src/apps/terminal/main.cpp:861
+msgid "Shells"
+msgstr "Shell"
+
+#: src/apps/terminal/main.cpp:867
+msgid "Agents"
+msgstr "智能体"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 line"
+msgstr "已向上回滚 %1 行"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 lines"
+msgstr "已向上回滚 %1 行"
+
+
+# Terminal ▸ Settings… (prefs.cpp)
+msgid "Text"
+msgstr "文本"
+
+msgid "%1 pt"
+msgstr "%1 pt"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "Text is set in the system's monospaced font."
+msgstr "文本使用系统的等宽字体。"
+
+msgid "Line spacing"
+msgstr "行距"
+
+msgid "Compact"
+msgstr "紧凑"
+
+msgid "Relaxed"
+msgstr "宽松"
+
+msgid "Cursor"
+msgstr "光标"
+
+msgid "A program may ask for a cursor of its own while it runs."
+msgstr "程序在运行时可能会要求使用自己的光标。"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Bar"
+msgstr "竖线"
+
+msgid "Blink"
+msgstr "闪烁"
+
+msgid "Colors"
+msgstr "颜色"
+
+msgid "Follow the System"
+msgstr "跟随系统"
+
+msgid "Glass background"
+msgstr "玻璃背景"
+
+msgid "The desktop shows through behind the text, blurred."
+msgstr "桌面会在文字后方模糊地透出来。"
+
+msgid "Tabs"
+msgstr "标签页"
+
+msgid "Mark tabs that ring the bell"
+msgstr "标记响铃的标签页"
+
+msgid "A dot on a tab in the background when its program rings the bell."
+msgstr "后台标签页中的程序响铃时，在该标签页上显示一个圆点。"
+
+msgid "Login Shell (%1)"
+msgstr "登录 Shell（%1）"
+
+msgid "New Tabs"
+msgstr "新标签页"
+
+msgid "Open in"
+msgstr "打开位置"
+
+msgid "The Same Folder"
+msgstr "相同文件夹"
+
+msgid "Scrollback"
+msgstr "回滚内容"
+
+msgid "Lines kept"
+msgstr "保留行数"
+
+msgid "When the Shell Exits"
+msgstr "Shell 退出时"
+
+msgid "The tab"
+msgstr "标签页"
+
+msgid "Closes"
+msgstr "关闭"
+
+msgid "Stays Open"
+msgstr "保持打开"
+
+msgid "Other Terminals"
+msgstr "其他终端"
+
+msgid "Open kitty or Console instead, when installed"
+msgstr "若已安装，则改为打开 kitty 或 Console"
+
+msgid "Off: Velocity's own terminal always opens."
+msgstr "关：始终打开 Velocity 自带的终端。"

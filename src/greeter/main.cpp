@@ -257,8 +257,7 @@ int Greeter::run(int argc, char** argv) {
         cfg_.wallpaper = sphere::resolveWallpaper(st).path;
         cfg_.language.clear();
     }
-    if (cfg_.language == "th") i18n::setLang(i18n::Lang::Th);
-    else if (cfg_.language == "en") i18n::setLang(i18n::Lang::En);
+    if (i18n::Lang l; !cfg_.language.empty() && i18n::parse(cfg_.language, &l)) i18n::setLang(l);
     if (lock_) {   // the person who is logged in
         greeter::User me;
         for (auto& u : greeter::loadUsers({}))

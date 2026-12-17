@@ -33,11 +33,17 @@ static std::string lower(std::string s) {
 static bool exists(const std::string& p) { return access(p.c_str(), R_OK) == 0; }
 
 const std::string& App::displayName() const {
-    if (i18n::thai() && !nameTh.empty()) return nameTh;
+    if (const std::string& n = localName(); !n.empty()) return n;
     return sphere ? tr(name) : name;
 }
-const std::string& App::displayGeneric() const { return i18n::thai() && !genericTh.empty() ? genericTh : generic; }
-const std::string& App::displayComment() const { return i18n::thai() && !commentTh.empty() ? commentTh : comment; }
+const std::string& App::displayGeneric() const {
+    const std::string& g = genericIn[(int)i18n::lang()];
+    return g.empty() ? generic : g;
+}
+const std::string& App::displayComment() const {
+    const std::string& c = commentIn[(int)i18n::lang()];
+    return c.empty() ? comment : c;
+}
 
 // ------------------------------------------------------------------ icons
 static std::vector<std::string> dataDirs() {
@@ -306,8 +312,8 @@ void rescan() {
         a.themeFile = o.theme;
         a.search = lower(std::string(o.name) + " " + o.search + " sphere");
         if (o.thaiName) {
-            a.nameTh = o.thaiName;
-            a.search += " " + a.nameTh;
+            a.nameIn[(int)i18n::Lang::Th] = o.thaiName;
+            a.search += std::string(" ") + o.thaiName;
             if (*o.thaiSearch) a.search += std::string(" ") + o.thaiSearch;
         }
         a.category = Utilities;
@@ -339,8 +345,8 @@ void rescan() {
             if (const char* c = g_desktop_app_info_get_categories(di)) cats = c;
             if (const char* const* kw = g_desktop_app_info_get_keywords(di))
                 for (int i = 0; kw[i]; i++) a.search += std::string(" ") + kw[i];
-            // both languages' names, whatever this process's locale (GLib picks one by $LANG):
-            // the untranslated Name= for English, Name[th] for Thai
+            // every language's names, whatever this process's locale (GLib picks one by $LANG):
+            // the untranslated Name= for English, Name[th] for Thai, Name[zh_CN] for Chinese...
             auto key = [di](const char* k) {
                 char* v = g_desktop_app_info_get_string(di, k);
                 std::string s = v ? v : "";
@@ -350,17 +356,21 @@ void rescan() {
             if (std::string n = key("Name"); !n.empty()) a.name = n;
             if (std::string g = key("GenericName"); !g.empty()) a.generic = g;
             if (std::string c = key("Comment"); !c.empty()) a.comment = c;
-            for (const char* loc : {"th_TH", "th"}) {
-                std::string sfx = std::string("[") + loc + "]";
-                if (a.nameTh.empty()) a.nameTh = key(("Name" + sfx).c_str());
-                if (a.genericTh.empty()) a.genericTh = key(("GenericName" + sfx).c_str());
-                if (a.commentTh.empty()) a.commentTh = key(("Comment" + sfx).c_str());
-                if (char* kw = g_desktop_app_info_get_string(di, ("Keywords" + sfx).c_str())) {
-                    a.search += std::string(" ") + kw;
-                    g_free(kw);
+            static const std::vector<const char*> locs[i18n::kLangCount] = {
+                {}, {"th_TH", "th"}, {"vi_VN", "vi"}, {"zh_CN", "zh_Hans", "zh"}, {"ja_JP", "ja"}};
+            for (int l = 1; l < i18n::kLangCount; l++) {
+                for (const char* loc : locs[l]) {
+                    std::string sfx = std::string("[") + loc + "]";
+                    if (a.nameIn[l].empty()) a.nameIn[l] = key(("Name" + sfx).c_str());
+                    if (a.genericIn[l].empty()) a.genericIn[l] = key(("GenericName" + sfx).c_str());
+                    if (a.commentIn[l].empty()) a.commentIn[l] = key(("Comment" + sfx).c_str());
+                    if (char* kw = g_desktop_app_info_get_string(di, ("Keywords" + sfx).c_str())) {
+                        a.search += std::string(" ") + kw;
+                        g_free(kw);
+                    }
                 }
+                a.search += " " + a.nameIn[l] + " " + a.genericIn[l];
             }
-            a.search += " " + a.nameTh + " " + a.genericTh;
         }
         const char* exe = g_app_info_get_executable(info);
         if (exe) a.exec = fs::path(exe).filename().string();

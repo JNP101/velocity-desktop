@@ -4,10 +4,11 @@
 set -eu
 export DEBIAN_FRONTEND=noninteractive
 
-# English and Thai
-sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/; s/^# *\(th_TH.UTF-8 UTF-8\)/\1/' /etc/locale.gen
-grep -q '^en_US.UTF-8' /etc/locale.gen || echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
-grep -q '^th_TH.UTF-8' /etc/locale.gen || echo 'th_TH.UTF-8 UTF-8' >> /etc/locale.gen
+# the user interface's languages: English, Thai, Vietnamese, Simplified Chinese, Japanese
+for l in 'en_US.UTF-8 UTF-8' 'th_TH.UTF-8 UTF-8' 'vi_VN UTF-8' 'zh_CN.UTF-8 UTF-8' 'ja_JP.UTF-8 UTF-8'; do
+    sed -i "s/^# *$l\$/$l/" /etc/locale.gen
+    grep -q "^$l\$" /etc/locale.gen || echo "$l" >> /etc/locale.gen
+done
 locale-gen
 update-locale LANG=en_US.UTF-8
 

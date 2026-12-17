@@ -1,0 +1,170 @@
+# Velocity OS: vi (nearby, and Nearby in Files and System Settings). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Nearby"
+msgstr "Nearby"
+
+msgid "From %1"
+msgstr "Từ %1"
+
+msgid "“%1” is in Downloads."
+msgstr "“%1” đã ở trong Tải về."
+
+msgid "%1 are in Downloads."
+msgstr "%1 đã ở trong Tải về."
+
+msgid "Choose Files to Send"
+msgstr "Chọn tệp để gửi"
+
+msgid "Waiting…"
+msgstr "Đang chờ…"
+
+msgid "Sending… %1%"
+msgstr "Đang gửi… %1%"
+
+msgid "Sent"
+msgstr "Đã gửi"
+
+msgid "Declined"
+msgstr "Đã bị từ chối"
+
+msgid "Couldn't send"
+msgstr "Không gửi được"
+
+msgid "Choosing files…"
+msgstr "Đang chọn tệp…"
+
+msgid "Drop files here, or on someone, to send them."
+msgstr "Thả tệp vào đây hoặc lên một người để gửi."
+
+msgid "Drop files on someone to send them."
+msgstr "Thả tệp lên một người để gửi."
+
+msgid "Choose Files…"
+msgstr "Chọn tệp…"
+
+msgid "Looking for computers nearby…"
+msgstr "Đang tìm máy tính ở gần…"
+
+msgid "They show up here when they are on this network with Nearby on."
+msgstr "Các máy tính sẽ hiện ở đây khi chúng ở cùng mạng này và đã bật Nearby."
+
+msgid "Allow me to be discovered by:"
+msgstr "Cho phép tôi được phát hiện bởi:"
+
+msgid "No One"
+msgstr "Không ai"
+
+msgid "Everyone"
+msgstr "Mọi người"
+
+msgid "The firewall keeps others from finding this computer."
+msgstr "Tường lửa đang ngăn người khác tìm thấy máy tính này."
+
+msgid "Allowing…"
+msgstr "Đang cho phép…"
+
+msgid "Allow Nearby…"
+msgstr "Cho phép Nearby…"
+
+msgid "Others see this computer as “%1” (%2)."
+msgstr "Người khác thấy máy tính này với tên “%1” (%2)."
+
+msgid "Others can't see this computer. You can still send to them."
+msgstr "Người khác không thể thấy máy tính này. Bạn vẫn có thể gửi cho họ."
+
+msgid "%1 stopped sharing."
+msgstr "%1 đã ngừng chia sẻ."
+
+msgid "Nothing was saved."
+msgstr "Không có gì được lưu."
+
+msgid "%1 would like to share “%2”."
+msgstr "%1 muốn chia sẻ “%2”."
+
+msgid "%1 would like to share %2."
+msgstr "%1 muốn chia sẻ %2."
+
+msgid "From %1 · %2"
+msgstr "Từ %1 · %2"
+
+msgid "Receiving from %1…"
+msgstr "Đang nhận từ %1…"
+
+msgid "“%1” from %2 is in Downloads."
+msgstr "“%1” từ %2 đã ở trong Tải về."
+
+msgid "%1 from %2 are in Downloads."
+msgstr "%1 từ %2 đã có trong Tải về."
+
+msgid "The transfer was cancelled."
+msgstr "Đã hủy quá trình truyền."
+
+msgid "The files couldn't be received."
+msgstr "Không thể nhận các tệp."
+
+msgid "Decline"
+msgstr "Từ chối"
+
+msgid "Accept"
+msgstr "Chấp nhận"
+
+msgid "The other computer can't be reached."
+msgstr "Không thể kết nối với máy kia."
+
+msgid "The other computer stopped answering."
+msgstr "Máy kia đã ngừng phản hồi."
+
+msgid "The other computer stopped the transfer."
+msgstr "Máy kia đã dừng quá trình truyền."
+
+msgid "The other computer couldn't save the files."
+msgstr "Máy kia không thể lưu các tệp."
+
+msgid "The files couldn't be saved in Downloads."
+msgstr "Không thể lưu các tệp vào Tải về."
+
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+msgid "Share Nearby…"
+msgstr "Chia sẻ qua Nearby…"
+
+msgid "file sharing remote login ssh screen sharing samba hostname nearby send files"
+msgstr "chia sẻ tệp đăng nhập từ xa ssh chia sẻ màn hình samba tên máy nearby gửi tệp"
+
+msgid "Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
+msgstr "Điện thoại và máy tính trong mạng này có thể tìm thấy máy này và gửi tệp cho nó. Bạn sẽ được hỏi trước khi bất cứ thứ gì được lưu vào Tải về."
+
+msgid "Let others find this computer"
+msgstr "Cho phép người khác tìm thấy máy này"
+
+msgid "Send Files Nearby…"
+msgstr "Gửi tệp qua Nearby…"
+
+# phones and other computers (the phone share protocol)
+msgid "Waiting… Code %1"
+msgstr "Đang chờ… Mã %1"
+
+msgid "Code %1"
+msgstr "Mã %1"
+
+msgid "%1 would like to share a link."
+msgstr "%1 muốn chia sẻ một liên kết."
+
+msgid "The link from %1 was opened."
+msgstr "Đã mở liên kết từ %1."
+
+msgid "The text from %1 was copied."
+msgstr "Đã sao chép văn bản từ %1."
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "Computer"
+msgstr "Máy tính"
+
+msgid "A file couldn't be read."
+msgstr "Không thể đọc một tệp."

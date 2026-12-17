@@ -1,0 +1,46 @@
+# Velocity OS: ja (compositor). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/compositor/screenshot.cpp:254
+#: src/tools/screenshot.cpp:154
+msgid "Screenshot %Y-%m-%d at %H.%M.%S"
+msgstr "スクリーンショット %Y-%m-%d %H.%M.%S"
+
+#: src/compositor/screenshot.cpp:480
+msgid "Capture"
+msgstr "キャプチャ"
+
+
+#: src/compositor/spaces.cpp
+msgid "Desktop %1"
+msgstr "デスクトップ%1"
+
+msgid "Screen Mode"
+msgstr "画面モード"
+
+msgid "Screen Mode: only one screen is connected"
+msgstr "画面モード：接続されている画面は1台だけです"
+
+msgid "Display Settings…"
+msgstr "ディスプレイ設定…"
+
+msgid "Main Display Only"
+msgstr "メインディスプレイのみ"
+
+msgid "Extend"
+msgstr "拡張"
+
+msgid "Other Screens Only"
+msgstr "ほかのディスプレイのみ"
+
+msgctxt "screen mode"
+msgid "Mirror"
+msgstr "ミラーリング"
+
+msgid "Record"
+msgstr "録画"
+
+msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
+msgstr "画面収録 %Y-%m-%d %H.%M.%S"

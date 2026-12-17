@@ -1,0 +1,258 @@
+# Velocity OS: zh_CN (system). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/appaccess.cpp:83
+#: src/sphere/system.cpp:1393
+msgid "Speakers"
+msgstr "扬声器"
+
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:663
+#: src/sphere/system.cpp:215
+msgid "Not Connected"
+msgstr "未连接"
+
+#: src/sphere/appindex.cpp:23
+msgid "All"
+msgstr "全部"
+
+#: src/sphere/appindex.cpp:23
+msgid "Productivity"
+msgstr "效率"
+
+#: src/sphere/appindex.cpp:23
+msgid "Creativity"
+msgstr "创意"
+
+#: src/sphere/appindex.cpp:23
+msgid "Utilities"
+msgstr "实用工具"
+
+#: src/sphere/appindex.cpp:23
+msgid "Developer"
+msgstr "开发者"
+
+#: src/sphere/appindex.cpp:24
+msgid "Entertainment"
+msgstr "娱乐"
+
+#: src/sphere/appindex.cpp:24
+msgid "Social"
+msgstr "社交"
+
+#: src/sphere/appindex.cpp:24
+msgid "Games"
+msgstr "游戏"
+
+#: src/sphere/appindex.cpp:24
+#: src/sphere/system.cpp:208
+msgid "Other"
+msgstr "其他"
+
+#: src/sphere/appindex.cpp:377
+msgid "The application is no longer installed."
+msgstr "此应用已不再安装。"
+
+#: src/sphere/appindex.cpp:387
+msgid "Couldn't start the application."
+msgstr "无法启动应用。"
+
+#: src/sphere/system.cpp:200
+msgid "Ethernet"
+msgstr "以太网"
+
+#: src/sphere/system.cpp:203
+msgid "Mobile"
+msgstr "移动网络"
+
+#: src/sphere/system.cpp:204
+msgid "Bridge"
+msgstr "网桥"
+
+#: src/sphere/system.cpp:205
+msgid "Tunnel"
+msgstr "隧道"
+
+#: src/sphere/system.cpp:207
+msgid "Loopback"
+msgstr "环回"
+
+#: src/sphere/system.cpp:214
+msgid "Connecting"
+msgstr "正在连接"
+
+#: src/sphere/system.cpp:216
+msgid "Unavailable"
+msgstr "不可用"
+
+#: src/sphere/system.cpp:217
+msgid "Failed"
+msgstr "失败"
+
+#: src/sphere/system.cpp:218
+msgid "Unmanaged"
+msgstr "未托管"
+
+#: src/sphere/system.cpp:343
+msgid "No Wi-Fi device"
+msgstr "没有 Wi-Fi 设备"
+
+#: src/sphere/system.cpp:986
+msgid "Display %1 is not connected."
+msgstr "显示器 %1 未连接。"
+
+#: src/sphere/system.cpp:994
+msgid "The display doesn't offer %1."
+msgstr "显示器不支持 %1。"
+
+#: src/sphere/system.cpp:1956
+msgid "Couldn't write %1."
+msgstr "无法写入 %1。"
+
+#: src/sphere/system.cpp:1057
+msgid "%1 isn't installed."
+msgstr "未安装 %1。"
+
+#: src/sphere/system.cpp:1058
+msgid "The screen: %1"
+msgstr "屏幕：%1"
+
+#: src/sphere/system.cpp:1058
+msgid "The screen refused the setting."
+msgstr "屏幕拒绝了此设置。"
+
+#: src/sphere/system.cpp:1081
+msgid "Changing displays needs GNOME's Mutter (DisplayConfig)."
+msgstr "更改显示器设置需要 GNOME 的 Mutter（DisplayConfig）。"
+
+#: src/sphere/system.cpp:1111
+msgid "Display %1 is not active."
+msgstr "显示器 %1 未启用。"
+
+#: src/sphere/system.cpp:1361
+msgid "Built-in Microphone"
+msgstr "内建麦克风"
+
+#: src/sphere/system.cpp:1370
+msgid "External Microphone"
+msgstr "外置麦克风"
+
+#: src/sphere/system.cpp:1393
+msgid "Headphones"
+msgstr "耳机"
+
+#: src/sphere/system.cpp:1602
+#: src/sphere/system.cpp:1652
+msgid "No sound server (PipeWire or PulseAudio) is running"
+msgstr "没有正在运行的声音服务器（PipeWire 或 PulseAudio）"
+
+#: src/sphere/system.cpp:1623
+#: src/sphere/system.cpp:1673
+msgid "Couldn't open %1 (%2). Another app may be using it."
+msgstr "无法打开 %1（%2）。其他应用可能正在使用它。"
+
+#: src/sphere/system.cpp:1763
+msgid "Invalid name"
+msgstr "名称无效"
+
+#: src/sphere/system.cpp:1912
+msgid "Printing"
+msgstr "正在打印"
+
+#: src/sphere/system.cpp:1913
+msgid "Paused"
+msgstr "已暂停"
+
+#: src/sphere/system.cpp:1913
+msgid "Ready"
+msgstr "就绪"
+
+
+msgid "Unknown CPU"
+msgstr "未知 CPU"
+
+msgid "%1 (%2 threads)"
+msgstr "%1（%2 线程）"
+
+msgid "Super+Space"
+msgstr "Super+Space"
+
+msgid "Alt+Shift"
+msgstr "Alt+Shift"
+
+msgid "Ctrl+Shift"
+msgstr "Ctrl+Shift"
+
+msgid "Ctrl+Space"
+msgstr "Ctrl+Space"
+
+msgid "Alt+Space"
+msgstr "Alt+Space"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Right Alt"
+msgstr "右 Alt"
+
+msgid "Menu key"
+msgstr "菜单键"
+
+msgid "The private key, the server's public key and its address are needed."
+msgstr "需要私钥、服务器的公钥及其地址。"
+
+msgid "Enter the server's address."
+msgstr "输入服务器地址。"
+
+msgid "No VPN plugin is installed for this file."
+msgstr "未安装适用于此文件的 VPN 插件。"
+
+msgid "The file can't be read."
+msgstr "无法读取文件。"
+
+msgid "This WireGuard file has no private key or no peer."
+msgstr "此 WireGuard 文件没有私钥或没有对等节点（peer）。"
+
+msgid "The VPN connection wasn't found."
+msgstr "找不到 VPN 连接。"
+
+msgid "Enter an account name."
+msgstr "输入账户名称。"
+
+msgid "The account name is too long (32 characters at most)."
+msgstr "账户名称过长（最多 32 个字符）。"
+
+msgid "The account name must start with a lowercase letter."
+msgstr "账户名称必须以小写字母开头。"
+
+msgid "The current password is not correct."
+msgstr "当前密码不正确。"
+
+msgid "The new password is too simple: make it longer, or mix letters, digits and symbols."
+msgstr "新密码过于简单：请加长密码，或混合使用字母、数字和符号。"
+
+msgid "The new passwords don't match."
+msgstr "新密码不一致。"
+
+msgid "The password couldn't be changed."
+msgstr "无法更改密码。"
+
+msgid "The password couldn't be encrypted."
+msgstr "无法加密密码。"
+
+msgid "This account name is already taken."
+msgstr "此账户名称已被占用。"
+
+msgid "This is the only administrator: make another user an administrator first."
+msgstr "这是唯一的管理员：请先将另一位用户设为管理员。"
+
+msgid "Use only lowercase letters, digits, - and _ in the account name."
+msgstr "账户名称只能使用小写字母、数字、- 和 _。"
+
+msgid "You can't delete the account you are using."
+msgstr "无法删除你正在使用的账户。"
+
+msgid "You can't turn off the account you are using."
+msgstr "无法停用你正在使用的账户。"

@@ -1,0 +1,258 @@
+# Velocity OS: ja (system). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/appaccess.cpp:83
+#: src/sphere/system.cpp:1393
+msgid "Speakers"
+msgstr "スピーカー"
+
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:663
+#: src/sphere/system.cpp:215
+msgid "Not Connected"
+msgstr "未接続"
+
+#: src/sphere/appindex.cpp:23
+msgid "All"
+msgstr "すべて"
+
+#: src/sphere/appindex.cpp:23
+msgid "Productivity"
+msgstr "仕事効率化"
+
+#: src/sphere/appindex.cpp:23
+msgid "Creativity"
+msgstr "クリエイティブ"
+
+#: src/sphere/appindex.cpp:23
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+#: src/sphere/appindex.cpp:23
+msgid "Developer"
+msgstr "開発者"
+
+#: src/sphere/appindex.cpp:24
+msgid "Entertainment"
+msgstr "エンターテインメント"
+
+#: src/sphere/appindex.cpp:24
+msgid "Social"
+msgstr "ソーシャル"
+
+#: src/sphere/appindex.cpp:24
+msgid "Games"
+msgstr "ゲーム"
+
+#: src/sphere/appindex.cpp:24
+#: src/sphere/system.cpp:208
+msgid "Other"
+msgstr "その他"
+
+#: src/sphere/appindex.cpp:377
+msgid "The application is no longer installed."
+msgstr "このアプリはもうインストールされていません。"
+
+#: src/sphere/appindex.cpp:387
+msgid "Couldn't start the application."
+msgstr "アプリを起動できませんでした。"
+
+#: src/sphere/system.cpp:200
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/sphere/system.cpp:203
+msgid "Mobile"
+msgstr "モバイル"
+
+#: src/sphere/system.cpp:204
+msgid "Bridge"
+msgstr "ブリッジ"
+
+#: src/sphere/system.cpp:205
+msgid "Tunnel"
+msgstr "トンネル"
+
+#: src/sphere/system.cpp:207
+msgid "Loopback"
+msgstr "ループバック"
+
+#: src/sphere/system.cpp:214
+msgid "Connecting"
+msgstr "接続中"
+
+#: src/sphere/system.cpp:216
+msgid "Unavailable"
+msgstr "利用不可"
+
+#: src/sphere/system.cpp:217
+msgid "Failed"
+msgstr "失敗"
+
+#: src/sphere/system.cpp:218
+msgid "Unmanaged"
+msgstr "管理対象外"
+
+#: src/sphere/system.cpp:343
+msgid "No Wi-Fi device"
+msgstr "Wi-Fiデバイスがありません"
+
+#: src/sphere/system.cpp:986
+msgid "Display %1 is not connected."
+msgstr "ディスプレイ%1は接続されていません。"
+
+#: src/sphere/system.cpp:994
+msgid "The display doesn't offer %1."
+msgstr "ディスプレイは%1に対応していません。"
+
+#: src/sphere/system.cpp:1956
+msgid "Couldn't write %1."
+msgstr "%1に書き込めませんでした。"
+
+#: src/sphere/system.cpp:1057
+msgid "%1 isn't installed."
+msgstr "%1がインストールされていません。"
+
+#: src/sphere/system.cpp:1058
+msgid "The screen: %1"
+msgstr "画面：%1"
+
+#: src/sphere/system.cpp:1058
+msgid "The screen refused the setting."
+msgstr "画面がこの設定を受け付けませんでした。"
+
+#: src/sphere/system.cpp:1081
+msgid "Changing displays needs GNOME's Mutter (DisplayConfig)."
+msgstr "ディスプレイの変更にはGNOMEのMutter（DisplayConfig）が必要です。"
+
+#: src/sphere/system.cpp:1111
+msgid "Display %1 is not active."
+msgstr "ディスプレイ%1は有効になっていません。"
+
+#: src/sphere/system.cpp:1361
+msgid "Built-in Microphone"
+msgstr "内蔵マイク"
+
+#: src/sphere/system.cpp:1370
+msgid "External Microphone"
+msgstr "外部マイク"
+
+#: src/sphere/system.cpp:1393
+msgid "Headphones"
+msgstr "ヘッドフォン"
+
+#: src/sphere/system.cpp:1602
+#: src/sphere/system.cpp:1652
+msgid "No sound server (PipeWire or PulseAudio) is running"
+msgstr "サウンドサーバー（PipeWireまたはPulseAudio）が実行されていません"
+
+#: src/sphere/system.cpp:1623
+#: src/sphere/system.cpp:1673
+msgid "Couldn't open %1 (%2). Another app may be using it."
+msgstr "%1（%2）を開けませんでした。ほかのアプリが使用している可能性があります。"
+
+#: src/sphere/system.cpp:1763
+msgid "Invalid name"
+msgstr "名前が無効です"
+
+#: src/sphere/system.cpp:1912
+msgid "Printing"
+msgstr "プリント中"
+
+#: src/sphere/system.cpp:1913
+msgid "Paused"
+msgstr "一時停止中"
+
+#: src/sphere/system.cpp:1913
+msgid "Ready"
+msgstr "準備完了"
+
+
+msgid "Unknown CPU"
+msgstr "不明なCPU"
+
+msgid "%1 (%2 threads)"
+msgstr "%1（%2スレッド）"
+
+msgid "Super+Space"
+msgstr "Super+Space"
+
+msgid "Alt+Shift"
+msgstr "Alt+Shift"
+
+msgid "Ctrl+Shift"
+msgstr "Ctrl+Shift"
+
+msgid "Ctrl+Space"
+msgstr "Ctrl+Space"
+
+msgid "Alt+Space"
+msgstr "Alt+Space"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Right Alt"
+msgstr "右Alt"
+
+msgid "Menu key"
+msgstr "メニューキー"
+
+msgid "The private key, the server's public key and its address are needed."
+msgstr "秘密鍵、サーバーの公開鍵、サーバーのアドレスが必要です。"
+
+msgid "Enter the server's address."
+msgstr "サーバーのアドレスを入力してください。"
+
+msgid "No VPN plugin is installed for this file."
+msgstr "このファイル用のVPNプラグインがインストールされていません。"
+
+msgid "The file can't be read."
+msgstr "ファイルを読み込めません。"
+
+msgid "This WireGuard file has no private key or no peer."
+msgstr "このWireGuardファイルには秘密鍵またはピアがありません。"
+
+msgid "The VPN connection wasn't found."
+msgstr "VPN接続が見つかりませんでした。"
+
+msgid "Enter an account name."
+msgstr "アカウント名を入力してください。"
+
+msgid "The account name is too long (32 characters at most)."
+msgstr "アカウント名が長すぎます（32文字以内）。"
+
+msgid "The account name must start with a lowercase letter."
+msgstr "アカウント名は英小文字で始める必要があります。"
+
+msgid "The current password is not correct."
+msgstr "現在のパスワードが正しくありません。"
+
+msgid "The new password is too simple: make it longer, or mix letters, digits and symbols."
+msgstr "新しいパスワードが単純すぎます。長くするか、文字・数字・記号を組み合わせてください。"
+
+msgid "The new passwords don't match."
+msgstr "新しいパスワードが一致しません。"
+
+msgid "The password couldn't be changed."
+msgstr "パスワードを変更できませんでした。"
+
+msgid "The password couldn't be encrypted."
+msgstr "パスワードを暗号化できませんでした。"
+
+msgid "This account name is already taken."
+msgstr "このアカウント名はすでに使われています。"
+
+msgid "This is the only administrator: make another user an administrator first."
+msgstr "これは唯一の管理者です。先にほかのユーザーを管理者にしてください。"
+
+msgid "Use only lowercase letters, digits, - and _ in the account name."
+msgstr "アカウント名には英小文字、数字、-、_のみを使用してください。"
+
+msgid "You can't delete the account you are using."
+msgstr "使用中のアカウントは削除できません。"
+
+msgid "You can't turn off the account you are using."
+msgstr "使用中のアカウントは無効にできません。"

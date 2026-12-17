@@ -1,0 +1,3992 @@
+# Velocity OS: vi (settings). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/appaccess.cpp:40
+msgid "No session bus"
+msgstr "Không có session bus"
+
+#: src/apps/settings/appaccess.cpp:50
+msgid "The permission store (xdg-permission-store) isn't running."
+msgstr "Kho quyền (xdg-permission-store) không chạy."
+
+#: src/apps/settings/appaccess.cpp:78
+#: src/apps/settings/main.cpp:2087
+msgid "Camera"
+msgstr "Camera"
+
+#: src/apps/settings/appaccess.cpp:79
+#: src/apps/settings/main.cpp:2088
+msgid "Microphone"
+msgstr "Micrô"
+
+#: src/apps/settings/appaccess.cpp:80
+#: src/apps/settings/main.cpp:2085
+msgid "Location Services"
+msgstr "Dịch vụ định vị"
+
+#: src/apps/settings/appaccess.cpp:81
+msgid "Screenshots"
+msgstr "Ảnh chụp màn hình"
+
+#: src/apps/settings/appaccess.cpp:82
+msgid "Background Apps"
+msgstr "Ứng dụng chạy nền"
+
+#: src/apps/settings/main.cpp:149
+msgid "%1 second"
+msgstr "%1 giây"
+
+#: src/apps/settings/main.cpp:149
+msgid "%1 seconds"
+msgstr "%1 giây"
+
+#: src/apps/settings/main.cpp:150
+msgid "%1 minute"
+msgstr "%1 phút"
+
+#: src/apps/settings/main.cpp:150
+msgid "%1 minutes"
+msgstr "%1 phút"
+
+#: src/apps/settings/main.cpp:151
+msgid "%1 hour"
+msgstr "%1 giờ"
+
+#: src/apps/settings/main.cpp:151
+msgid "%1 hours"
+msgstr "%1 giờ"
+
+#: src/apps/settings/main.cpp:152
+msgid "%1 day"
+msgstr "%1 ngày"
+
+#: src/apps/settings/main.cpp:152
+msgid "%1 days"
+msgstr "%1 ngày"
+
+#: src/apps/settings/main.cpp:156
+msgid "Desktop Computer"
+msgstr "Máy tính để bàn"
+
+#: src/apps/settings/main.cpp:156
+msgid "Laptop"
+msgstr "Máy tính xách tay"
+
+#: src/apps/settings/main.cpp:156
+msgid "Convertible"
+msgstr "Máy tính 2 trong 1"
+
+#: src/apps/settings/main.cpp:157
+#: src/apps/settings/main.cpp:1010
+msgid "Server"
+msgstr "Máy chủ"
+
+#: src/apps/settings/main.cpp:157
+msgid "Tablet"
+msgstr "Máy tính bảng"
+
+#: src/apps/settings/main.cpp:157
+msgid "Handset"
+msgstr "Điện thoại"
+
+#: src/apps/settings/main.cpp:157
+msgid "Watch"
+msgstr "Đồng hồ"
+
+#: src/apps/settings/main.cpp:158
+msgid "Embedded"
+msgstr "Thiết bị nhúng"
+
+#: src/apps/settings/main.cpp:158
+msgid "Virtual Machine"
+msgstr "Máy ảo"
+
+#: src/apps/settings/main.cpp:158
+msgid "Container"
+msgstr "Container"
+
+#: src/apps/settings/main.cpp:426
+#: src/apps/settings/main.cpp:783
+#: src/apps/settings/main.cpp:783
+msgid "About"
+msgstr "Giới thiệu"
+
+#: src/apps/settings/main.cpp:427
+#: src/apps/settings/main.cpp:794
+#: src/apps/settings/main.cpp:794
+msgid "Storage"
+msgstr "Dung lượng"
+
+#: src/apps/settings/main.cpp:428
+#: src/apps/settings/main.cpp:797
+#: src/apps/settings/main.cpp:797
+msgid "Date & Time"
+msgstr "Ngày & Giờ"
+
+#: src/apps/settings/main.cpp:429
+#: src/apps/settings/main.cpp:795
+#: src/apps/settings/main.cpp:795
+msgid "Login Items"
+msgstr "Mục đăng nhập"
+
+#: src/apps/settings/main.cpp:430
+#: src/apps/settings/main.cpp:796
+#: src/apps/settings/main.cpp:796
+msgid "Language & Region"
+msgstr "Ngôn ngữ & Vùng"
+
+#: src/apps/settings/main.cpp:431
+#: src/apps/settings/main.cpp:798
+#: src/apps/settings/main.cpp:798
+msgid "Sharing"
+msgstr "Chia sẻ"
+
+#: src/apps/settings/main.cpp:433
+#: src/apps/settings/main.cpp:437
+#: src/apps/settings/main.cpp:789
+msgid "Software Update"
+msgstr "Cập nhật phần mềm"
+
+#: src/apps/settings/main.cpp:441
+#: src/apps/settings/main.cpp:2107
+#: src/apps/settings/main.cpp:2107
+msgid "Disks"
+msgstr "Ổ đĩa"
+
+#: src/apps/settings/main.cpp:529
+msgid "Couldn't join “%1”"
+msgstr "Không thể kết nối “%1”"
+
+#: src/apps/settings/main.cpp:529
+msgid "The network didn't accept the connection."
+msgstr "Mạng không chấp nhận kết nối."
+
+#: src/apps/settings/main.cpp:536
+msgid "The Wi-Fi network “%1” requires a password."
+msgstr "Mạng Wi-Fi “%1” yêu cầu mật khẩu."
+
+#: src/apps/settings/main.cpp:536
+msgid "Enter the password to join the network."
+msgstr "Nhập mật khẩu để kết nối mạng."
+
+#: src/apps/settings/main.cpp:536
+msgid "Join"
+msgstr "Kết nối"
+
+#: src/apps/settings/main.cpp:544
+msgid "Set up Wi-Fi to wirelessly connect this computer to the internet. Turn on Wi-Fi, then choose a network to join."
+msgstr "Thiết lập Wi-Fi để kết nối không dây máy tính này với internet. Bật Wi-Fi, rồi chọn một mạng để kết nối."
+
+#: src/apps/settings/main.cpp:548
+msgid "No Wi-Fi hardware installed"
+msgstr "Chưa lắp phần cứng Wi-Fi"
+
+#: src/apps/settings/main.cpp:562
+#: src/apps/settings/main.cpp:663
+#: src/apps/settings/main.cpp:673
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+#: src/apps/settings/main.cpp:573
+msgid "Fair"
+msgstr "Trung bình"
+
+#: src/apps/settings/main.cpp:573
+msgid "Weak"
+msgstr "Yếu"
+
+#: src/apps/settings/main.cpp:577
+msgid "No other networks found"
+msgstr "Không tìm thấy mạng khác"
+
+#: src/apps/settings/main.cpp:578
+msgid "Join a hidden network"
+msgstr "Kết nối mạng ẩn"
+
+#: src/apps/settings/main.cpp:578
+#: src/apps/settings/main.cpp:1007
+msgid "Other…"
+msgstr "Khác…"
+
+#: src/apps/settings/main.cpp:579
+msgid "Find and join a Wi-Fi network."
+msgstr "Tìm và kết nối một mạng Wi-Fi."
+
+#: src/apps/settings/main.cpp:579
+msgid "Enter the name of the network you want to join."
+msgstr "Nhập tên mạng bạn muốn kết nối."
+
+#: src/apps/settings/main.cpp:579
+msgid "Next"
+msgstr "Tiếp theo"
+
+#: src/apps/settings/main.cpp:601
+#: src/apps/settings/main.cpp:700
+msgid "IP address"
+msgstr "Địa chỉ IP"
+
+#: src/apps/settings/main.cpp:602
+msgid "Wi-Fi address"
+msgstr "Địa chỉ Wi-Fi"
+
+#: src/apps/settings/main.cpp:603
+#: src/apps/settings/main.cpp:699
+msgid "Interface"
+msgstr "Giao diện mạng"
+
+#: src/apps/settings/main.cpp:607
+msgid "Disconnect from this network"
+msgstr "Ngắt kết nối khỏi mạng này"
+
+#: src/apps/settings/main.cpp:607
+#: src/apps/settings/main.cpp:665
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+#: src/apps/settings/main.cpp:608
+msgid "Remove the saved password and settings"
+msgstr "Xóa mật khẩu và cài đặt đã lưu"
+
+#: src/apps/settings/main.cpp:608
+msgid "Forget This Network…"
+msgstr "Quên mạng này…"
+
+#: src/apps/settings/main.cpp:633
+msgid "Connect to accessories you can use for activities such as streaming music, typing, and gaming."
+msgstr "Kết nối phụ kiện để dùng cho các việc như nghe nhạc, gõ phím và chơi game."
+
+#: src/apps/settings/main.cpp:637
+msgid "No Bluetooth adapter found"
+msgstr "Không tìm thấy bộ điều hợp Bluetooth"
+
+#: src/apps/settings/main.cpp:644
+msgid "Discoverable as “%1” while Bluetooth settings are open"
+msgstr "Có thể được tìm thấy với tên “%1” khi cài đặt Bluetooth đang mở"
+
+#: src/apps/settings/main.cpp:647
+msgid "My Devices"
+msgstr "Thiết bị của tôi"
+
+#: src/apps/settings/main.cpp:647
+msgid "Nearby Devices"
+msgstr "Thiết bị lân cận"
+
+#: src/apps/settings/main.cpp:663
+msgid "Connected · %1%%"
+msgstr "Đã kết nối · %1%%"
+
+#: src/apps/settings/main.cpp:665
+#: src/apps/settings/main.cpp:673
+msgid "Connect"
+msgstr "Kết nối"
+
+#: src/apps/settings/main.cpp:668
+msgid "Couldn't disconnect"
+msgstr "Không thể ngắt kết nối"
+
+#: src/apps/settings/main.cpp:668
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+#: src/apps/settings/main.cpp:675
+msgid "Pairing failed"
+msgstr "Ghép đôi thất bại"
+
+#: src/apps/settings/main.cpp:682
+msgid "Searching…"
+msgstr "Đang tìm kiếm…"
+
+#: src/apps/settings/main.cpp:682
+msgid "No devices found"
+msgstr "Không tìm thấy thiết bị"
+
+#: src/apps/settings/main.cpp:693
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/apps/settings/main.cpp:697
+msgid "Status"
+msgstr "Trạng thái"
+
+#: src/apps/settings/main.cpp:698
+msgid "Connection"
+msgstr "Kết nối"
+
+#: src/apps/settings/main.cpp:701
+msgid "Hardware address"
+msgstr "Địa chỉ phần cứng"
+
+#: src/apps/settings/main.cpp:706
+msgid "Connected · %1"
+msgstr "Đã kết nối · %1"
+
+#: src/apps/settings/main.cpp:711
+msgid "No network interfaces"
+msgstr "Không có giao diện mạng"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Firewall"
+msgstr "Tường lửa"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Inactive"
+msgstr "Không hoạt động"
+
+#: src/apps/settings/main.cpp:716
+#: src/apps/settings/main.cpp:1428
+msgid "Local hostname"
+msgstr "Tên máy chủ cục bộ"
+
+#: src/apps/settings/main.cpp:727
+msgid "Battery Level"
+msgstr "Mức pin"
+
+#: src/apps/settings/main.cpp:733
+msgid "Until full"
+msgstr "Thời gian đến khi đầy"
+
+#: src/apps/settings/main.cpp:733
+msgid "Remaining"
+msgstr "Còn lại"
+
+#: src/apps/settings/main.cpp:735
+msgid "Battery Health"
+msgstr "Tình trạng pin"
+
+#: src/apps/settings/main.cpp:735
+msgid "Service Recommended"
+msgstr "Nên bảo dưỡng"
+
+#: src/apps/settings/main.cpp:736
+msgid "Maximum Capacity"
+msgstr "Dung lượng tối đa"
+
+#: src/apps/settings/main.cpp:738
+msgid "Cycle Count"
+msgstr "Số lần sạc"
+
+#: src/apps/settings/main.cpp:740
+msgid "Power Source"
+msgstr "Nguồn điện"
+
+#: src/apps/settings/main.cpp:756
+msgid "Low Power saves energy; High Power may run the fans louder"
+msgstr "Tiết kiệm điện giúp tiết kiệm năng lượng; Hiệu năng cao có thể làm quạt chạy to hơn"
+
+#: src/apps/settings/main.cpp:759
+msgid "Options"
+msgstr "Tùy chọn"
+
+#: src/apps/settings/main.cpp:760
+msgid "Battery percentage in the menu bar"
+msgstr "Phần trăm pin trên thanh menu"
+
+#: src/apps/settings/main.cpp:761
+msgid "Slightly dim the display when idle"
+msgstr "Giảm nhẹ độ sáng màn hình khi không dùng"
+
+#: src/apps/settings/main.cpp:763
+#: src/apps/settings/main.cpp:770
+msgid "Hibernate"
+msgstr "Ngủ đông"
+
+#: src/apps/settings/main.cpp:763
+msgid "Turn Display Off"
+msgstr "Tắt màn hình"
+
+#: src/apps/settings/main.cpp:763
+#: src/apps/settings/main.cpp:770
+#: src/apps/settings/main.cpp:1618
+msgid "Do Nothing"
+msgstr "Không làm gì"
+
+#: src/apps/settings/main.cpp:764
+msgid "When idle on battery"
+msgstr "Khi không dùng lúc chạy pin"
+
+#: src/apps/settings/main.cpp:765
+msgid "Sleep on battery after"
+msgstr "Ngủ khi dùng pin sau"
+
+#: src/apps/settings/main.cpp:768
+msgid "When idle on power adapter"
+msgstr "Khi không dùng lúc cắm sạc"
+
+#: src/apps/settings/main.cpp:769
+msgid "Power button"
+msgstr "Nút nguồn"
+
+#: src/apps/settings/main.cpp:770
+#: src/apps/settings/main.cpp:2108
+msgid "Ask"
+msgstr "Hỏi"
+
+#: src/apps/settings/main.cpp:779
+msgid "Manage your overall setup and preferences for this computer, such as storage, login items and the date."
+msgstr "Quản lý thiết lập và tùy chọn chung cho máy tính này, như dung lượng, mục đăng nhập và ngày."
+
+#: src/apps/settings/main.cpp:786
+msgid "%1 available"
+msgstr "Có %1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:787
+msgid "Installing…"
+msgstr "Đang cài đặt…"
+
+#: src/apps/settings/main.cpp:805
+msgid "Computer name"
+msgstr "Tên máy tính"
+
+#: src/apps/settings/main.cpp:805
+msgid "Other computers on your local network see this computer by this name."
+msgstr "Các máy tính khác trong mạng cục bộ thấy máy này với tên này."
+
+#: src/apps/settings/main.cpp:809
+msgid "Couldn't rename this computer"
+msgstr "Không thể đổi tên máy tính này"
+
+#: src/apps/settings/main.cpp:818
+msgctxt "last checked"
+msgid "never"
+msgstr "chưa bao giờ"
+
+#: src/apps/settings/main.cpp:826
+#: src/apps/settings/main.cpp:1362
+msgid "%b %-d, %Y"
+msgstr "%-d %b, %Y"
+
+#: src/apps/settings/main.cpp:840
+msgid "Checking for updates…"
+msgstr "Đang kiểm tra bản cập nhật…"
+
+#: src/apps/settings/main.cpp:842
+msgid "%1 update is available"
+msgstr "Có %1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:842
+msgid "%1 updates are available"
+msgstr "Có %1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:842
+msgid "Your system is up to date"
+msgstr "Hệ thống của bạn đã được cập nhật"
+
+#: src/apps/settings/main.cpp:844
+msgid "Installing updates…"
+msgstr "Đang cài đặt bản cập nhật…"
+
+#: src/apps/settings/main.cpp:846
+msgid "Restart to finish installing updates"
+msgstr "Khởi động lại để hoàn tất cài đặt bản cập nhật"
+
+#: src/apps/settings/main.cpp:847
+msgid "%1 update installed"
+msgstr "Đã cài đặt %1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:847
+msgid "%1 updates installed"
+msgstr "Đã cài đặt %1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:849
+msgid "Couldn't update the system"
+msgstr "Không thể cập nhật hệ thống"
+
+#: src/apps/settings/main.cpp:853
+#: src/apps/settings/updates.cpp:258
+msgid "Preparing…"
+msgstr "Đang chuẩn bị…"
+
+#: src/apps/settings/main.cpp:855
+msgid "%1 security update"
+msgstr "%1 bản cập nhật bảo mật"
+
+#: src/apps/settings/main.cpp:855
+msgid "%1 security updates"
+msgstr "%1 bản cập nhật bảo mật"
+
+#: src/apps/settings/main.cpp:912
+msgid "Install all updates now"
+msgstr "Cài đặt tất cả bản cập nhật ngay"
+
+#: src/apps/settings/main.cpp:912
+msgid "Update Now"
+msgstr "Cập nhật ngay"
+
+#: src/apps/settings/main.cpp:914
+msgid "You'll be asked for your password."
+msgstr "Bạn sẽ được yêu cầu nhập mật khẩu."
+
+#: src/apps/settings/main.cpp:918
+msgid "Some updates need a restart"
+msgstr "Một số bản cập nhật cần khởi động lại"
+
+#: src/apps/settings/main.cpp:918
+msgid "Restart Now"
+msgstr "Khởi động lại ngay"
+
+#: src/apps/settings/main.cpp:919
+msgid "Restart now?"
+msgstr "Khởi động lại ngay?"
+
+#: src/apps/settings/main.cpp:919
+msgid "Open apps will be closed."
+msgstr "Các ứng dụng đang mở sẽ bị đóng."
+
+#: src/apps/settings/main.cpp:926
+msgid "Try again"
+msgstr "Thử lại"
+
+#: src/apps/settings/main.cpp:926
+msgid "Try Again"
+msgstr "Thử lại"
+
+#: src/apps/settings/main.cpp:928
+msgid "Last checked: %1"
+msgstr "Kiểm tra lần cuối: %1"
+
+#: src/apps/settings/main.cpp:928
+msgid "Check Now"
+msgstr "Kiểm tra ngay"
+
+#: src/apps/settings/main.cpp:930
+msgid "Checking asks for your password. Install pacman-contrib to check without it."
+msgstr "Việc kiểm tra cần mật khẩu của bạn. Cài đặt pacman-contrib để kiểm tra mà không cần mật khẩu."
+
+#: src/apps/settings/main.cpp:944
+#: src/apps/settings/main.cpp:969
+msgid "Download Server"
+msgstr "Máy chủ tải về"
+
+#: src/apps/settings/main.cpp:951
+#: src/apps/settings/main.cpp:1200
+msgid "%1 Update"
+msgstr "%1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:951
+#: src/apps/settings/main.cpp:1200
+msgid "%1 Updates"
+msgstr "%1 bản cập nhật"
+
+#: src/apps/settings/main.cpp:954
+msgid "See More"
+msgstr "Xem thêm"
+
+#: src/apps/settings/main.cpp:954
+msgid "All Updates"
+msgstr "Tất cả bản cập nhật"
+
+#: src/apps/settings/main.cpp:955
+msgid "%1 more"
+msgstr "Thêm %1 mục"
+
+#: src/apps/settings/main.cpp:960
+msgid "Show Details"
+msgstr "Hiện chi tiết"
+
+#: src/apps/settings/main.cpp:960
+msgid "Details"
+msgstr "Chi tiết"
+
+#: src/apps/settings/main.cpp:974
+msgctxt "mirror country"
+msgid "Other"
+msgstr "Khác"
+
+#: src/apps/settings/main.cpp:975
+msgctxt "mirror country"
+msgid "Added"
+msgstr "Đã thêm"
+
+#: src/apps/settings/main.cpp:980
+msgid "No answer"
+msgstr "Không phản hồi"
+
+#: src/apps/settings/main.cpp:989
+msgid "First"
+msgstr "Thứ nhất"
+
+#: src/apps/settings/main.cpp:990
+msgid "No. %1"
+msgstr "Thứ %1"
+
+#: src/apps/settings/main.cpp:1009
+msgid "Download From"
+msgstr "Tải về từ"
+
+#: src/apps/settings/main.cpp:1009
+msgid "Where %1's software and updates are downloaded from."
+msgstr "Nơi tải phần mềm và bản cập nhật của %1."
+
+#: src/apps/settings/main.cpp:1012
+msgid "Use a Different Server"
+msgstr "Dùng máy chủ khác"
+
+#: src/apps/settings/main.cpp:1012
+msgid "Enter the address of a mirror, for example %1"
+msgstr "Nhập địa chỉ của một mirror, ví dụ %1"
+
+#: src/apps/settings/main.cpp:1013
+msgid "Use"
+msgstr "Dùng"
+
+#: src/apps/settings/main.cpp:1015
+msgid "No server found in the software sources"
+msgstr "Không tìm thấy máy chủ trong nguồn phần mềm"
+
+#: src/apps/settings/main.cpp:1020
+msgid "Testing servers…"
+msgstr "Đang kiểm tra máy chủ…"
+
+#: src/apps/settings/main.cpp:1020
+msgid "Find the fastest server"
+msgstr "Tìm máy chủ nhanh nhất"
+
+#: src/apps/settings/main.cpp:1020
+#: src/apps/settings/main.cpp:1127
+msgid "Test Speed"
+msgstr "Đo tốc độ"
+
+#: src/apps/settings/main.cpp:1023
+msgid "Times the servers near you; this takes a few seconds."
+msgstr "Đo tốc độ các máy chủ gần bạn; việc này mất vài giây."
+
+#: src/apps/settings/main.cpp:1038
+msgid "Free software supported by Canonical"
+msgstr "Phần mềm tự do được Canonical hỗ trợ"
+
+#: src/apps/settings/main.cpp:1038
+msgid "Free software"
+msgstr "Phần mềm tự do"
+
+#: src/apps/settings/main.cpp:1039
+msgid "Proprietary drivers for devices"
+msgstr "Trình điều khiển độc quyền cho thiết bị"
+
+#: src/apps/settings/main.cpp:1040
+msgid "Free software maintained by the community"
+msgstr "Phần mềm tự do do cộng đồng duy trì"
+
+#: src/apps/settings/main.cpp:1041
+msgid "Software restricted by copyright or legal issues"
+msgstr "Phần mềm bị hạn chế bởi bản quyền hoặc vấn đề pháp lý"
+
+#: src/apps/settings/main.cpp:1042
+msgid "Free software that depends on non-free software"
+msgstr "Phần mềm tự do phụ thuộc vào phần mềm không tự do"
+
+#: src/apps/settings/main.cpp:1043
+msgid "Software with restrictive licenses"
+msgstr "Phần mềm có giấy phép hạn chế"
+
+#: src/apps/settings/main.cpp:1044
+msgid "Firmware for devices"
+msgstr "Firmware cho thiết bị"
+
+#: src/apps/settings/main.cpp:1045
+msgid "Software from %1"
+msgstr "Phần mềm từ %1"
+
+#: src/apps/settings/main.cpp:1056
+msgid "Other Software"
+msgstr "Phần mềm khác"
+
+#: src/apps/settings/main.cpp:1068
+msgid "Source"
+msgstr "Mã nguồn"
+
+#: src/apps/settings/main.cpp:1068
+msgid "Binary"
+msgstr "Nhị phân"
+
+#: src/apps/settings/main.cpp:1077
+msgid "No other software sources"
+msgstr "Không có nguồn phần mềm khác"
+
+#: src/apps/settings/main.cpp:1082
+msgid "Mirrors in Use"
+msgstr "Mirror đang dùng"
+
+#: src/apps/settings/main.cpp:1082
+msgid "pacman tries them in this order and moves on when one fails."
+msgstr "pacman thử chúng theo thứ tự này và chuyển sang mirror tiếp theo khi một mirror bị lỗi."
+
+#: src/apps/settings/main.cpp:1085
+msgid "Don't Use"
+msgstr "Không dùng"
+
+#: src/apps/settings/main.cpp:1099
+msgid "No mirror is in use"
+msgstr "Không dùng mirror nào"
+
+#: src/apps/settings/main.cpp:1099
+msgid "pacman can't download anything"
+msgstr "pacman không thể tải về gì cả"
+
+#: src/apps/settings/main.cpp:1100
+msgid "Add a mirror by its address"
+msgstr "Thêm mirror bằng địa chỉ"
+
+#: src/apps/settings/main.cpp:1100
+msgid "Add…"
+msgstr "Thêm…"
+
+#: src/apps/settings/main.cpp:1101
+msgid "Add a Mirror"
+msgstr "Thêm mirror"
+
+#: src/apps/settings/main.cpp:1101
+msgid "Enter the mirror's address, for example %1"
+msgstr "Nhập địa chỉ của mirror, ví dụ %1"
+
+#: src/apps/settings/main.cpp:1109
+msgid "More Mirrors"
+msgstr "Mirror khác"
+
+#: src/apps/settings/main.cpp:1116
+msgid "Country"
+msgstr "Quốc gia"
+
+#: src/apps/settings/main.cpp:1122
+msgid "Downloading the mirror list…"
+msgstr "Đang tải danh sách mirror…"
+
+#: src/apps/settings/main.cpp:1122
+msgid "Latest mirrors from archlinux.org"
+msgstr "Danh sách mirror mới nhất từ archlinux.org"
+
+#: src/apps/settings/main.cpp:1123
+msgid "Update List"
+msgstr "Cập nhật danh sách"
+
+#: src/apps/settings/main.cpp:1126
+msgid "Testing mirrors…"
+msgstr "Đang kiểm tra mirror…"
+
+#: src/apps/settings/main.cpp:1126
+msgid "Test the mirrors in use and in %1"
+msgstr "Kiểm tra các mirror đang dùng và ở %1"
+
+#: src/apps/settings/main.cpp:1133
+msgid "Use the %1 fastest, in order"
+msgstr "Dùng %1 mirror nhanh nhất, theo thứ tự"
+
+#: src/apps/settings/main.cpp:1133
+msgid "Use Fastest"
+msgstr "Dùng mirror nhanh nhất"
+
+#: src/apps/settings/main.cpp:1156
+msgid "No other mirrors in this list"
+msgstr "Không có mirror khác trong danh sách này"
+
+#: src/apps/settings/main.cpp:1156
+msgid "No other mirrors in %1"
+msgstr "Không có mirror khác ở %1"
+
+#: src/apps/settings/main.cpp:1160
+msgid "No supported package manager"
+msgstr "Không có trình quản lý gói được hỗ trợ"
+
+#: src/apps/settings/main.cpp:1160
+msgid "apt or pacman"
+msgstr "apt hoặc pacman"
+
+#: src/apps/settings/main.cpp:1171
+msgid "Saving and reloading the package lists…"
+msgstr "Đang lưu và tải lại danh sách gói…"
+
+#: src/apps/settings/main.cpp:1173
+msgid "You have changes that aren't saved yet"
+msgstr "Bạn có thay đổi chưa được lưu"
+
+#: src/apps/settings/main.cpp:1173
+msgid "No changes"
+msgstr "Không có thay đổi"
+
+#: src/apps/settings/main.cpp:1173
+msgid "Revert"
+msgstr "Hoàn nguyên"
+
+#: src/apps/settings/main.cpp:1176
+msgid "Save the changes and reload the package lists"
+msgstr "Lưu thay đổi và tải lại danh sách gói"
+
+#: src/apps/settings/main.cpp:1176
+msgid "Apply"
+msgstr "Áp dụng"
+
+#: src/apps/settings/main.cpp:1179
+msgid "You'll be asked for your password. A copy of each file is kept as %1."
+msgstr "Bạn sẽ được yêu cầu nhập mật khẩu. Một bản sao của mỗi tệp sẽ được giữ dưới dạng %1."
+
+#: src/apps/settings/main.cpp:1188
+msgid "Security · %1"
+msgstr "Bảo mật · %1"
+
+#: src/apps/settings/main.cpp:1198
+msgid "Security Updates"
+msgstr "Bản cập nhật bảo mật"
+
+#: src/apps/settings/main.cpp:1198
+msgid "Other Updates"
+msgstr "Bản cập nhật khác"
+
+#: src/apps/settings/main.cpp:1205
+msgid "No updates"
+msgstr "Không có bản cập nhật"
+
+#: src/apps/settings/main.cpp:1214
+msgid "Package manager output"
+msgstr "Kết quả từ trình quản lý gói"
+
+#: src/apps/settings/main.cpp:1242
+msgid "%1 %2 · Version %3"
+msgstr "%1 %2 · Phiên bản %3"
+
+msgid "%1 · Version %2"
+msgstr "%1 · Phiên bản %2"
+
+#: src/apps/settings/main.cpp:1247
+msgid "Manufacturer"
+msgstr "Nhà sản xuất"
+
+#: src/apps/settings/main.cpp:1248
+msgid "Chassis"
+msgstr "Kiểu máy"
+
+#: src/apps/settings/main.cpp:1249
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+#: src/apps/settings/main.cpp:1251
+msgid "Graphics"
+msgstr "Đồ họa"
+
+#: src/apps/settings/main.cpp:1253
+msgid "Operating System"
+msgstr "Hệ điều hành"
+
+#: src/apps/settings/main.cpp:1255
+msgid "Distribution"
+msgstr "Bản phân phối"
+
+#: src/apps/settings/main.cpp:1256
+msgid "Kernel"
+msgstr "Nhân"
+
+#: src/apps/settings/main.cpp:1259
+msgid "Session"
+msgstr "Phiên"
+
+#: src/apps/settings/main.cpp:1271
+msgid "%1 available of %2"
+msgstr "Còn trống %1 trên %2"
+
+#: src/apps/settings/main.cpp:1272
+msgid "Storage Settings…"
+msgstr "Cài đặt dung lượng…"
+
+#: src/apps/settings/main.cpp:1287
+msgid "%1 of %2 used"
+msgstr "Đã dùng %1 trên %2"
+
+#: src/apps/settings/main.cpp:1303
+msgid "Device"
+msgstr "Thiết bị"
+
+#: src/apps/settings/main.cpp:1304
+msgid "Format"
+msgstr "Định dạng"
+
+#: src/apps/settings/main.cpp:1305
+msgid "Available"
+msgstr "Còn trống"
+
+#: src/apps/settings/main.cpp:1308
+msgid "Recommendations"
+msgstr "Đề xuất"
+
+#: src/apps/settings/main.cpp:1309
+#: src/apps/settings/main.cpp:2122
+msgid "Empty Trash automatically"
+msgstr "Tự động dọn sạch Thùng rác"
+
+#: src/apps/settings/main.cpp:1310
+msgid "Delete items that have been in the Trash for a while"
+msgstr "Xóa các mục đã nằm trong Thùng rác một thời gian"
+
+#: src/apps/settings/main.cpp:1311
+#: src/apps/settings/main.cpp:2123
+msgid "Remove old temporary files"
+msgstr "Xóa các tệp tạm cũ"
+
+#: src/apps/settings/main.cpp:1318
+msgid "Open at Login"
+msgstr "Mở khi đăng nhập"
+
+#: src/apps/settings/main.cpp:1318
+msgid "These items open automatically when you log in."
+msgstr "Các mục này tự động mở khi bạn đăng nhập."
+
+#: src/apps/settings/main.cpp:1325
+msgid "No login items"
+msgstr "Không có mục đăng nhập"
+
+#: src/apps/settings/main.cpp:1340
+msgid "Preferred Languages"
+msgstr "Ngôn ngữ ưu tiên"
+
+#: src/apps/settings/main.cpp:1340
+msgid "The language of menus, dialogs and apps."
+msgstr "Ngôn ngữ của menu, hộp thoại và ứng dụng."
+
+#: src/apps/settings/main.cpp:1345
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: src/apps/settings/main.cpp:1348
+msgid "Automatic: the system's language (%1)"
+msgstr "Tự động: ngôn ngữ của hệ thống (%1)"
+
+#: src/apps/settings/main.cpp:1351
+msgid "System language"
+msgstr "Ngôn ngữ hệ thống"
+
+#: src/apps/settings/main.cpp:1353
+msgid "Region"
+msgstr "Vùng"
+
+#: src/apps/settings/main.cpp:1355
+msgid "Region formats"
+msgstr "Định dạng theo vùng"
+
+#: src/apps/settings/main.cpp:1356
+#: src/apps/settings/main.cpp:1389
+msgid "Time zone"
+msgstr "Múi giờ"
+
+#: src/apps/settings/main.cpp:1356
+#: src/apps/settings/main.cpp:1389
+msgid "Time Zone"
+msgstr "Múi giờ"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "Time format"
+msgstr "Định dạng giờ"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "24-Hour"
+msgstr "24 giờ"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "12-Hour"
+msgstr "12 giờ"
+
+#: src/apps/settings/main.cpp:1361
+msgid "Date format"
+msgstr "Định dạng ngày"
+
+#: src/apps/settings/main.cpp:1361
+msgid "%A, %B %-d, %Y"
+msgstr "%A, %-d %B, %Y"
+
+#: src/apps/settings/main.cpp:1367
+#: src/apps/settings/main.cpp:1368
+#: src/apps/settings/main.cpp:2241
+msgid "Keyboard layout"
+msgstr "Bố cục bàn phím"
+
+#: src/apps/settings/main.cpp:1380
+msgid "%b %-d, %Y at %-I:%M %p"
+msgstr "%-d %b, %Y lúc %-I:%M %p"
+
+#: src/apps/settings/main.cpp:1381
+msgid "Set time and date automatically"
+msgstr "Đặt ngày giờ tự động"
+
+#: src/apps/settings/main.cpp:1381
+msgid "Synchronized with network time (NTP)"
+msgstr "Đồng bộ với giờ mạng (NTP)"
+
+#: src/apps/settings/main.cpp:1384
+msgid "Date and time"
+msgstr "Ngày và giờ"
+
+#: src/apps/settings/main.cpp:1387
+msgid "Set time zone automatically"
+msgstr "Đặt múi giờ tự động"
+
+#: src/apps/settings/main.cpp:1388
+msgid "Uses your current location"
+msgstr "Dùng vị trí hiện tại của bạn"
+
+#: src/apps/settings/main.cpp:1391
+#: src/apps/settings/main.cpp:1584
+msgid "Clock"
+msgstr "Đồng hồ"
+
+#: src/apps/settings/main.cpp:1393
+#: src/apps/settings/main.cpp:1586
+msgid "Show the day of the week"
+msgstr "Hiện thứ trong tuần"
+
+#: src/apps/settings/main.cpp:1394
+#: src/apps/settings/main.cpp:1587
+msgid "Show the date"
+msgstr "Hiện ngày"
+
+#: src/apps/settings/main.cpp:1395
+#: src/apps/settings/main.cpp:1588
+msgid "Display the time with seconds"
+msgstr "Hiện giây"
+
+#: src/apps/settings/main.cpp:1411
+msgctxt "time zones"
+msgid "Other"
+msgstr "Khác"
+
+#: src/apps/settings/main.cpp:1430
+msgid "Services"
+msgstr "Dịch vụ"
+
+#: src/apps/settings/main.cpp:1430
+#: src/apps/settings/main.cpp:1432
+msgid "Remote Login (SSH)"
+msgstr "Đăng nhập từ xa (SSH)"
+
+#: src/apps/settings/main.cpp:1432
+msgid "File Sharing (Samba)"
+msgstr "Chia sẻ tệp (Samba)"
+
+#: src/apps/settings/main.cpp:1433
+msgid "Printer Sharing (CUPS)"
+msgstr "Chia sẻ máy in (CUPS)"
+
+#: src/apps/settings/main.cpp:1433
+msgid "Local Network Discovery (Avahi)"
+msgstr "Khám phá mạng cục bộ (Avahi)"
+
+#: src/apps/settings/main.cpp:1434
+msgid "Remote Desktop"
+msgstr "Màn hình từ xa"
+
+#: src/apps/settings/main.cpp:1445
+msgid "Personalize this computer in ways that work best for you with accessibility features."
+msgstr "Tùy chỉnh máy này theo cách phù hợp nhất với bạn bằng các tính năng trợ năng."
+
+#: src/apps/settings/main.cpp:1448
+msgid "Vision"
+msgstr "Thị giác"
+
+#: src/apps/settings/main.cpp:1449
+msgid "Screen Reader"
+msgstr "Trình đọc màn hình"
+
+#: src/apps/settings/main.cpp:1449
+msgid "Describes items on the screen aloud"
+msgstr "Đọc to các mục trên màn hình"
+
+#: src/apps/settings/main.cpp:1451
+msgid "Magnify the screen"
+msgstr "Phóng to màn hình"
+
+#: src/apps/settings/main.cpp:1452
+msgid "Increase contrast"
+msgstr "Tăng độ tương phản"
+
+#: src/apps/settings/main.cpp:1453
+msgid "Reduce motion"
+msgstr "Giảm chuyển động"
+
+#: src/apps/settings/main.cpp:1457
+msgid "Small"
+msgstr "Nhỏ"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+#: src/apps/settings/main.cpp:1561
+msgid "Medium"
+msgstr "Vừa"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Large"
+msgstr "Lớn"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Larger"
+msgstr "Lớn hơn"
+
+#: src/apps/settings/main.cpp:1457
+msgid "Extra Large"
+msgstr "Rất lớn"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Largest"
+msgstr "Lớn nhất"
+
+#: src/apps/settings/main.cpp:1461
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+#: src/apps/settings/main.cpp:1466
+msgid "Pointer size"
+msgstr "Kích thước con trỏ"
+
+#: src/apps/settings/main.cpp:1470
+msgid "Hearing"
+msgstr "Thính giác"
+
+#: src/apps/settings/main.cpp:1471
+msgid "Flash the screen"
+msgstr "Nháy màn hình"
+
+#: src/apps/settings/main.cpp:1471
+msgid "Flash the screen when an alert sound occurs"
+msgstr "Nháy màn hình khi có âm thanh cảnh báo"
+
+#: src/apps/settings/main.cpp:1474
+msgid "Motor"
+msgstr "Vận động"
+
+#: src/apps/settings/main.cpp:1475
+msgid "On-screen keyboard"
+msgstr "Bàn phím ảo"
+
+#: src/apps/settings/main.cpp:1476
+msgid "Sticky keys"
+msgstr "Phím dính"
+
+#: src/apps/settings/main.cpp:1476
+msgid "Press modifier keys one at a time"
+msgstr "Nhấn từng phím bổ trợ một"
+
+#: src/apps/settings/main.cpp:1478
+msgid "Slow keys"
+msgstr "Phím chậm"
+
+#: src/apps/settings/main.cpp:1478
+msgid "Delay between a key press and its acceptance"
+msgstr "Độ trễ giữa lúc nhấn phím và lúc phím được nhận"
+
+#: src/apps/settings/main.cpp:1480
+msgid "Mouse keys"
+msgstr "Phím chuột"
+
+#: src/apps/settings/main.cpp:1480
+msgid "Move the pointer with the numeric keypad"
+msgstr "Di chuyển con trỏ bằng bàn phím số"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Light"
+msgstr "Sáng"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Dark"
+msgstr "Tối"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Auto"
+msgstr "Tự động"
+
+#: src/apps/settings/main.cpp:1537
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+#: src/apps/settings/main.cpp:1557
+msgid "Always show scroll bars"
+msgstr "Luôn hiện thanh cuộn"
+
+#: src/apps/settings/main.cpp:1558
+msgid "Font smoothing"
+msgstr "Làm mịn phông chữ"
+
+#: src/apps/settings/main.cpp:1559
+#: src/apps/settings/main.cpp:1748
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: src/apps/settings/main.cpp:1559
+msgid "Subpixel (LCD)"
+msgstr "Subpixel (LCD)"
+
+#: src/apps/settings/main.cpp:1560
+msgid "Font hinting"
+msgstr "Hinting phông chữ"
+
+#: src/apps/settings/main.cpp:1561
+msgid "Slight"
+msgstr "Nhẹ"
+
+#: src/apps/settings/main.cpp:1561
+msgid "Full"
+msgstr "Đầy đủ"
+
+#: src/apps/settings/main.cpp:1562
+msgid "Interface font"
+msgstr "Phông chữ giao diện"
+
+#: src/apps/settings/main.cpp:1563
+msgid "Icon theme"
+msgstr "Chủ đề biểu tượng"
+
+#: src/apps/settings/main.cpp:1571
+msgid "Control Center Modules"
+msgstr "Mô-đun Trung tâm điều khiển"
+
+#: src/apps/settings/main.cpp:1571
+msgid "These modules always appear in Control Center."
+msgstr "Các mô-đun này luôn xuất hiện trong Trung tâm điều khiển."
+
+#: src/apps/settings/main.cpp:1574
+msgid "Now Playing"
+msgstr "Đang phát"
+
+#: src/apps/settings/main.cpp:1575
+msgid "Show in Control Center"
+msgstr "Hiện trong Trung tâm điều khiển"
+
+#: src/apps/settings/main.cpp:1577
+msgid "Menu Bar"
+msgstr "Thanh menu"
+
+#: src/apps/settings/main.cpp:1578
+msgid "Battery percentage"
+msgstr "Phần trăm pin"
+
+#: src/apps/settings/main.cpp:1579
+msgid "Spotlight"
+msgstr "Spotlight"
+
+#: src/apps/settings/main.cpp:1596
+msgid "Dock"
+msgstr "Dock"
+
+#: src/apps/settings/main.cpp:1603
+msgid "Magnification"
+msgstr "Phóng to"
+
+#: src/apps/settings/main.cpp:1606
+msgid "Enlarge icons under the pointer"
+msgstr "Phóng to biểu tượng dưới con trỏ"
+
+#: src/apps/settings/main.cpp:1607
+msgid "Show indicators for open applications"
+msgstr "Hiện dấu chỉ báo cho ứng dụng đang mở"
+
+#: src/apps/settings/main.cpp:1611
+msgid "Minimize windows into application icon"
+msgstr "Thu nhỏ cửa sổ vào biểu tượng ứng dụng"
+
+#: src/apps/settings/main.cpp:1614
+msgid "Off: each minimized window gets its own tile next to the Trash"
+msgstr "Tắt: mỗi cửa sổ thu nhỏ có ô riêng cạnh Thùng rác"
+
+#: src/apps/settings/main.cpp:1616
+msgid "Windows"
+msgstr "Cửa sổ"
+
+#: src/apps/settings/main.cpp:1617
+msgid "Double-click a window's title bar to"
+msgstr "Nhấp đúp vào thanh tiêu đề cửa sổ để"
+
+#: src/apps/settings/main.cpp:1619
+msgid "Drag windows to screen edges to tile"
+msgstr "Kéo cửa sổ vào cạnh màn hình để xếp ô"
+
+#: src/apps/settings/main.cpp:1620
+msgid "Focus follows the pointer"
+msgstr "Tiêu điểm theo con trỏ"
+
+#: src/apps/settings/main.cpp:1624
+msgid "Hot corner shows all windows"
+msgstr "Góc nóng hiện tất cả cửa sổ"
+
+#: src/apps/settings/main.cpp:1633
+msgid "This display setting isn't supported"
+msgstr "Cài đặt màn hình này không được hỗ trợ"
+
+#: src/apps/settings/main.cpp:1636
+msgid "Couldn't change the display"
+msgstr "Không thể thay đổi màn hình"
+
+#: src/apps/settings/main.cpp:1638
+msgid "Log out to use the new setting"
+msgstr "Đăng xuất để dùng cài đặt mới"
+
+#: src/apps/settings/main.cpp:1638
+msgid "Velocity OS sets up displays when you log in. The change is saved and takes effect the next time you log in."
+msgstr "Velocity OS thiết lập màn hình khi bạn đăng nhập. Thay đổi đã được lưu và sẽ có hiệu lực vào lần đăng nhập tới."
+
+#: src/apps/settings/main.cpp:1654
+msgid "%1 · Main display"
+msgstr "%1 · Màn hình chính"
+
+#: src/apps/settings/main.cpp:1657
+#: src/apps/settings/main.cpp:1754
+msgid "Brightness"
+msgstr "Độ sáng"
+
+#: src/apps/settings/main.cpp:1659
+msgid "Automatically adjust brightness"
+msgstr "Tự động điều chỉnh độ sáng"
+
+#: src/apps/settings/main.cpp:1666
+#: src/apps/settings/main.cpp:1698
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: src/apps/settings/main.cpp:1667
+#: src/apps/settings/main.cpp:1727
+#: src/apps/settings/main.cpp:1729
+msgid "Refresh rate"
+msgstr "Tần số quét"
+
+#: src/apps/settings/main.cpp:1668
+#: src/apps/settings/main.cpp:1745
+msgid "Scale"
+msgstr "Tỷ lệ"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Use as"
+msgstr "Dùng làm"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Main display"
+msgstr "Màn hình chính"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Extended display"
+msgstr "Màn hình mở rộng"
+
+#: src/apps/settings/main.cpp:1692
+#: src/apps/settings/main.cpp:1742
+msgid "%1 (Default)"
+msgstr "%1 (Mặc định)"
+
+#: src/apps/settings/main.cpp:1715
+msgid "Variable (up to %1)"
+msgstr "Thay đổi (tối đa %1)"
+
+#: src/apps/settings/main.cpp:1741
+msgid "%1  ·  looks like %2"
+msgstr "%1  ·  trông như %2"
+
+#: src/apps/settings/main.cpp:1748
+msgid "Rotation"
+msgstr "Xoay"
+
+#: src/apps/settings/main.cpp:1760
+msgid "Changes take effect the next time you log in."
+msgstr "Thay đổi sẽ có hiệu lực vào lần đăng nhập tới."
+
+#: src/apps/settings/main.cpp:1762
+msgid "You'll be asked to keep a new setting; otherwise it reverts after 20 seconds."
+msgstr "Bạn sẽ được hỏi có giữ cài đặt mới không; nếu không, cài đặt sẽ trở lại sau 20 giây."
+
+#: src/apps/settings/main.cpp:1766
+#: src/apps/settings/main.cpp:1767
+msgid "Night Shift"
+msgstr "Night Shift"
+
+#: src/apps/settings/main.cpp:1766
+msgid "Shifts the colors of the display to the warmer end of the spectrum after dark."
+msgstr "Chuyển màu màn hình sang tông ấm hơn sau khi trời tối."
+
+#: src/apps/settings/main.cpp:1768
+msgid "Sunset to sunrise"
+msgstr "Từ hoàng hôn đến bình minh"
+
+#: src/apps/settings/main.cpp:1769
+msgid "Follows your location's sunset"
+msgstr "Theo giờ mặt trời lặn tại vị trí của bạn"
+
+#: src/apps/settings/main.cpp:1774
+msgid "Color temperature"
+msgstr "Nhiệt độ màu"
+
+#: src/apps/settings/main.cpp:1819
+msgid "Velocity OS built-in scene"
+msgstr "Cảnh tích hợp sẵn của Velocity OS"
+
+#: src/apps/settings/main.cpp:1823
+msgid "Fit"
+msgstr "Kiểu hiển thị"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Fill Screen"
+msgstr "Lấp đầy màn hình"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Fit to Screen"
+msgstr "Vừa với màn hình"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Stretch to Fill Screen"
+msgstr "Kéo giãn lấp đầy màn hình"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Center"
+msgstr "Ở giữa"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Tile"
+msgstr "Lát gạch"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Span Displays"
+msgstr "Trải trên các màn hình"
+
+#: src/apps/settings/main.cpp:1826
+msgid "Use a picture of your own"
+msgstr "Dùng ảnh của riêng bạn"
+
+#: src/apps/settings/main.cpp:1826
+msgid "Choose…"
+msgstr "Chọn…"
+
+#: src/apps/settings/main.cpp:1828
+msgid "Velocity OS shows its own wallpaper"
+msgstr "Velocity OS đang hiện hình nền riêng"
+
+#: src/apps/settings/main.cpp:1828
+msgid "Use Desktop Wallpaper"
+msgstr "Dùng hình nền màn hình nền"
+
+#: src/apps/settings/main.cpp:1887
+msgid "This file isn't a picture"
+msgstr "Tệp này không phải là ảnh"
+
+#: src/apps/settings/main.cpp:1887
+msgid "Choose a JPEG, PNG, WebP, HEIC or similar image."
+msgstr "Hãy chọn ảnh JPEG, PNG, WebP, HEIC hoặc định dạng tương tự."
+
+#: src/apps/settings/main.cpp:1892
+msgid "Choose a Wallpaper"
+msgstr "Chọn hình nền"
+
+#: src/apps/settings/main.cpp:1908
+msgid "No file chooser"
+msgstr "Không có hộp chọn tệp"
+
+#: src/apps/settings/main.cpp:1908
+msgid "Install xdg-desktop-portal-gtk (or zenity), or put pictures in ~/Pictures/Wallpapers."
+msgstr "Hãy cài xdg-desktop-portal-gtk (hoặc zenity), hoặc đặt ảnh vào ~/Pictures/Wallpapers."
+
+#: src/apps/settings/main.cpp:1915
+msgid "Show notification banners"
+msgstr "Hiện biểu ngữ thông báo"
+
+#: src/apps/settings/main.cpp:1916
+msgid "Show previews on the lock screen"
+msgstr "Hiện bản xem trước trên màn hình khóa"
+
+#: src/apps/settings/main.cpp:1918
+msgid "Application Notifications"
+msgstr "Thông báo của ứng dụng"
+
+#: src/apps/settings/main.cpp:1923
+msgid "No applications have sent notifications"
+msgstr "Chưa có ứng dụng nào gửi thông báo"
+
+#: src/apps/settings/main.cpp:1935
+msgid "Audio Output"
+msgstr "Đầu ra âm thanh"
+
+#: src/apps/settings/main.cpp:1938
+msgid "Output volume"
+msgstr "Âm lượng đầu ra"
+
+#: src/apps/settings/main.cpp:1939
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+#: src/apps/settings/main.cpp:1953
+#: src/apps/settings/main.cpp:2000
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+#: src/apps/settings/main.cpp:1977
+msgid "No sound cards found (ALSA)"
+msgstr "Không tìm thấy card âm thanh (ALSA)"
+
+#: src/apps/settings/main.cpp:1978
+msgid "Sound server"
+msgstr "Máy chủ âm thanh"
+
+#: src/apps/settings/main.cpp:1978
+msgid "Not running (PipeWire or PulseAudio): outputs can't be switched"
+msgstr "Không chạy (PipeWire hoặc PulseAudio): không thể chuyển đầu ra"
+
+#: src/apps/settings/main.cpp:1982
+msgid "Audio Input"
+msgstr "Đầu vào âm thanh"
+
+#: src/apps/settings/main.cpp:1985
+msgid "Input volume"
+msgstr "Âm lượng đầu vào"
+
+#: src/apps/settings/main.cpp:1986
+msgid "Mute input"
+msgstr "Tắt tiếng đầu vào"
+
+#: src/apps/settings/main.cpp:2022
+msgid "No microphones found (ALSA)"
+msgstr "Không tìm thấy micrô (ALSA)"
+
+#: src/apps/settings/main.cpp:2026
+msgid "Sound Effects"
+msgstr "Hiệu ứng âm thanh"
+
+#: src/apps/settings/main.cpp:2027
+msgid "Play user interface sound effects"
+msgstr "Phát hiệu ứng âm thanh giao diện"
+
+#: src/apps/settings/main.cpp:2028
+msgid "Play feedback when volume is changed"
+msgstr "Phát âm phản hồi khi thay đổi âm lượng"
+
+#: src/apps/settings/main.cpp:2029
+msgid "Allow volume above 100%"
+msgstr "Cho phép âm lượng trên 100%"
+
+#: src/apps/settings/main.cpp:2038
+msgid "Focus lets you silence notifications. Turn it on when you need to concentrate or step away."
+msgstr "Tập trung giúp bạn tắt tiếng thông báo. Hãy bật khi cần tập trung hoặc khi rời khỏi máy."
+
+#: src/apps/settings/main.cpp:2047
+msgid "Silences notification banners on this computer"
+msgstr "Ẩn biểu ngữ thông báo trên máy này"
+
+#: src/apps/settings/main.cpp:2050
+#: src/apps/settings/main.cpp:2071
+msgid "Show notifications on the lock screen"
+msgstr "Hiện thông báo trên màn hình khóa"
+
+#: src/apps/settings/main.cpp:2059
+msgid "Turn display off when inactive"
+msgstr "Tắt màn hình khi không hoạt động"
+
+#: src/apps/settings/main.cpp:2061
+#: src/apps/settings/main.cpp:2064
+msgid "Never"
+msgstr "Không bao giờ"
+
+#: src/apps/settings/main.cpp:2062
+msgid "Sleep on power adapter when inactive"
+msgstr "Ngủ khi cắm bộ sạc và không hoạt động"
+
+#: src/apps/settings/main.cpp:2067
+msgid "Lock the screen when the display turns off"
+msgstr "Khóa màn hình khi màn hình tắt"
+
+#: src/apps/settings/main.cpp:2068
+msgid "Require password after the display turns off"
+msgstr "Yêu cầu mật khẩu sau khi màn hình tắt"
+
+#: src/apps/settings/main.cpp:2069
+msgid "Immediately"
+msgstr "Ngay lập tức"
+
+#: src/apps/settings/main.cpp:2073
+msgid "Login Window"
+msgstr "Cửa sổ đăng nhập"
+
+#: src/apps/settings/main.cpp:2074
+msgid "Allow switching users"
+msgstr "Cho phép chuyển người dùng"
+
+#: src/apps/settings/main.cpp:2075
+msgid "Allow logging out"
+msgstr "Cho phép đăng xuất"
+
+#: src/apps/settings/main.cpp:2076
+msgid "Allow locking the screen"
+msgstr "Cho phép khóa màn hình"
+
+#: src/apps/settings/main.cpp:2084
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+#: src/apps/settings/main.cpp:2086
+msgid "Apps may use your approximate location"
+msgstr "Ứng dụng có thể dùng vị trí gần đúng của bạn"
+
+#: src/apps/settings/main.cpp:2087
+msgid "Allow apps to use the camera"
+msgstr "Cho phép ứng dụng dùng camera"
+
+#: src/apps/settings/main.cpp:2088
+msgid "Allow apps to use the microphone"
+msgstr "Cho phép ứng dụng dùng micrô"
+
+#: src/apps/settings/main.cpp:2090
+msgid "Recent files"
+msgstr "Tệp gần đây"
+
+#: src/apps/settings/main.cpp:2090
+msgid "Remember recently used files"
+msgstr "Ghi nhớ các tệp đã dùng gần đây"
+
+#: src/apps/settings/main.cpp:2092
+msgid "Report technical problems"
+msgstr "Báo cáo sự cố kỹ thuật"
+
+#: src/apps/settings/main.cpp:2097
+msgid "Allowed Access"
+msgstr "Quyền truy cập đã cho phép"
+
+#: src/apps/settings/main.cpp:2097
+msgid "Apps ask before they use these. Change your answers here."
+msgstr "Ứng dụng sẽ hỏi trước khi dùng những thứ này. Bạn có thể đổi câu trả lời tại đây."
+
+#: src/apps/settings/main.cpp:2108
+msgid "Always allowed"
+msgstr "Luôn cho phép"
+
+#: src/apps/settings/main.cpp:2108
+msgid "%1 allowed"
+msgstr "Đã cho phép %1"
+
+#: src/apps/settings/main.cpp:2111
+msgid "Security"
+msgstr "Bảo mật"
+
+#: src/apps/settings/main.cpp:2112
+msgid "Protect against unknown USB devices"
+msgstr "Bảo vệ khỏi thiết bị USB lạ"
+
+#: src/apps/settings/main.cpp:2113
+msgid "Block new USB devices while the screen is locked"
+msgstr "Chặn thiết bị USB mới khi màn hình đang khóa"
+
+#: src/apps/settings/main.cpp:2114
+msgid "Hide identity on the lock screen"
+msgstr "Ẩn danh tính trên màn hình khóa"
+
+#: src/apps/settings/main.cpp:2116
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#: src/apps/settings/main.cpp:2121
+msgid "Trash and Temporary Files"
+msgstr "Thùng rác và tệp tạm"
+
+#: src/apps/settings/main.cpp:2124
+msgid "Remove files older than"
+msgstr "Xóa các tệp cũ hơn"
+
+#: src/apps/settings/main.cpp:2156
+msgid "Apps that asked to use this. An app that is switched off is told no without asking again."
+msgstr "Các ứng dụng đã xin dùng mục này. Ứng dụng nào bị tắt sẽ bị từ chối mà không hỏi lại."
+
+#: src/apps/settings/main.cpp:2168
+msgid "No apps have asked yet"
+msgstr "Chưa có ứng dụng nào yêu cầu"
+
+#: src/apps/settings/main.cpp:2172
+msgid "Ask again"
+msgstr "Hỏi lại"
+
+#: src/apps/settings/main.cpp:2172
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: src/apps/settings/main.cpp:2175
+msgid "Forget every answer: apps ask the next time they need it"
+msgstr "Quên mọi câu trả lời: ứng dụng sẽ hỏi lại vào lần tới khi cần"
+
+#: src/apps/settings/main.cpp:2185
+msgid "Ask before opening new disks"
+msgstr "Hỏi trước khi mở ổ đĩa mới"
+
+#: src/apps/settings/main.cpp:2188
+msgid "A disk you plug in opens only after you allow it"
+msgstr "Ổ đĩa bạn cắm vào chỉ mở được sau khi bạn cho phép"
+
+#: src/apps/settings/main.cpp:2190
+msgid "Allowed Disks"
+msgstr "Ổ đĩa đã cho phép"
+
+#: src/apps/settings/main.cpp:2194
+msgid "Forget"
+msgstr "Quên"
+
+#: src/apps/settings/main.cpp:2200
+msgid "No disks yet"
+msgstr "Chưa có ổ đĩa nào"
+
+#: src/apps/settings/main.cpp:2210
+msgid "Admin"
+msgstr "Quản trị viên"
+
+#: src/apps/settings/main.cpp:2210
+msgctxt "account"
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: src/apps/settings/main.cpp:2211
+msgid "%1 · Current user"
+msgstr "%1 · Người dùng hiện tại"
+
+#: src/apps/settings/main.cpp:2218
+msgid "Show the user list at login"
+msgstr "Hiện danh sách người dùng khi đăng nhập"
+
+#: src/apps/settings/main.cpp:2227
+msgid "Key repeat"
+msgstr "Lặp phím"
+
+#: src/apps/settings/main.cpp:2230
+msgid "Key repeat rate"
+msgstr "Tốc độ lặp phím"
+
+#: src/apps/settings/main.cpp:2234
+msgid "Delay until repeat"
+msgstr "Độ trễ trước khi lặp"
+
+#: src/apps/settings/main.cpp:2239
+msgid "Text Input"
+msgstr "Nhập văn bản"
+
+#: src/apps/settings/main.cpp:2242
+msgid "Use a different input source for each window"
+msgstr "Dùng nguồn nhập riêng cho từng cửa sổ"
+
+#: src/apps/settings/main.cpp:2250
+#: src/apps/settings/main.cpp:2279
+msgid "Tracking speed"
+msgstr "Tốc độ di chuyển"
+
+#: src/apps/settings/main.cpp:2254
+#: src/apps/settings/main.cpp:2287
+msgid "Natural scrolling"
+msgstr "Cuộn tự nhiên"
+
+#: src/apps/settings/main.cpp:2254
+#: src/apps/settings/main.cpp:2287
+msgid "Content tracks finger movement"
+msgstr "Nội dung di chuyển theo ngón tay"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Primary mouse button"
+msgstr "Nút chuột chính"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Left"
+msgstr "Trái"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Right"
+msgstr "Phải"
+
+#: src/apps/settings/main.cpp:2259
+msgid "Pointer acceleration"
+msgstr "Tăng tốc con trỏ"
+
+#: src/apps/settings/main.cpp:2264
+msgid "Double-click speed"
+msgstr "Tốc độ nhấp đúp"
+
+#: src/apps/settings/main.cpp:2275
+msgid "No trackpad settings on this system"
+msgstr "Hệ thống này không có cài đặt bàn di chuột"
+
+#: src/apps/settings/main.cpp:2278
+msgid "Point & Click"
+msgstr "Trỏ và nhấp"
+
+#: src/apps/settings/main.cpp:2281
+msgid "Tap to click"
+msgstr "Chạm để nhấp"
+
+#: src/apps/settings/main.cpp:2281
+msgid "Tap with one finger"
+msgstr "Chạm bằng một ngón"
+
+#: src/apps/settings/main.cpp:2282
+msgid "Secondary click"
+msgstr "Nhấp phụ"
+
+#: src/apps/settings/main.cpp:2283
+msgid "Click with Two Fingers"
+msgstr "Nhấp bằng hai ngón"
+
+#: src/apps/settings/main.cpp:2283
+msgid "Click in Bottom Right Corner"
+msgstr "Nhấp vào góc dưới bên phải"
+
+#: src/apps/settings/main.cpp:2284
+msgid "Disable while typing"
+msgstr "Tắt khi đang gõ"
+
+#: src/apps/settings/main.cpp:2286
+msgid "Scroll & Zoom"
+msgstr "Cuộn & thu phóng"
+
+#: src/apps/settings/main.cpp:2288
+msgid "Two-finger scrolling"
+msgstr "Cuộn bằng hai ngón"
+
+#: src/apps/settings/main.cpp:2289
+msgid "Edge scrolling"
+msgstr "Cuộn ở cạnh"
+
+#: src/apps/settings/main.cpp:2293
+msgid "Off with an External Mouse"
+msgstr "Tắt khi có chuột ngoài"
+
+#: src/apps/settings/main.cpp:2304
+msgid "%1 · Default"
+msgstr "%1 · Mặc định"
+
+#: src/apps/settings/main.cpp:2309
+msgid "No printers"
+msgstr "Không có máy in"
+
+#: src/apps/settings/main.cpp:2309
+msgid "Add one in CUPS: %1"
+msgstr "Thêm máy in trong CUPS: %1"
+
+#: src/apps/settings/main.cpp:2683
+msgid "Velocity Account"
+msgstr "Tài khoản Velocity"
+
+#: src/apps/settings/mirrors.cpp:436
+msgid "Couldn't test the servers (is curl installed?)."
+msgstr "Không thể kiểm tra các máy chủ (curl đã được cài chưa?)."
+
+#: src/apps/settings/mirrors.cpp:437
+msgid "None of the servers answered. Check the network connection."
+msgstr "Không có máy chủ nào phản hồi. Hãy kiểm tra kết nối mạng."
+
+#: src/apps/settings/mirrors.cpp:438
+msgid "%1 of %2 servers answered."
+msgstr "%1 trên %2 máy chủ đã phản hồi."
+
+#: src/apps/settings/mirrors.cpp:443
+msgid "Couldn't download the mirror list from archlinux.org."
+msgstr "Không thể tải danh sách máy chủ mirror từ archlinux.org."
+
+#: src/apps/settings/mirrors.cpp:462
+msgid "%1 new mirrors in %2."
+msgstr "%1 mirror mới ở %2."
+
+#: src/apps/settings/mirrors.cpp:463
+msgid "The list for %1 is up to date."
+msgstr "Danh sách cho %1 đã được cập nhật."
+
+#: src/apps/settings/mirrors.cpp:468
+#: src/apps/settings/updates.cpp:269
+msgid "Authentication was cancelled."
+msgstr "Đã hủy xác thực."
+
+#: src/apps/settings/mirrors.cpp:468
+msgid "You aren't allowed to change the system's software sources."
+msgstr "Bạn không được phép thay đổi nguồn phần mềm của hệ thống."
+
+#: src/apps/settings/mirrors.cpp:476
+msgid "Couldn't save the changes (exit status %1)."
+msgstr "Không thể lưu thay đổi (mã thoát %1)."
+
+#: src/apps/settings/mirrors.cpp:495
+msgid "Saved, but the package lists couldn't be reloaded from the new server."
+msgstr "Đã lưu, nhưng không thể tải lại danh sách gói từ máy chủ mới."
+
+#: src/apps/settings/mirrors.cpp:496
+msgid "Saved. The package lists come from the new servers now."
+msgstr "Đã lưu. Danh sách gói giờ được lấy từ các máy chủ mới."
+
+#: src/apps/settings/mirrors.cpp:577
+msgid "Main server"
+msgstr "Máy chủ chính"
+
+#: src/apps/settings/mirrors.cpp:577
+msgid "Main server (worldwide)"
+msgstr "Máy chủ chính (toàn cầu)"
+
+#: src/apps/settings/mirrors.cpp:580
+msgid "Server for %1"
+msgstr "Máy chủ cho %1"
+
+#: src/apps/settings/mirrors.cpp:698
+msgid "archlinux.org has no list for %1."
+msgstr "archlinux.org không có danh sách cho %1."
+
+#: src/apps/settings/mirrors.cpp:704
+msgid "Couldn't start curl."
+msgstr "Không thể khởi chạy curl."
+
+#: src/apps/settings/mirrors.cpp:738
+msgid "Couldn't start the speed test."
+msgstr "Không thể bắt đầu kiểm tra tốc độ."
+
+#: src/apps/settings/mirrors.cpp:804
+msgid "Couldn't start pkexec."
+msgstr "Không thể khởi chạy pkexec."
+
+#: src/apps/settings/updates.cpp:225
+#: src/apps/settings/updates.cpp:262
+msgid "Downloading updates…"
+msgstr "Đang tải về bản cập nhật…"
+
+#: src/apps/settings/updates.cpp:230
+msgid "Preparing to configure %1"
+msgstr "Đang chuẩn bị cấu hình %1"
+
+#: src/apps/settings/updates.cpp:230
+msgid "Preparing to remove %1"
+msgstr "Đang chuẩn bị gỡ %1"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Preparing %1"
+msgstr "Đang chuẩn bị %1"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Unpacking %1"
+msgstr "Đang giải nén %1"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Configuring %1"
+msgstr "Đang cấu hình %1"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Installing %1"
+msgstr "Đang cài đặt %1"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Installed %1"
+msgstr "Đã cài đặt %1"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Removing %1"
+msgstr "Đang gỡ %1"
+
+#: src/apps/settings/updates.cpp:233
+msgid "Removed %1"
+msgstr "Đã gỡ %1"
+
+#: src/apps/settings/updates.cpp:233
+msgid "Running %1"
+msgstr "Đang chạy %1"
+
+#: src/apps/settings/updates.cpp:249
+msgid "Upgrading %1 (%2 of %3)"
+msgstr "Đang nâng cấp %1 (%2 trên %3)"
+
+#: src/apps/settings/updates.cpp:250
+msgid "Installing %1 (%2 of %3)"
+msgstr "Đang cài đặt %1 (%2 trên %3)"
+
+#: src/apps/settings/updates.cpp:251
+msgid "Reinstalling %1 (%2 of %3)"
+msgstr "Đang cài đặt lại %1 (%2 trên %3)"
+
+#: src/apps/settings/updates.cpp:252
+msgid "Removing %1 (%2 of %3)"
+msgstr "Đang gỡ %1 (%2 trên %3)"
+
+#: src/apps/settings/updates.cpp:270
+msgid "You aren't allowed to install software, or pkexec isn't available."
+msgstr "Bạn không được phép cài đặt phần mềm, hoặc không có pkexec."
+
+#: src/apps/settings/updates.cpp:273
+msgid "The package manager stopped with an error (exit status %1)."
+msgstr "Trình quản lý gói đã dừng do lỗi (mã thoát %1)."
+
+#: src/apps/settings/updates.cpp:303
+msgid "Couldn't reach the package servers to check for updates."
+msgstr "Không thể kết nối tới máy chủ gói để kiểm tra bản cập nhật."
+
+#: src/apps/settings/updates.cpp:356
+#: src/apps/settings/updates.cpp:369
+msgid "Couldn't start the package manager."
+msgstr "Không thể khởi chạy trình quản lý gói."
+
+#: src/apps/settings/updates.cpp:366
+msgid "Waiting for authentication…"
+msgstr "Đang chờ xác thực…"
+
+#: src/apps/settings/main.cpp:1777
+msgid "Couldn't arrange the displays"
+msgstr "Không thể sắp xếp các màn hình"
+
+#: src/apps/settings/main.cpp:1790
+msgid "Arrangement"
+msgstr "Sắp xếp"
+
+#: src/apps/settings/main.cpp:1790
+msgid "Drag the displays to arrange them. The white bar marks the main display."
+msgstr "Kéo các màn hình để sắp xếp. Thanh trắng đánh dấu màn hình chính."
+
+#: src/apps/settings/main.cpp:1791
+msgid "Where the displays are."
+msgstr "Vị trí của các màn hình."
+
+#: src/apps/settings/main.cpp:1955
+msgid "Click a display to give it a wallpaper of its own, or the space around them for all displays."
+msgstr "Nhấp vào một màn hình để đặt hình nền riêng cho nó, hoặc nhấp vào khoảng trống xung quanh để đặt cho tất cả màn hình."
+
+#: src/apps/settings/main.cpp:1957
+msgid "All Displays"
+msgstr "Tất cả màn hình"
+
+#: src/apps/settings/main.cpp:1965
+msgid "Wallpaper for"
+msgstr "Hình nền cho"
+
+#: src/apps/settings/main.cpp:2015
+msgid "This display has its own wallpaper"
+msgstr "Màn hình này có hình nền riêng"
+
+#: src/apps/settings/main.cpp:2015
+msgid "Use the Same as All Displays"
+msgstr "Dùng chung với tất cả màn hình"
+
+
+#: src/apps/settings/main.cpp
+msgid "Magnification size"
+msgstr "Kích thước phóng to"
+
+#: src/apps/settings/main.cpp
+msgid "Hide the Dock"
+msgstr "Ẩn Dock"
+
+#: src/apps/settings/main.cpp
+msgid "When a window touches it"
+msgstr "Khi cửa sổ chạm vào Dock"
+
+#: src/apps/settings/main.cpp
+msgid "Automatically"
+msgstr "Tự động"
+
+#: src/apps/settings/main.cpp
+msgid "Reveal it by moving the pointer to the bottom edge"
+msgstr "Hiện lại bằng cách đưa con trỏ tới cạnh dưới"
+
+#: src/apps/settings/main.cpp
+msgid "Animate opening applications"
+msgstr "Tạo hiệu ứng khi mở ứng dụng"
+
+#: src/apps/settings/main.cpp
+msgid "Bounce the icon while an app starts"
+msgstr "Biểu tượng nảy lên trong khi ứng dụng khởi động"
+
+msgid "Up to 200%"
+msgstr "Tối đa 200%"
+
+msgid "Allow volume above 100%?"
+msgstr "Cho phép âm lượng trên 100%?"
+
+msgid "The volume can then go up to 200%. Above 100% the sound is boosted in software: it can distort, damage your speakers and harm your hearing, above all with headphones. Lower the volume before you go past 100%."
+msgstr "Âm lượng khi đó có thể lên tới 200%. Trên 100%, âm thanh được khuếch đại bằng phần mềm: nó có thể bị méo, làm hỏng loa và gây hại cho thính giác của bạn, nhất là khi dùng tai nghe. Hãy giảm âm lượng trước khi vượt quá 100%."
+
+msgid "Up to 200%. Sound may distort and can harm your hearing."
+msgstr "Tối đa 200%. Âm thanh có thể bị méo và gây hại cho thính giác."
+
+msgid "Running system services (systemd). Turn them on or off; they stay so after a restart."
+msgstr "Các dịch vụ hệ thống đang chạy (systemd). Bật hoặc tắt chúng; trạng thái được giữ sau khi khởi động lại."
+
+msgid "Running system services (systemd). Unlock with an administrator's password to turn them on or off."
+msgstr "Các dịch vụ hệ thống đang chạy (systemd). Mở khóa bằng mật khẩu quản trị viên để bật hoặc tắt chúng."
+
+msgid "Unlocked"
+msgstr "Đã mở khóa"
+
+msgid "Lock"
+msgstr "Khóa"
+
+msgid "Unlock…"
+msgstr "Mở khóa…"
+
+msgid "Changes need no password for a few minutes."
+msgstr "Trong vài phút tới, thay đổi không cần mật khẩu."
+
+msgid "Administrator rights are needed to make changes."
+msgstr "Cần quyền quản trị viên để thực hiện thay đổi."
+
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+msgid "Couldn't turn the service on"
+msgstr "Không thể bật dịch vụ"
+
+msgid "Couldn't turn the service off"
+msgstr "Không thể tắt dịch vụ"
+
+msgid "On until the next restart"
+msgstr "Bật cho tới lần khởi động lại tới"
+
+msgid "Starts at the next restart"
+msgstr "Bắt đầu vào lần khởi động lại tới"
+
+msgid "Locked"
+msgstr "Đã khóa"
+
+msgid "The formats of dates, times, numbers and money, and the units apps use."
+msgstr "Định dạng ngày, giờ, số và tiền tệ, cùng đơn vị đo mà các ứng dụng dùng."
+
+msgid "Apps outside Velocity OS use these after you log out and back in."
+msgstr "Các ứng dụng ngoài Velocity OS sẽ dùng những định dạng này sau khi bạn đăng xuất rồi đăng nhập lại."
+
+msgid "Not installed on this computer"
+msgstr "Chưa được cài trên máy này"
+
+msgid "Install…"
+msgstr "Cài đặt…"
+
+msgid "Couldn't install the region's formats"
+msgstr "Không thể cài đặt định dạng của vùng"
+
+msgid "Generating the locale needs an administrator's password."
+msgstr "Tạo locale cần mật khẩu quản trị viên."
+
+msgid "Its formats need to be generated (locale-gen) before apps can use them."
+msgstr "Cần tạo các định dạng của nó (locale-gen) trước khi ứng dụng có thể dùng."
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Short date"
+msgstr "Ngày dạng ngắn"
+
+msgid "Time"
+msgstr "Giờ"
+
+msgid "Numbers"
+msgstr "Số"
+
+msgid "Currency"
+msgstr "Tiền tệ"
+
+msgid "Measurement units"
+msgstr "Đơn vị đo"
+
+msgid "Metric"
+msgstr "Hệ mét"
+
+msgid "US"
+msgstr "Mỹ"
+
+msgid "First day of week"
+msgstr "Ngày đầu tuần"
+
+msgid "Switch between them in the menu bar or with a shortcut."
+msgstr "Chuyển đổi giữa chúng trên thanh menu hoặc bằng phím tắt."
+
+msgid "Input method (%1)"
+msgstr "Bộ gõ (%1)"
+
+msgid "Used first"
+msgstr "Dùng trước tiên"
+
+msgid "Add Input Source…"
+msgstr "Thêm nguồn nhập…"
+
+msgid "Add Input Source"
+msgstr "Thêm nguồn nhập"
+
+msgid "Switch input sources with"
+msgstr "Chuyển nguồn nhập bằng"
+
+msgid "Suggested"
+msgstr "Đề xuất"
+
+msgid "All Languages"
+msgstr "Tất cả ngôn ngữ"
+
+msgid "Choose a layout. The variants type some characters on other keys."
+msgstr "Chọn một bố cục. Các biến thể đặt một số ký tự trên phím khác."
+
+msgid "The formats of the system's language"
+msgstr "Định dạng theo ngôn ngữ hệ thống"
+
+msgid "On This Computer"
+msgstr "Trên máy này"
+
+msgid "Other Regions"
+msgstr "Vùng khác"
+
+msgid "Their formats need to be generated first: after you choose one, Language & Region offers to, with an administrator's password."
+msgstr "Cần tạo định dạng của chúng trước: sau khi bạn chọn một vùng, Ngôn ngữ & Vùng sẽ đề nghị tạo, kèm mật khẩu quản trị viên."
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Add VPN Configuration…"
+msgstr "Thêm cấu hình VPN…"
+
+msgid "Add VPN Configuration"
+msgstr "Thêm cấu hình VPN"
+
+msgid "Couldn't connect to “%1”"
+msgstr "Không thể kết nối tới “%1”"
+
+msgid "The password for “%1”. It is kept with the VPN's settings."
+msgstr "Mật khẩu cho “%1”. Mật khẩu được lưu cùng cài đặt của VPN."
+
+msgid "Couldn't save the password"
+msgstr "Không thể lưu mật khẩu"
+
+msgid "User Name"
+msgstr "Tên người dùng"
+
+msgid "Your user name on “%1”."
+msgstr "Tên người dùng của bạn trên “%1”."
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "This VPN configuration was removed."
+msgstr "Cấu hình VPN này đã bị xóa."
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "User name"
+msgstr "Tên người dùng"
+
+msgid "User name and password"
+msgstr "Tên người dùng và mật khẩu"
+
+msgid "Change…"
+msgstr "Thay đổi…"
+
+msgid "Certificates, routes and other options"
+msgstr "Chứng chỉ, tuyến và các tùy chọn khác"
+
+msgid "Edit…"
+msgstr "Sửa…"
+
+msgid "Remove this VPN and its settings"
+msgstr "Xóa VPN này và cài đặt của nó"
+
+msgid "Remove VPN…"
+msgstr "Xóa VPN…"
+
+msgid "Remove “%1”?"
+msgstr "Xóa “%1”?"
+
+msgid "Its settings, keys and saved password are deleted from this computer."
+msgstr "Cài đặt, khóa và mật khẩu đã lưu của nó sẽ bị xóa khỏi máy này."
+
+msgid "Couldn't remove the VPN"
+msgstr "Không thể xóa VPN"
+
+msgid "Couldn't add the VPN"
+msgstr "Không thể thêm VPN"
+
+msgid "Choose a VPN Configuration"
+msgstr "Chọn cấu hình VPN"
+
+msgid "Install xdg-desktop-portal-gtk (or zenity)."
+msgstr "Hãy cài xdg-desktop-portal-gtk (hoặc zenity)."
+
+msgid "Import the configuration file your VPN provider or administrator gave you, or enter the settings yourself."
+msgstr "Nhập tệp cấu hình mà nhà cung cấp VPN hoặc quản trị viên đã đưa cho bạn, hoặc tự nhập cài đặt."
+
+msgid "Import from File…"
+msgstr "Nhập từ tệp…"
+
+msgid "WireGuard (.conf), OpenVPN (.ovpn), Cisco (.pcf) and others"
+msgstr "WireGuard (.conf), OpenVPN (.ovpn), Cisco (.pcf) và các loại khác"
+
+msgid "Enter Settings"
+msgstr "Nhập cài đặt"
+
+msgid "Other kinds of VPN need their NetworkManager plugin, such as network-manager-openvpn."
+msgstr "Các loại VPN khác cần plugin NetworkManager tương ứng, chẳng hạn network-manager-openvpn."
+
+msgid "%1: import its configuration file. Other kinds need their NetworkManager plugin."
+msgstr "%1: nhập tệp cấu hình của nó. Các loại khác cần plugin NetworkManager tương ứng."
+
+msgid "Other Settings in Connection Editor…"
+msgstr "Cài đặt khác trong Connection Editor…"
+
+msgid "The name shown in the menu bar and in Network settings."
+msgstr "Tên hiển thị trên thanh menu và trong cài đặt Mạng."
+
+msgid "This Computer (Interface)"
+msgstr "Máy này (Interface)"
+
+msgid "Private key"
+msgstr "Khóa riêng tư"
+
+msgid "Required"
+msgstr "Bắt buộc"
+
+msgid "Paste the private key from your configuration, or generate a new one."
+msgstr "Dán khóa riêng tư từ cấu hình của bạn, hoặc tạo khóa mới."
+
+msgid "Public key"
+msgstr "Khóa công khai"
+
+msgid "Not a valid key"
+msgstr "Khóa không hợp lệ"
+
+msgid "Give this one to the server's administrator"
+msgstr "Hãy gửi khóa này cho quản trị viên máy chủ"
+
+msgid "No key yet?"
+msgstr "Chưa có khóa?"
+
+msgid "Generate Key Pair"
+msgstr "Tạo cặp khóa"
+
+msgid "Couldn't make a key"
+msgstr "Không thể tạo khóa"
+
+msgid "Install wireguard-tools (or openssl)."
+msgstr "Hãy cài wireguard-tools (hoặc openssl)."
+
+msgid "IP addresses"
+msgstr "Địa chỉ IP"
+
+msgid "This computer's address in the VPN, such as 10.0.0.2/32 (several: separate them with commas)."
+msgstr "Địa chỉ của máy này trong VPN, chẳng hạn 10.0.0.2/32 (nhiều địa chỉ: phân cách bằng dấu phẩy)."
+
+msgid "DNS servers"
+msgstr "Máy chủ DNS"
+
+msgid "Name servers to use while connected, such as 10.0.0.1 (optional)."
+msgstr "Máy chủ tên miền dùng khi đang kết nối, ví dụ 10.0.0.1 (tùy chọn)."
+
+msgid "Server (Peer)"
+msgstr "Máy chủ (Peer)"
+
+msgid "The server's public key."
+msgstr "Khóa công khai của máy chủ."
+
+msgid "Endpoint"
+msgstr "Endpoint"
+
+msgid "The server's address and port, such as vpn.example.com:51820."
+msgstr "Địa chỉ và cổng của máy chủ, ví dụ vpn.example.com:51820."
+
+msgid "Allowed IPs"
+msgstr "Allowed IPs"
+
+msgid "All traffic"
+msgstr "Toàn bộ lưu lượng"
+
+msgid "What goes through the VPN: leave empty for all traffic (0.0.0.0/0, ::/0), or list networks such as 10.0.0.0/24."
+msgstr "Những gì đi qua VPN: để trống để gửi toàn bộ lưu lượng (0.0.0.0/0, ::/0), hoặc liệt kê các mạng như 10.0.0.0/24."
+
+msgid "Preshared key"
+msgstr "Khóa chia sẻ trước"
+
+msgid "An extra shared secret, if the server uses one (optional)."
+msgstr "Một khóa bí mật dùng chung bổ sung, nếu máy chủ có dùng (tùy chọn)."
+
+msgid "Ready to add"
+msgstr "Sẵn sàng thêm"
+
+msgid "Fill in the required settings"
+msgstr "Điền các cài đặt bắt buộc"
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "The VPN server's name or address, such as vpn.example.com."
+msgstr "Tên hoặc địa chỉ của máy chủ VPN, ví dụ vpn.example.com."
+
+msgid "Your user name on the VPN."
+msgstr "Tên người dùng của bạn trên VPN."
+
+msgid "Ask when connecting"
+msgstr "Hỏi khi kết nối"
+
+msgid "Kept with the VPN's settings. Leave it empty to be asked when you connect."
+msgstr "Được lưu cùng cài đặt của VPN. Để trống để được hỏi khi bạn kết nối."
+
+msgid "Shared secret"
+msgstr "Khóa bí mật dùng chung"
+
+msgid "The IPsec pre-shared key, if the server uses L2TP over IPsec."
+msgstr "Khóa chia sẻ trước IPsec, nếu máy chủ dùng L2TP qua IPsec."
+
+msgid "PPTP is not secure: use it only if the server offers nothing else."
+msgstr "PPTP không an toàn: chỉ dùng khi máy chủ không hỗ trợ phương thức nào khác."
+
+msgid "The VPN server didn't accept the connection. Check the server address, your user name and password, and that the network allows VPNs."
+msgstr "Máy chủ VPN không chấp nhận kết nối. Hãy kiểm tra địa chỉ máy chủ, tên người dùng và mật khẩu, và mạng có cho phép VPN hay không."
+
+msgid "Full: blurred glass. Lite: flat panels, for graphics cards that can't keep up."
+msgstr "Đầy đủ: kính mờ. Nhẹ: bảng phẳng, dành cho card đồ họa không theo kịp."
+
+msgid "Graphics card"
+msgstr "Card đồ họa"
+
+msgid "Effects"
+msgstr "Hiệu ứng"
+
+msgid "Lite"
+msgstr "Nhẹ"
+
+msgid "Full, unless this graphics card is too slow for it"
+msgstr "Đầy đủ, trừ khi card đồ họa này quá chậm"
+
+msgid "Blur always, whatever it costs"
+msgstr "Luôn làm mờ, bất kể tốn bao nhiêu tài nguyên"
+
+msgid "No blur: flat panels"
+msgstr "Không làm mờ: bảng phẳng"
+
+msgid "Now"
+msgstr "Hiện tại"
+
+msgid "Blur takes %1 ms a frame (up to %2 ms is smooth)"
+msgstr "Làm mờ mất %1 ms mỗi khung hình (tối đa %2 ms là mượt)"
+
+msgid "This graphics card was measured too slow for blur"
+msgstr "Đã đo và thấy card đồ họa này quá chậm để làm mờ"
+
+msgid "The blur was too slow on this graphics card"
+msgstr "Làm mờ quá chậm trên card đồ họa này"
+
+msgid "Chosen above"
+msgstr "Đã chọn ở trên"
+
+msgid "No graphics acceleration (software rendering)"
+msgstr "Không có tăng tốc đồ họa (kết xuất bằng phần mềm)"
+
+msgid "The renderer has no blur: choose OpenGL ES below"
+msgstr "Trình kết xuất này không có làm mờ: hãy chọn OpenGL ES bên dưới"
+
+msgid "Measure the graphics card again"
+msgstr "Đo lại card đồ họa"
+
+msgid "Measure Again"
+msgstr "Đo lại"
+
+msgid "Renderer"
+msgstr "Trình kết xuất"
+
+msgid "Software"
+msgstr "Phần mềm"
+
+msgid "Now %1. Blur needs OpenGL ES."
+msgstr "Hiện tại: %1. Làm mờ cần OpenGL ES."
+
+msgid "Now %1; takes effect the next time you log in."
+msgstr "Hiện tại: %1; có hiệu lực từ lần đăng nhập tới."
+
+msgid "Account"
+msgstr "Tài khoản"
+
+msgid "Account name"
+msgstr "Tên tài khoản"
+
+msgid "Account type"
+msgstr "Loại tài khoản"
+
+msgid "Add User…"
+msgstr "Thêm người dùng…"
+
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+msgid "Administrators can install software, change system settings and manage users"
+msgstr "Quản trị viên có thể cài đặt phần mềm, thay đổi cài đặt hệ thống và quản lý người dùng"
+
+msgid "Allow this user to administer this computer"
+msgstr "Cho phép người dùng này quản trị máy này"
+
+msgid "Allow this user to log in"
+msgstr "Cho phép người dùng này đăng nhập"
+
+msgid "An administrator's password is needed for this."
+msgstr "Cần mật khẩu của quản trị viên để làm việc này."
+
+msgid "A new password for %1."
+msgstr "Mật khẩu mới cho %1."
+
+msgid "Automatic login"
+msgstr "Đăng nhập tự động"
+
+msgid "Change Password…"
+msgstr "Đổi mật khẩu…"
+
+msgid "Change Password"
+msgstr "Đổi mật khẩu"
+
+msgid "Choose a Picture"
+msgstr "Chọn ảnh"
+
+msgid "Chooses a password at the next login"
+msgstr "Tự chọn mật khẩu ở lần đăng nhập tới"
+
+msgid "Couldn't change automatic login"
+msgstr "Không thể thay đổi đăng nhập tự động"
+
+msgid "Couldn't change the account"
+msgstr "Không thể thay đổi tài khoản"
+
+msgid "Couldn't change the account type"
+msgstr "Không thể thay đổi loại tài khoản"
+
+msgid "Couldn't change the name"
+msgstr "Không thể đổi tên"
+
+msgid "Couldn't change the password"
+msgstr "Không thể đổi mật khẩu"
+
+msgid "Couldn't change the picture"
+msgstr "Không thể đổi ảnh"
+
+msgid "Couldn't create the user"
+msgstr "Không thể tạo người dùng"
+
+msgid "Couldn't delete the user"
+msgstr "Không thể xóa người dùng"
+
+msgid "Couldn't reset the password"
+msgstr "Không thể đặt lại mật khẩu"
+
+msgid "Create User"
+msgstr "Tạo người dùng"
+
+msgid "Delete “%1”?"
+msgstr "Xóa “%1”?"
+
+msgid "Delete this user and their settings"
+msgstr "Xóa người dùng này và cài đặt của họ"
+
+msgid "Delete User…"
+msgstr "Xóa người dùng…"
+
+msgid "Delete User"
+msgstr "Xóa người dùng"
+
+msgid "Enter a new password."
+msgstr "Nhập mật khẩu mới."
+
+msgid "Enter the new password again."
+msgstr "Nhập lại mật khẩu mới."
+
+msgid "Enter the password again."
+msgstr "Nhập lại mật khẩu."
+
+msgid "Enter the same new password twice."
+msgstr "Nhập cùng một mật khẩu mới hai lần."
+
+msgid "Enter the same password twice."
+msgstr "Nhập cùng một mật khẩu hai lần."
+
+msgid "Enter your current password."
+msgstr "Nhập mật khẩu hiện tại của bạn."
+
+msgid "Full name"
+msgstr "Họ và tên"
+
+msgid "Groups"
+msgstr "Nhóm"
+
+msgid "Home folder"
+msgstr "Thư mục nhà"
+
+msgid "Keep the home folder"
+msgstr "Giữ lại thư mục nhà"
+
+msgid "Last login"
+msgstr "Lần đăng nhập cuối"
+
+msgid "Leave it empty to let them choose one when they first log in."
+msgstr "Để trống để họ tự chọn khi đăng nhập lần đầu."
+
+msgid "Log in automatically"
+msgstr "Tự động đăng nhập"
+
+msgid "Logs in without a password when the computer starts"
+msgstr "Đăng nhập không cần mật khẩu khi máy khởi động"
+
+msgid "Lowercase letters, digits, - and _, such as somchai."
+msgstr "Chữ thường, chữ số, - và _, ví dụ somchai."
+
+msgid "New User"
+msgstr "Người dùng mới"
+
+msgid "New user account"
+msgstr "Tài khoản người dùng mới"
+
+msgid "Password changed"
+msgstr "Đã đổi mật khẩu"
+
+msgid "Ready to create"
+msgstr "Sẵn sàng tạo"
+
+msgid "Reset Password…"
+msgstr "Đặt lại mật khẩu…"
+
+msgid "Reset Password"
+msgstr "Đặt lại mật khẩu"
+
+msgid "Set at first login"
+msgstr "Đặt khi đăng nhập lần đầu"
+
+msgid "The account and everything in %1 are deleted. This can't be undone."
+msgstr "Tài khoản và mọi thứ trong %1 sẽ bị xóa. Không thể hoàn tác thao tác này."
+
+msgid "The account is removed; the home folder %1 stays on this computer."
+msgstr "Tài khoản sẽ bị gỡ bỏ; thư mục nhà %1 vẫn được giữ trên máy này."
+
+msgid "The account name is the name of the home folder and can't be changed later."
+msgstr "Tên tài khoản là tên thư mục nhà và không thể đổi sau này."
+
+msgid "The name shown at login and in the menu bar."
+msgstr "Tên hiển thị khi đăng nhập và trên thanh menu."
+
+msgid "The passwords don't match"
+msgstr "Mật khẩu không khớp"
+
+msgid "The person's name, as shown at login."
+msgstr "Tên của người dùng, hiển thị khi đăng nhập."
+
+msgid "This user no longer exists."
+msgstr "Người dùng này không còn tồn tại."
+
+msgid "Turned off"
+msgstr "Đã tắt"
+
+msgid "Turned off: the account and its files are kept"
+msgstr "Đã tắt: tài khoản và các tệp của nó được giữ lại"
+
+msgid "Unlock to add, change or delete users."
+msgstr "Mở khóa để thêm, thay đổi hoặc xóa người dùng."
+
+msgid "User ID"
+msgstr "ID người dùng"
+
+msgid "Use the new password the next time you log in or unlock."
+msgstr "Dùng mật khẩu mới vào lần tới bạn đăng nhập hoặc mở khóa."
+
+msgid "You can add, change and delete users."
+msgstr "Bạn có thể thêm, thay đổi và xóa người dùng."
+
+msgid "wireless network internet hotspot password ssid airport"
+msgstr "không dây mạng internet điểm phát sóng hotspot mật khẩu ssid wifi"
+
+msgid "devices pair headphones speaker keyboard mouse controller"
+msgstr "thiết bị ghép đôi tai nghe loa bàn phím chuột tay cầm"
+
+msgid "ethernet wired vpn wireguard openvpn proxy ip address dns network drives"
+msgstr "ethernet có dây vpn wireguard openvpn proxy địa chỉ ip dns ổ đĩa mạng"
+
+msgid "power energy charging low power mode sleep"
+msgstr "nguồn điện năng lượng sạc pin chế độ nguồn điện thấp ngủ"
+
+msgid "system computer"
+msgstr "hệ thống máy tính"
+
+msgid "computer name hostname version serial memory processor graphics model"
+msgstr "tên máy tính hostname phiên bản số sê-ri bộ nhớ bộ xử lý đồ họa kiểu máy"
+
+msgid "upgrade updates packages download server mirror"
+msgstr "nâng cấp cập nhật gói tải về máy chủ mirror"
+
+msgid "disk space free used capacity"
+msgstr "dung lượng ổ đĩa trống đã dùng sức chứa"
+
+msgid "startup autostart open at login apps"
+msgstr "khởi động tự khởi động mở khi đăng nhập ứng dụng"
+
+msgid "language thai english region format input sources keyboard layout"
+msgstr "ngôn ngữ tiếng thái tiếng anh tiếng việt vùng định dạng nguồn nhập bàn phím bố cục"
+
+msgid "clock time zone 24-hour date"
+msgstr "đồng hồ giờ múi giờ 24 giờ ngày"
+
+msgid "reduce motion transparency zoom contrast larger text vision"
+msgstr "giảm chuyển động độ trong suốt thu phóng độ tương phản chữ lớn hơn thị lực"
+
+msgid "menu bar status items modules"
+msgstr "thanh menu mục trạng thái mô-đun"
+
+msgid "desktop dock magnification hide minimize hot corners windows"
+msgstr "màn hình nền dock phóng to ẩn thu nhỏ góc nóng cửa sổ"
+
+msgid "monitor screen resolution brightness night shift scale refresh rate graphics renderer gpu nvidia touch screen"
+msgstr "màn hình độ phân giải độ sáng night shift tỷ lệ tần số quét đồ họa trình kết xuất gpu nvidia màn hình cảm ứng"
+
+msgid "background picture desktop image photo"
+msgstr "hình nền ảnh nền màn hình nền hình ảnh ảnh"
+
+msgid "alerts banners badges"
+msgstr "cảnh báo biểu ngữ huy hiệu"
+
+msgid "volume output input microphone speakers headphones alert sound"
+msgstr "âm lượng đầu ra đầu vào micrô loa tai nghe âm thanh cảnh báo"
+
+msgid "do not disturb silence"
+msgstr "không làm phiền im lặng"
+
+msgid "screen saver require password login window lock"
+msgstr "trình bảo vệ màn hình yêu cầu mật khẩu cửa sổ đăng nhập khóa"
+
+msgid "permissions camera microphone location files disks security"
+msgstr "quyền máy ảnh camera micrô vị trí tệp ổ đĩa bảo mật"
+
+msgid "external disks usb drives allow"
+msgstr "ổ đĩa ngoài usb ổ cho phép"
+
+msgid "accounts user administrator password guest login group"
+msgstr "tài khoản người dùng quản trị viên mật khẩu khách đăng nhập nhóm"
+
+msgid "shortcuts key repeat layout input sources typing"
+msgstr "phím tắt lặp lại phím bố cục nguồn nhập gõ phím"
+
+msgid "pointer tracking speed scrolling natural"
+msgstr "con trỏ tốc độ di chuyển cuộn tự nhiên"
+
+msgid "tap to click gestures scrolling natural touch"
+msgstr "chạm để nhấp cử chỉ cuộn tự nhiên cảm ứng"
+
+msgid "print printer scanner cups"
+msgstr "in máy in máy quét cups"
+#: src/apps/settings/main.cpp:1217
+msgid "%1 min"
+msgstr "%1 phút"
+
+#: src/apps/settings/main.cpp:1218
+msgid "%1 h"
+msgstr "%1 giờ"
+
+#: src/apps/settings/main.cpp:1219
+msgid "%1 h %2 min"
+msgstr "%1 giờ %2 phút"
+
+#: src/apps/settings/main.cpp:1345
+msgid "Battery Usage"
+msgstr "Mức sử dụng pin"
+
+#: src/apps/settings/main.cpp:1357
+msgid "Last 24 Hours"
+msgstr "24 giờ qua"
+
+#: src/apps/settings/main.cpp:1357
+msgid "Last 7 Days"
+msgstr "7 ngày qua"
+
+#: src/apps/settings/main.cpp:1378
+msgid "No usage recorded yet"
+msgstr "Chưa có dữ liệu sử dụng"
+
+#: src/apps/settings/main.cpp:1435
+msgid "Power Draw on Battery"
+msgstr "Công suất tiêu thụ khi dùng pin"
+
+#: src/apps/settings/main.cpp:1454
+#: src/apps/settings/main.cpp:1459
+#: src/apps/settings/main.cpp:1459
+msgid "%1 W"
+msgstr "%1 W"
+
+#: src/apps/settings/main.cpp:1468
+msgid "Last charged to %1"
+msgstr "Lần sạc gần nhất đến %1"
+
+#: src/apps/settings/main.cpp:1478
+#: src/apps/settings/main.cpp:1494
+#: src/apps/settings/main.cpp:1537
+msgid "Time on Battery"
+msgstr "Thời gian dùng pin"
+
+#: src/apps/settings/main.cpp:1479
+#: src/apps/settings/main.cpp:1536
+msgid "Battery Used"
+msgstr "Pin đã dùng"
+
+#: src/apps/settings/main.cpp:1483
+msgid "Average Power Draw"
+msgstr "Công suất tiêu thụ trung bình"
+
+#: src/apps/settings/main.cpp:1491
+msgid "Battery Used per Day"
+msgstr "Pin đã dùng mỗi ngày"
+
+#: src/apps/settings/main.cpp:1522
+msgid "Plugged in"
+msgstr "Đang cắm sạc"
+
+#: src/apps/settings/main.cpp:1535
+msgid "Daily Average"
+msgstr "Trung bình mỗi ngày"
+
+#: src/apps/settings/main.cpp:1554
+msgid "Charging · %1 until full"
+msgstr "Đang sạc · còn %1 nữa là đầy"
+
+#: src/apps/settings/main.cpp:1555
+msgid "Power Adapter · Fully charged"
+msgstr "Bộ sạc · Đã sạc đầy"
+
+#: src/apps/settings/main.cpp:1556
+msgid "On battery · %1 remaining"
+msgstr "Đang dùng pin · còn lại %1"
+
+#: src/apps/settings/main.cpp:1556
+msgid "On battery"
+msgstr "Đang dùng pin"
+
+#: src/apps/settings/main.cpp:1557
+msgid "Power Adapter · Not charging"
+msgstr "Bộ sạc · Không sạc"
+
+#: src/apps/settings/main.cpp:271
+msgid "ufw ports incoming connections block allow security network"
+msgstr "ufw cổng kết nối đến chặn cho phép bảo mật mạng tường lửa"
+
+#: src/apps/settings/main.cpp:1644
+msgid "TCP and UDP"
+msgstr "TCP và UDP"
+
+#: src/apps/settings/main.cpp:1647
+msgid "System Service"
+msgstr "Dịch vụ hệ thống"
+
+#: src/apps/settings/main.cpp:1665
+msgid "Allow a Port"
+msgstr "Cho phép một cổng"
+
+#: src/apps/settings/main.cpp:1665
+msgid "Other computers can connect to this port: 8080/tcp, 53/udp, or a range such as 6000:6010/tcp."
+msgstr "Các máy tính khác có thể kết nối đến cổng này: 8080/tcp, 53/udp, hoặc một dải như 6000:6010/tcp."
+
+#: src/apps/settings/main.cpp:1674
+msgid "“%1” isn't a port. Type a number from 1 to 65535, with /tcp or /udp if you like."
+msgstr "“%1” không phải là cổng. Hãy nhập một số từ 1 đến 65535, có thể kèm /tcp hoặc /udp."
+
+#: src/apps/settings/main.cpp:1675
+#: src/apps/settings/main.cpp:1827
+msgid "Couldn't add the rule"
+msgstr "Không thể thêm quy tắc"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Isn't Installed"
+msgstr "Chưa cài đặt tường lửa"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Is On"
+msgstr "Tường lửa đang bật"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Is Off"
+msgstr "Tường lửa đang tắt"
+
+#: src/apps/settings/main.cpp:1697
+msgid "Install ufw to block connections you didn't allow."
+msgstr "Cài đặt ufw để chặn các kết nối mà bạn không cho phép."
+
+#: src/apps/settings/main.cpp:1698
+msgid "Other computers can connect to any app that waits for them."
+msgstr "Các máy tính khác có thể kết nối tới bất kỳ ứng dụng nào đang chờ kết nối."
+
+#: src/apps/settings/main.cpp:1699
+msgid "On, but connections get in unless a rule blocks them."
+msgstr "Đang bật, nhưng các kết nối vẫn vào được trừ khi có quy tắc chặn."
+
+#: src/apps/settings/main.cpp:1700
+msgid "Connections from other computers are blocked unless you allow them."
+msgstr "Các kết nối từ máy tính khác bị chặn trừ khi bạn cho phép."
+
+#: src/apps/settings/main.cpp:1723
+msgid "To install it"
+msgstr "Để cài đặt"
+
+#: src/apps/settings/main.cpp:1723
+msgid "Type it in Terminal, then open this pane again"
+msgstr "Gõ lệnh này trong Terminal, rồi mở lại mục này"
+
+#: src/apps/settings/main.cpp:1728
+msgid "Couldn't turn the firewall on"
+msgstr "Không thể bật tường lửa"
+
+#: src/apps/settings/main.cpp:1728
+msgid "Couldn't turn the firewall off"
+msgstr "Không thể tắt tường lửa"
+
+#: src/apps/settings/main.cpp:1731
+msgid "Changes ask for an administrator's password"
+msgstr "Thay đổi cần mật khẩu của quản trị viên"
+
+#: src/apps/settings/main.cpp:1739
+msgid "Incoming Connections"
+msgstr "Kết nối đến"
+
+#: src/apps/settings/main.cpp:1741
+msgid "Connections from other computers"
+msgstr "Kết nối từ các máy tính khác"
+
+#: src/apps/settings/main.cpp:1741
+msgid "Block"
+msgstr "Chặn"
+
+#: src/apps/settings/main.cpp:1744
+msgid "Couldn't change the firewall"
+msgstr "Không thể thay đổi tường lửa"
+
+#: src/apps/settings/main.cpp:1747
+msgid "Everything gets in except what a rule blocks"
+msgstr "Mọi thứ đều vào được, trừ những gì bị quy tắc chặn"
+
+#: src/apps/settings/main.cpp:1747
+msgid "Only the ports you allow are open"
+msgstr "Chỉ các cổng bạn cho phép mới được mở"
+
+#: src/apps/settings/main.cpp:1752
+msgid "Ask before an app accepts connections"
+msgstr "Hỏi trước khi ứng dụng nhận kết nối"
+
+#: src/apps/settings/main.cpp:1756
+msgid "When an app starts waiting for other computers, you choose"
+msgstr "Khi một ứng dụng bắt đầu chờ máy tính khác kết nối, bạn sẽ quyết định"
+
+#: src/apps/settings/main.cpp:1761
+#: src/apps/settings/main.cpp:1763
+msgid "Rules"
+msgstr "Quy tắc"
+
+#: src/apps/settings/main.cpp:1761
+msgid "An allowed port is open to whatever app is listening on it."
+msgstr "Cổng được cho phép sẽ mở cho bất kỳ ứng dụng nào đang lắng nghe trên đó."
+
+#: src/apps/settings/main.cpp:1763
+msgid "Show…"
+msgstr "Hiện…"
+
+#: src/apps/settings/main.cpp:1764
+msgid "Reading them asks for an administrator's password"
+msgstr "Đọc quy tắc cần mật khẩu của quản trị viên"
+
+#: src/apps/settings/main.cpp:1771
+#: src/apps/settings/main.cpp:1833
+#: src/apps/settings/main.cpp:1852
+msgid "Allowed"
+msgstr "Đã cho phép"
+
+#: src/apps/settings/main.cpp:1771
+msgid "Allowed, limited"
+msgstr "Cho phép, có giới hạn"
+
+#: src/apps/settings/main.cpp:1772
+msgid "Refused"
+msgstr "Từ chối"
+
+#: src/apps/settings/main.cpp:1772
+#: src/apps/settings/main.cpp:1831
+#: src/apps/settings/main.cpp:1833
+msgid "Blocked"
+msgstr "Đã chặn"
+
+#: src/apps/settings/main.cpp:1773
+#: src/apps/settings/main.cpp:1787
+msgid "Ports %1–%2"
+msgstr "Cổng %1–%2"
+
+#: src/apps/settings/main.cpp:1773
+#: src/apps/settings/main.cpp:1787
+#: src/apps/settings/main.cpp:1818
+msgid "Port %1"
+msgstr "Cổng %1"
+
+#: src/apps/settings/main.cpp:1789
+msgid "from %1"
+msgstr "từ %1"
+
+#: src/apps/settings/main.cpp:1795
+msgid "Couldn't remove the rule"
+msgstr "Không thể xóa quy tắc"
+
+#: src/apps/settings/main.cpp:1803
+msgid "No rules yet"
+msgstr "Chưa có quy tắc"
+
+#: src/apps/settings/main.cpp:1806
+msgid "Open a port for other computers"
+msgstr "Mở một cổng cho máy tính khác"
+
+#: src/apps/settings/main.cpp:1806
+msgid "Add Rule…"
+msgstr "Thêm quy tắc…"
+
+#: src/apps/settings/main.cpp:1812
+msgid "Waiting for Connections"
+msgstr "Đang chờ kết nối"
+
+#: src/apps/settings/main.cpp:1812
+msgid "Apps and services on this computer that other computers can try to reach."
+msgstr "Các ứng dụng và dịch vụ trên máy này mà máy tính khác có thể thử kết nối tới."
+
+#: src/apps/settings/main.cpp:1833
+msgid "Firewall off"
+msgstr "Tường lửa tắt"
+
+#: src/apps/settings/main.cpp:1839
+msgid "Nothing is waiting for other computers"
+msgstr "Không có gì đang chờ máy tính khác kết nối"
+
+#: src/apps/settings/main.cpp:1840
+msgid "Only on this computer"
+msgstr "Chỉ trên máy này"
+
+#: src/apps/settings/main.cpp:1840
+msgid "Not reachable from other computers"
+msgstr "Máy tính khác không thể truy cập"
+
+#: src/apps/settings/main.cpp:1843
+msgid "Apps You Answered"
+msgstr "Ứng dụng bạn đã trả lời"
+
+#: src/apps/settings/main.cpp:1843
+msgid "What you said when an app asked. Forget one and it asks again."
+msgstr "Lựa chọn của bạn khi ứng dụng hỏi. Quên một mục thì ứng dụng sẽ hỏi lại."
+
+#: src/apps/settings/main.cpp:1852
+msgid "Not allowed"
+msgstr "Không cho phép"
+
+#: src/apps/settings/main.cpp:1855
+msgid "No apps yet"
+msgstr "Chưa có ứng dụng nào"
+
+#: src/apps/settings/main.cpp:4222
+msgid "More Gestures"
+msgstr "Cử chỉ khác"
+
+#: src/apps/settings/main.cpp:4222
+msgid "Two-finger gestures, such as pinch to zoom, go to the app you are using."
+msgstr "Các cử chỉ hai ngón, như chụm để thu phóng, được chuyển đến ứng dụng bạn đang dùng."
+
+#: src/apps/settings/main.cpp:4231
+msgid "Swipe up with three fingers, down to leave"
+msgstr "Vuốt lên bằng ba ngón, vuốt xuống để thoát"
+
+#: src/apps/settings/main.cpp:4232
+msgid "Switch between apps"
+msgstr "Chuyển đổi giữa các ứng dụng"
+
+#: src/apps/settings/main.cpp:4232
+msgid "Swipe left or right with three fingers"
+msgstr "Vuốt sang trái hoặc phải bằng ba ngón"
+
+#: src/apps/settings/main.cpp:4233
+msgid "Launchpad"
+msgstr "Launchpad"
+
+#: src/apps/settings/main.cpp:4233
+msgid "Pinch with your thumb and three fingers, spread to leave"
+msgstr "Chụm ngón cái và ba ngón, xòe ra để thoát"
+
+#: src/apps/settings/main.cpp:2819
+msgid "Glass in the menu bar, the Dock, menus, sidebars and controls."
+msgstr "Kính trên thanh menu, Dock, menu, thanh bên và các điều khiển."
+
+#: src/apps/settings/main.cpp:2865
+msgid "Opacity"
+msgstr "Độ mờ đục"
+
+#: src/apps/settings/main.cpp:2870
+msgid "Tint glass with the accent color"
+msgstr "Phủ màu nhấn lên kính"
+
+#: src/apps/settings/main.cpp:2876
+msgid "Edge highlights"
+msgstr "Viền sáng"
+
+#: src/apps/settings/main.cpp:2881
+msgid "Light catching the rim of glass"
+msgstr "Ánh sáng phản chiếu trên viền kính"
+
+#: src/apps/settings/main.cpp:2882
+msgid "Back to the standard glass"
+msgstr "Trở về kính tiêu chuẩn"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Clear"
+msgstr "Trong"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Realistic"
+msgstr "Chân thực"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Frosted"
+msgstr "Mờ sương"
+
+#: src/apps/settings/main.cpp:283
+msgid "dark mode light mode accent color highlight theme glass transparency font fonts typeface"
+msgstr "chế độ tối chế độ sáng màu nhấn màu tô sáng chủ đề kính độ trong suốt phông chữ kiểu chữ"
+
+#: src/apps/settings/main.cpp:589
+#: src/apps/settings/main.cpp:2974
+#: src/apps/settings/main.cpp:2974
+msgid "Advanced"
+msgstr "Nâng cao"
+
+#: src/apps/settings/main.cpp:2975
+#: src/apps/settings/main.cpp:2999
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#: src/apps/settings/main.cpp:2999
+msgid "Velocity OS apps change at once. Other apps use the fonts the next time they open."
+msgstr "Các ứng dụng của Velocity OS thay đổi ngay. Ứng dụng khác dùng phông chữ mới vào lần mở tiếp theo."
+
+#: src/apps/settings/main.cpp:3001
+#: src/apps/settings/main.cpp:3081
+msgid "Default (%1)"
+msgstr "Mặc định (%1)"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "International"
+msgstr "Quốc tế"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "Chinese, Japanese, Korean"
+msgstr "Tiếng Trung, Nhật, Hàn"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "Monospaced"
+msgstr "Đơn cách"
+
+#: src/apps/settings/main.cpp:3004
+msgid "Latin, Greek, Cyrillic and most other writing"
+msgstr "Latinh, Hy Lạp, Kirin và hầu hết các chữ viết khác"
+
+#: src/apps/settings/main.cpp:3004
+msgid "Thai text"
+msgstr "Văn bản tiếng Thái"
+
+#: src/apps/settings/main.cpp:3005
+msgid "Han characters, kana and Hangul"
+msgstr "Chữ Hán, kana và Hangul"
+
+#: src/apps/settings/main.cpp:3005
+msgid "Code, Terminal"
+msgstr "Mã, Terminal"
+
+#: src/apps/settings/main.cpp:3028
+msgid "Other Apps"
+msgstr "Ứng dụng khác"
+
+#: src/apps/settings/main.cpp:3028
+msgid "GTK 3 and 4, Qt, browsers and other apps that ask fontconfig."
+msgstr "GTK 3 và 4, Qt, trình duyệt và các ứng dụng khác dùng fontconfig."
+
+#: src/apps/settings/main.cpp:3029
+msgid "Use these fonts in other apps"
+msgstr "Dùng các phông chữ này trong ứng dụng khác"
+
+#: src/apps/settings/main.cpp:3036
+msgid "Text size in other apps"
+msgstr "Cỡ chữ trong ứng dụng khác"
+
+#: src/apps/settings/main.cpp:3050
+msgid "Back to the standard fonts"
+msgstr "Trở về phông chữ tiêu chuẩn"
+
+#: src/apps/settings/main.cpp:3075
+msgid "%1 fonts on this computer"
+msgstr "%1 phông chữ trên máy này"
+
+
+msgid "Changing the password…"
+msgstr "Đang đổi mật khẩu…"
+
+msgid "Creating the account…"
+msgstr "Đang tạo tài khoản…"
+
+msgid "Setting up a home folder for %1."
+msgstr "Đang thiết lập thư mục nhà cho %1."
+
+msgid "The package manager downloads the lists from the new servers. This can take a minute."
+msgstr "Trình quản lý gói tải danh sách từ các máy chủ mới. Việc này có thể mất khoảng một phút."
+
+msgid "Default Apps"
+msgstr "Ứng dụng mặc định"
+
+msgid "default browser web email mail open with file types pictures music videos pdf text editor"
+msgstr "trình duyệt mặc định web email thư mở bằng loại tệp ảnh nhạc video pdf trình soạn thảo văn bản"
+
+msgid "Web Browser"
+msgstr "Trình duyệt web"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Folders"
+msgstr "Thư mục"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "PDF Documents"
+msgstr "Tài liệu PDF"
+
+msgid "Pictures"
+msgstr "Hình ảnh"
+
+msgid "Music"
+msgstr "Nhạc"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Choose the app that opens links, email addresses and each kind of file when you open them."
+msgstr "Chọn ứng dụng sẽ mở liên kết, địa chỉ email và từng loại tệp khi bạn mở chúng."
+
+msgid "No app installed"
+msgstr "Chưa cài ứng dụng nào"
+
+msgid "The default app couldn't be changed."
+msgstr "Không thể thay đổi ứng dụng mặc định."
+
+msgid "Not chosen: apps ask which one to use"
+msgstr "Chưa chọn: ứng dụng sẽ hỏi dùng ứng dụng nào"
+
+msgid "Use the apps that came with the system"
+msgstr "Dùng các ứng dụng đi kèm hệ thống"
+
+msgid "Reset…"
+msgstr "Đặt lại…"
+
+msgid "Use the apps that came with the system?"
+msgstr "Dùng các ứng dụng đi kèm hệ thống?"
+
+msgid "The defaults chosen here go back to the ones your system was set up with."
+msgstr "Các ứng dụng mặc định đã chọn ở đây sẽ trở về như khi hệ thống được thiết lập."
+
+msgid "Boot Manager"
+msgstr "Trình quản lý khởi động"
+
+msgid "grub boot menu startup kernel parameters modules driver blacklist timeout default entry dual boot"
+msgstr "grub menu khởi động kernel tham số mô-đun trình điều khiển danh sách chặn thời gian chờ mục mặc định khởi động kép"
+
+msgid "Kernel Modules"
+msgstr "Mô-đun kernel"
+
+msgid "Installed Kernels"
+msgstr "Kernel đã cài đặt"
+
+msgid "Updating the boot menu…"
+msgstr "Đang cập nhật menu khởi động…"
+
+msgid "The change couldn't be made."
+msgstr "Không thể thực hiện thay đổi."
+
+msgid "The change couldn't be made"
+msgstr "Không thể thực hiện thay đổi"
+
+msgid "Choose what happens when this computer starts: the boot menu, the kernel and its modules. Changes count from the next restart."
+msgstr "Chọn những gì diễn ra khi máy này khởi động: menu khởi động, kernel và các mô-đun của nó. Thay đổi có hiệu lực từ lần khởi động lại tiếp theo."
+
+msgid "Boot Menu"
+msgstr "Menu khởi động"
+
+msgid "Reading…"
+msgstr "Đang đọc…"
+
+msgid "This computer doesn't start with GRUB"
+msgstr "Máy này không khởi động bằng GRUB"
+
+msgid "Show the menu"
+msgstr "Hiện menu"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "As a countdown"
+msgstr "Dạng đếm ngược"
+
+msgid "Only when Esc is held"
+msgstr "Chỉ khi giữ Esc"
+
+msgid "Start right away"
+msgstr "Khởi động ngay"
+
+msgid "Until I choose"
+msgstr "Cho đến khi tôi chọn"
+
+msgid "Wait before starting"
+msgstr "Chờ trước khi khởi động"
+
+msgid "The first entry"
+msgstr "Mục đầu tiên"
+
+msgid "The one used last time"
+msgstr "Mục đã dùng lần trước"
+
+msgid "Start"
+msgstr "Khởi động"
+
+msgid "The menu's entries can be read once Velocity OS is installed with its system files."
+msgstr "Có thể đọc các mục của menu sau khi Velocity OS được cài đặt cùng các tệp hệ thống."
+
+msgid "Look for other systems"
+msgstr "Tìm các hệ điều hành khác"
+
+msgid "Windows or another Linux on this computer gets an entry in the menu"
+msgstr "Windows hoặc Linux khác trên máy này sẽ có một mục trong menu"
+
+msgid "%1 installed"
+msgstr "Đã cài %1"
+
+msgid "Running: %1"
+msgstr "Đang chạy: %1"
+
+msgid "Show messages while starting"
+msgstr "Hiện thông báo khi khởi động"
+
+msgid "Instead of the startup animation, what the system is doing"
+msgstr "Hiện những gì hệ thống đang làm thay cho hoạt ảnh khởi động"
+
+msgid "Kernel Parameters"
+msgstr "Tham số kernel"
+
+msgid "What the kernel is told when this computer starts, separated by spaces (for example: quiet splash nvidia-drm.modeset=1). A wrong parameter can keep the computer from starting: the boot menu's other entries still work."
+msgstr "Những gì được truyền cho kernel khi máy này khởi động, cách nhau bởi dấu cách (ví dụ: quiet splash nvidia-drm.modeset=1). Một tham số sai có thể khiến máy không khởi động được: các mục khác của menu khởi động vẫn dùng được."
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "That's too long."
+msgstr "Quá dài."
+
+msgid "Only letters, digits, spaces and . _ , : = / + @ % ~ - can be used."
+msgstr "Chỉ được dùng chữ cái, chữ số, dấu cách và . _ , : = / + @ % ~ -."
+
+msgid "None"
+msgstr "Không có"
+
+msgid "The kernel's drivers and features that load when they are needed."
+msgstr "Các trình điều khiển và tính năng của kernel được nạp khi cần."
+
+msgid "%1 loaded"
+msgstr "%1 đã nạp"
+
+msgid "%1 blocked"
+msgstr "%1 bị chặn"
+
+msgid "Velocity OS keeps these choices in %1."
+msgstr "Velocity OS lưu các lựa chọn này trong %1."
+
+msgid "The boot menu has an entry for each. Your package manager installs and removes them."
+msgstr "Menu khởi động có một mục cho mỗi kernel. Trình quản lý gói sẽ cài đặt và gỡ bỏ chúng."
+
+msgid "Running now · installed %1"
+msgstr "Đang chạy · cài đặt %1"
+
+msgid "No kernels found in /boot"
+msgstr "Không tìm thấy kernel nào trong /boot"
+
+msgid "A module's name is letters, digits, _ and -."
+msgstr "Tên mô-đun gồm chữ cái, chữ số, _ và -."
+
+msgid "These don't load by themselves, at startup or when a device needs them."
+msgstr "Các mô-đun này không tự nạp, cả khi khởi động lẫn khi thiết bị cần."
+
+msgid "Unblock"
+msgstr "Bỏ chặn"
+
+msgid "Updating the startup files…"
+msgstr "Đang cập nhật các tệp khởi động…"
+
+msgid "No modules blocked"
+msgstr "Không có mô-đun nào bị chặn"
+
+msgid "Block a Module…"
+msgstr "Chặn một mô-đun…"
+
+msgid "Block a Module"
+msgstr "Chặn một mô-đun"
+
+msgid "The module's name, as the list of loaded modules shows it (for example: nouveau)."
+msgstr "Tên mô-đun, như trong danh sách các mô-đun đã nạp (ví dụ: nouveau)."
+
+msgid "Load at Startup"
+msgstr "Nạp khi khởi động"
+
+msgid "These load every time the computer starts, needed or not."
+msgstr "Các mô-đun này được nạp mỗi lần máy khởi động, dù có cần hay không."
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+msgid "None added"
+msgstr "Chưa thêm mô-đun nào"
+
+msgid "Add a Module…"
+msgstr "Thêm một mô-đun…"
+
+msgid "Load a Module at Startup"
+msgstr "Nạp một mô-đun khi khởi động"
+
+msgid "The module's name (for example: v4l2loopback)."
+msgstr "Tên mô-đun (ví dụ: v4l2loopback)."
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Loaded Now (%1)"
+msgstr "Đã nạp hiện tại (%1)"
+
+msgid "Used by %1"
+msgstr "Được dùng bởi %1"
+
+msgid "A kernel module"
+msgstr "Một mô-đun kernel"
+
+msgid "Loaded"
+msgstr "Đã nạp"
+
+msgid "Not loaded"
+msgstr "Chưa nạp"
+
+msgid "Size in memory"
+msgstr "Kích thước trong bộ nhớ"
+
+msgid "Used by"
+msgstr "Được dùng bởi"
+
+msgid "%1 users"
+msgstr "%1 đối tượng"
+
+msgid "Nothing"
+msgstr "Không có"
+
+msgid "Version"
+msgstr "Phiên bản"
+
+msgid "License"
+msgstr "Giấy phép"
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "At Startup"
+msgstr "Khi khởi động"
+
+msgid "Load at every start"
+msgstr "Nạp mỗi lần khởi động"
+
+msgid "Keeps it from loading by itself; it stays loaded until the next restart"
+msgstr "Ngăn nó tự nạp; nó vẫn được nạp cho đến lần khởi động lại tiếp theo"
+
+msgid "Given to the module each time it loads, separated by spaces (for example: modeset=1). Leave it empty for none."
+msgstr "Được truyền cho mô-đun mỗi lần nạp, cách nhau bởi dấu cách (ví dụ: modeset=1). Để trống nếu không cần."
+
+msgid "Only letters, digits, spaces and _ . , : = + - can be used."
+msgstr "Chỉ được dùng chữ cái, chữ số, dấu cách và _ . , : = + -."
+
+msgid "Parameters"
+msgstr "Tham số"
+
+msgid "What its options can set."
+msgstr "Những gì các tùy chọn của nó có thể đặt."
+
+msgid "Unload it now"
+msgstr "Gỡ nạp ngay"
+
+msgid "Unload"
+msgstr "Gỡ nạp"
+
+msgid "Unload “%1”?"
+msgstr "Gỡ nạp “%1”?"
+
+msgid "Devices and programs using it stop working until it is loaded again. Some modules can't be unloaded while in use."
+msgstr "Các thiết bị và chương trình đang dùng nó sẽ ngừng hoạt động cho đến khi nó được nạp lại. Một số mô-đun không thể gỡ nạp khi đang được dùng."
+
+msgid "Unloading…"
+msgstr "Đang gỡ nạp…"
+
+msgid "In use: it can't be unloaded now"
+msgstr "Đang được dùng: không thể gỡ nạp lúc này"
+
+msgid "Load it now"
+msgstr "Tải ngay"
+
+msgid "Load"
+msgstr "Tải"
+
+msgid "Loading…"
+msgstr "Đang tải…"
+
+msgid "Not authorized"
+msgstr "Không được phép"
+
+msgid "A Linux kernel"
+msgstr "Một nhân Linux"
+
+msgid "Another EFI program"
+msgstr "Một chương trình EFI khác"
+
+msgid "The firmware settings"
+msgstr "Cài đặt firmware"
+
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut down"
+msgstr "Tắt máy"
+
+msgid "Velocity OS (my settings)"
+msgstr "Velocity OS (cài đặt của tôi)"
+
+msgid "Firmware Settings"
+msgstr "Cài đặt firmware"
+
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+msgid "New Boot Item"
+msgstr "Mục khởi động mới"
+
+msgid "Boot Item"
+msgstr "Mục khởi động"
+
+msgid "Your Items"
+msgstr "Mục của bạn"
+
+msgid "A kernel with parameters of its own, another system, the firmware settings…"
+msgstr "Một nhân với tham số riêng, một hệ thống khác, cài đặt firmware…"
+
+msgid "Add an Item…"
+msgstr "Thêm mục…"
+
+msgid "Place them"
+msgstr "Vị trí"
+
+msgid "Before the system's entries"
+msgstr "Trước các mục của hệ thống"
+
+msgid "After the system's entries"
+msgstr "Sau các mục của hệ thống"
+
+msgid "System Entries"
+msgstr "Mục của hệ thống"
+
+msgid "Made again each time the menu is made: copy one to change it."
+msgstr "Được tạo lại mỗi lần tạo menu: hãy sao chép một mục để thay đổi."
+
+msgid "Submenu"
+msgstr "Menu con"
+
+msgid "Boot Entry"
+msgstr "Mục khởi động"
+
+msgid "How the System Lists Them"
+msgstr "Cách hệ thống liệt kê"
+
+msgid "Recovery mode entries"
+msgstr "Mục chế độ khôi phục"
+
+msgid "A way into a root shell for repairs, for each kernel"
+msgstr "Một cách vào root shell để sửa chữa, cho mỗi nhân"
+
+msgid "Older kernels in a submenu"
+msgstr "Nhân cũ hơn nằm trong menu con"
+
+msgid "Off: every kernel has an entry in the menu itself"
+msgstr "Tắt: mỗi nhân có một mục ngay trong menu chính"
+
+msgid "System name"
+msgstr "Tên hệ thống"
+
+msgid "System Name"
+msgstr "Tên hệ thống"
+
+msgid "What the system's entries are called in the boot menu (for example: Velocity OS)."
+msgstr "Tên các mục của hệ thống trong menu khởi động (ví dụ: Velocity OS)."
+
+msgid "This entry isn't in the menu any more"
+msgstr "Mục này không còn trong menu"
+
+msgid "Made by the system: changes to it would be undone the next time the menu is made. Make a copy to change it."
+msgstr "Do hệ thống tạo: các thay đổi sẽ bị hoàn tác lần tạo menu tiếp theo. Hãy tạo bản sao để thay đổi."
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Starts by default"
+msgstr "Khởi động theo mặc định"
+
+msgid "Start it by default"
+msgstr "Đặt làm mặc định khi khởi động"
+
+msgid "Make a copy to change"
+msgstr "Tạo bản sao để thay đổi"
+
+msgid "Copy…"
+msgstr "Sao chép…"
+
+msgid "%1 (copy)"
+msgstr "%1 (bản sao)"
+
+msgid "Starts the same kernel; its name and parameters are yours to change"
+msgstr "Khởi động cùng nhân; tên và tham số do bạn thay đổi"
+
+msgid "It appears in the boot menu once it is saved."
+msgstr "Mục sẽ xuất hiện trong menu khởi động sau khi được lưu."
+
+msgid "Changes count once they are saved."
+msgstr "Thay đổi có hiệu lực sau khi được lưu."
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "What the boot menu shows for it."
+msgstr "Tên hiển thị trong menu khởi động."
+
+msgid "OK"
+msgstr "OK"
+
+msgid "It starts"
+msgstr "Khởi chạy"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "What the kernel is told when this item starts it, separated by spaces (for example: nomodeset). Without root=, it starts this system."
+msgstr "Những gì được truyền cho nhân khi mục này khởi động nó, cách nhau bằng dấu cách (ví dụ: nomodeset). Không có root=, mục sẽ khởi động hệ thống này."
+
+msgid "EFI Program"
+msgstr "Chương trình EFI"
+
+msgid "On the EFI system partition, for example /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi for Windows."
+msgstr "Trên phân vùng hệ thống EFI, ví dụ /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi cho Windows."
+
+msgid "Program"
+msgstr "Chương trình"
+
+msgid "Its full path, ending in .efi."
+msgstr "Đường dẫn đầy đủ, kết thúc bằng .efi."
+
+msgid "Add it to the boot menu"
+msgstr "Thêm vào menu khởi động"
+
+msgid "Save the changes"
+msgstr "Lưu thay đổi"
+
+msgid "Move up in the menu"
+msgstr "Di chuyển lên trong menu"
+
+msgid "Move Up"
+msgstr "Di chuyển lên"
+
+msgid "Move down in the menu"
+msgstr "Di chuyển xuống trong menu"
+
+msgid "Move Down"
+msgstr "Di chuyển xuống"
+
+msgid "Remove it from the boot menu"
+msgstr "Gỡ khỏi menu khởi động"
+
+msgid "Remove…"
+msgstr "Gỡ bỏ…"
+
+msgid "It is taken out of the boot menu. The kernel or program it starts stays."
+msgstr "Mục này sẽ bị gỡ khỏi menu khởi động. Nhân hoặc chương trình mà nó khởi động vẫn còn."
+
+msgid "Boot Items"
+msgstr "Mục khởi động"
+
+msgid "%1 in the menu"
+msgstr "%1 mục trong menu"
+
+msgid "The item needs a name."
+msgstr "Mục cần có tên."
+
+msgid "That name is too long."
+msgstr "Tên đó quá dài."
+
+msgid "A name can't have quotes, backslashes, $ or `."
+msgstr "Tên không được chứa dấu ngoặc kép, dấu gạch chéo ngược, $ hoặc `."
+
+msgid "Choose a kernel."
+msgstr "Hãy chọn một nhân."
+
+msgid "The initramfs's path can't be used."
+msgstr "Không thể dùng đường dẫn của initramfs."
+
+msgid "The kernel parameters are too long."
+msgstr "Tham số nhân quá dài."
+
+msgid "An EFI program's path starts with / and ends in .efi."
+msgstr "Đường dẫn chương trình EFI bắt đầu bằng / và kết thúc bằng .efi."
+
+msgid "Choose what the item does."
+msgstr "Hãy chọn việc mục này làm."
+
+msgid "Kept apart from your files and settings, and replaced whole: a new version starts at the next restart, and the one before stays a restart away."
+msgstr "Tách biệt khỏi tệp và cài đặt của bạn, và được thay thế toàn bộ: phiên bản mới bắt đầu ở lần khởi động lại tiếp theo, còn phiên bản trước vẫn ở đó, chỉ cần khởi động lại là quay về."
+
+msgid "System B"
+msgstr "Hệ thống B"
+
+msgid "System A"
+msgstr "Hệ thống A"
+
+msgid "Working…"
+msgstr "Đang xử lý…"
+
+msgid "The update couldn't be installed"
+msgstr "Không thể cài đặt bản cập nhật"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "%1 · running"
+msgstr "%1 · đang chạy"
+
+msgid "Empty"
+msgstr "Dọn sạch"
+
+msgid "Restart to start the new version"
+msgstr "Khởi động lại để bắt đầu phiên bản mới"
+
+msgid "Restart…"
+msgstr "Khởi động lại…"
+
+msgid "Save your work first: apps that are open close."
+msgstr "Hãy lưu công việc trước: các ứng dụng đang mở sẽ bị đóng."
+
+msgid "Updates"
+msgstr "Cập nhật"
+
+msgid "A Velocity OS update is a .system file (with its .sha256 beside it, checked when there is one)."
+msgstr "Bản cập nhật Velocity OS là một tệp .system (kèm tệp .sha256 bên cạnh, sẽ được kiểm tra nếu có)."
+
+msgid "Install an update from a file"
+msgstr "Cài đặt bản cập nhật từ tệp"
+
+msgid "Choose a Velocity OS update"
+msgstr "Chọn bản cập nhật Velocity OS"
+
+msgid "Velocity OS update"
+msgstr "Bản cập nhật Velocity OS"
+
+msgid "Install one (xdg-desktop-portal or zenity), or run: sudo velocity-system update FILE"
+msgstr "Hãy cài một trình chọn tệp (xdg-desktop-portal hoặc zenity), hoặc chạy: sudo velocity-system update FILE"
+
+msgid "Start %1 at the next restart"
+msgstr "Bắt đầu %1 ở lần khởi động lại tiếp theo"
+
+msgid "Use…"
+msgstr "Dùng…"
+
+msgid "Start the other version?"
+msgstr "Bắt đầu phiên bản kia?"
+
+msgid "At the next restart the computer starts the other version. If it doesn't start, restart again for this one."
+msgstr "Ở lần khởi động lại tiếp theo, máy tính sẽ bắt đầu phiên bản kia. Nếu nó không khởi động được, hãy khởi động lại lần nữa để về phiên bản này."
+
+msgid "Use It"
+msgstr "Dùng"
+
+msgid "Your Data"
+msgstr "Dữ liệu của bạn"
+
+msgid "Home folders, accounts, settings and Flatpak apps: they stay when the system is replaced."
+msgstr "Thư mục nhà, tài khoản, cài đặt và ứng dụng Flatpak: chúng vẫn còn khi hệ thống được thay thế."
+
+msgid "Used"
+msgstr "Đã dùng"
+
+msgid "%1 of %2"
+msgstr "%1 trên %2"
+
+msgid "Encrypted"
+msgstr "Đã mã hóa"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "No"
+msgstr "Không"
+
+msgid "Couldn't start velocity-system."
+msgstr "Không thể khởi động velocity-system."
+
+msgid "Downloading"
+msgstr "Đang tải về"
+
+msgid "Checking"
+msgstr "Đang kiểm tra"
+
+msgid "Checking what was written"
+msgstr "Đang kiểm tra dữ liệu đã ghi"
+
+msgid "Putting its kernel in place"
+msgstr "Đang đặt nhân vào chỗ"
+
+msgid "Writing the new version"
+msgstr "Đang ghi phiên bản mới"
+
+msgid "Auto: light by day, dark from 19:00 to 07:00."
+msgstr "Tự động: sáng vào ban ngày, tối từ 19:00 đến 07:00."
+
+msgid "The language of menus, dialogs and apps. Velocity OS's apps change at once; other apps after you log out and back in."
+msgstr "Ngôn ngữ của menu, hộp thoại và ứng dụng. Ứng dụng của Velocity OS đổi ngay; ứng dụng khác sau khi bạn đăng xuất rồi đăng nhập lại."
+
+msgid "%1 isn't installed for other apps"
+msgstr "%1 chưa được cài đặt cho các ứng dụng khác"
+
+msgid "Couldn't install the language"
+msgstr "Không thể cài đặt ngôn ngữ"
+
+msgid "Velocity OS's own apps use it already. Other apps need its locale (locale-gen)."
+msgstr "Ứng dụng của Velocity OS đã dùng được. Ứng dụng khác cần locale của ngôn ngữ này (locale-gen)."
+
+msgid "Beside the Icon"
+msgstr "Bên cạnh biểu tượng"
+
+msgid "Inside the Icon"
+msgstr "Bên trong biểu tượng"
+#: src/apps/settings/general.cpp:48
+#: src/apps/settings/general.cpp:49
+#: src/apps/settings/main.cpp:113
+msgid "Memory Compression"
+msgstr "Nén bộ nhớ"
+
+#: src/apps/settings/memory.cpp:22
+msgid "%1 (best compression)"
+msgstr "%1 (nén tốt nhất)"
+
+#: src/apps/settings/memory.cpp:23
+msgid "%1 (fastest)"
+msgstr "%1 (nhanh nhất)"
+
+#: src/apps/settings/memory.cpp:24
+msgid "%1 (balanced)"
+msgstr "%1 (cân bằng)"
+
+#: src/apps/settings/memory.cpp:34
+msgid "Memory apps aren't using is kept compressed in RAM (ZRAM) rather than on the disk, so more apps fit before the computer slows down."
+msgstr "Bộ nhớ mà ứng dụng không dùng được nén và giữ trong RAM (ZRAM) thay vì trên ổ đĩa, nên có thể mở nhiều ứng dụng hơn trước khi máy chậm đi."
+
+#: src/apps/settings/memory.cpp:57
+msgid "zram-generator isn't installed"
+msgstr "zram-generator chưa được cài đặt"
+
+#: src/apps/settings/memory.cpp:58
+msgid "Memory compression is set up at startup by zram-generator."
+msgstr "Nén bộ nhớ được zram-generator thiết lập khi khởi động."
+
+#: src/apps/settings/memory.cpp:73
+msgid "Changes apply now, with an administrator's password"
+msgstr "Thay đổi có hiệu lực ngay, cần mật khẩu quản trị viên"
+
+#: src/apps/settings/memory.cpp:75
+msgid "Compress Memory"
+msgstr "Nén bộ nhớ"
+
+#: src/apps/settings/memory.cpp:80
+msgid "Using up to %1"
+msgstr "Dùng tối đa %1"
+
+#: src/apps/settings/memory.cpp:80
+msgid "From the next start"
+msgstr "Từ lần khởi động tiếp theo"
+
+#: src/apps/settings/memory.cpp:89
+msgid "%1% of memory (%2)"
+msgstr "%1% bộ nhớ (%2)"
+
+#: src/apps/settings/memory.cpp:101
+msgid "The most it holds, before compression"
+msgstr "Lượng tối đa có thể chứa, trước khi nén"
+
+#: src/apps/settings/memory.cpp:118
+msgid "System Default (%1)"
+msgstr "Mặc định hệ thống (%1)"
+
+#: src/apps/settings/memory.cpp:119
+msgid "%1 (recommended)"
+msgstr "%1 (khuyên dùng)"
+
+#: src/apps/settings/memory.cpp:127
+msgid "Swappiness"
+msgstr "Swappiness"
+
+#: src/apps/settings/memory.cpp:132
+msgid "How soon memory is compressed: now %1"
+msgstr "Mức độ sớm nén bộ nhớ: hiện tại %1"
+
+#: src/apps/settings/memory.cpp:140
+msgid "Holding"
+msgstr "Đang chứa"
+
+#: src/apps/settings/memory.cpp:142
+msgid "Compressed To"
+msgstr "Nén còn"
+
+#: src/apps/settings/memory.cpp:144
+msgid "Memory Used"
+msgstr "Bộ nhớ đã dùng"
+
+#: src/apps/settings/memory.cpp:145
+msgid "Memory Saved"
+msgstr "Bộ nhớ tiết kiệm được"
+
+#: src/apps/settings/memory.cpp:149
+msgid "Priority"
+msgstr "Mức ưu tiên"
+
+#: src/apps/settings/memory.cpp:154
+msgid "Swap on Disk"
+msgstr "Swap trên ổ đĩa"
+
+#: src/apps/settings/memory.cpp:157
+msgid "%1, priority %2"
+msgstr "%1, ưu tiên %2"
+
+#: src/apps/settings/settings.h:287
+msgid "zram swap ram memory compressed swappiness zstd lz4"
+msgstr "zram swap ram bộ nhớ nén swappiness zstd lz4"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning on memory compression…"
+msgstr "Đang bật nén bộ nhớ…"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning off memory compression…"
+msgstr "Đang tắt nén bộ nhớ…"
+
+#: src/apps/settings/zram.cpp:247
+msgid "Installing zram-generator…"
+msgstr "Đang cài đặt zram-generator…"
+

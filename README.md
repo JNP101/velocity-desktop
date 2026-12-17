@@ -314,7 +314,7 @@ This list is incomplete; the project is still in development.
 - **Camera:** no MJPEG-only cameras, no video recording, no effects.
 - **Preview:** shows only the first frame of animated GIFs.
 - **Velocity OS installer:** encryption, Btrfs and BIOS installs are not tested yet.
-- **Languages:** English and Thai only.
+- **Languages:** English, Thai, Vietnamese, Simplified Chinese and Japanese (no Traditional Chinese yet).
 
 ## Build
 

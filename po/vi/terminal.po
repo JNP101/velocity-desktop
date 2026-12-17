@@ -1,0 +1,166 @@
+# Velocity OS: vi (terminal). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/terminal/main.cpp:189
+msgid "There is nothing to run."
+msgstr "Không có gì để chạy."
+
+#: src/apps/terminal/main.cpp:191
+msgid "%1: command not found"
+msgstr "%1: không tìm thấy lệnh"
+
+#: src/apps/terminal/main.cpp:430
+msgid "%1 — Terminal"
+msgstr "%1 — Terminal"
+
+#: src/apps/terminal/main.cpp:661
+#: src/apps/terminal/main.cpp:789
+msgid "Clear Scrollback"
+msgstr "Xóa sạch lịch sử cuộn"
+
+#: src/apps/terminal/main.cpp:780
+msgid "New Tab"
+msgstr "Tab mới"
+
+#: src/apps/terminal/main.cpp:782
+msgid "New %1 Tab"
+msgstr "Tab %1 mới"
+
+#: src/apps/terminal/main.cpp:784
+msgid "Close Tab"
+msgstr "Đóng tab"
+
+#: src/apps/terminal/main.cpp:787
+msgid "Shell"
+msgstr "Shell"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Next Tab"
+msgstr "Hiện tab tiếp theo"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Previous Tab"
+msgstr "Hiện tab trước"
+
+#: src/apps/terminal/main.cpp:791
+msgid "Reset Terminal"
+msgstr "Đặt lại Terminal"
+
+#: src/apps/terminal/main.cpp:861
+msgid "Shells"
+msgstr "Shell"
+
+#: src/apps/terminal/main.cpp:867
+msgid "Agents"
+msgstr "Tác tử"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 line"
+msgstr "Đã cuộn lên %1 dòng"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 lines"
+msgstr "Đã cuộn lên %1 dòng"
+
+
+# Terminal ▸ Settings… (prefs.cpp)
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "%1 pt"
+msgstr "%1 pt"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "Text is set in the system's monospaced font."
+msgstr "Văn bản dùng phông chữ đơn cách của hệ thống."
+
+msgid "Line spacing"
+msgstr "Giãn dòng"
+
+msgid "Compact"
+msgstr "Gọn"
+
+msgid "Relaxed"
+msgstr "Thoáng"
+
+msgid "Cursor"
+msgstr "Con trỏ"
+
+msgid "A program may ask for a cursor of its own while it runs."
+msgstr "Chương trình có thể yêu cầu con trỏ riêng khi đang chạy."
+
+msgid "Shape"
+msgstr "Hình dạng"
+
+msgid "Underline"
+msgstr "Gạch dưới"
+
+msgid "Bar"
+msgstr "Thanh dọc"
+
+msgid "Blink"
+msgstr "Nhấp nháy"
+
+msgid "Colors"
+msgstr "Màu sắc"
+
+msgid "Follow the System"
+msgstr "Theo hệ thống"
+
+msgid "Glass background"
+msgstr "Nền kính"
+
+msgid "The desktop shows through behind the text, blurred."
+msgstr "Màn hình nền hiện mờ phía sau văn bản."
+
+msgid "Tabs"
+msgstr "Tab"
+
+msgid "Mark tabs that ring the bell"
+msgstr "Đánh dấu tab phát chuông"
+
+msgid "A dot on a tab in the background when its program rings the bell."
+msgstr "Hiện một dấu chấm trên tab nền khi chương trình trong tab phát chuông."
+
+msgid "Login Shell (%1)"
+msgstr "Shell đăng nhập (%1)"
+
+msgid "New Tabs"
+msgstr "Tab mới"
+
+msgid "Open in"
+msgstr "Mở tại"
+
+msgid "The Same Folder"
+msgstr "Cùng thư mục"
+
+msgid "Scrollback"
+msgstr "Lịch sử cuộn"
+
+msgid "Lines kept"
+msgstr "Số dòng giữ lại"
+
+msgid "When the Shell Exits"
+msgstr "Khi shell thoát"
+
+msgid "The tab"
+msgstr "Tab"
+
+msgid "Closes"
+msgstr "Đóng lại"
+
+msgid "Stays Open"
+msgstr "Vẫn mở"
+
+msgid "Other Terminals"
+msgstr "Terminal khác"
+
+msgid "Open kitty or Console instead, when installed"
+msgstr "Mở kitty hoặc Console thay thế, khi đã cài đặt"
+
+msgid "Off: Velocity's own terminal always opens."
+msgstr "Tắt: luôn mở terminal riêng của Velocity."

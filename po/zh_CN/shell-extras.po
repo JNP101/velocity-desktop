@@ -1,0 +1,316 @@
+# Velocity OS: zh_CN (shell-extras). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/activity/main.cpp:31
+#: src/apps/settings/main.cpp:234
+#: src/shell/spotlight.cpp:53
+msgid "Network"
+msgstr "网络"
+
+#: src/apps/activity/main.cpp:821
+#: src/shell/launchpad.cpp:274
+#: src/shell/spotlight.cpp:618
+msgid "No Results"
+msgstr "无结果"
+
+#: src/apps/settings/appaccess.cpp:84
+#: src/apps/settings/main.cpp:243
+#: src/shell/spotlight.cpp:62
+msgid "Notifications"
+msgstr "通知"
+
+#: src/apps/settings/main.cpp:232
+#: src/shell/spotlight.cpp:51
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/apps/settings/main.cpp:233
+#: src/shell/spotlight.cpp:52
+#: src/shell/topbar.cpp:382
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: src/apps/settings/main.cpp:235
+#: src/shell/spotlight.cpp:54
+#: src/shell/topbar.cpp:409
+msgid "Battery"
+msgstr "电池"
+
+#: src/apps/settings/main.cpp:236
+#: src/shell/spotlight.cpp:55
+msgid "General"
+msgstr "通用"
+
+#: src/apps/settings/main.cpp:237
+#: src/shell/spotlight.cpp:56
+msgid "Accessibility"
+msgstr "辅助功能"
+
+#: src/apps/settings/main.cpp:238
+#: src/shell/spotlight.cpp:57
+msgid "Appearance"
+msgstr "外观"
+
+#: src/apps/settings/main.cpp:239
+#: src/shell/spotlight.cpp:58
+#: src/shell/spotlight.cpp:79
+msgid "Control Center"
+msgstr "控制中心"
+
+#: src/apps/settings/main.cpp:240
+#: src/shell/spotlight.cpp:59
+msgid "Desktop & Dock"
+msgstr "桌面与 Dock"
+
+#: src/apps/settings/main.cpp:241
+#: src/shell/spotlight.cpp:60
+msgid "Displays"
+msgstr "显示器"
+
+#: src/apps/settings/main.cpp:242
+#: src/shell/spotlight.cpp:61
+msgid "Wallpaper"
+msgstr "墙纸"
+
+#: src/apps/settings/main.cpp:244
+#: src/shell/shell.cpp:1551
+#: src/shell/shell.cpp:1706
+msgid "Sound"
+msgstr "声音"
+
+#: src/apps/settings/main.cpp:245
+#: src/shell/shell.cpp:1668
+#: src/shell/spotlight.cpp:64
+msgid "Focus"
+msgstr "专注模式"
+
+#: src/apps/settings/main.cpp:246
+#: src/shell/spotlight.cpp:65
+#: src/shell/topbar.cpp:130
+msgid "Lock Screen"
+msgstr "锁定屏幕"
+
+#: src/apps/settings/main.cpp:247
+#: src/shell/spotlight.cpp:66
+msgid "Privacy & Security"
+msgstr "隐私与安全性"
+
+#: src/apps/settings/main.cpp:248
+#: src/shell/spotlight.cpp:67
+msgid "Users & Groups"
+msgstr "用户与群组"
+
+#: src/apps/settings/main.cpp:249
+#: src/shell/spotlight.cpp:68
+msgid "Keyboard"
+msgstr "键盘"
+
+#: src/apps/settings/main.cpp:250
+#: src/shell/spotlight.cpp:69
+msgid "Mouse"
+msgstr "鼠标"
+
+#: src/apps/settings/main.cpp:251
+#: src/shell/spotlight.cpp:70
+msgid "Trackpad"
+msgstr "触控板"
+
+#: src/apps/settings/main.cpp:252
+#: src/shell/spotlight.cpp:71
+msgid "Printers & Scanners"
+msgstr "打印机与扫描仪"
+
+#: src/shell/access.cpp:101
+msgid "Allow “%1” to connect?"
+msgstr "要允许“%1”连接吗？"
+
+#: src/shell/access.cpp:103
+msgid "A disk was connected. Allow Files and your apps to open it?"
+msgstr "已连接一个磁盘。要允许文件管理器和你的应用打开它吗？"
+
+#: src/shell/access.cpp:104
+msgid "“%1” was connected. Allow Files and your apps to open it?"
+msgstr "“%1”已连接。要允许文件管理器和你的应用打开它吗？"
+
+#: src/shell/access.cpp:105
+msgid "Only allow disks you know. It will open by itself next time."
+msgstr "只允许你认识的磁盘。下次它会自动打开。"
+
+#: src/shell/access.cpp:171
+#: src/shell/screenshare.cpp:148
+#: src/shell/screenshare.cpp:222
+msgid "An app"
+msgstr "某个应用"
+
+#: src/shell/access.cpp:172
+msgid "Allow “%1” access?"
+msgstr "要允许“%1”访问吗？"
+
+#: src/shell/access.cpp:286
+msgid "+%1 more"
+msgstr "+%1 个"
+
+#: src/shell/access.cpp:348
+msgid "Connected. It's in Files now."
+msgstr "已连接。现在可以在文件管理器中找到它。"
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk: %1"
+msgstr "无法打开磁盘：%1"
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk."
+msgstr "无法打开磁盘。"
+
+#: src/shell/appmenus.cpp:841
+#: src/shell/appmenus.cpp:873
+#: src/shell/spotlight.cpp:294
+msgid "Application"
+msgstr "应用"
+
+#: src/shell/appmenus.cpp:1085
+#: src/shell/appmenus.cpp:1085
+msgid "Open…"
+msgstr "打开…"
+
+#: src/shell/appmenus.cpp:1088
+msgid "Save As…"
+msgstr "存储为…"
+
+#: src/shell/appmenus.cpp:1089
+msgid "Print…"
+msgstr "打印…"
+
+#: src/shell/appmenus.cpp:1122
+msgid "Find…"
+msgstr "查找…"
+
+#: src/shell/appmenus.cpp:1128
+msgid "Reload"
+msgstr "重新载入"
+
+#: src/shell/appmenus.cpp:1131
+msgid "Zoom In"
+msgstr "放大"
+
+#: src/shell/appmenus.cpp:1132
+msgid "Zoom Out"
+msgstr "缩小"
+
+#: src/shell/appmenus.cpp:1133
+msgid "Actual Size"
+msgstr "实际大小"
+
+#: src/shell/appmenus.cpp:1144
+msgid "Unzoom"
+msgstr "取消缩放"
+
+#: src/shell/appmenus.cpp:1149
+msgid "Bring All to Front"
+msgstr "前置全部窗口"
+
+#: src/shell/appmenus.cpp:1179
+#: src/shell/appmenus.cpp:1180
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+#: src/shell/auth.cpp:244
+msgid "Authentication Required"
+msgstr "需要认证"
+
+#: src/shell/auth.cpp:245
+msgid "An application wants to make changes. Enter your password to allow this."
+msgstr "某个应用想要进行更改。输入你的密码以允许此操作。"
+
+#: src/shell/auth.cpp:280
+msgid "Incorrect password. Try again."
+msgstr "密码不正确。请再试一次。"
+
+#: src/shell/auth.cpp:346
+msgid "Administrator Password"
+msgstr "管理员密码"
+
+#: src/shell/auth.cpp:349
+msgid "A command in Terminal needs your password to make changes."
+msgstr "终端中的一个命令需要你的密码才能进行更改。"
+
+#: src/shell/screenshare.cpp:43
+msgid "Built-in Display"
+msgstr "内建显示器"
+
+#: src/shell/screenshare.cpp:44
+#: src/shell/shell.cpp:1705
+msgid "Display"
+msgstr "显示器"
+
+#: src/shell/screenshare.cpp:56
+msgid "Untitled Window"
+msgstr "未命名窗口"
+
+#: src/shell/screenshare.cpp:256
+msgid "Install xdg-desktop-portal-wlr, then log in again."
+msgstr "请安装 xdg-desktop-portal-wlr，然后重新登录。"
+
+#: src/shell/spotlight.cpp:45
+#: src/shell/spotlight.cpp:335
+msgid "Actions"
+msgstr "操作"
+
+#: src/shell/spotlight.cpp:46
+#: src/shell/spotlight.cpp:274
+#: src/shell/spotlight.cpp:337
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: src/shell/spotlight.cpp:76
+msgid "Mission Control"
+msgstr "Mission Control"
+
+#: src/shell/spotlight.cpp:77
+msgid "Apps (Launchpad)"
+msgstr "应用（Launchpad）"
+
+#: src/shell/spotlight.cpp:78
+msgid "Notification Center"
+msgstr "通知中心"
+
+#: src/shell/spotlight.cpp:81
+msgid "New Terminal Window"
+msgstr "新建终端窗口"
+
+#: src/shell/spotlight.cpp:82
+msgid "Take Screenshot"
+msgstr "截屏"
+
+#: src/shell/spotlight.cpp:278
+msgid "Calculator · Return to copy"
+msgstr "计算器 · 按 Return 键拷贝"
+
+#: src/shell/spotlight.cpp:321
+msgid "Action"
+msgstr "操作"
+
+#: src/shell/spotlight.cpp:332
+msgid "Calculator"
+msgstr "计算器"
+
+#: src/shell/spotlight.cpp:353
+msgid "Copied"
+msgstr "已拷贝"
+
+#: src/shell/spotlight.cpp:584
+msgid "Spotlight Search"
+msgstr "Spotlight 搜索"
+
+#: src/shell/spotlight.cpp:584
+msgid "Search Clipboard"
+msgstr "搜索剪贴板"
+
+#: src/shell/spotlight.cpp:618
+msgid "The clipboard is empty"
+msgstr "剪贴板为空"
+
+msgid "Record Screen"
+msgstr "录制屏幕"

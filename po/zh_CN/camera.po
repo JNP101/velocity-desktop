@@ -1,0 +1,110 @@
+# Velocity OS: zh_CN (camera). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# the synthetic camera of VELOCITY_CAMERA_TEST=1 (src/apps/camera/capture.h)
+msgid "Test Camera"
+msgstr "测试摄像头"
+
+# file name of a photo (i18n::strftime), as compositor.po's screenshot names
+msgid "Photo %Y-%m-%d at %H.%M.%S"
+msgstr "照片 %Y-%m-%d %H.%M.%S"
+
+# ---- menus and buttons
+msgid "Take Photo"
+msgstr "拍照"
+
+msgid "Show in Files"
+msgstr "在文件管理器中显示"
+
+msgid "Show Photos Folder"
+msgstr "显示照片文件夹"
+
+msgid "Mirror"
+msgstr "镜像"
+
+msgid "3-Second Countdown"
+msgstr "3 秒倒计时"
+
+# the menu that lists the cameras (FaceTime's Video menu)
+msgid "Video"
+msgstr "视频"
+
+msgid "No Camera"
+msgstr "无摄像头"
+
+msgid "Choose a Camera"
+msgstr "选择摄像头"
+
+msgid "Open Privacy & Security"
+msgstr "打开隐私与安全性"
+
+# ---- the toolbar's subtitle and the photo strip
+msgid "%1 photo"
+msgstr "%1 张照片"
+
+msgid "%1 photos"
+msgstr "%1 张照片"
+
+msgid "No Photos"
+msgstr "没有照片"
+
+msgid "The photos you take appear here."
+msgstr "你拍摄的照片会显示在这里。"
+
+# ---- what the preview says without a picture
+msgid "No Camera Connected"
+msgstr "未连接摄像头"
+
+msgid "Starting “%1”…"
+msgstr "正在启动“%1”…"
+
+msgid "Connect a camera to your computer. It appears here as soon as it is plugged in."
+msgstr "请将摄像头连接到电脑。插入后它会立即显示在这里。"
+
+msgid "“%1” was disconnected. Connect a camera to your computer to continue."
+msgstr "“%1”已断开连接。请将摄像头连接到电脑以继续。"
+
+msgid "The Camera Is in Use"
+msgstr "摄像头正在使用中"
+
+msgid "Another app is using “%1”. Quit that app, then try again."
+msgstr "另一个应用正在使用“%1”。请退出该应用，然后重试。"
+
+msgid "Camera Access Denied"
+msgstr "摄像头访问被拒绝"
+
+msgid "You don't have permission to use “%1”. An administrator can add you to the “video” group."
+msgstr "你没有使用“%1”的权限。管理员可以将你添加到“video”群组。"
+
+msgid "Camera Access Is Turned Off"
+msgstr "摄像头访问已关闭"
+
+msgid "This app isn't allowed to use the camera. You can allow it in System Settings ▸ Privacy & Security ▸ Camera."
+msgstr "此应用不允许使用摄像头。你可以在“系统设置 ▸ 隐私与安全性 ▸ 摄像头”中允许。"
+
+msgid "This Camera Isn't Supported"
+msgstr "不支持此摄像头"
+
+msgid "“%1” doesn't offer a picture format Camera can show (YUYV)."
+msgstr "“%1”不提供相机可显示的图像格式（YUYV）。"
+
+msgid "The Camera Isn't Sending Pictures"
+msgstr "摄像头没有传送画面"
+
+msgid "“%1” is on but sends nothing. If it has a privacy shutter or switch, open it."
+msgstr "“%1”已打开，但没有传送任何画面。如果它有隐私遮板或开关，请将其打开。"
+
+msgid "The Camera Couldn't Be Started"
+msgstr "无法启动摄像头"
+
+# ---- alerts
+msgid "The photo couldn't be saved."
+msgstr "无法存储照片。"
+
+msgid "“%1” couldn't be written: %2"
+msgstr "无法写入“%1”：%2"
+
+msgid "The photo couldn't be moved to the Trash."
+msgstr "无法将照片移到废纸篓。"

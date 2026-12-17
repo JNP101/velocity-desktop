@@ -62,9 +62,9 @@ protected:
         }
         wantFull_ = !window;
         setTitle(tr("Setup Assistant"));
-        th_ = i18n::thai();
+        lang_ = i18n::lang();
         region_ = kbd::region();
-        if (region_.empty()) region_ = th_ ? "th_TH.UTF-8" : "en_US.UTF-8";
+        if (region_.empty()) region_ = i18n::locale(lang_);
         zone_ = inst::currentZone();
         if (zone_.empty()) zone_ = "Asia/Bangkok";
         zone0_ = zone_;
@@ -102,7 +102,7 @@ private:
     int page_ = PHello;
     bool wantFull_ = false;
     float statusAt_ = -10;
-    bool th_ = false;
+    i18n::Lang lang_ = i18n::Lang::En;
     std::string region_, zone_, zone0_;
     std::vector<std::string> layouts_;
     int look_ = 2;
@@ -174,13 +174,14 @@ private:
         }
         return out;
     }
-    void setLanguage(bool th) {
-        th_ = th;
-        i18n::setLang(th ? i18n::Lang::Th : i18n::Lang::En);
-        settings().setStr("language", th ? "th" : "en");
+    void setLanguage(i18n::Lang l) {
+        lang_ = l;
+        bool th = l == i18n::Lang::Th;
+        i18n::setLang(l);
+        settings().setStr("language", i18n::code(l));
         saveSettings();
         // the region follows the language until it is chosen
-        region_ = th ? "th_TH.UTF-8" : "en_US.UTF-8";
+        region_ = i18n::locale(l);
         if (th && std::find(layouts_.begin(), layouts_.end(), "th") == layouts_.end()) layouts_.push_back("th");
         languageChanged();
     }
@@ -492,8 +493,12 @@ void Setup::build(ui::Node& root, bool focused) {
 // ---------------------------------------------------------------- the pages
 void Setup::buildLanguage(ui::Node& root, const Rect& C) {
     float w = std::min(440.f, C.w), x = C.cx() - w / 2;
-    choiceRow(root, {x, C.y + 6, w, 52}, "lang:en", "English", "English", !th_, false);
-    choiceRow(root, {x, C.y + 66, w, 52}, "lang:th", "ไทย", "Thai", th_, false);
+    // each language by its own name, with its English name under it
+    static const char* const english[i18n::kLangCount] = {"English", "Thai", "Vietnamese", "Chinese (Simplified)",
+                                                          "Japanese"};
+    for (int l = 0; l < i18n::kLangCount; l++)
+        choiceRow(root, {x, C.y + 6 + l * 58.f, w, 50}, std::string("lang:") + i18n::code((i18n::Lang)l),
+                  i18n::nativeName((i18n::Lang)l), english[l], lang_ == (i18n::Lang)l, false);
 }
 
 void Setup::buildRegion(ui::Node& root, const Rect& C) {
@@ -727,7 +732,7 @@ void Setup::click(const std::string& hit, bool dbl) {
         if (page_ == PWelcome) finish();
         else go(page_ + 1);
     } else if (hit == "back") go(page_ - 1);
-    else if (hit == "lang:en" || hit == "lang:th") setLanguage(hit == "lang:th");
+    else if (i18n::Lang l; hit.rfind("lang:", 0) == 0 && i18n::parse(hit.substr(5), &l)) setLanguage(l);
     else if (hit.rfind("rg:", 0) == 0) {
         region_ = hit.substr(3);
         if (dbl) go(page_ + 1);

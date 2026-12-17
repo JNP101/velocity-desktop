@@ -1,0 +1,25 @@
+# Velocity OS: vi (forcequit). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "If an app doesn't respond for a while, select its name and click Force Quit."
+msgstr "Nếu một ứng dụng không phản hồi trong một lúc, hãy chọn tên của nó và nhấp vào Buộc thoát."
+
+msgid "No apps are open"
+msgstr "Không có ứng dụng nào đang mở"
+
+msgid "Relaunch"
+msgstr "Mở lại"
+
+msgid "You can open this window by pressing Option-Command-Esc."
+msgstr "Bạn có thể mở cửa sổ này bằng cách nhấn Option-Command-Esc."
+
+msgid "Do you want to relaunch “%1”?"
+msgstr "Bạn có muốn mở lại “%1” không?"
+
+msgid "Do you want to force %1 app to quit?"
+msgstr "Bạn có muốn buộc thoát %1 ứng dụng không?"
+
+msgid "Do you want to force %1 apps to quit?"
+msgstr "Bạn có muốn buộc thoát %1 ứng dụng không?"

@@ -541,7 +541,7 @@ msgstr "ไม่มีแอปที่ตั้งไว้ให้เปิ
 
 #: src/apps/files/ops.cpp:266
 msgid "The application isn't installed any more."
-msgstr "ไม่ได้ติดตั้งแอปนี้แล้ว"
+msgstr "ไม่มีแอปนี้ในเครื่องแล้ว"
 
 #: src/apps/files/ops.cpp:308
 #: src/apps/files/ops.cpp:320
@@ -698,10 +698,10 @@ msgid "Delete Immediately…"
 msgstr "ลบทันที…"
 
 msgid "Copy “%1” as Pathname"
-msgstr "คัดลอก “%1” เป็นชื่อพาธ"
+msgstr "คัดลอกพาธของ “%1”"
 
 msgid "Copy as Pathname"
-msgstr "คัดลอกเป็นชื่อพาธ"
+msgstr "คัดลอกพาธ"
 
 msgid "Move Item Here"
 msgstr "ย้ายรายการมาที่นี่"
@@ -767,11 +767,11 @@ msgstr "การแทนที่จะย้ายโฟลเดอร์ท
 
 #: src/apps/files/main.cpp:1083
 msgid "Do you want to replace it with the one you're moving?"
-msgstr "ต้องการแทนที่ด้วยรายการที่กำลังย้ายหรือไม่"
+msgstr "ต้องการแทนที่ด้วยรายการที่กำลังย้ายไหม"
 
 #: src/apps/files/main.cpp:1083
 msgid "Do you want to replace it with the one you're copying?"
-msgstr "ต้องการแทนที่ด้วยรายการที่กำลังคัดลอกหรือไม่"
+msgstr "ต้องการแทนที่ด้วยรายการที่กำลังคัดลอกไหม"
 
 #: src/apps/files/main.cpp:1085
 msgid "The one there is older (%1)."
@@ -855,11 +855,11 @@ msgstr "%1 จาก %2 รายการ"
 
 #: src/apps/files/main.cpp:1190
 msgid "The action couldn't be redone."
-msgstr "ไม่สามารถทำซ้ำการกระทำนี้ได้"
+msgstr "ทำซ้ำการกระทำนี้ไม่ได้"
 
 #: src/apps/files/main.cpp:1190
 msgid "The action couldn't be undone."
-msgstr "ไม่สามารถเลิกทำการกระทำนี้ได้"
+msgstr "เลิกทำการกระทำนี้ไม่ได้"
 
 #: src/apps/files/main.cpp:1694
 msgid "Invert Selection"
@@ -871,7 +871,7 @@ msgstr "“%1”: %2"
 
 #: src/apps/files/ops.cpp:575
 msgid "“%1” couldn't be replaced: %2"
-msgstr "ไม่สามารถแทนที่ “%1” ได้: %2"
+msgstr "แทนที่ “%1” ไม่ได้: %2"
 
 #: src/apps/files/undo.cpp:136
 msgid "“%1” isn't in the Trash any more."
@@ -891,11 +891,11 @@ msgstr "เลิกทำการเปลี่ยนชื่อ"
 
 #: src/apps/files/undo.cpp:239
 msgid "Redo New Folder"
-msgstr "ทำซ้ำโฟลเดอร์ใหม่"
+msgstr "ทำซ้ำการสร้างโฟลเดอร์ใหม่"
 
 #: src/apps/files/undo.cpp:239
 msgid "Undo New Folder"
-msgstr "เลิกทำโฟลเดอร์ใหม่"
+msgstr "เลิกทำการสร้างโฟลเดอร์ใหม่"
 
 #: src/apps/files/undo.cpp:240
 msgid "Redo Move to Trash"
@@ -1099,7 +1099,7 @@ msgid "“%1” couldn't be expanded: %2"
 msgstr "แตกไฟล์ “%1” ไม่ได้: %2"
 
 msgid "It isn't an archive Files can open."
-msgstr "ไม่ใช่ไฟล์บีบอัดที่ Files เปิดได้"
+msgstr "ไม่ใช่ไฟล์บีบอัดที่ตัวจัดการไฟล์เปิดได้"
 
 msgid "The archive is protected by a password."
 msgstr "ไฟล์บีบอัดนี้มีรหัสผ่านป้องกัน"
@@ -1143,7 +1143,7 @@ msgstr "%1 บรรทัด"
 
 # Files ▸ Settings… (prefs.cpp)
 msgid "Sidebar"
-msgstr "แถบด้านข้าง"
+msgstr "แถบข้าง"
 
 msgid "New windows open"
 msgstr "หน้าต่างใหม่เปิดที่"
@@ -1161,13 +1161,13 @@ msgid "The Current Folder"
 msgstr "โฟลเดอร์ปัจจุบัน"
 
 msgid "Hidden places can still be opened from the Go menu."
-msgstr "ที่ที่ซ่อนไว้ยังเปิดได้จากเมนู ไปที่"
+msgstr "ตำแหน่งที่ซ่อนไว้ยังเปิดได้จากเมนู “ไปที่”"
 
 msgid "System Disk"
 msgstr "ดิสก์ระบบ"
 
 msgid "Other Disks"
-msgstr "ดิสก์อื่นๆ"
+msgstr "ดิสก์อื่น ๆ"
 
 msgid "Servers"
 msgstr "เซิร์ฟเวอร์"
@@ -1215,4 +1215,4 @@ msgid "…and %1 more."
 msgstr "…และอีก %1 รายการ"
 
 msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
-msgstr "ยังไม่ได้ทำอะไรกับรายการนี้ ปิดไฟล์ในโปรแกรมที่ใช้อยู่ (หรือออกจากโปรแกรมนั้น) แล้วลองอีกครั้ง"
+msgstr "ยังไม่มีอะไรเปลี่ยนแปลง ปิดไฟล์ในโปรแกรมที่ใช้อยู่ (หรือปิดโปรแกรมนั้น) แล้วลองอีกครั้ง"

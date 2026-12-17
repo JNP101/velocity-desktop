@@ -1,0 +1,85 @@
+# Velocity OS: ja (setup). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Setup Assistant"
+msgstr "設定アシスタント"
+
+msgid "Get Started"
+msgstr "始める"
+
+msgid "Select Your Language"
+msgstr "言語を選択"
+
+msgid "Menus, apps and messages use it."
+msgstr "メニュー、アプリ、メッセージで使われます。"
+
+msgid "Select Your Country or Region"
+msgstr "国または地域を選択"
+
+msgid "Dates, times, numbers and money are written its way."
+msgstr "日付、時刻、数値、通貨がその地域の形式で表示されます。"
+
+msgid "Make Velocity OS work for you. You can change these, and more, in System Settings."
+msgstr "Velocity OS を自分好みに設定しましょう。これらの設定やそのほかの設定は、システム設定で変更できます。"
+
+msgid "Data & Privacy"
+msgstr "データとプライバシー"
+
+msgid "Velocity OS is designed to protect your information."
+msgstr "Velocity OS はあなたの情報を守るように設計されています。"
+
+msgid "Written and Spoken Languages"
+msgstr "書き言葉と話し言葉"
+
+msgid "The keyboard layouts you type with. Switch between them with Super+Space."
+msgstr "入力に使うキーボード配列です。Super+Space で切り替えます。"
+
+msgid "Select Your Time Zone"
+msgstr "時間帯を選択"
+
+msgid "Click your area on the map, or search for a city."
+msgstr "地図上で地域をクリックするか、都市を検索してください。"
+
+msgid "Choose Your Look"
+msgstr "外観を選択"
+
+msgid "Select an appearance. You can change it later in System Settings."
+msgstr "外観を選択してください。あとでシステム設定で変更できます。"
+
+msgid "Your computer is ready. Everything you chose is in System Settings, if you change your mind."
+msgstr "コンピュータの準備ができました。選んだ内容は、気が変わったらすべてシステム設定で変更できます。"
+
+msgid "Fewer moving effects on the screen."
+msgstr "画面上の動きのある効果を減らします。"
+
+msgid "Stronger edges and colors."
+msgstr "境界線と色をくっきりさせます。"
+
+msgid "Larger text"
+msgstr "大きな文字"
+
+msgid "Text a quarter bigger everywhere."
+msgstr "すべての文字を 4 分の 1 大きくします。"
+
+msgid "Your files stay on this computer"
+msgstr "ファイルはこのコンピュータに保存されたまま"
+
+msgid "Velocity OS doesn't send your documents, photos or messages anywhere."
+msgstr "Velocity OS があなたの書類、写真、メッセージをどこかに送ることはありません。"
+
+msgid "No analytics"
+msgstr "分析データの収集なし"
+
+msgid "Nothing about how you use the computer is collected or shared."
+msgstr "コンピュータの使い方に関する情報は一切収集・共有されません。"
+
+msgid "You choose what apps can use"
+msgstr "アプリが使えるものは自分で選べます"
+
+msgid "Apps ask before they use the camera, microphone or your files. Privacy & Security has the list."
+msgstr "アプリはカメラ、マイク、ファイルを使う前に確認を求めます。一覧は「プライバシーとセキュリティ」にあります。"
+
+msgid "Used when you log in"
+msgstr "ログイン時に使用"

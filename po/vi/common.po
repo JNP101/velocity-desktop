@@ -1,0 +1,264 @@
+# Velocity OS: Thai (common: libsphere's base menus, app names, words every part uses).
+# Glossary and style: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Files"
+msgstr "Tệp"
+
+# Spotlight: the group of file results (not the app)
+msgctxt "search results"
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "System Settings"
+msgstr "Cài đặt hệ thống"
+
+msgid "Activity Monitor"
+msgstr "Theo dõi hoạt động"
+
+msgid "Preview"
+msgstr "Xem trước"
+
+msgid "Calculator"
+msgstr "Máy tính"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "About %1"
+msgstr "Giới thiệu về %1"
+
+msgid "Settings…"
+msgstr "Cài đặt…"
+
+msgid "Hide %1"
+msgstr "Ẩn %1"
+
+msgid "Hide Others"
+msgstr "Ẩn ứng dụng khác"
+
+msgid "Show All"
+msgstr "Hiện tất cả"
+
+msgid "Quit %1"
+msgstr "Thoát %1"
+
+msgid "Window"
+msgstr "Cửa sổ"
+
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+msgid "Zoom"
+msgstr "Thu phóng"
+
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "%1 Help"
+msgstr "Trợ giúp %1"
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgctxt "menu"
+msgid "View"
+msgstr "Xem"
+
+msgid "Go"
+msgstr "Đi"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgid "Find"
+msgstr "Tìm"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+msgid "Allow"
+msgstr "Cho phép"
+
+msgid "Don't Allow"
+msgstr "Không cho phép"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Force Quit"
+msgstr "Buộc thoát"
+
+msgid "New Window"
+msgstr "Cửa sổ mới"
+
+msgid "Enter Full Screen"
+msgstr "Vào toàn màn hình"
+
+msgid "Exit Full Screen"
+msgstr "Thoát toàn màn hình"
+
+msgid "Trash"
+msgstr "Thùng rác"
+
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "Downloads"
+msgstr "Tải về"
+
+msgid "Applications"
+msgstr "Ứng dụng"
+
+msgid "Home"
+msgstr "Nhà"
+
+msgid "Music"
+msgstr "Nhạc"
+
+msgid "Pictures"
+msgstr "Hình ảnh"
+
+msgid "Movies"
+msgstr "Phim"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Kind"
+msgstr "Loại"
+
+msgid "Date Modified"
+msgstr "Ngày sửa đổi"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "None"
+msgstr "Không có"
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Untitled"
+msgstr "Không tiêu đề"
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "%1 item"
+msgstr "%1 mục"
+
+msgid "%1 items"
+msgstr "%1 mục"
+
+msgid "%1 of %2"
+msgstr "%1 trên %2"
+
+msgid "Today at %1"
+msgstr "Hôm nay lúc %1"
+
+msgid "Yesterday at %1"
+msgstr "Hôm qua lúc %1"
+
+msgid "%b %-d, %Y at %H:%M"
+msgstr "%-d %b, %Y lúc %H:%M"
+
+msgid "%A, %B %-d, %Y at %H:%M"
+msgstr "%A, %-d %B, %Y lúc %H:%M"
+
+msgid "English"
+msgstr "Tiếng Anh"
+
+msgid "Thai"
+msgstr "Tiếng Thái"
+
+msgid "Stopping…"
+msgstr "Đang dừng…"
+
+# an app's own settings window (sphere/prefs.cpp): "Files Settings"
+msgid "%1 Settings"
+msgstr "Cài đặt %1"

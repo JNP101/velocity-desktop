@@ -1,0 +1,10 @@
+# Velocity OS: ja (about). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "About This Computer"
+msgstr "このコンピュータについて"
+
+msgid "More Info…"
+msgstr "詳しい情報…"

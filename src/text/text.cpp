@@ -1,4 +1,5 @@
 #include "text/text.h"
+#include "sphere/i18n.h"
 #include <fontconfig/fontconfig.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H
@@ -163,7 +164,9 @@ int TextSystem::emojiFace() {
 }
 
 int TextSystem::fallbackFace(uint32_t cp, int weight) {
-    uint64_t key = (uint64_t)cp << 16 | (uint32_t)weight;
+    // Han is Japanese's own when the user interface is Japanese (the glyphs differ from Chinese's)
+    const bool jaUi = i18n::lang() == i18n::Lang::Ja;
+    uint64_t key = (uint64_t)cp << 17 | (uint64_t)jaUi << 16 | (uint32_t)weight;
     if (auto it = fallbackFor_.find(key); it != fallbackFor_.end()) return it->second;
     int found = -1;
     // the script's language, so per-language rules (and the right Han variant...) apply
@@ -171,7 +174,7 @@ int TextSystem::fallbackFace(uint32_t cp, int weight) {
                      : cp >= 0x1780 && cp < 0x1800 ? "km" : cp >= 0x1000 && cp < 0x10A0 ? "my"
                      : cp >= 0x3040 && cp < 0x3100 ? "ja" : cp >= 0xAC00 && cp < 0xD7B0 ? "ko"
                      : (cp >= 0x4E00 && cp < 0xA000) || (cp >= 0x3400 && cp < 0x4DC0) || (cp >= 0x3000 && cp < 0x3040)
-                       || (cp >= 0xFF00 && cp < 0xFFF0) ? "zh-cn" : nullptr;
+                       || (cp >= 0xFF00 && cp < 0xFFF0) ? (jaUi ? "ja" : "zh-cn") : nullptr;
     // Velocity OS's cascade: Google Sans (Thai and most other scripts), Noto Sans Thai, then
     // Noto Sans CJK for Han / kana / Hangul
     const char* cjk = !lang ? nullptr : !strcmp(lang, "ja") ? "Noto Sans CJK JP" : !strcmp(lang, "ko")

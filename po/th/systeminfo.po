@@ -316,7 +316,7 @@ msgstr "ไบต์"
 
 #: src/apps/systeminfo/report.cpp:787
 msgid "Optical Drive"
-msgstr "ไดรฟ์แผ่นดิสก์"
+msgstr "ไดรฟ์ CD/DVD"
 
 #: src/apps/systeminfo/report.cpp:787
 msgid "Memory Card"
@@ -425,7 +425,7 @@ msgstr "เครื่องนี้ไม่มีบลูทูธ"
 
 #: src/apps/systeminfo/report.cpp:994
 msgid "Charge"
-msgstr "ประจุ"
+msgstr "ระดับแบตเตอรี่"
 
 #: src/apps/systeminfo/report.cpp:995
 msgid "Charged"

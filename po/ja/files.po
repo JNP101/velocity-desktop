@@ -1,0 +1,1218 @@
+# Velocity OS: ja (files). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/files/common.cpp:52
+msgid "Zero bytes"
+msgstr "0バイト"
+
+#: src/apps/files/info.cpp:40
+msgid "General:"
+msgstr "一般："
+
+#: src/apps/files/info.cpp:40
+msgid "More Info:"
+msgstr "詳細情報："
+
+#: src/apps/files/info.cpp:40
+msgid "Name & Extension:"
+msgstr "名前と拡張子："
+
+#: src/apps/files/info.cpp:40
+msgid "Comments:"
+msgstr "コメント："
+
+#: src/apps/files/info.cpp:41
+msgid "Open with:"
+msgstr "このアプリで開く："
+
+#: src/apps/files/info.cpp:41
+msgid "Preview:"
+msgstr "プレビュー："
+
+#: src/apps/files/info.cpp:41
+msgid "Sharing & Permissions:"
+msgstr "共有とアクセス権："
+
+#: src/apps/files/info.cpp:50
+msgid "Read & Write"
+msgstr "読み/書き"
+
+#: src/apps/files/info.cpp:50
+msgid "Read only"
+msgstr "読み出しのみ"
+
+#: src/apps/files/info.cpp:50
+msgid "Write only (Drop Box)"
+msgstr "書き込みのみ（ドロップボックス）"
+
+#: src/apps/files/info.cpp:50
+msgid "No Access"
+msgstr "アクセス不可"
+
+#: src/apps/files/info.cpp:99
+msgid "%1 Info"
+msgstr "%1の情報"
+
+#: src/apps/files/info.cpp:172
+msgid "Comments can't be saved here (%1)."
+msgstr "ここにはコメントを保存できません（%1）。"
+
+#: src/apps/files/info.cpp:238
+msgid "The item couldn't be changed: %1"
+msgstr "項目を変更できませんでした：%1"
+
+#: src/apps/files/info.cpp:246
+msgid "All documents of the kind “%1” now open with %2."
+msgstr "種類が「%1」のすべての書類が%2で開くようになりました。"
+
+#: src/apps/files/info.cpp:249
+msgid "The default couldn't be changed."
+msgstr "デフォルトのアプリを変更できませんでした。"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:350
+msgid "Kind:"
+msgstr "種類："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:355
+#: src/apps/files/info.cpp:360
+msgid "Size:"
+msgstr "サイズ："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:362
+msgid "Where:"
+msgstr "場所："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:363
+msgid "Created:"
+msgstr "作成日："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:364
+msgid "Modified:"
+msgstr "変更日："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:372
+msgid "Dimensions:"
+msgstr "寸法："
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:373
+msgid "Last opened:"
+msgstr "最後に開いた日："
+
+#: src/apps/files/info.cpp:317
+#: src/apps/files/main.cpp:905
+msgid "Modified: %1"
+msgstr "変更日：%1"
+
+#: src/apps/files/info.cpp:323
+msgid "Add Tags…"
+msgstr "タグを追加…"
+
+#: src/apps/files/info.cpp:349
+msgid "Volume"
+msgstr "ボリューム"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 item"
+msgstr "%1項目、ディスク上の%2"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 items"
+msgstr "%1項目、ディスク上の%2"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 byte (%2 on disk)"
+msgstr "%1バイト（ディスク上の%2）"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 bytes (%2 on disk)"
+msgstr "%1バイト（ディスク上の%2）"
+
+#: src/apps/files/info.cpp:366
+msgid "Stationery pad"
+msgstr "ひな形"
+
+#: src/apps/files/info.cpp:368
+msgid "Locked"
+msgstr "ロック"
+
+#: src/apps/files/info.cpp:380
+msgid "Hide extension"
+msgstr "拡張子を隠す"
+
+#: src/apps/files/info.cpp:393
+#: src/apps/files/info.cpp:484
+#: src/apps/files/main.cpp:952
+msgid "%1 (default)"
+msgstr "%1（デフォルト）"
+
+#: src/apps/files/info.cpp:401
+msgid "Use this application to open all documents like this one."
+msgstr "このアプリを使って、これと同じ種類の書類をすべて開きます。"
+
+#: src/apps/files/info.cpp:408
+msgid "Change All…"
+msgstr "すべてを変更…"
+
+#: src/apps/files/info.cpp:420
+msgid "You can read and write"
+msgstr "読み書きできます"
+
+#: src/apps/files/info.cpp:420
+msgid "You can only read"
+msgstr "読み出しのみできます"
+
+#: src/apps/files/info.cpp:420
+msgid "You have no access"
+msgstr "アクセス権がありません"
+
+#: src/apps/files/info.cpp:428
+msgid "Privilege"
+msgstr "アクセス権"
+
+#: src/apps/files/info.cpp:433
+msgid "%1 (Me)"
+msgstr "%1（自分）"
+
+#: src/apps/files/info.cpp:437
+msgid "everyone"
+msgstr "全員"
+
+#: src/apps/files/main.cpp:49
+msgid "Favorites"
+msgstr "よく使う項目"
+
+#: src/apps/files/main.cpp:58
+msgid "Locations"
+msgstr "場所"
+
+#: src/apps/files/main.cpp:292
+msgid "Choose a Folder"
+msgstr "フォルダを選択"
+
+#: src/apps/files/main.cpp:444
+msgid "The name “%1” can't be used."
+msgstr "名前「%1」は使用できません。"
+
+#: src/apps/files/main.cpp:454
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr "「%1」はすでに存在します。置き換えますか？"
+
+#: src/apps/files/main.cpp:455
+msgid "A file with the same name already exists in “%1”. Replacing it will overwrite its current contents."
+msgstr "「%1」に同じ名前のファイルがすでにあります。置き換えると、現在の内容は上書きされます。"
+
+#: src/apps/files/main.cpp:492
+msgid "Save As:"
+msgstr "保存名："
+
+#: src/apps/files/main.cpp:539
+msgid "Choose"
+msgstr "選択"
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be moved."
+msgstr "項目を移動できませんでした。"
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be copied."
+msgstr "項目をコピーできませんでした。"
+
+#: src/apps/files/main.cpp:745
+msgid "“%1” can't be opened."
+msgstr "「%1」を開けません。"
+
+#: src/apps/files/main.cpp:752
+msgid "“%1” is in the Trash."
+msgstr "「%1」はゴミ箱に入っています。"
+
+#: src/apps/files/main.cpp:752
+msgid "To use this item, first drag it out of the Trash (or use Put Back)."
+msgstr "この項目を使用するには、まずゴミ箱から外にドラッグしてください（または「戻す」を使用）。"
+
+#: src/apps/files/main.cpp:758
+msgid "The document “%1” couldn't be opened."
+msgstr "書類「%1」を開けませんでした。"
+
+#: src/apps/files/main.cpp:796
+msgid "“%1” can't be renamed."
+msgstr "「%1」の名前を変更できません。"
+
+#: src/apps/files/main.cpp:808
+#: src/apps/files/ops.cpp:87
+msgid "The folder couldn't be created."
+msgstr "フォルダを作成できませんでした。"
+
+#: src/apps/files/main.cpp:821
+#: src/apps/files/main.cpp:1571
+msgid "The items couldn't be moved to the Trash."
+msgstr "項目をゴミ箱に入れられませんでした。"
+
+#: src/apps/files/main.cpp:830
+msgid "The item couldn't be put back."
+msgstr "項目を元の場所に戻せませんでした。"
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/main.cpp:886
+#: src/apps/files/main.cpp:891
+msgid "Kind: %1"
+msgstr "種類：%1"
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/ops.cpp:189
+msgid "Folder"
+msgstr "フォルダ"
+
+#: src/apps/files/main.cpp:880
+#: src/apps/files/main.cpp:896
+msgid "Contains: %1"
+msgstr "内容：%1"
+
+#: src/apps/files/main.cpp:881
+#: src/apps/files/main.cpp:900
+msgid "Where: %1"
+msgstr "場所：%1"
+
+#: src/apps/files/main.cpp:882
+msgid "Available: %1"
+msgstr "空き：%1"
+
+#: src/apps/files/main.cpp:887
+msgid "ID: %1"
+msgstr "ID：%1"
+
+#: src/apps/files/main.cpp:898
+msgid "Size: %1"
+msgstr "サイズ：%1"
+
+#: src/apps/files/main.cpp:903
+msgid "Originally in: %1"
+msgstr "元の場所：%1"
+
+#: src/apps/files/main.cpp:906
+msgid "(and %1 more selected)"
+msgstr "（ほかに%1項目を選択中）"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste Item"
+msgstr "項目をペースト"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste %1 Items"
+msgstr "%1項目をペースト"
+
+#: src/apps/files/main.cpp:950
+msgid "Open With"
+msgstr "このアプリで開く"
+
+#: src/apps/files/main.cpp:957
+#: src/apps/files/main.cpp:1025
+msgid "Put Back"
+msgstr "戻す"
+
+#: src/apps/files/main.cpp:958
+#: src/apps/files/main.cpp:1025
+msgid "Move to Trash"
+msgstr "ゴミ箱に入れる"
+
+#: src/apps/files/main.cpp:960
+#: src/apps/files/main.cpp:978
+#: src/apps/files/main.cpp:1022
+msgid "Get Info"
+msgstr "情報を見る"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look “%1”"
+msgstr "「%1」をクイックルック"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look %1 Items"
+msgstr "%1項目をクイックルック"
+
+#: src/apps/files/main.cpp:964
+#: src/apps/files/main.cpp:1024
+msgid "Duplicate"
+msgstr "複製"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy “%1”"
+msgstr "「%1」をコピー"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy %1 Items"
+msgstr "%1項目をコピー"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut “%1”"
+msgstr "「%1」をカット"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut %1 Items"
+msgstr "%1項目をカット"
+
+#: src/apps/files/main.cpp:971
+#: src/apps/files/main.cpp:991
+#: src/apps/files/main.cpp:1021
+msgid "New Terminal at Folder"
+msgstr "フォルダに新規ターミナル"
+
+#: src/apps/files/main.cpp:975
+#: src/apps/files/main.cpp:1020
+msgid "New Folder"
+msgstr "新規フォルダ"
+
+#: src/apps/files/main.cpp:984
+msgid "Sort By"
+msgstr "並べ替え"
+
+#: src/apps/files/main.cpp:990
+#: src/apps/files/main.cpp:1037
+msgid "Show Hidden Files"
+msgstr "隠しファイルを表示"
+
+#: src/apps/files/main.cpp:1022
+msgid "Quick Look"
+msgstr "クイックルック"
+
+#: src/apps/files/main.cpp:1033
+msgid "Sort by Name"
+msgstr "名前で並べ替え"
+
+#: src/apps/files/main.cpp:1034
+msgid "Sort by Date Modified"
+msgstr "変更日で並べ替え"
+
+#: src/apps/files/main.cpp:1035
+msgid "Sort by Size"
+msgstr "サイズで並べ替え"
+
+#: src/apps/files/main.cpp:1036
+msgid "Sort by Kind"
+msgstr "種類で並べ替え"
+
+#: src/apps/files/main.cpp:1038
+msgid "Back"
+msgstr "戻る"
+
+#: src/apps/files/main.cpp:1038
+msgid "Forward"
+msgstr "進む"
+
+#: src/apps/files/main.cpp:1039
+msgid "Enclosing Folder"
+msgstr "親フォルダ"
+
+#: src/apps/files/main.cpp:1064
+msgid "The document couldn't be opened."
+msgstr "書類を開けませんでした。"
+
+#: src/apps/files/main.cpp:1106
+msgid "Are you sure you want to permanently erase the item in the Trash?"
+msgstr "ゴミ箱内の項目を完全に消去してもよろしいですか？"
+
+#: src/apps/files/main.cpp:1108
+msgid "You can't undo this action."
+msgstr "この操作は取り消せません。"
+
+#: src/apps/files/main.cpp:1111
+msgid "Some items couldn't be erased."
+msgstr "一部の項目を消去できませんでした。"
+
+#: src/apps/files/main.cpp:1581
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be moved into itself."
+msgstr "「%1」をそれ自体の中に移動することはできません。"
+
+#: src/apps/files/main.cpp:1582
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be copied into itself."
+msgstr "「%1」をそれ自体の中にコピーすることはできません。"
+
+#: src/apps/files/main.cpp:1731
+msgid "Empty"
+msgstr "空にする"
+
+#: src/apps/files/main.cpp:1816
+msgid "The Trash is empty"
+msgstr "ゴミ箱は空です"
+
+#: src/apps/files/main.cpp:1816
+msgid "This folder is empty"
+msgstr "このフォルダは空です"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 item…"
+msgstr "%1項目を移動中…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 items…"
+msgstr "%1項目を移動中…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 item…"
+msgstr "%1項目をコピー中…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 items…"
+msgstr "%1項目をコピー中…"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 item, %2 available"
+msgstr "%1項目、空き%2"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 items, %2 available"
+msgstr "%1項目、空き%2"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected, %3 available"
+msgstr "%2項目中%1項目を選択、空き%3"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected"
+msgstr "%2項目中%1項目を選択"
+
+#: src/apps/files/ops.cpp:57
+msgid "copy"
+msgstr "コピー"
+
+#: src/apps/files/ops.cpp:75
+msgid "A name can't be empty."
+msgstr "名前を空にすることはできません。"
+
+#: src/apps/files/ops.cpp:76
+msgid "The name “%1” is reserved by the system."
+msgstr "名前「%1」はシステムで予約されています。"
+
+#: src/apps/files/ops.cpp:77
+msgid "A name can't contain “/”."
+msgstr "名前に「/」は使用できません。"
+
+#: src/apps/files/ops.cpp:78
+msgid "The name is too long."
+msgstr "名前が長すぎます。"
+
+#: src/apps/files/ops.cpp:85
+msgid "untitled folder"
+msgstr "名称未設定フォルダ"
+
+#: src/apps/files/ops.cpp:101
+msgid "The name “%1” is already taken. Please choose a different name."
+msgstr "名前「%1」はすでに使用されています。別の名前を選択してください。"
+
+#: src/apps/files/ops.cpp:122
+msgid "“%1” can't be moved to the Trash: %2"
+msgstr "「%1」をゴミ箱に入れられません：%2"
+
+#: src/apps/files/ops.cpp:122
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#: src/apps/files/ops.cpp:143
+msgid "Velocity OS doesn't know where “%1” came from."
+msgstr "Velocity OSは「%1」の元の場所がわかりません。"
+
+#: src/apps/files/ops.cpp:144
+msgid "An item named “%1” already exists in “%2”."
+msgstr "「%2」に「%1」という名前の項目がすでにあります。"
+
+#: src/apps/files/ops.cpp:192
+#: src/apps/files/ops.cpp:198
+msgid "Document"
+msgstr "書類"
+
+#: src/apps/files/ops.cpp:223
+msgid "The application couldn't be opened."
+msgstr "アプリを開けませんでした。"
+
+#: src/apps/files/ops.cpp:236
+msgid "There is no application set to open the document “%1”."
+msgstr "書類「%1」を開くアプリが設定されていません。"
+
+#: src/apps/files/ops.cpp:266
+msgid "The application isn't installed any more."
+msgstr "このアプリはもうインストールされていません。"
+
+#: src/apps/files/ops.cpp:308
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be moved: %2"
+msgstr "「%1」を移動できませんでした：%2"
+
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be copied: %2"
+msgstr "「%1」をコピーできませんでした：%2"
+
+#: src/apps/files/quicklook.cpp:319
+msgid "(empty document)"
+msgstr "（空の書類）"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Rendering the document…"
+msgstr "書類をレンダリング中…"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Loading the movie…"
+msgstr "ムービーを読み込み中…"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open in Files"
+msgstr "ファイルで開く"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open with %1"
+msgstr "%1で開く"
+
+#: src/apps/files/quicklook.cpp:399
+msgid "Last modified %1"
+msgstr "最終変更日%1"
+
+
+#. shown in Terminal after a program run from Files ends
+#: src/apps/files/main.cpp:789
+msgid "Process completed"
+msgstr "プロセスが完了しました"
+
+#: src/apps/files/main.cpp:794
+msgid "Terminal couldn't be opened."
+msgstr "ターミナルを開けませんでした。"
+
+msgid "Connect to Server…"
+msgstr "サーバーへ接続…"
+
+msgid "Looking for shared folders…"
+msgstr "共有フォルダを探しています…"
+
+msgid "Looking for computers…"
+msgstr "コンピュータを探しています…"
+
+msgid "Couldn't list what this server shares"
+msgstr "このサーバーの共有内容を一覧表示できませんでした"
+
+msgid "No shared folders"
+msgstr "共有フォルダはありません"
+
+msgid "No computers found"
+msgstr "コンピュータが見つかりません"
+
+msgid "Connect to a share by its address instead."
+msgstr "代わりにアドレスを指定して共有フォルダに接続してください。"
+
+msgid "Computers and NAS that share files on this network show here (SMB, Bonjour, WS-Discovery)."
+msgstr "このネットワークでファイルを共有しているコンピュータやNASがここに表示されます（SMB、Bonjour、WS-Discovery）。"
+
+msgid "Connecting to “%1”…"
+msgstr "「%1」に接続中…"
+
+msgid "There was a problem connecting to the server “%1”."
+msgstr "サーバー「%1」への接続中に問題が発生しました。"
+
+msgid "The login was cancelled."
+msgstr "ログインがキャンセルされました。"
+
+msgid "Can't connect to that address"
+msgstr "そのアドレスに接続できません"
+
+msgid "“%1” couldn't be disconnected."
+msgstr "「%1」の接続を解除できませんでした。"
+
+msgid "“%1” couldn't be ejected."
+msgstr "「%1」を取り出せませんでした。"
+
+msgid "Connect to Server"
+msgstr "サーバーへ接続"
+
+msgid "SMB, NFS, AFP, SFTP, FTP or WebDAV, such as smb://nas.local/share, nfs://server/export or sftp://user@host"
+msgstr "SMB、NFS、AFP、SFTP、FTP、WebDAV（例：smb://nas.local/share、nfs://server/export、sftp://user@host）"
+
+msgid "Recent Servers"
+msgstr "最近使ったサーバー"
+
+msgid "Enter your name and password"
+msgstr "名前とパスワードを入力してください"
+
+msgid "Guest"
+msgstr "ゲスト"
+
+msgid "Registered User"
+msgstr "登録ユーザー"
+
+msgid "Name:"
+msgstr "名前："
+
+msgid "Password:"
+msgstr "パスワード："
+
+msgid "Domain:"
+msgstr "ドメイン："
+
+msgid "Remember this password"
+msgstr "このパスワードを記憶"
+
+msgid "Enter a server address, such as smb://nas.local/share."
+msgstr "サーバーアドレスを入力してください（例：smb://nas.local/share）。"
+
+msgid "“%1” isn't a kind of server Files can connect to. Use SMB, NFS, AFP, SFTP, FTP or WebDAV."
+msgstr "「%1」はファイルが接続できる種類のサーバーではありません。SMB、NFS、AFP、SFTP、FTP、WebDAVのいずれかを使用してください。"
+
+msgid "A server address has no spaces."
+msgstr "サーバーアドレスにスペースは使用できません。"
+
+msgid "The server couldn't be reached."
+msgstr "サーバーに接続できませんでした。"
+
+msgid "The server wasn't found. Check its name, and that this computer is on the same network."
+msgstr "サーバーが見つかりませんでした。名前と、このコンピュータが同じネットワーク上にあることを確認してください。"
+
+msgid "The name or password isn't right, or this user isn't allowed on that share."
+msgstr "名前またはパスワードが正しくないか、このユーザーにはその共有へのアクセスが許可されていません。"
+
+msgid "The server didn't answer."
+msgstr "サーバーが応答しませんでした。"
+
+msgid "This kind of server isn't supported here: install GVFS's backends (gvfs-backends, gvfs-smb, gvfs-nfs...)."
+msgstr "この種類のサーバーはここではサポートされていません。GVFSのバックエンド（gvfs-backends、gvfs-smb、gvfs-nfs...）をインストールしてください。"
+
+msgid "The share is connected, but it can't be opened as a folder: GVFS's FUSE helper (gvfsd-fuse) isn't running."
+msgstr "共有には接続しましたが、フォルダとして開けません。GVFSのFUSEヘルパー（gvfsd-fuse）が実行されていません。"
+
+msgid "It isn't connected."
+msgstr "接続されていません。"
+
+msgid "Shared Folder"
+msgstr "共有フォルダ"
+
+msgid "%1 Volume"
+msgstr "%1ボリューム"
+
+msgid "Delete Immediately…"
+msgstr "すぐに削除…"
+
+msgid "Copy “%1” as Pathname"
+msgstr "「%1」のパス名をコピー"
+
+msgid "Copy as Pathname"
+msgstr "パス名をコピー"
+
+msgid "Move Item Here"
+msgstr "項目をここに移動"
+
+msgid "Move Items Here"
+msgstr "項目をここに移動"
+
+msgid "as Columns"
+msgstr "カラム表示"
+
+msgid "as Gallery"
+msgstr "ギャラリー表示"
+
+msgid "Library"
+msgstr "ライブラリ"
+
+msgid "Are you sure you want to delete “%1”?"
+msgstr "「%1」を削除してもよろしいですか？"
+
+msgid "Are you sure you want to delete these %1 items?"
+msgstr "これらの%1項目を削除してもよろしいですか？"
+
+msgid "This item will be deleted immediately. You can't undo this action."
+msgstr "この項目はすぐに削除されます。この操作は取り消せません。"
+
+msgid "These items will be deleted immediately. You can't undo this action."
+msgstr "これらの項目はすぐに削除されます。この操作は取り消せません。"
+
+msgid "Some items couldn't be deleted."
+msgstr "一部の項目を削除できませんでした。"
+
+msgid "Search:"
+msgstr "検索："
+
+msgid "“%1”"
+msgstr "「%1」"
+
+msgid "Showing the first 2,000"
+msgstr "最初の2,000項目を表示中"
+
+msgid "Empty folder"
+msgstr "空のフォルダ"
+
+msgid "Modified %1"
+msgstr "変更日：%1"
+
+msgid "“%1” is read-only"
+msgstr "「%1」は読み取り専用"
+
+msgid "Windows didn't shut down fully (it was hibernated, or Fast Startup is on), so this drive was opened read-only. Shut Windows down fully to change files on it."
+msgstr "Windowsが完全にシャットダウンされていない（休止状態か、高速スタートアップがオンになっている）ため、このドライブは読み取り専用で開かれました。ファイルを変更するには、Windowsを完全にシャットダウンしてください。"
+#: src/apps/files/main.cpp:1078
+msgid "A folder named “%1” already exists in this location."
+msgstr "この場所には「%1」という名前のフォルダがすでにあります。"
+
+#: src/apps/files/main.cpp:1079
+msgid "An item named “%1” already exists in this location."
+msgstr "この場所には「%1」という名前の項目がすでにあります。"
+
+#: src/apps/files/main.cpp:1081
+msgid "Replacing it moves the folder that's there, and everything in it, to the Trash."
+msgstr "置き換えると、既存のフォルダとその中身はすべてゴミ箱に入れられます。"
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're moving?"
+msgstr "移動中の項目で置き換えますか？"
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're copying?"
+msgstr "コピー中の項目で置き換えますか？"
+
+#: src/apps/files/main.cpp:1085
+msgid "The one there is older (%1)."
+msgstr "既存の項目のほうが古いです（%1）。"
+
+#: src/apps/files/main.cpp:1086
+msgid "The one there is newer (%1)."
+msgstr "既存の項目のほうが新しいです（%1）。"
+
+#: src/apps/files/main.cpp:1087
+msgid "What's there goes to the Trash."
+msgstr "既存の項目はゴミ箱に入れられます。"
+
+#: src/apps/files/main.cpp:1089
+msgid "Stop"
+msgstr "停止"
+
+#: src/apps/files/main.cpp:1089
+msgid "Skip"
+msgstr "スキップ"
+
+#: src/apps/files/main.cpp:1089
+msgid "Keep Both"
+msgstr "両方を残す"
+
+#: src/apps/files/main.cpp:1091
+msgid "Apply to All"
+msgstr "すべてに適用"
+
+#: src/apps/files/main.cpp:1099
+msgid "A few seconds left"
+msgstr "残り数秒"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 second left"
+msgstr "残り約%1秒"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 seconds left"
+msgstr "残り約%1秒"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minute left"
+msgstr "残り約%1分"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minutes left"
+msgstr "残り約%1分"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hour left"
+msgstr "残り約%1時間"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hours left"
+msgstr "残り約%1時間"
+
+#: src/apps/files/main.cpp:1131
+msgid "Moving “%1” to “%2”"
+msgstr "「%1」を「%2」に移動中"
+
+#: src/apps/files/main.cpp:1131
+msgid "Copying “%1” to “%2”"
+msgstr "「%1」を「%2」にコピー中"
+
+#: src/apps/files/main.cpp:1132
+msgid "Moving %1 items to “%2”"
+msgstr "%1項目を「%2」に移動中"
+
+#: src/apps/files/main.cpp:1132
+msgid "Copying %1 items to “%2”"
+msgstr "%1項目を「%2」にコピー中"
+
+#: src/apps/files/main.cpp:1142
+msgid "Waiting for your answer…"
+msgstr "応答を待っています…"
+
+#: src/apps/files/main.cpp:1145
+msgid "%1 of %2 items"
+msgstr "%1/%2項目"
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be redone."
+msgstr "操作をやり直せませんでした。"
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be undone."
+msgstr "操作を取り消せませんでした。"
+
+#: src/apps/files/main.cpp:1694
+msgid "Invert Selection"
+msgstr "選択範囲を反転"
+
+#: src/apps/files/ops.cpp:493
+msgid "“%1”: %2"
+msgstr "「%1」：%2"
+
+#: src/apps/files/ops.cpp:575
+msgid "“%1” couldn't be replaced: %2"
+msgstr "「%1」を置き換えられませんでした：%2"
+
+#: src/apps/files/undo.cpp:136
+msgid "“%1” isn't in the Trash any more."
+msgstr "「%1」はもうゴミ箱にありません。"
+
+#: src/apps/files/undo.cpp:165
+msgid "“%1” couldn't be found."
+msgstr "「%1」が見つかりませんでした。"
+
+#: src/apps/files/undo.cpp:238
+msgid "Redo Rename"
+msgstr "名前の変更をやり直す"
+
+#: src/apps/files/undo.cpp:238
+msgid "Undo Rename"
+msgstr "名前の変更を取り消す"
+
+#: src/apps/files/undo.cpp:239
+msgid "Redo New Folder"
+msgstr "新規フォルダの作成をやり直す"
+
+#: src/apps/files/undo.cpp:239
+msgid "Undo New Folder"
+msgstr "新規フォルダの作成を取り消す"
+
+#: src/apps/files/undo.cpp:240
+msgid "Redo Move to Trash"
+msgstr "ゴミ箱に入れる操作をやり直す"
+
+#: src/apps/files/undo.cpp:240
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱に入れる操作を取り消す"
+
+#: src/apps/files/undo.cpp:241
+msgid "Redo Put Back"
+msgstr "戻す操作をやり直す"
+
+#: src/apps/files/undo.cpp:241
+msgid "Undo Put Back"
+msgstr "戻す操作を取り消す"
+
+#: src/apps/files/undo.cpp:242
+msgid "Redo Duplicate"
+msgstr "複製をやり直す"
+
+#: src/apps/files/undo.cpp:242
+msgid "Undo Duplicate"
+msgstr "複製を取り消す"
+
+#: src/apps/files/undo.cpp:244
+msgid "Redo Move of “%1”"
+msgstr "「%1」の移動をやり直す"
+
+#: src/apps/files/undo.cpp:244
+msgid "Undo Move of “%1”"
+msgstr "「%1」の移動を取り消す"
+
+#: src/apps/files/undo.cpp:245
+msgid "Redo Move of %1 Items"
+msgstr "%1項目の移動をやり直す"
+
+#: src/apps/files/undo.cpp:245
+msgid "Undo Move of %1 Items"
+msgstr "%1項目の移動を取り消す"
+
+#: src/apps/files/undo.cpp:247
+msgid "Redo Copy of “%1”"
+msgstr "「%1」のコピーをやり直す"
+
+#: src/apps/files/undo.cpp:247
+msgid "Undo Copy of “%1”"
+msgstr "「%1」のコピーを取り消す"
+
+#: src/apps/files/undo.cpp:248
+msgid "Redo Copy of %1 Items"
+msgstr "%1項目のコピーをやり直す"
+
+#: src/apps/files/undo.cpp:248
+msgid "Undo Copy of %1 Items"
+msgstr "%1項目のコピーを取り消す"
+
+#: src/apps/files/common.cpp:126
+#: src/apps/files/main.cpp:69
+#: src/apps/files/main.cpp:1806
+msgid "This Computer"
+msgstr "このコンピュータ"
+
+#: src/apps/files/main.cpp:3133
+msgid "“%1”: %2 available of %3"
+msgstr "「%1」：%3中%2が使用可能"
+
+#: src/apps/files/ops.cpp:259
+msgid "Local Disk"
+msgstr "ローカルディスク"
+
+#: src/apps/files/ops.cpp:260
+msgid "Removable Disk"
+msgstr "リムーバブルディスク"
+
+#: src/apps/files/ops.cpp:261
+msgid "Network Drive"
+msgstr "ネットワークドライブ"
+
+#: src/apps/files/quicklook.cpp:460
+msgid "Loading…"
+msgstr "読み込み中…"
+
+#: src/apps/files/quicklook.cpp:771
+msgid "No sound output"
+msgstr "サウンド出力なし"
+
+#: src/apps/files/main.cpp:1629
+msgid "%1 alias"
+msgstr "%1のエイリアス"
+
+#: src/apps/files/main.cpp:1641
+msgid "The alias couldn't be made."
+msgstr "エイリアスを作成できませんでした。"
+
+#: src/apps/files/main.cpp:1660
+msgid "The alias “%1” can't be opened because the original item can't be found."
+msgstr "元の項目が見つからないため、エイリアス「%1」を開けませんでした。"
+
+#: src/apps/files/main.cpp:1661
+msgid "It points to %1, which isn't there now: it was moved, renamed or deleted, or is on a disk that isn't connected."
+msgstr "このエイリアスは%1を指していますが、現在そこにはありません。移動、名前の変更、削除されたか、接続されていないディスク上にあります。"
+
+#: src/apps/files/main.cpp:1663
+msgid "Delete Alias"
+msgstr "エイリアスを削除"
+
+#: src/apps/files/main.cpp:1798
+#: src/apps/files/main.cpp:1880
+msgid "Make Alias"
+msgstr "エイリアスを作成"
+
+#: src/apps/files/main.cpp:1802
+#: src/apps/files/main.cpp:1881
+msgid "Show Original"
+msgstr "オリジナルを表示"
+
+#: src/apps/files/common.cpp:115
+msgid "Alias"
+msgstr "エイリアス"
+
+#: src/apps/files/info.cpp:365
+msgid "Original:"
+msgstr "オリジナル："
+
+#: src/apps/files/info.cpp:365
+msgid "%1 (can't be found)"
+msgstr "%1（見つかりません）"
+
+#: src/apps/files/undo.cpp:243
+msgid "Redo Make Alias"
+msgstr "エイリアスの作成をやり直す"
+
+#: src/apps/files/undo.cpp:243
+msgid "Undo Make Alias"
+msgstr "エイリアスの作成を取り消す"
+
+
+#: src/apps/files/main.cpp src/apps/files/archive.cpp (archives)
+msgid "Expand “%1”"
+msgstr "「%1」を展開"
+
+msgid "Expand %1 Archives"
+msgstr "%1個のアーカイブを展開"
+
+msgid "Compress “%1”"
+msgstr "「%1」を圧縮"
+
+msgid "Compress %1 Items"
+msgstr "%1項目を圧縮"
+
+msgid "Compress"
+msgstr "圧縮"
+
+msgid "Expanding “%1”"
+msgstr "「%1」を展開中"
+
+msgid "Compressing “%1”"
+msgstr "「%1」を圧縮中"
+
+msgid "Compressing %1 items"
+msgstr "%1項目を圧縮中"
+
+msgid "Expanding…"
+msgstr "展開中…"
+
+msgid "Compressing…"
+msgstr "圧縮中…"
+
+msgid "The archive couldn't be expanded."
+msgstr "アーカイブを展開できませんでした。"
+
+msgid "The items couldn't be compressed."
+msgstr "項目を圧縮できませんでした。"
+
+msgid "Undo Expand"
+msgstr "展開を取り消す"
+
+msgid "Redo Expand"
+msgstr "展開をやり直す"
+
+msgid "Undo Compress"
+msgstr "圧縮を取り消す"
+
+msgid "Redo Compress"
+msgstr "圧縮をやり直す"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "expanded"
+msgstr "展開済み"
+
+msgid "Archives can't be opened: libarchive isn't installed."
+msgstr "アーカイブを開けません：libarchiveがインストールされていません。"
+
+msgid "Archives can't be made: libarchive isn't installed."
+msgstr "アーカイブを作成できません：libarchiveがインストールされていません。"
+
+msgid "“%1” couldn't be expanded: %2"
+msgstr "「%1」を展開できませんでした：%2"
+
+msgid "It isn't an archive Files can open."
+msgstr "「ファイル」で開けるアーカイブではありません。"
+
+msgid "The archive is protected by a password."
+msgstr "このアーカイブはパスワードで保護されています。"
+
+msgid "The archive is damaged."
+msgstr "アーカイブが破損しています。"
+
+msgid "“%1” is empty."
+msgstr "「%1」は空です。"
+
+# Quick Look: Markdown callouts and the label under text
+msgid "Note"
+msgstr "注記"
+
+msgid "Tip"
+msgstr "ヒント"
+
+msgid "Important"
+msgstr "重要"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Caution"
+msgstr "注意"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Plain Text"
+msgstr "プレーンテキスト"
+
+msgid "only the start is shown"
+msgstr "先頭部分のみ表示"
+
+msgid "%1 line"
+msgstr "%1行"
+
+msgid "%1 lines"
+msgstr "%1行"
+
+# Files ▸ Settings… (prefs.cpp)
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid "New windows open"
+msgstr "新規ウインドウで表示"
+
+msgid "Reopen windows from last time"
+msgstr "前回のウインドウを再度開く"
+
+msgid "When Files opens from the Dock, the windows open when it quit come back."
+msgstr "Dockから「ファイル」を開くと、終了時に開いていたウインドウが元に戻ります。"
+
+msgid "When searching, look in"
+msgstr "検索時の検索範囲"
+
+msgid "The Current Folder"
+msgstr "現在のフォルダ"
+
+msgid "Hidden places can still be opened from the Go menu."
+msgstr "非表示の場所も「移動」メニューから開けます。"
+
+msgid "System Disk"
+msgstr "システムディスク"
+
+msgid "Other Disks"
+msgstr "ほかのディスク"
+
+msgid "Servers"
+msgstr "サーバー"
+
+msgid "Sorting"
+msgstr "並べ替え"
+
+msgid "Keep folders on top"
+msgstr "フォルダを常に先頭に表示"
+
+msgid "When Sorting by Name"
+msgstr "名前で並べ替えるとき"
+
+msgid "Always"
+msgstr "常に"
+
+msgid "Ask before emptying the Trash"
+msgstr "ゴミ箱を空にする前に確認"
+
+msgid "Emptying the Trash erases its items for good."
+msgstr "ゴミ箱を空にすると、中の項目は完全に消去されます。"
+
+msgid "“%1” is in use."
+msgstr "「%1」は使用中です。"
+
+msgid "These %1 items are in use."
+msgstr "これらの%1項目は使用中です。"
+
+msgid "%1 of these items are in use."
+msgstr "これらの項目のうち%1項目が使用中です。"
+
+msgid "%1 has “%2” open (process %3)."
+msgstr "%1が「%2」を開いています（プロセス%3）。"
+
+msgid "%1 is working in “%2” (process %3)."
+msgstr "%1が「%2」内で作業しています（プロセス%3）。"
+
+msgid "%1 is running from “%2” (process %3)."
+msgstr "%1が「%2」から実行されています（プロセス%3）。"
+
+msgid "%1 has “%2” open."
+msgstr "%1が「%2」を開いています。"
+
+msgid "…and %1 more."
+msgstr "…ほか%1件。"
+
+msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
+msgstr "何も変更されていません。使用中のプログラムで閉じてから（またはそのプログラムを終了してから）、もう一度試してください。"

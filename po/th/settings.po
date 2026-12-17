@@ -360,7 +360,7 @@ msgstr "ใช้ได้อีก"
 
 #: src/apps/settings/main.cpp:735
 msgid "Battery Health"
-msgstr "สุขภาพแบตเตอรี่"
+msgstr "สภาพแบตเตอรี่"
 
 #: src/apps/settings/main.cpp:735
 msgid "Service Recommended"
@@ -401,7 +401,7 @@ msgstr "ไฮเบอร์เนต"
 
 #: src/apps/settings/main.cpp:763
 msgid "Turn Display Off"
-msgstr "ปิดจอภาพ"
+msgstr "ปิดจอ"
 
 #: src/apps/settings/main.cpp:763
 #: src/apps/settings/main.cpp:770
@@ -415,7 +415,7 @@ msgstr "เมื่อไม่ได้ใช้งานขณะใช้แ
 
 #: src/apps/settings/main.cpp:765
 msgid "Sleep on battery after"
-msgstr "พักเครื่องเมื่อใช้แบตเตอรี่หลังจาก"
+msgstr "เมื่อใช้แบตเตอรี่ ให้พักเครื่องหลังจาก"
 
 #: src/apps/settings/main.cpp:768
 msgid "When idle on power adapter"
@@ -457,7 +457,7 @@ msgstr "เปลี่ยนชื่อเครื่องนี้ไม่
 #: src/apps/settings/main.cpp:818
 msgctxt "last checked"
 msgid "never"
-msgstr "ไม่เคย"
+msgstr "ยังไม่เคย"
 
 #: src/apps/settings/main.cpp:826
 #: src/apps/settings/main.cpp:1362
@@ -801,7 +801,7 @@ msgstr "apt หรือ pacman"
 
 #: src/apps/settings/main.cpp:1171
 msgid "Saving and reloading the package lists…"
-msgstr "กำลังบันทึกและโหลดรายการแพ็กเกจซ้ำ…"
+msgstr "กำลังบันทึกและโหลดรายการแพ็กเกจใหม่…"
 
 #: src/apps/settings/main.cpp:1173
 msgid "You have changes that aren't saved yet"
@@ -817,7 +817,7 @@ msgstr "คืนค่าเดิม"
 
 #: src/apps/settings/main.cpp:1176
 msgid "Save the changes and reload the package lists"
-msgstr "บันทึกการเปลี่ยนแปลงและโหลดรายการแพ็กเกจซ้ำ"
+msgstr "บันทึกการเปลี่ยนแปลงและโหลดรายการแพ็กเกจใหม่"
 
 #: src/apps/settings/main.cpp:1176
 msgid "Apply"
@@ -1386,7 +1386,7 @@ msgstr "ปรับอัตโนมัติ (สูงสุด %1)"
 
 #: src/apps/settings/main.cpp:1741
 msgid "%1  ·  looks like %2"
-msgstr "%1  ·  เหมือน %2"
+msgstr "%1  ·  ดูเหมือน %2"
 
 #: src/apps/settings/main.cpp:1748
 msgid "Rotation"
@@ -1763,7 +1763,7 @@ msgstr "หน่วงเวลาก่อนพิมพ์ซ้ำ"
 
 #: src/apps/settings/main.cpp:2239
 msgid "Text Input"
-msgstr "การป้อนข้อความ"
+msgstr "การพิมพ์ข้อความ"
 
 #: src/apps/settings/main.cpp:2242
 msgid "Use a different input source for each window"
@@ -2070,7 +2070,7 @@ msgstr "ซ่อน Dock"
 
 #: src/apps/settings/main.cpp
 msgid "When a window touches it"
-msgstr "เมื่อหน้าต่างชน"
+msgstr "เมื่อหน้าต่างแตะ Dock"
 
 #: src/apps/settings/main.cpp
 msgid "Automatically"
@@ -2116,7 +2116,7 @@ msgid "Unlock…"
 msgstr "ปลดล็อก…"
 
 msgid "Changes need no password for a few minutes."
-msgstr "เปลี่ยนการตั้งค่าได้โดยไม่ต้องใส่รหัสผ่านอีกสักครู่"
+msgstr "ช่วงไม่กี่นาทีนี้เปลี่ยนการตั้งค่าได้โดยไม่ต้องใส่รหัสผ่าน"
 
 msgid "Administrator rights are needed to make changes."
 msgstr "ต้องมีสิทธิ์ผู้ดูแลระบบจึงจะเปลี่ยนแปลงได้"
@@ -2254,7 +2254,7 @@ msgid "Continue"
 msgstr "ต่อไป"
 
 msgid "This VPN configuration was removed."
-msgstr "โปรไฟล์ VPN นี้ถูกนำออกแล้ว"
+msgstr "ลบโปรไฟล์ VPN นี้แล้ว"
 
 msgid "Type"
 msgstr "ประเภท"
@@ -2299,7 +2299,7 @@ msgid "Install xdg-desktop-portal-gtk (or zenity)."
 msgstr "ติดตั้ง xdg-desktop-portal-gtk (หรือ zenity)"
 
 msgid "Import the configuration file your VPN provider or administrator gave you, or enter the settings yourself."
-msgstr "นำเข้าไฟล์ตั้งค่าที่ได้จากผู้ให้บริการ VPN หรือผู้ดูแลระบบ หรือกรอกการตั้งค่าเอง"
+msgstr "นำเข้าไฟล์ตั้งค่าที่ได้จากผู้ให้บริการ VPN หรือผู้ดูแลระบบ หรือใส่การตั้งค่าเอง"
 
 msgid "Import from File…"
 msgstr "นำเข้าจากไฟล์…"
@@ -2308,7 +2308,7 @@ msgid "WireGuard (.conf), OpenVPN (.ovpn), Cisco (.pcf) and others"
 msgstr "WireGuard (.conf), OpenVPN (.ovpn), Cisco (.pcf) และอื่น ๆ"
 
 msgid "Enter Settings"
-msgstr "กรอกการตั้งค่าเอง"
+msgstr "ใส่การตั้งค่าเอง"
 
 msgid "Other kinds of VPN need their NetworkManager plugin, such as network-manager-openvpn."
 msgstr "VPN ประเภทอื่นต้องติดตั้งปลั๊กอิน NetworkManager ของประเภทนั้น เช่น network-manager-openvpn"
@@ -2317,7 +2317,7 @@ msgid "%1: import its configuration file. Other kinds need their NetworkManager 
 msgstr "%1: นำเข้าไฟล์ตั้งค่า ประเภทอื่นต้องติดตั้งปลั๊กอิน NetworkManager"
 
 msgid "Other Settings in Connection Editor…"
-msgstr "การตั้งค่าอื่น ๆ ใน Connection Editor…"
+msgstr "ตั้งค่าอื่น ๆ ใน Connection Editor…"
 
 msgid "The name shown in the menu bar and in Network settings."
 msgstr "ชื่อที่แสดงในแถบเมนูและในหน้าตั้งค่าเครือข่าย"
@@ -2329,7 +2329,7 @@ msgid "Private key"
 msgstr "คีย์ส่วนตัว"
 
 msgid "Required"
-msgstr "ต้องกรอก"
+msgstr "ต้องใส่"
 
 msgid "Paste the private key from your configuration, or generate a new one."
 msgstr "วางคีย์ส่วนตัวจากไฟล์ตั้งค่า หรือสร้างใหม่"
@@ -2716,13 +2716,13 @@ msgid "reduce motion transparency zoom contrast larger text vision"
 msgstr "ลดการเคลื่อนไหว ความโปร่งใส ซูม คอนทราสต์ ตัวอักษรใหญ่ การมองเห็น"
 
 msgid "menu bar status items modules"
-msgstr "แถบเมนู รายการสถานะ"
+msgstr "แถบเมนู รายการสถานะ โมดูล"
 
 msgid "desktop dock magnification hide minimize hot corners windows"
 msgstr "เดสก์ท็อป ด็อก ขยาย ซ่อน ย่อ มุมร้อน หน้าต่าง"
 
 msgid "monitor screen resolution brightness night shift scale refresh rate graphics renderer gpu nvidia touch screen"
-msgstr "จอภาพ หน้าจอ ความละเอียด ความสว่าง สเกล อัตรารีเฟรช กราฟิก การเรนเดอร์ การ์ดจอ จอสัมผัส ทัชสกรีน"
+msgstr "จอภาพ หน้าจอ ความละเอียด ความสว่าง ถนอมสายตา night shift สเกล อัตรารีเฟรช กราฟิก การเรนเดอร์ ตัวเรนเดอร์ การ์ดจอ gpu nvidia จอสัมผัส ทัชสกรีน"
 
 msgid "background picture desktop image photo"
 msgstr "พื้นหลัง รูปภาพ ภาพ เดสก์ท็อป วอลเปเปอร์"
@@ -2749,13 +2749,13 @@ msgid "accounts user administrator password guest login group"
 msgstr "บัญชี ผู้ใช้ ผู้ดูแลระบบ รหัสผ่าน ผู้มาเยือน เข้าสู่ระบบ กลุ่ม"
 
 msgid "shortcuts key repeat layout input sources typing"
-msgstr "คีย์ลัด ทางลัด การทำซ้ำปุ่ม เลย์เอาต์ วิธีป้อนข้อมูล การพิมพ์ แป้นพิมพ์"
+msgstr "ปุ่มลัด คีย์ลัด ทางลัด การทำซ้ำปุ่ม เลย์เอาต์ ผังแป้นพิมพ์ วิธีป้อนข้อมูล การพิมพ์ แป้นพิมพ์"
 
 msgid "pointer tracking speed scrolling natural"
-msgstr "ตัวชี้เมาส์ ความเร็ว การเลื่อน เมาส์"
+msgstr "ตัวชี้เมาส์ ความเร็ว การเลื่อน เลื่อนแบบธรรมชาติ เมาส์"
 
 msgid "tap to click gestures scrolling natural touch"
-msgstr "แตะเพื่อคลิก ท่าทาง การเลื่อน สัมผัส แทร็กแพด"
+msgstr "แตะเพื่อคลิก ท่าทาง การเลื่อน เลื่อนแบบธรรมชาติ สัมผัส แทร็กแพด"
 
 msgid "print printer scanner cups"
 msgstr "พิมพ์ เครื่องพิมพ์ สแกนเนอร์ เครื่องสแกน"
@@ -2911,7 +2911,7 @@ msgstr "วิธีติดตั้ง"
 
 #: src/apps/settings/main.cpp:1723
 msgid "Type it in Terminal, then open this pane again"
-msgstr "พิมพ์ใน Terminal แล้วเปิดหน้านี้อีกครั้ง"
+msgstr "พิมพ์ในเทอร์มินัล แล้วเปิดหน้านี้อีกครั้ง"
 
 #: src/apps/settings/main.cpp:1728
 msgid "Couldn't turn the firewall on"
@@ -3031,7 +3031,7 @@ msgstr "รอรับการเชื่อมต่อ"
 
 #: src/apps/settings/main.cpp:1812
 msgid "Apps and services on this computer that other computers can try to reach."
-msgstr "แอปและบริการบนเครื่องนี้ที่คอมพิวเตอร์เครื่องอื่นพยายามเชื่อมต่อได้"
+msgstr "แอปและบริการบนเครื่องนี้ที่คอมพิวเตอร์เครื่องอื่นลองเชื่อมต่อเข้ามาได้"
 
 #: src/apps/settings/main.cpp:1833
 msgid "Firewall off"
@@ -3055,7 +3055,7 @@ msgstr "แอปที่คุณตอบแล้ว"
 
 #: src/apps/settings/main.cpp:1843
 msgid "What you said when an app asked. Forget one and it asks again."
-msgstr "คำตอบที่คุณให้ไว้เมื่อแอปถาม ถ้าลืม แอปจะถามอีกครั้ง"
+msgstr "คำตอบที่คุณให้ไว้เมื่อแอปถาม ถ้าสั่งลืมคำตอบไหน แอปนั้นจะถามอีกครั้ง"
 
 #: src/apps/settings/main.cpp:1852
 msgid "Not allowed"
@@ -3095,7 +3095,7 @@ msgstr "จีบนิ้วโป้งกับสามนิ้วเข้
 
 #: src/apps/settings/main.cpp:2819
 msgid "Glass in the menu bar, the Dock, menus, sidebars and controls."
-msgstr "กระจกในแถบเมนู Dock เมนู แถบด้านข้าง และปุ่มควบคุม"
+msgstr "กระจกในแถบเมนู Dock เมนู แถบข้าง และปุ่มควบคุม"
 
 #: src/apps/settings/main.cpp:2865
 msgid "Opacity"
@@ -3178,7 +3178,7 @@ msgstr "ความกว้างคงที่"
 
 #: src/apps/settings/main.cpp:3004
 msgid "Latin, Greek, Cyrillic and most other writing"
-msgstr "ละติน กรีก ซีริลลิก และอักษรอื่นๆ ส่วนใหญ่"
+msgstr "ละติน กรีก ซีริลลิก และอักษรอื่น ๆ ส่วนใหญ่"
 
 #: src/apps/settings/main.cpp:3004
 msgid "Thai text"
@@ -3190,11 +3190,11 @@ msgstr "อักษรจีน คานะ และฮันกึล"
 
 #: src/apps/settings/main.cpp:3005
 msgid "Code, Terminal"
-msgstr "โค้ด, Terminal"
+msgstr "โค้ด เทอร์มินัล"
 
 #: src/apps/settings/main.cpp:3028
 msgid "Other Apps"
-msgstr "แอปอื่นๆ"
+msgstr "แอปอื่น ๆ"
 
 #: src/apps/settings/main.cpp:3028
 msgid "GTK 3 and 4, Qt, browsers and other apps that ask fontconfig."
@@ -3224,7 +3224,7 @@ msgid "Creating the account…"
 msgstr "กำลังสร้างบัญชี…"
 
 msgid "Setting up a home folder for %1."
-msgstr "กำลังเตรียมโฟลเดอร์บ้านให้ %1"
+msgstr "กำลังเตรียมโฟลเดอร์โฮมให้ %1"
 
 msgid "The package manager downloads the lists from the new servers. This can take a minute."
 msgstr "ตัวจัดการแพ็กเกจกำลังดาวน์โหลดรายการจากเซิร์ฟเวอร์ใหม่ อาจใช้เวลาประมาณหนึ่งนาที"
@@ -3296,7 +3296,7 @@ msgid "Installed Kernels"
 msgstr "เคอร์เนลที่ติดตั้งไว้"
 
 msgid "Updating the boot menu…"
-msgstr "กำลังปรับปรุงเมนูบูต…"
+msgstr "กำลังอัปเดตเมนูบูต…"
 
 msgid "The change couldn't be made."
 msgstr "เปลี่ยนแปลงไม่ได้"
@@ -3305,7 +3305,7 @@ msgid "The change couldn't be made"
 msgstr "เปลี่ยนแปลงไม่ได้"
 
 msgid "Choose what happens when this computer starts: the boot menu, the kernel and its modules. Changes count from the next restart."
-msgstr "เลือกสิ่งที่เกิดขึ้นตอนเปิดเครื่อง: เมนูบูต เคอร์เนล และโมดูลของเคอร์เนล การเปลี่ยนแปลงจะมีผลตั้งแต่การรีสตาร์ทครั้งถัดไป"
+msgstr "เลือกสิ่งที่เกิดขึ้นตอนเปิดเครื่อง: เมนูบูต เคอร์เนล และโมดูลของเคอร์เนล การเปลี่ยนแปลงจะมีผลตั้งแต่การรีสตาร์ตครั้งถัดไป"
 
 msgid "Boot Menu"
 msgstr "เมนูบูต"
@@ -3392,7 +3392,7 @@ msgid "%1 loaded"
 msgstr "โหลดอยู่ %1"
 
 msgid "%1 blocked"
-msgstr "บล็อก %1"
+msgstr "บล็อกไว้ %1"
 
 msgid "Velocity OS keeps these choices in %1."
 msgstr "Velocity OS เก็บค่าที่เลือกไว้ที่ %1"
@@ -3416,7 +3416,7 @@ msgid "Unblock"
 msgstr "เลิกบล็อก"
 
 msgid "Updating the startup files…"
-msgstr "กำลังปรับปรุงไฟล์เริ่มระบบ…"
+msgstr "กำลังอัปเดตไฟล์เริ่มระบบ…"
 
 msgid "No modules blocked"
 msgstr "ไม่มีโมดูลที่บล็อกไว้"
@@ -3437,7 +3437,7 @@ msgid "These load every time the computer starts, needed or not."
 msgstr "โมดูลเหล่านี้จะโหลดทุกครั้งที่เปิดเครื่อง ไม่ว่าจะต้องใช้หรือไม่"
 
 msgid "Remove"
-msgstr "เอาออก"
+msgstr "นำออก"
 
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
@@ -3479,7 +3479,7 @@ msgid "Used by"
 msgstr "ใช้โดย"
 
 msgid "%1 users"
-msgstr "ผู้ใช้ %1 ราย"
+msgstr "%1 รายการ"
 
 msgid "Nothing"
 msgstr "ไม่มี"
@@ -3500,7 +3500,7 @@ msgid "Load at every start"
 msgstr "โหลดทุกครั้งที่เปิดเครื่อง"
 
 msgid "Keeps it from loading by itself; it stays loaded until the next restart"
-msgstr "ไม่ให้โหลดเอง ถ้าโหลดอยู่แล้วจะยังอยู่จนกว่าจะรีสตาร์ท"
+msgstr "ไม่ให้โหลดเอง ถ้าโหลดอยู่แล้วจะยังอยู่จนกว่าจะรีสตาร์ต"
 
 msgid "Given to the module each time it loads, separated by spaces (for example: modeset=1). Leave it empty for none."
 msgstr "ค่าที่ส่งให้โมดูลทุกครั้งที่โหลด คั่นด้วยเว้นวรรค (เช่น modeset=1) เว้นว่างไว้ถ้าไม่ต้องการ"
@@ -3554,13 +3554,13 @@ msgid "The firmware settings"
 msgstr "การตั้งค่าเฟิร์มแวร์"
 
 msgid "Restart"
-msgstr "รีสตาร์ท"
+msgstr "รีสตาร์ต"
 
 msgid "Shut down"
 msgstr "ปิดเครื่อง"
 
 msgid "Velocity OS (my settings)"
-msgstr "Velocity OS (ค่าของฉัน)"
+msgstr "Velocity OS (การตั้งค่าของฉัน)"
 
 msgid "Firmware Settings"
 msgstr "ตั้งค่าเฟิร์มแวร์"
@@ -3674,7 +3674,7 @@ msgid "OK"
 msgstr "ตกลง"
 
 msgid "It starts"
-msgstr "ใช้เริ่ม"
+msgstr "สิ่งที่จะเริ่ม"
 
 msgid "Linux"
 msgstr "Linux"
@@ -3713,13 +3713,13 @@ msgid "Move Down"
 msgstr "เลื่อนลง"
 
 msgid "Remove it from the boot menu"
-msgstr "เอาออกจากเมนูบูต"
+msgstr "นำออกจากเมนูบูต"
 
 msgid "Remove…"
-msgstr "เอาออก…"
+msgstr "นำออก…"
 
 msgid "It is taken out of the boot menu. The kernel or program it starts stays."
-msgstr "รายการนี้จะถูกเอาออกจากเมนูบูต แต่เคอร์เนลหรือโปรแกรมที่ใช้ยังอยู่"
+msgstr "รายการนี้จะถูกนำออกจากเมนูบูต แต่เคอร์เนลหรือโปรแกรมที่ใช้ยังอยู่"
 
 msgid "Boot Items"
 msgstr "รายการบูต"
@@ -3752,7 +3752,7 @@ msgid "Choose what the item does."
 msgstr "เลือกว่ารายการนี้ทำอะไร"
 
 msgid "Kept apart from your files and settings, and replaced whole: a new version starts at the next restart, and the one before stays a restart away."
-msgstr "แยกจากไฟล์และการตั้งค่าของคุณ และเปลี่ยนทั้งระบบในครั้งเดียว: เวอร์ชันใหม่เริ่มใช้เมื่อรีสตาร์ท ส่วนเวอร์ชันก่อนหน้ายังอยู่ รีสตาร์ทครั้งเดียวก็กลับไปได้"
+msgstr "แยกจากไฟล์และการตั้งค่าของคุณ และเปลี่ยนทั้งระบบในครั้งเดียว เวอร์ชันใหม่เริ่มใช้เมื่อรีสตาร์ต ส่วนเวอร์ชันก่อนหน้ายังอยู่ รีสตาร์ตครั้งเดียวก็กลับไปได้"
 
 msgid "System B"
 msgstr "ระบบ B"
@@ -3776,10 +3776,10 @@ msgid "Empty"
 msgstr "ว่าง"
 
 msgid "Restart to start the new version"
-msgstr "รีสตาร์ทเพื่อเริ่มใช้เวอร์ชันใหม่"
+msgstr "รีสตาร์ตเพื่อเริ่มใช้เวอร์ชันใหม่"
 
 msgid "Restart…"
-msgstr "รีสตาร์ท…"
+msgstr "รีสตาร์ต…"
 
 msgid "Save your work first: apps that are open close."
 msgstr "บันทึกงานก่อน แอปที่เปิดอยู่จะถูกปิด"
@@ -3803,7 +3803,7 @@ msgid "Install one (xdg-desktop-portal or zenity), or run: sudo velocity-system 
 msgstr "ติดตั้งตัวเลือกไฟล์ (xdg-desktop-portal หรือ zenity) หรือสั่ง: sudo velocity-system update FILE"
 
 msgid "Start %1 at the next restart"
-msgstr "ใช้ %1 เมื่อรีสตาร์ทครั้งถัดไป"
+msgstr "ใช้ %1 เมื่อรีสตาร์ตครั้งถัดไป"
 
 msgid "Use…"
 msgstr "ใช้…"
@@ -3812,7 +3812,7 @@ msgid "Start the other version?"
 msgstr "ใช้อีกเวอร์ชันไหม"
 
 msgid "At the next restart the computer starts the other version. If it doesn't start, restart again for this one."
-msgstr "รีสตาร์ทครั้งถัดไปเครื่องจะเริ่มด้วยอีกเวอร์ชัน ถ้าเริ่มไม่ขึ้น รีสตาร์ทอีกครั้งจะกลับมาเวอร์ชันนี้"
+msgstr "รีสตาร์ตครั้งถัดไปเครื่องจะเริ่มด้วยอีกเวอร์ชัน ถ้าเริ่มไม่ขึ้น รีสตาร์ตอีกครั้งจะกลับมาเวอร์ชันนี้"
 
 msgid "Use It"
 msgstr "ใช้"
@@ -3821,7 +3821,7 @@ msgid "Your Data"
 msgstr "ข้อมูลของคุณ"
 
 msgid "Home folders, accounts, settings and Flatpak apps: they stay when the system is replaced."
-msgstr "โฟลเดอร์ส่วนตัว บัญชี การตั้งค่า และแอป Flatpak ยังอยู่ครบเมื่อเปลี่ยนระบบ"
+msgstr "โฟลเดอร์โฮม บัญชี การตั้งค่า และแอป Flatpak ยังอยู่ครบเมื่อเปลี่ยนระบบ"
 
 msgid "Used"
 msgstr "ใช้ไป"
@@ -3851,7 +3851,7 @@ msgid "Checking what was written"
 msgstr "กำลังตรวจสอบสิ่งที่เขียนลงไป"
 
 msgid "Putting its kernel in place"
-msgstr "กำลังวางเคอร์เนล"
+msgstr "กำลังติดตั้งเคอร์เนล"
 
 msgid "Writing the new version"
 msgstr "กำลังเขียนเวอร์ชันใหม่"
@@ -3863,7 +3863,7 @@ msgid "The language of menus, dialogs and apps. Velocity OS's apps change at onc
 msgstr "ภาษาของเมนู กล่องโต้ตอบ และแอป แอปของ Velocity OS เปลี่ยนทันที ส่วนแอปอื่นเปลี่ยนหลังออกจากระบบแล้วเข้าใหม่"
 
 msgid "%1 isn't installed for other apps"
-msgstr "ยังไม่ได้ติดตั้ง “%1” ให้แอปอื่น"
+msgstr "ยังไม่ได้ติดตั้ง %1 ให้แอปอื่น"
 
 msgid "Couldn't install the language"
 msgstr "ติดตั้งภาษาไม่ได้"
@@ -3956,7 +3956,7 @@ msgstr "บีบอัดเหลือ"
 
 #: src/apps/settings/memory.cpp:144
 msgid "Memory Used"
-msgstr "ใช้หน่วยความจำ"
+msgstr "หน่วยความจำที่ใช้"
 
 #: src/apps/settings/memory.cpp:145
 msgid "Memory Saved"

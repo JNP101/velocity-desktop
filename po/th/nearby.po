@@ -52,7 +52,7 @@ msgid "They show up here when they are on this network with Nearby on."
 msgstr "เครื่องที่อยู่ในเครือข่ายเดียวกันและเปิด “ส่งใกล้ตัว” ไว้จะแสดงที่นี่"
 
 msgid "Allow me to be discovered by:"
-msgstr "ให้คนอื่นเห็นเครื่องนี้ได้:"
+msgstr "ให้ใครเห็นเครื่องนี้ได้:"
 
 msgid "No One"
 msgstr "ไม่มีใคร"
@@ -100,7 +100,7 @@ msgid "%1 from %2 are in Downloads."
 msgstr "%1 จาก %2 อยู่ในโฟลเดอร์ดาวน์โหลดแล้ว"
 
 msgid "The transfer was cancelled."
-msgstr "การส่งถูกยกเลิก"
+msgstr "ยกเลิกการส่งแล้ว"
 
 msgid "The files couldn't be received."
 msgstr "รับไฟล์ไม่สำเร็จ"
@@ -133,7 +133,7 @@ msgid "Share Nearby…"
 msgstr "ส่งใกล้ตัว…"
 
 msgid "file sharing remote login ssh screen sharing samba hostname nearby send files"
-msgstr "แชร์ไฟล์ แชร์ การเข้าสู่ระบบระยะไกล แชร์หน้าจอ ชื่อเครื่อง ส่งใกล้ตัว ส่งไฟล์"
+msgstr "แชร์ไฟล์ แชร์ การเข้าสู่ระบบระยะไกล ssh แชร์หน้าจอ samba ชื่อเครื่อง ส่งใกล้ตัว ส่งไฟล์"
 
 msgid "Phones and computers on this network can find this one and offer it files. You are asked before anything is saved in Downloads."
 msgstr "โทรศัพท์และคอมพิวเตอร์ในเครือข่ายนี้จะหาเครื่องนี้เจอและส่งไฟล์มาให้ได้ โดยจะถามคุณก่อนบันทึกอะไรลงโฟลเดอร์ดาวน์โหลด"

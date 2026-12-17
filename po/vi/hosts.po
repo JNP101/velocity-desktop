@@ -1,0 +1,130 @@
+# Velocity OS: vi (hosts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+#: src/apps/hosts/main.cpp:96
+#: src/apps/hosts/main.cpp:381
+#: src/sphere/app.cpp:35
+msgid "Hosts"
+msgstr "Tệp Hosts"
+
+#: src/apps/hosts/main.cpp:303
+msgid "The hosts file couldn't be saved."
+msgstr "Không thể lưu tệp hosts."
+
+#: src/apps/hosts/main.cpp:306
+msgid "Another program changed the hosts file after it was opened here. Choose Revert to Saved to see it, then make your changes again."
+msgstr "Một chương trình khác đã thay đổi tệp hosts sau khi nó được mở ở đây. Chọn Quay về bản đã lưu để xem, rồi thực hiện lại các thay đổi của bạn."
+
+#: src/apps/hosts/main.cpp:308
+msgid "Try again."
+msgstr "Hãy thử lại."
+
+#: src/apps/hosts/main.cpp:317
+msgid "Block a Website"
+msgstr "Chặn một trang web"
+
+#: src/apps/hosts/main.cpp:318
+msgid "This computer won't reach it: its name and its www. go to 0.0.0.0. Apps that look names up on their own may still reach it."
+msgstr "Máy này sẽ không truy cập được trang đó: tên của nó và www. của nó sẽ trỏ tới 0.0.0.0. Các ứng dụng tự phân giải tên vẫn có thể truy cập được."
+
+#: src/apps/hosts/main.cpp:328
+msgid "Type a website's name, such as example.com"
+msgstr "Nhập tên trang web, ví dụ example.com"
+
+#: src/apps/hosts/main.cpp:365
+msgid "Don't Save"
+msgstr "Không lưu"
+
+#: src/apps/hosts/main.cpp:383
+msgid "Edited"
+msgstr "Đã sửa"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Host Names"
+msgstr "Tên máy chủ"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Comment"
+msgstr "Ghi chú"
+
+#: src/apps/hosts/main.cpp:465
+msgid "The hosts file can't be read."
+msgstr "Không thể đọc tệp hosts."
+
+#: src/apps/hosts/main.cpp:466
+msgid "No Entries"
+msgstr "Không có mục nào"
+
+#: src/apps/hosts/main.cpp:510
+msgid "Host names"
+msgstr "Tên máy chủ"
+
+#: src/apps/hosts/main.cpp:550
+msgid "“%1” has no address"
+msgstr "“%1” chưa có địa chỉ"
+
+#: src/apps/hosts/main.cpp:551
+msgid "“%1” isn't an IP address"
+msgstr "“%1” không phải là địa chỉ IP"
+
+#: src/apps/hosts/main.cpp:552
+msgid "%1 has no host names"
+msgstr "%1 chưa có tên máy chủ"
+
+#: src/apps/hosts/main.cpp:553
+msgid "“%1”: a host name is letters, digits, dots and hyphens"
+msgstr "“%1”: tên máy chủ chỉ gồm chữ cái, chữ số, dấu chấm và dấu gạch nối"
+
+#: src/apps/hosts/main.cpp:556
+msgid "%1 entries, %2 off"
+msgstr "%1 mục, %2 đang tắt"
+
+#: src/apps/hosts/main.cpp:557
+msgid "Changed by another program: Revert to Saved to see it"
+msgstr "Đã bị chương trình khác thay đổi: chọn Quay về bản đã lưu để xem"
+
+#: src/apps/hosts/main.cpp:757
+msgid "Save the changes to the hosts file?"
+msgstr "Lưu các thay đổi vào tệp hosts?"
+
+#: src/apps/hosts/main.cpp:758
+msgid "If you don't save, your changes are lost."
+msgstr "Nếu không lưu, các thay đổi của bạn sẽ bị mất."
+
+#: src/apps/hosts/main.cpp:759
+msgid "Some entries aren't complete: fix them to save, or close without saving."
+msgstr "Một số mục chưa hoàn chỉnh: hãy sửa chúng để lưu, hoặc đóng mà không lưu."
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn On"
+msgstr "Bật"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn Off"
+msgstr "Tắt"
+
+#: src/apps/hosts/main.cpp:768
+msgid "New Entry"
+msgstr "Mục mới"
+
+#: src/apps/hosts/main.cpp:769
+msgid "Block Website…"
+msgstr "Chặn trang web…"
+
+#: src/apps/hosts/main.cpp:772
+msgid "Revert to Saved"
+msgstr "Quay về bản đã lưu"
+
+#: src/apps/hosts/main.cpp:779
+msgid "Delete Entry"
+msgstr "Xóa mục"
+
+#: src/apps/hosts/main.cpp:783
+msgid "Show System Entries"
+msgstr "Hiện các mục của hệ thống"
+
+#: src/apps/settings/general.cpp:51
+msgid "Hosts File"
+msgstr "Tệp Hosts"
+

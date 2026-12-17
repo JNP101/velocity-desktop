@@ -1,0 +1,258 @@
+# Velocity OS: vi (system). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/appaccess.cpp:83
+#: src/sphere/system.cpp:1393
+msgid "Speakers"
+msgstr "Loa"
+
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:663
+#: src/sphere/system.cpp:215
+msgid "Not Connected"
+msgstr "Chưa kết nối"
+
+#: src/sphere/appindex.cpp:23
+msgid "All"
+msgstr "Tất cả"
+
+#: src/sphere/appindex.cpp:23
+msgid "Productivity"
+msgstr "Năng suất"
+
+#: src/sphere/appindex.cpp:23
+msgid "Creativity"
+msgstr "Sáng tạo"
+
+#: src/sphere/appindex.cpp:23
+msgid "Utilities"
+msgstr "Tiện ích"
+
+#: src/sphere/appindex.cpp:23
+msgid "Developer"
+msgstr "Nhà phát triển"
+
+#: src/sphere/appindex.cpp:24
+msgid "Entertainment"
+msgstr "Giải trí"
+
+#: src/sphere/appindex.cpp:24
+msgid "Social"
+msgstr "Mạng xã hội"
+
+#: src/sphere/appindex.cpp:24
+msgid "Games"
+msgstr "Trò chơi"
+
+#: src/sphere/appindex.cpp:24
+#: src/sphere/system.cpp:208
+msgid "Other"
+msgstr "Khác"
+
+#: src/sphere/appindex.cpp:377
+msgid "The application is no longer installed."
+msgstr "Ứng dụng này không còn được cài đặt."
+
+#: src/sphere/appindex.cpp:387
+msgid "Couldn't start the application."
+msgstr "Không thể khởi động ứng dụng."
+
+#: src/sphere/system.cpp:200
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/sphere/system.cpp:203
+msgid "Mobile"
+msgstr "Di động"
+
+#: src/sphere/system.cpp:204
+msgid "Bridge"
+msgstr "Cầu nối"
+
+#: src/sphere/system.cpp:205
+msgid "Tunnel"
+msgstr "Đường hầm"
+
+#: src/sphere/system.cpp:207
+msgid "Loopback"
+msgstr "Loopback"
+
+#: src/sphere/system.cpp:214
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+#: src/sphere/system.cpp:216
+msgid "Unavailable"
+msgstr "Không khả dụng"
+
+#: src/sphere/system.cpp:217
+msgid "Failed"
+msgstr "Thất bại"
+
+#: src/sphere/system.cpp:218
+msgid "Unmanaged"
+msgstr "Không được quản lý"
+
+#: src/sphere/system.cpp:343
+msgid "No Wi-Fi device"
+msgstr "Không có thiết bị Wi-Fi"
+
+#: src/sphere/system.cpp:986
+msgid "Display %1 is not connected."
+msgstr "Màn hình %1 chưa được kết nối."
+
+#: src/sphere/system.cpp:994
+msgid "The display doesn't offer %1."
+msgstr "Màn hình không hỗ trợ %1."
+
+#: src/sphere/system.cpp:1956
+msgid "Couldn't write %1."
+msgstr "Không thể ghi %1."
+
+#: src/sphere/system.cpp:1057
+msgid "%1 isn't installed."
+msgstr "%1 chưa được cài đặt."
+
+#: src/sphere/system.cpp:1058
+msgid "The screen: %1"
+msgstr "Màn hình: %1"
+
+#: src/sphere/system.cpp:1058
+msgid "The screen refused the setting."
+msgstr "Màn hình đã từ chối thiết lập này."
+
+#: src/sphere/system.cpp:1081
+msgid "Changing displays needs GNOME's Mutter (DisplayConfig)."
+msgstr "Thay đổi màn hình cần Mutter (DisplayConfig) của GNOME."
+
+#: src/sphere/system.cpp:1111
+msgid "Display %1 is not active."
+msgstr "Màn hình %1 không hoạt động."
+
+#: src/sphere/system.cpp:1361
+msgid "Built-in Microphone"
+msgstr "Micrô tích hợp"
+
+#: src/sphere/system.cpp:1370
+msgid "External Microphone"
+msgstr "Micrô ngoài"
+
+#: src/sphere/system.cpp:1393
+msgid "Headphones"
+msgstr "Tai nghe"
+
+#: src/sphere/system.cpp:1602
+#: src/sphere/system.cpp:1652
+msgid "No sound server (PipeWire or PulseAudio) is running"
+msgstr "Không có máy chủ âm thanh (PipeWire hoặc PulseAudio) nào đang chạy"
+
+#: src/sphere/system.cpp:1623
+#: src/sphere/system.cpp:1673
+msgid "Couldn't open %1 (%2). Another app may be using it."
+msgstr "Không thể mở %1 (%2). Có thể ứng dụng khác đang dùng nó."
+
+#: src/sphere/system.cpp:1763
+msgid "Invalid name"
+msgstr "Tên không hợp lệ"
+
+#: src/sphere/system.cpp:1912
+msgid "Printing"
+msgstr "Đang in"
+
+#: src/sphere/system.cpp:1913
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+#: src/sphere/system.cpp:1913
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+
+msgid "Unknown CPU"
+msgstr "CPU không rõ"
+
+msgid "%1 (%2 threads)"
+msgstr "%1 (%2 luồng)"
+
+msgid "Super+Space"
+msgstr "Super+Space"
+
+msgid "Alt+Shift"
+msgstr "Alt+Shift"
+
+msgid "Ctrl+Shift"
+msgstr "Ctrl+Shift"
+
+msgid "Ctrl+Space"
+msgstr "Ctrl+Space"
+
+msgid "Alt+Space"
+msgstr "Alt+Space"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Right Alt"
+msgstr "Alt phải"
+
+msgid "Menu key"
+msgstr "Phím Menu"
+
+msgid "The private key, the server's public key and its address are needed."
+msgstr "Cần có khóa riêng tư, khóa công khai của máy chủ và địa chỉ của máy chủ."
+
+msgid "Enter the server's address."
+msgstr "Nhập địa chỉ máy chủ."
+
+msgid "No VPN plugin is installed for this file."
+msgstr "Chưa cài đặt plugin VPN cho tệp này."
+
+msgid "The file can't be read."
+msgstr "Không thể đọc tệp."
+
+msgid "This WireGuard file has no private key or no peer."
+msgstr "Tệp WireGuard này không có khóa riêng tư hoặc không có peer."
+
+msgid "The VPN connection wasn't found."
+msgstr "Không tìm thấy kết nối VPN."
+
+msgid "Enter an account name."
+msgstr "Nhập tên tài khoản."
+
+msgid "The account name is too long (32 characters at most)."
+msgstr "Tên tài khoản quá dài (tối đa 32 ký tự)."
+
+msgid "The account name must start with a lowercase letter."
+msgstr "Tên tài khoản phải bắt đầu bằng chữ cái thường."
+
+msgid "The current password is not correct."
+msgstr "Mật khẩu hiện tại không đúng."
+
+msgid "The new password is too simple: make it longer, or mix letters, digits and symbols."
+msgstr "Mật khẩu mới quá đơn giản: hãy đặt dài hơn hoặc kết hợp chữ cái, chữ số và ký hiệu."
+
+msgid "The new passwords don't match."
+msgstr "Mật khẩu mới không khớp."
+
+msgid "The password couldn't be changed."
+msgstr "Không thể đổi mật khẩu."
+
+msgid "The password couldn't be encrypted."
+msgstr "Không thể mã hóa mật khẩu."
+
+msgid "This account name is already taken."
+msgstr "Tên tài khoản này đã được sử dụng."
+
+msgid "This is the only administrator: make another user an administrator first."
+msgstr "Đây là quản trị viên duy nhất: hãy đặt một người dùng khác làm quản trị viên trước."
+
+msgid "Use only lowercase letters, digits, - and _ in the account name."
+msgstr "Tên tài khoản chỉ được dùng chữ cái thường, chữ số, - và _."
+
+msgid "You can't delete the account you are using."
+msgstr "Bạn không thể xóa tài khoản đang sử dụng."
+
+msgid "You can't turn off the account you are using."
+msgstr "Bạn không thể tắt tài khoản đang sử dụng."

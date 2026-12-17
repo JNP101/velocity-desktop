@@ -1,0 +1,665 @@
+# Velocity OS: ja (systeminfo). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/general.cpp:649
+msgid "System Report…"
+msgstr "システムレポート…"
+
+#: src/apps/systeminfo/main.cpp:34
+#: src/apps/systeminfo/main.cpp:39
+#: src/apps/systeminfo/main.cpp:170
+msgid "System Information"
+msgstr "システム情報"
+
+#: src/apps/systeminfo/main.cpp:128
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Section"
+msgstr "このセクションをコピー"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Full Report"
+msgstr "レポート全体をコピー"
+
+#: src/apps/systeminfo/main.cpp:379
+msgctxt "menu"
+msgid "View"
+msgstr "表示"
+
+#: src/apps/systeminfo/report.cpp:423
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Built-in"
+msgstr "内蔵"
+
+#: src/apps/systeminfo/report.cpp:463
+msgid "Model Name"
+msgstr "機種名"
+
+#: src/apps/systeminfo/report.cpp:464
+msgid "Model Family"
+msgstr "機種ファミリー"
+
+#: src/apps/systeminfo/report.cpp:469
+#: src/apps/systeminfo/report.cpp:519
+msgid "Cores"
+msgstr "コア"
+
+#: src/apps/systeminfo/report.cpp:478
+#: src/apps/systeminfo/report.cpp:795
+msgid "Firmware"
+msgstr "ファームウェア"
+
+#: src/apps/systeminfo/report.cpp:482
+msgid "Release Date"
+msgstr "リリース日"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Boot Mode"
+msgstr "起動モード"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Legacy BIOS"
+msgstr "レガシーBIOS"
+
+#: src/apps/systeminfo/report.cpp:490
+msgid "Motherboard"
+msgstr "マザーボード"
+
+#: src/apps/systeminfo/report.cpp:499
+msgid "Identifiers"
+msgstr "識別子"
+
+#: src/apps/systeminfo/report.cpp:501
+msgid "Hardware UUID"
+msgstr "ハードウェアUUID"
+
+#: src/apps/systeminfo/report.cpp:503
+msgid "Machine ID"
+msgstr "Machine ID"
+
+#: src/apps/systeminfo/report.cpp:505
+msgid "The serial number can be read only by an administrator."
+msgstr "シリアル番号は管理者のみが読み取れます。"
+
+#: src/apps/systeminfo/report.cpp:517
+#: src/apps/systeminfo/report.cpp:1324
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: src/apps/systeminfo/report.cpp:518
+msgid "Processors"
+msgstr "プロセッサ"
+
+#: src/apps/systeminfo/report.cpp:524
+msgid "Performance Threads"
+msgstr "高性能スレッド"
+
+#: src/apps/systeminfo/report.cpp:525
+msgid "Efficiency Threads"
+msgstr "高効率スレッド"
+
+#: src/apps/systeminfo/report.cpp:529
+msgid "Maximum Speed"
+msgstr "最大速度"
+
+#: src/apps/systeminfo/report.cpp:530
+msgid "Minimum Speed"
+msgstr "最小速度"
+
+#: src/apps/systeminfo/report.cpp:532
+msgid "Frequency Driver"
+msgstr "周波数ドライバ"
+
+#: src/apps/systeminfo/report.cpp:534
+msgid "Family / Model / Stepping"
+msgstr "ファミリー / モデル / ステッピング"
+
+#: src/apps/systeminfo/report.cpp:535
+msgid "Microcode"
+msgstr "マイクロコード"
+
+#: src/apps/systeminfo/report.cpp:538
+msgid "Caches"
+msgstr "キャッシュ"
+
+#: src/apps/systeminfo/report.cpp:546
+msgid "Data"
+msgstr "データ"
+
+#: src/apps/systeminfo/report.cpp:547
+msgid "Instruction"
+msgstr "命令"
+
+#: src/apps/systeminfo/report.cpp:550
+msgid "(shared by %1 threads)"
+msgstr "（%1スレッドで共有）"
+
+#: src/apps/systeminfo/report.cpp:551
+msgid "(shared by all)"
+msgstr "（すべてで共有）"
+
+#: src/apps/systeminfo/report.cpp:556
+msgid "Features"
+msgstr "機能"
+
+#: src/apps/systeminfo/report.cpp:557
+#: src/apps/systeminfo/report.cpp:558
+#: src/apps/systeminfo/report.cpp:559
+msgid "Virtualization"
+msgstr "仮想化"
+
+#: src/apps/systeminfo/report.cpp:559
+msgid "Running in a virtual machine"
+msgstr "仮想マシンで実行中"
+
+#: src/apps/systeminfo/report.cpp:565
+msgid "Instruction Sets"
+msgstr "命令セット"
+
+#: src/apps/systeminfo/report.cpp:566
+msgid "Hyper-Threading"
+msgstr "Hyper-Threading"
+
+#: src/apps/systeminfo/report.cpp:576
+msgid "Usable"
+msgstr "使用可能"
+
+#: src/apps/systeminfo/report.cpp:580
+msgid "%1 (%2 used)"
+msgstr "%1（%2使用済み）"
+
+#: src/apps/systeminfo/report.cpp:608
+msgid "(rated %1 MT/s)"
+msgstr "（定格%1 MT/s）"
+
+#: src/apps/systeminfo/report.cpp:609
+#: src/apps/systeminfo/report.cpp:877
+msgid "Speed"
+msgstr "速度"
+
+#: src/apps/systeminfo/report.cpp:618
+msgid "Bank"
+msgstr "バンク"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "Slots"
+msgstr "スロット"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "%1 of %2 in use"
+msgstr "%2個中%1個使用中"
+
+#: src/apps/systeminfo/report.cpp:626
+msgid "Maximum Supported"
+msgstr "最大サポート"
+
+#: src/apps/systeminfo/report.cpp:628
+msgid "Error Correction"
+msgstr "エラー訂正"
+
+#: src/apps/systeminfo/report.cpp:630
+msgid "The memory modules aren't listed: udev doesn't read them on this system."
+msgstr "メモリモジュールを一覧表示できません。このシステムではudevが読み取りません。"
+
+#: src/apps/systeminfo/report.cpp:637
+msgid "Swap Space"
+msgstr "スワップ領域"
+
+#: src/apps/systeminfo/report.cpp:643
+msgid "Compressed (zram)"
+msgstr "圧縮（zram）"
+
+#: src/apps/systeminfo/report.cpp:645
+msgid "%1, %2 used"
+msgstr "%1、%2使用済み"
+
+#: src/apps/systeminfo/report.cpp:662
+msgid "Chip"
+msgstr "チップ"
+
+#: src/apps/systeminfo/report.cpp:663
+#: src/apps/systeminfo/report.cpp:834
+#: src/apps/systeminfo/report.cpp:894
+msgid "Driver"
+msgstr "ドライバ"
+
+#: src/apps/systeminfo/report.cpp:665
+msgid "Bus"
+msgstr "バス"
+
+#: src/apps/systeminfo/report.cpp:667
+#: src/apps/systeminfo/report.cpp:805
+#: src/apps/systeminfo/report.cpp:837
+msgid "Link"
+msgstr "リンク"
+
+#: src/apps/systeminfo/report.cpp:669
+#: src/apps/systeminfo/report.cpp:676
+#: src/apps/systeminfo/report.cpp:680
+msgid "Video Memory"
+msgstr "ビデオメモリ"
+
+#: src/apps/systeminfo/report.cpp:677
+msgid "Driver Version"
+msgstr "ドライババージョン"
+
+#: src/apps/systeminfo/report.cpp:680
+msgid "Shared with the system"
+msgstr "システムと共有"
+
+#: src/apps/systeminfo/report.cpp:682
+msgid "Main Graphics"
+msgstr "メイングラフィックス"
+
+#: src/apps/systeminfo/report.cpp:683
+msgid "Vendor ID"
+msgstr "ベンダーID"
+
+#: src/apps/systeminfo/report.cpp:684
+msgid "Device ID"
+msgstr "デバイスID"
+
+#: src/apps/systeminfo/report.cpp:689
+msgid "Drawing"
+msgstr "描画"
+
+#: src/apps/systeminfo/report.cpp:693
+msgid "Reduced"
+msgstr "簡易"
+
+#: src/apps/systeminfo/report.cpp:714
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+#: src/apps/systeminfo/report.cpp:716
+msgid "Main Display"
+msgstr "メインディスプレイ"
+
+#: src/apps/systeminfo/report.cpp:718
+msgid "Native Resolution"
+msgstr "ネイティブ解像度"
+
+#: src/apps/systeminfo/report.cpp:721
+msgid "%1-inch (%2 × %3 cm)"
+msgstr "%1インチ（%2 × %3 cm）"
+
+#: src/apps/systeminfo/report.cpp:723
+msgid "Year Made"
+msgstr "製造年"
+
+#: src/apps/systeminfo/report.cpp:727
+msgid "No graphics cards were found."
+msgstr "グラフィックスカードが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:757
+msgid "(%1 free)"
+msgstr "（空き%1）"
+
+#: src/apps/systeminfo/report.cpp:774
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Virtual"
+msgstr "仮想"
+
+#: src/apps/systeminfo/report.cpp:783
+msgid "No disc"
+msgstr "ディスクなし"
+
+#: src/apps/systeminfo/report.cpp:786
+msgid "bytes"
+msgstr "バイト"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Optical Drive"
+msgstr "光学ドライブ"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Memory Card"
+msgstr "メモリカード"
+
+#: src/apps/systeminfo/report.cpp:816
+msgid "No disks were found."
+msgstr "ディスクが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:832
+msgid "Slot"
+msgstr "スロット"
+
+#: src/apps/systeminfo/report.cpp:839
+msgid "Made For"
+msgstr "OEM先"
+
+#: src/apps/systeminfo/report.cpp:844
+msgid "No PCI devices were found."
+msgstr "PCIデバイスが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:860
+msgid "Buses"
+msgstr "バス"
+
+#: src/apps/systeminfo/report.cpp:865
+msgid "Bus %1"
+msgstr "バス%1"
+
+#: src/apps/systeminfo/report.cpp:873
+msgid "USB Hub"
+msgstr "USBハブ"
+
+#: src/apps/systeminfo/report.cpp:875
+msgid "Hub"
+msgstr "ハブ"
+
+#: src/apps/systeminfo/report.cpp:878
+msgid "Port"
+msgstr "ポート"
+
+#: src/apps/systeminfo/report.cpp:881
+msgid "USB Version"
+msgstr "USBバージョン"
+
+#: src/apps/systeminfo/report.cpp:883
+msgid "Power Needed"
+msgstr "必要電力"
+
+#: src/apps/systeminfo/report.cpp:898
+msgid "Nothing is plugged into USB."
+msgstr "USBに何も接続されていません。"
+
+#: src/apps/systeminfo/report.cpp:920
+msgid "Card"
+msgstr "カード"
+
+#: src/apps/systeminfo/report.cpp:926
+msgid "not connected"
+msgstr "未接続"
+
+#: src/apps/systeminfo/report.cpp:927
+msgid "in use"
+msgstr "使用中"
+
+#: src/apps/systeminfo/report.cpp:935
+msgid "Sound Server"
+msgstr "サウンドサーバー"
+
+#: src/apps/systeminfo/report.cpp:937
+msgid "Default Output"
+msgstr "デフォルトの出力"
+
+#: src/apps/systeminfo/report.cpp:939
+msgid "Default Input"
+msgstr "デフォルトの入力"
+
+#: src/apps/systeminfo/report.cpp:940
+msgid "Outputs"
+msgstr "出力"
+
+#: src/apps/systeminfo/report.cpp:941
+msgid "Inputs"
+msgstr "入力"
+
+#: src/apps/systeminfo/report.cpp:944
+msgid "No sound cards were found."
+msgstr "サウンドカードが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:959
+#: src/apps/systeminfo/report.cpp:971
+msgid "Bluetooth Controller"
+msgstr "Bluetoothコントローラ"
+
+#: src/apps/systeminfo/report.cpp:965
+msgid "Chipset"
+msgstr "チップセット"
+
+#: src/apps/systeminfo/report.cpp:980
+msgid "battery %1%%"
+msgstr "バッテリー%1%%"
+
+#: src/apps/systeminfo/report.cpp:984
+msgid "This computer has no Bluetooth."
+msgstr "このコンピュータにはBluetoothがありません。"
+
+#: src/apps/systeminfo/report.cpp:994
+msgid "Charge"
+msgstr "残量"
+
+#: src/apps/systeminfo/report.cpp:995
+msgid "Charged"
+msgstr "充電完了"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "Not Charging"
+msgstr "充電していません"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "On Battery"
+msgstr "バッテリー電源"
+
+#: src/apps/systeminfo/report.cpp:1020
+msgid "Design Capacity"
+msgstr "設計容量"
+
+#: src/apps/systeminfo/report.cpp:1021
+msgid "Full Charge Capacity"
+msgstr "フル充電容量"
+
+#: src/apps/systeminfo/report.cpp:1026
+#: src/apps/systeminfo/report.cpp:1472
+msgid "Power"
+msgstr "電源"
+
+#: src/apps/systeminfo/report.cpp:1036
+msgid "High Performance"
+msgstr "高パフォーマンス"
+
+#: src/apps/systeminfo/report.cpp:1037
+msgid "Power Mode"
+msgstr "電源モード"
+
+#: src/apps/systeminfo/report.cpp:1044
+msgid "Suspend to RAM (S3)"
+msgstr "RAMへのサスペンド（S3）"
+
+#: src/apps/systeminfo/report.cpp:1045
+msgid "Modern Standby (s2idle)"
+msgstr "モダンスタンバイ（s2idle）"
+
+#: src/apps/systeminfo/report.cpp:1047
+msgid "Hibernation"
+msgstr "ハイバネーション"
+
+#: src/apps/systeminfo/report.cpp:1075
+msgid "No cameras are connected."
+msgstr "カメラが接続されていません。"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Keyboards"
+msgstr "キーボード"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Mice and Touchpads"
+msgstr "マウスとタッチパッド"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Game Controllers"
+msgstr "ゲームコントローラ"
+
+#: src/apps/systeminfo/report.cpp:1129
+msgid "No input devices were found."
+msgstr "入力デバイスが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:1140
+msgid "No printers are set up."
+msgstr "プリンタが設定されていません。"
+
+#: src/apps/systeminfo/report.cpp:1194
+msgid "IPv4 Address"
+msgstr "IPv4アドレス"
+
+#: src/apps/systeminfo/report.cpp:1196
+msgid "IPv6 Address"
+msgstr "IPv6アドレス"
+
+#: src/apps/systeminfo/report.cpp:1198
+#: src/apps/systeminfo/report.cpp:1237
+msgid "Hardware Address"
+msgstr "ハードウェアアドレス"
+
+#: src/apps/systeminfo/report.cpp:1200
+msgid "Link Speed"
+msgstr "リンク速度"
+
+#: src/apps/systeminfo/report.cpp:1212
+#: src/apps/systeminfo/report.cpp:1243
+msgid "Adapter"
+msgstr "アダプタ"
+
+#: src/apps/systeminfo/report.cpp:1221
+msgid "No network interfaces were found."
+msgstr "ネットワークインターフェイスが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:1230
+msgid "This computer has no Wi-Fi."
+msgstr "このコンピュータにはWi-Fiがありません。"
+
+#: src/apps/systeminfo/report.cpp:1246
+msgid "Current Network"
+msgstr "現在のネットワーク"
+
+#: src/apps/systeminfo/report.cpp:1247
+msgid "Network Name"
+msgstr "ネットワーク名"
+
+#: src/apps/systeminfo/report.cpp:1263
+msgid "Secured"
+msgstr "保護あり"
+
+#: src/apps/systeminfo/report.cpp:1264
+msgid "Known"
+msgstr "既知"
+
+#: src/apps/systeminfo/report.cpp:1318
+#: src/apps/systeminfo/report.cpp:1320
+msgid "System Version"
+msgstr "システムバージョン"
+
+#: src/apps/systeminfo/report.cpp:1323
+msgid "Kernel Version"
+msgstr "カーネルバージョン"
+
+#: src/apps/systeminfo/report.cpp:1330
+msgid "Computer Name"
+msgstr "コンピュータ名"
+
+#: src/apps/systeminfo/report.cpp:1331
+msgid "Host Name"
+msgstr "ホスト名"
+
+#: src/apps/systeminfo/report.cpp:1339
+msgid "Time Since Boot"
+msgstr "起動からの時間"
+
+#: src/apps/systeminfo/report.cpp:1344
+msgid "Display Server"
+msgstr "ディスプレイサーバー"
+
+#: src/apps/systeminfo/report.cpp:1348
+msgid "Compositor"
+msgstr "コンポジタ"
+
+#: src/apps/systeminfo/report.cpp:1349
+msgid "Login Shell"
+msgstr "ログインシェル"
+
+#: src/apps/systeminfo/report.cpp:1351
+msgid "Init System"
+msgstr "initシステム"
+
+#: src/apps/systeminfo/report.cpp:1356
+msgid "Packages"
+msgstr "パッケージ"
+
+#: src/apps/systeminfo/report.cpp:1378
+msgid "No applications were found."
+msgstr "アプリが見つかりませんでした。"
+
+#: src/apps/systeminfo/report.cpp:1396
+msgid "used by %1"
+msgstr "%1が使用"
+
+#: src/apps/systeminfo/report.cpp:1405
+msgid "No kernel modules are loaded."
+msgstr "読み込まれているカーネルモジュールはありません。"
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 style"
+msgstr "%1スタイル"
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 styles"
+msgstr "%1スタイル"
+
+#: src/apps/systeminfo/report.cpp:1425
+msgid "Fonts couldn't be listed (fc-list is missing)."
+msgstr "フォントを一覧表示できませんでした（fc-listがありません）。"
+
+#: src/apps/systeminfo/report.cpp:1435
+msgid "No apps open at login."
+msgstr "ログイン時に開くアプリはありません。"
+
+#: src/apps/systeminfo/report.cpp:1445
+msgid "System Locale"
+msgstr "システムロケール"
+
+#: src/apps/systeminfo/report.cpp:1448
+msgid "Set Time Automatically"
+msgstr "時刻を自動設定"
+
+#: src/apps/systeminfo/report.cpp:1449
+msgid "Console Keyboard"
+msgstr "コンソールキーボード"
+
+#: src/apps/systeminfo/report.cpp:1463
+msgid "Hardware Overview"
+msgstr "ハードウェアの概要"
+
+#: src/apps/systeminfo/report.cpp:1466
+msgid "Graphics & Displays"
+msgstr "グラフィックスとディスプレイ"
+
+#: src/apps/systeminfo/report.cpp:1468
+msgid "PCI"
+msgstr "PCI"
+
+#: src/apps/systeminfo/report.cpp:1469
+msgid "USB"
+msgstr "USB"
+
+#: src/apps/systeminfo/report.cpp:1470
+msgid "Audio"
+msgstr "オーディオ"
+
+#: src/apps/systeminfo/report.cpp:1473
+msgid "Cameras"
+msgstr "カメラ"
+
+#: src/apps/systeminfo/report.cpp:1474
+msgid "Input Devices"
+msgstr "入力デバイス"
+
+#: src/apps/systeminfo/report.cpp:1475
+msgid "Printers"
+msgstr "プリンタ"
+
+#: src/apps/systeminfo/report.cpp:1476
+msgid "Interfaces"
+msgstr "インターフェイス"
+
+#: src/apps/systeminfo/report.cpp:1478
+msgid "System Software"
+msgstr "システムソフトウェア"
+

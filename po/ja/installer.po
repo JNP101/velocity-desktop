@@ -1,0 +1,359 @@
+# Velocity OS: ja (installer). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Introduction"
+msgstr "はじめに"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "Destination"
+msgstr "インストール先"
+
+msgid "Review"
+msgstr "確認"
+
+msgid "Installation"
+msgstr "インストール"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Welcome to Velocity OS"
+msgstr "Velocity OSへようこそ"
+
+msgid "Connect to the internet"
+msgstr "インターネットに接続"
+
+msgid "Disk setup"
+msgstr "ディスクの設定"
+
+msgid "Create your account"
+msgstr "アカウントを作成"
+
+msgid "Select your time zone"
+msgstr "タイムゾーンを選択"
+
+msgid "Review your choices"
+msgstr "選択内容の確認"
+
+msgid "Installing Velocity OS"
+msgstr "Velocity OSをインストール中"
+
+msgid "Installation complete"
+msgstr "インストール完了"
+
+msgid "Install Velocity OS"
+msgstr "Velocity OSをインストール"
+
+msgid "Choose a passphrase."
+msgstr "パスフレーズを設定してください。"
+
+msgid "Use at least 8 characters."
+msgstr "8文字以上にしてください。"
+
+msgid "The passphrases don't match."
+msgstr "パスフレーズが一致しません。"
+
+msgid "The installation failed"
+msgstr "インストールに失敗しました"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Go Back"
+msgstr "戻る"
+
+msgid "Hide Details"
+msgstr "詳細を隠す"
+
+msgid "Continue Testing"
+msgstr "試用を続ける"
+
+msgid "Choose your language, then install Velocity OS on this computer or keep trying it from this disk."
+msgstr "言語を選んでから、Velocity OSをこのコンピュータにインストールするか、このディスクから引き続き試用します。"
+
+msgid "Put Velocity OS on this computer's disk. You choose which disk next."
+msgstr "Velocity OSをこのコンピュータのディスクにインストールします。ディスクは次の手順で選びます。"
+
+msgid "Try Velocity OS"
+msgstr "Velocity OSを試す"
+
+msgid "Keep using it from this disk. Nothing on the computer changes."
+msgstr "このディスクから引き続き使用します。コンピュータ上の内容は何も変更されません。"
+
+msgid "Installing needs the Velocity OS live medium (the USB stick or DVD it starts from)."
+msgstr "インストールにはVelocity OSのライブメディア（起動に使ったUSBメモリまたはDVD）が必要です。"
+
+msgid "Choose the layout of your keyboard."
+msgstr "キーボードのレイアウトを選択してください。"
+
+msgid "Also add English (US)"
+msgstr "英語（US）も追加"
+
+msgid "For typing passwords and commands. Switch layouts with Super+Space."
+msgstr "パスワードやコマンドの入力用です。Super+Spaceでレイアウトを切り替えます。"
+
+msgid "Switch layouts with Super+Space."
+msgstr "Super+Spaceでレイアウトを切り替えます。"
+
+msgid "Type here to test your keyboard"
+msgstr "ここに入力してキーボードをテスト"
+
+msgid "Velocity OS downloads its software while it installs, so the computer needs to be online."
+msgstr "Velocity OSはインストール中にソフトウェアをダウンロードするため、コンピュータがインターネットに接続されている必要があります。"
+
+msgid "Connected with a cable"
+msgstr "ケーブルで接続済み"
+
+msgid "Connected to “%1”"
+msgstr "「%1」に接続済み"
+
+msgid "Connect a network cable. This computer has no Wi-Fi."
+msgstr "ネットワークケーブルを接続してください。このコンピュータにはWi-Fiがありません。"
+
+msgid "Wi-Fi networks"
+msgstr "Wi-Fiネットワーク"
+
+msgid "Password for “%1”"
+msgstr "「%1」のパスワード"
+
+msgid "“%1” is an open network."
+msgstr "「%1」はオープンネットワークです。"
+
+msgid "What apps would you like to install to start with?"
+msgstr "最初にどのアプリをインストールしますか？"
+
+msgid "Default selection"
+msgstr "標準構成"
+
+msgid "The desktop, Firefox and Text Editor."
+msgstr "デスクトップ、Firefox、Text Editor。"
+
+msgid "Extended selection"
+msgstr "拡張構成"
+
+msgid "Also LibreOffice, GIMP, VLC and Thunderbird, for working offline."
+msgstr "LibreOffice、GIMP、VLC、Thunderbirdも追加し、オフラインでも作業できます。"
+
+msgid "Minimal installation"
+msgstr "最小構成のインストール"
+
+msgid "Only the desktop and its own apps. Add more later with pacman."
+msgstr "デスクトップとその付属アプリのみ。あとでpacmanで追加できます。"
+
+msgid "Optimize your computer"
+msgstr "コンピュータの最適化"
+
+msgid "Install third-party software for graphics and Wi-Fi hardware"
+msgstr "グラフィックスとWi-Fiハードウェア用のサードパーティ製ソフトウェアをインストール"
+
+msgid "NVIDIA graphics and Broadcom Wi-Fi drivers, if the computer has them. They are not open source."
+msgstr "NVIDIAグラフィックスとBroadcom Wi-Fiのドライバ（コンピュータに搭載されている場合）。これらはオープンソースではありません。"
+
+msgid "Download and install support for additional media formats"
+msgstr "追加のメディアフォーマットのサポートをダウンロードしてインストール"
+
+msgid "GStreamer and FFmpeg, for more kinds of video and music."
+msgstr "GStreamerとFFmpeg。より多くの種類のビデオや音楽を再生できます。"
+
+msgid "Erase disk and install Velocity OS"
+msgstr "ディスクを消去してVelocity OSをインストール"
+
+msgid "Everything on the disk you choose is deleted: programs, documents, photos, music and other systems."
+msgstr "選択したディスク上のすべてが削除されます：プログラム、書類、写真、音楽、ほかのシステム。"
+
+msgid "Velocity OS is running from this disk"
+msgstr "Velocity OSがこのディスクから実行されています"
+
+msgid "Too small: Velocity OS needs at least 20 GB"
+msgstr "小さすぎます：Velocity OSには20 GB以上必要です"
+
+msgid "File system:"
+msgstr "ファイルシステム："
+
+msgid "Snapshots and compression"
+msgstr "スナップショットと圧縮"
+
+msgid "The usual choice"
+msgstr "一般的な選択"
+
+msgid "Encrypt the disk"
+msgstr "ディスクを暗号化"
+
+msgid "A passphrase is asked for every time the computer starts."
+msgstr "コンピュータを起動するたびにパスフレーズの入力が必要です。"
+
+msgid "Needs a computer that starts with UEFI."
+msgstr "UEFIで起動するコンピュータが必要です。"
+
+msgid "Confirm passphrase"
+msgstr "パスフレーズを確認"
+
+msgid "If you forget it, everything on the disk is lost."
+msgstr "忘れると、ディスク上のすべてが失われます。"
+
+msgid "Enter your name."
+msgstr "名前を入力してください。"
+
+msgid "The name can't have a colon."
+msgstr "名前にコロンは使えません。"
+
+msgid "The computer's name can have letters, digits and hyphens."
+msgstr "コンピュータ名に使えるのは英字、数字、ハイフンです。"
+
+msgid "The username starts with a letter and has lowercase letters, digits, - and _."
+msgstr "ユーザー名は英字で始まり、小文字、数字、-、_を使用できます。"
+
+msgid "Choose a password."
+msgstr "パスワードを設定してください。"
+
+msgid "The passwords don't match."
+msgstr "パスワードが一致しません。"
+
+msgid "Your name"
+msgstr "名前"
+
+msgid "Computer's name"
+msgstr "コンピュータ名"
+
+msgid "The name it uses when it talks to other computers."
+msgstr "ほかのコンピュータとの通信時に使われる名前です。"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Confirm password"
+msgstr "パスワードを確認"
+
+msgid "Weak password"
+msgstr "弱いパスワード"
+
+msgid "Fair password"
+msgstr "普通のパスワード"
+
+msgid "Good password"
+msgstr "良いパスワード"
+
+msgid "Strong password"
+msgstr "強力なパスワード"
+
+msgid "Require my password to log in"
+msgstr "ログイン時にパスワードを要求"
+
+msgid "Velocity OS logs you in by itself when the computer starts."
+msgstr "コンピュータの起動時に、Velocity OSが自動的にログインします。"
+
+msgid "Search for a city or region"
+msgstr "都市または地域を検索"
+
+msgid "third-party drivers"
+msgstr "サードパーティ製ドライバ"
+
+msgid "media formats"
+msgstr "メディアフォーマット"
+
+msgid "encrypted"
+msgstr "暗号化済み"
+
+msgid "Login"
+msgstr "ログイン"
+
+msgid "With a password"
+msgstr "パスワードを使用"
+
+msgid "Everything on “%1” will be erased."
+msgstr "「%1」上のすべてが消去されます。"
+
+msgid "Everything in the Dock"
+msgstr "すべてがDockに"
+
+msgid "Your apps, folders and downloads are a click away. Drag them to put them in order."
+msgstr "アプリ、フォルダ、ダウンロードにワンクリックでアクセス。ドラッグして並べ替えられます。"
+
+msgid "Glass"
+msgstr "ガラス"
+
+msgid "Windows, menus and controls show what is behind them, softly."
+msgstr "ウインドウ、メニュー、コントロールの背後がやわらかく透けて見えます。"
+
+msgid "Your disks, network drives and phones in one place. Press Space to look at a file."
+msgstr "ディスク、ネットワークドライブ、スマートフォンがひとつの場所に。Spaceキーを押すとファイルを確認できます。"
+
+msgid "Press Super+Space to find apps, files and settings."
+msgstr "Super+Spaceを押して、アプリ、ファイル、設定を検索できます。"
+
+msgid "Wi-Fi, displays, keyboards, accounts and more, in one place."
+msgstr "Wi-Fi、ディスプレイ、キーボード、アカウントなどをひとつの場所で。"
+
+msgid "Starting…"
+msgstr "起動中…"
+
+msgid "Velocity OS is ready to use"
+msgstr "Velocity OSの準備ができました"
+
+msgid "Velocity OS couldn't be installed"
+msgstr "Velocity OSをインストールできませんでした"
+
+msgid "It is installed on “%1”. Restart the computer and take out the installation medium when it asks."
+msgstr "「%1」にインストールされました。コンピュータを再起動し、指示が出たらインストールメディアを取り出してください。"
+
+msgid "The disk may be partly set up; nothing else on the computer changed."
+msgstr "ディスクは部分的に設定されている可能性があります。コンピュータのほかの部分は変更されていません。"
+
+msgid "Erase “%1” and install Velocity OS?"
+msgstr "「%1」を消去してVelocity OSをインストールしますか？"
+
+msgid "Everything on the disk is deleted. This can't be undone."
+msgstr "ディスク上のすべてが削除されます。この操作は取り消せません。"
+
+msgid "Erase and Install"
+msgstr "消去してインストール"
+
+msgid "The installer couldn't be started."
+msgstr "インストーラを起動できませんでした。"
+
+msgid "The installer stopped. Show Details has what it said."
+msgstr "インストーラが停止しました。「詳細を表示」で出力内容を確認できます。"
+
+msgid "Couldn't join the network."
+msgstr "ネットワークに接続できませんでした。"
+
+msgid "Preparing the disk"
+msgstr "ディスクを準備中"
+
+msgid "Encrypting the disk"
+msgstr "ディスクを暗号化中"
+
+msgid "Formatting"
+msgstr "フォーマット中"
+
+msgid "Downloading and installing the software"
+msgstr "ソフトウェアをダウンロードしてインストール中"
+
+msgid "Setting up the system"
+msgstr "システムを設定中"
+
+msgid "Setting up the encryption"
+msgstr "暗号化を設定中"
+
+msgid "Installing the boot loader"
+msgstr "ブートローダをインストール中"
+
+msgid "Finishing"
+msgstr "仕上げ中"
+
+#: src/apps/installer/main.cpp (Debian edition)
+msgid "Copying the system"
+msgstr "システムをコピー中"
+
+msgid "Setting up the boot splash"
+msgstr "起動画面を設定中"
+
+msgid "Only the desktop and its own apps. Add more later with apt."
+msgstr "デスクトップとその付属アプリのみ。あとでaptで追加できます。"
+
+msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
+msgstr "このコンピュータはBIOS（レガシー）モードで起動しました。Velocity OSはUEFIで起動するコンピュータにのみインストールできます。ファームウェア設定でUEFIをオンにしてから、もう一度このディスクから起動してください。"

@@ -1,0 +1,83 @@
+# Velocity OS: ja (preview). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/preview/main.cpp
+msgid "Show in Files"
+msgstr "ファイルで表示"
+
+#: src/apps/preview/main.cpp
+msgid "Hide Sidebar"
+msgstr "サイドバーを隠す"
+
+#: src/apps/preview/main.cpp
+msgid "Show Sidebar"
+msgstr "サイドバーを表示"
+
+#: src/apps/preview/main.cpp
+msgid "Zoom to Fit"
+msgstr "ウインドウに合わせる"
+
+#: src/apps/preview/main.cpp
+msgid "Previous"
+msgstr "前へ"
+
+# the menu
+#: src/apps/preview/main.cpp
+msgid "Tools"
+msgstr "ツール"
+
+#: src/apps/preview/main.cpp
+msgid "Rotate Left"
+msgstr "左に回転"
+
+#: src/apps/preview/main.cpp
+msgid "Rotate Right"
+msgstr "右に回転"
+
+#: src/apps/preview/main.cpp
+msgid "Hide Inspector"
+msgstr "インスペクタを隠す"
+
+#: src/apps/preview/main.cpp
+msgid "Show Inspector"
+msgstr "インスペクタを表示"
+
+#: src/apps/preview/main.cpp
+msgid "“%1” couldn't be opened."
+msgstr "「%1」を開けませんでした。"
+
+#: src/apps/preview/main.cpp
+msgid "It may be damaged, or in a format Preview doesn't know."
+msgstr "ファイルが破損しているか、「プレビュー」が対応していない形式の可能性があります。"
+
+#: src/apps/preview/main.cpp
+msgid "No Picture Open"
+msgstr "開いている画像はありません"
+
+#: src/apps/preview/main.cpp
+msgid "Drop pictures here to see them."
+msgstr "ここに画像をドロップすると表示されます。"
+
+#: src/apps/preview/main.cpp
+msgid "Choose File > Open…, or drop pictures here."
+msgstr "「ファイル」>「開く…」を選択するか、ここに画像をドロップしてください。"
+
+#: src/apps/preview/main.cpp
+msgid "%1 × %2 pixels"
+msgstr "%1 × %2ピクセル"
+
+#: src/apps/preview/main.cpp
+msgid "Rotation:"
+msgstr "回転："
+
+# the view is turned, the file is not
+#: src/apps/preview/main.cpp
+msgid "%1° (not saved)"
+msgstr "%1°（未保存）"
+
+# a file's kind when the system has no name for it
+#: src/apps/preview/pictures.cpp
+msgid "Picture"
+msgstr "画像"

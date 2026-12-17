@@ -23,7 +23,7 @@ msgstr "แพ็กเกจนี้ทำมาสำหรับเครื
 
 #: src/apps/packages/main.cpp:520
 msgid "Some of the software this package needs can't be installed."
-msgstr "ซอฟต์แวร์บางตัวที่แพ็กเกจนี้ต้องใช้ ติดตั้งไม่ได้"
+msgstr "ติดตั้งซอฟต์แวร์บางตัวที่แพ็กเกจนี้ต้องใช้ไม่ได้"
 
 #: src/apps/packages/main.cpp:533
 msgid "Reinstall"
@@ -48,7 +48,7 @@ msgstr "กำลังดาวน์โหลดสิ่งที่ต้อ
 
 #: src/apps/packages/main.cpp:634
 msgid "“%1” was removed"
-msgstr "เอา “%1” ออกแล้ว"
+msgstr "นำ “%1” ออกแล้ว"
 
 #: src/apps/packages/main.cpp:634
 msgid "“%1” is installed"
@@ -56,7 +56,7 @@ msgstr "ติดตั้ง “%1” แล้ว"
 
 #: src/apps/packages/main.cpp:647
 msgid "apt stopped with an error (exit status %1)."
-msgstr "apt หยุดทำงานเพราะเกิดข้อผิดพลาด (สถานะ %1)"
+msgstr "apt หยุดทำงานเพราะเกิดข้อผิดพลาด (รหัสออก %1)"
 
 #: src/apps/packages/main.cpp:784
 msgid "Open a .deb package to install it."
@@ -72,7 +72,7 @@ msgstr "เวอร์ชัน %1"
 
 #: src/apps/packages/main.cpp:806
 msgid "Removed"
-msgstr "เอาออกแล้ว"
+msgstr "นำออกแล้ว"
 
 #: src/apps/packages/main.cpp:806
 msgid "Installed"
@@ -132,7 +132,7 @@ msgstr "%1 แพ็กเกจ"
 
 #: src/apps/packages/main.cpp:884
 msgid "Removes:"
-msgstr "เอาออก:"
+msgstr "นำออก:"
 
 #: src/apps/packages/main.cpp:886
 msgid "Needs:"
@@ -155,7 +155,7 @@ msgstr "จะติดตั้งแพ็กเกจอื่นเพิ่
 
 #: src/apps/packages/main.cpp:942
 msgid "“%1” was removed."
-msgstr "เอา “%1” ออกแล้ว"
+msgstr "นำ “%1” ออกแล้ว"
 
 #: src/apps/packages/main.cpp:942
 msgid "“%1” is installed."
@@ -163,5 +163,5 @@ msgstr "ติดตั้ง “%1” แล้ว"
 
 #: src/apps/packages/main.cpp:1007
 msgid "The app is taken off this computer. Your own files and settings for it stay."
-msgstr "แอปจะถูกเอาออกจากเครื่องนี้ ส่วนไฟล์และการตั้งค่าของคุณสำหรับแอปนี้ยังอยู่"
+msgstr "แอปจะถูกนำออกจากเครื่องนี้ ส่วนไฟล์และการตั้งค่าของคุณสำหรับแอปนี้ยังอยู่"
 

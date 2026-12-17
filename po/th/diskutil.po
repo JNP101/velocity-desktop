@@ -352,7 +352,7 @@ msgstr "ใช้ ZFS ไม่ได้ ติดตั้ง zfs-utils เพ�
 
 #: src/apps/diskutil/main.cpp:960
 msgid "This volume is in use by the system: it can't be erased, partitioned or unmounted while Velocity OS runs from it."
-msgstr "ระบบกำลังใช้วอลุ่มนี้อยู่: ลบ แบ่งพาร์ทิชัน หรือเลิกเมานต์ไม่ได้ระหว่างที่ Velocity OS ทำงานจากวอลุ่มนี้"
+msgstr "ระบบกำลังใช้วอลุ่มนี้อยู่ จึงลบข้อมูล แบ่งพาร์ทิชัน หรือเลิกเมานต์ไม่ได้ระหว่างที่ Velocity OS ทำงานจากวอลุ่มนี้"
 
 #: src/apps/diskutil/main.cpp:974
 msgid "Reserved"
@@ -375,7 +375,7 @@ msgstr "ยังไม่ได้จัดสรร"
 #: src/apps/diskutil/main.cpp:1144
 #: src/apps/diskutil/main.cpp:3054
 msgid "Partition…"
-msgstr "พาร์ทิชัน…"
+msgstr "แบ่งพาร์ทิชัน…"
 
 #: src/apps/diskutil/main.cpp:1145
 #: src/apps/diskutil/main.cpp:3055
@@ -452,7 +452,7 @@ msgstr "กำลังทำงาน…"
 
 #: src/apps/diskutil/main.cpp:1580
 msgid "A Master Boot Record holds at most four partitions."
-msgstr "Master Boot Record มีได้สูงสุดสี่พาร์ทิชัน"
+msgstr "Master Boot Record มีได้สูงสุด 4 พาร์ทิชัน"
 
 #: src/apps/diskutil/main.cpp:1600
 msgid "“%1” can't be shrunk to make room."
@@ -504,7 +504,7 @@ msgstr "แบ่งพาร์ทิชันอุปกรณ์ “%1” �
 
 #: src/apps/diskutil/main.cpp:1830
 msgid "Partitioning stopped."
-msgstr "การแบ่งพาร์ทิชันหยุดลง"
+msgstr "หยุดแบ่งพาร์ทิชันแล้ว"
 
 #: src/apps/diskutil/main.cpp:1830
 msgid "Partitioning is complete."
@@ -524,7 +524,7 @@ msgstr "แบ่งพาร์ทิชัน"
 
 #: src/apps/diskutil/main.cpp:1874
 msgid "Click + to add a partition, − to delete one. Drag a partition's edge, or type a size, to resize it."
-msgstr "คลิก + เพื่อเพิ่มพาร์ทิชัน − เพื่อลบ ลากขอบพาร์ทิชันหรือพิมพ์ขนาดเพื่อปรับขนาด"
+msgstr "คลิก + เพื่อเพิ่มพาร์ทิชัน หรือ − เพื่อลบ ลากขอบพาร์ทิชันหรือพิมพ์ขนาดเพื่อปรับขนาด"
 
 #: src/apps/diskutil/main.cpp:2002
 msgid "%1 pending changes"
@@ -636,7 +636,7 @@ msgstr "ลบข้อมูล “%1” ไหม"
 
 #: src/apps/diskutil/main.cpp:2216
 msgid "Erasing this disk deletes all its volumes and all the data on them, and can't be undone. Choose a name, format and scheme."
-msgstr "การลบข้อมูลดิสก์นี้จะลบวอลุ่มทั้งหมดและข้อมูลทั้งหมดในนั้น และย้อนกลับไม่ได้ เลือกชื่อ รูปแบบ และแผนผัง"
+msgstr "การลบข้อมูลดิสก์นี้จะลบวอลุ่มทั้งหมดและข้อมูลทั้งหมดในนั้น และย้อนกลับไม่ได้ เลือกชื่อ รูปแบบ และแผนผังพาร์ทิชัน"
 
 #: src/apps/diskutil/main.cpp:2217
 msgid "Erasing this volume deletes all the data on it, and can't be undone. Choose a name and format."
@@ -656,7 +656,7 @@ msgstr "ลบข้อมูล"
 
 #: src/apps/diskutil/main.cpp:2255
 msgid "Choose a passphrase of at least 4 characters."
-msgstr "เลือกวลีรหัสผ่านอย่างน้อย 4 ตัวอักษร"
+msgstr "ตั้งวลีรหัสผ่านอย่างน้อย 4 ตัวอักษร"
 
 #: src/apps/diskutil/main.cpp:2256
 msgid "The passphrases don't match."
@@ -706,7 +706,7 @@ msgstr "ตรวจซ่อมจะหาข้อผิดพลาดใน
 
 #: src/apps/diskutil/main.cpp:2320
 msgid "Run"
-msgstr "เรียกใช้"
+msgstr "เริ่ม"
 
 #: src/apps/diskutil/main.cpp:2324
 msgid "Running First Aid…"
@@ -890,7 +890,7 @@ msgstr "ไม่เกิน %1"
 
 #: src/apps/diskutil/main.cpp:2548
 msgid "At least %1: that much is used."
-msgstr "อย่างน้อย %1 เพราะใช้ไปแล้วเท่านั้น"
+msgstr "อย่างน้อย %1 เพราะใช้ไปแล้วเท่านี้"
 
 #: src/apps/diskutil/main.cpp:2555
 msgid "Resizing to %1"

@@ -18,7 +18,7 @@
 #   DISK=nvme0n1          the whole disk to erase
 #   HOST=velocityos         computer name
 #   FULL=Your Name        USERN=you   PASS=secret   AUTOLOGIN=0|1
-#   TZONE=Asia/Bangkok    LANGUAGE=en|th
+#   TZONE=Asia/Bangkok    LANGUAGE=en|th|vi|zh_CN|ja
 #   KEYBOARD=us,th        xkb layouts (layout or layout+variant), the first is the console's too
 #   FS=ext4|btrfs         ENCRYPT=0|1   CRYPTPASS=passphrase (ENCRYPT=1)
 #   SOFTWARE=default|minimal|extended   DRIVERS=0|1 (NVIDIA, Broadcom Wi-Fi)   CODECS=0|1 (GStreamer, FFmpeg)
@@ -81,6 +81,8 @@ UEFI=0; [ -d /sys/firmware/efi/efivars ] && UEFI=1
 
 # ---------------------------------------------------------------- the answers
 DISK=""; HOST=velocityos; FULL=""; USERN=""; PASS=""; AUTOLOGIN=0
+# the locale of a user-interface language (LANGUAGE)
+locale_of() { case "$1" in th) echo th_TH.UTF-8 ;; vi) echo vi_VN ;; zh_CN) echo zh_CN.UTF-8 ;; ja) echo ja_JP.UTF-8 ;; *) echo en_US.UTF-8 ;; esac; }
 TZONE=""; LANGUAGE=en; KEYBOARD=us; FS=ext4; ENCRYPT=0; CRYPTPASS=""
 SOFTWARE=default; DRIVERS=0; CODECS=0
 
@@ -118,7 +120,7 @@ check_answers() {
     [ -n "$PASS" ] || die "no password"
     case "$FULL" in *:*|*$'\n'*) die "the name can't have a colon" ;; esac
     [ -n "$TZONE" ] && [ -f "/usr/share/zoneinfo/$TZONE" ] || die "no such time zone: $TZONE"
-    case "$LANGUAGE" in en|th) ;; *) die "language: en or th" ;; esac
+    case "$LANGUAGE" in en|th|vi|zh_CN|ja) ;; *) die "language: en, th, vi, zh_CN or ja" ;; esac
     [[ "$KEYBOARD" =~ ^[a-z0-9_+,-]+$ ]] || die "keyboard: xkb layouts, like us,th"
     case "$FS" in ext4|btrfs) ;; *) die "file system: ext4 or btrfs" ;; esac
     case "$SOFTWARE" in default|minimal|extended) ;; *) die "software: default, minimal or extended" ;; esac
@@ -164,7 +166,7 @@ EOF
         [ -f "/usr/share/zoneinfo/$TZONE" ] && break
         echo "  no such time zone (e.g. Asia/Bangkok, Europe/London)"
     done
-    ask LANGUAGE "Language: en (English) or th (ไทย)" en
+    ask LANGUAGE "Language: en (English), th (ไทย), vi (Tiếng Việt), zh_CN (简体中文) or ja (日本語)" en
     ask KEYBOARD "Keyboard layouts (xkb, first is the main one)" "$([ "$LANGUAGE" = th ] && echo us,th || echo us)"
     ask FS "File system: ext4 or btrfs" ext4
     if [ "$UEFI" = 1 ]; then
@@ -318,8 +320,8 @@ install_system() {
       sed -i 's|^\[options\]$|[options]\nNoUpgrade = etc/os-release|' "$T/etc/pacman.conf"
     printf '127.0.0.1\tlocalhost\n::1\t\tlocalhost\n127.0.1.1\t%s\n' "$HOST" > "$T/etc/hosts"
     ln -sf "/usr/share/zoneinfo/$TZONE" "$T/etc/localtime"
-    printf 'en_US.UTF-8 UTF-8\nth_TH.UTF-8 UTF-8\n' > "$T/etc/locale.gen"
-    [ "$LANGUAGE" = th ] && echo LANG=th_TH.UTF-8 > "$T/etc/locale.conf" || echo LANG=en_US.UTF-8 > "$T/etc/locale.conf"
+    printf 'en_US.UTF-8 UTF-8\nth_TH.UTF-8 UTF-8\nvi_VN UTF-8\nzh_CN.UTF-8 UTF-8\nja_JP.UTF-8 UTF-8\n' > "$T/etc/locale.gen"
+    echo "LANG=$(locale_of "$LANGUAGE")" > "$T/etc/locale.conf"
     # keyboard: the console gets the first layout if kbd has it; the desktop all of them (GNOME's input
     # sources, which velocityos-session reads), as the system-wide default every account starts from
     local first="${KEYBOARD%%,*}" km=us
@@ -346,7 +348,7 @@ EOF
         printf '\n[initial_session]\ncommand = "/opt/velocityos/bin/velocityos-session"\nuser = "%s"\n' "$USERN" >> "$T/etc/greetd/config.toml"
     fi
     install -m 644 /etc/velocityos/greeter.conf "$T/etc/velocityos/greeter.conf"
-    [ "$LANGUAGE" = th ] && ! grep -q '^language' "$T/etc/velocityos/greeter.conf" && echo "language = th" >> "$T/etc/velocityos/greeter.conf"
+    [ "$LANGUAGE" != en ] && ! grep -q '^language' "$T/etc/velocityos/greeter.conf" && echo "language = $LANGUAGE" >> "$T/etc/velocityos/greeter.conf"
     echo '%wheel ALL=(ALL:ALL) ALL' > "$T/etc/sudoers.d/10-wheel"
     chmod 440 "$T/etc/sudoers.d/10-wheel"
     # every new account's first login opens the Setup Assistant
@@ -361,8 +363,8 @@ EOF
     logged arch-chroot "$T" systemctl enable greetd NetworkManager bluetooth power-profiles-daemon systemd-timesyncd ufw
     logged arch-chroot "$T" systemctl set-default graphical.target
     # the account's language for the desktop (System Settings › Language)
-    if [ "$LANGUAGE" = th ]; then
-        echo "language = th" > "$T/home/$USERN/.config/velocityos/settings.conf"
+    if [ "$LANGUAGE" != en ]; then
+        echo "language = $LANGUAGE" > "$T/home/$USERN/.config/velocityos/settings.conf"
         arch-chroot "$T" chown -R "$USERN:$USERN" "/home/$USERN/.config"
     fi
     progress 88

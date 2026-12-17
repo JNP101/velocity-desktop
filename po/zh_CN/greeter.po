@@ -1,0 +1,29 @@
+# Velocity OS: zh_CN (greeter, the login screen). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. the login screen's date above the clock: weekday, month, day
+#: src/greeter/main.cpp:441
+msgid "%A, %B %-d"
+msgstr "%-m月%-d日 %A"
+
+#: src/greeter/main.cpp:525
+msgid "Enter Password"
+msgstr "输入密码"
+
+#: src/greeter/main.cpp:548
+msgid "Caps Lock is on"
+msgstr "Caps Lock 已开启"
+
+#: src/greeter/main.cpp:761
+msgid "Can't reach the login service (greetd)."
+msgstr "无法连接登录服务（greetd）。"
+
+#: src/greeter/main.cpp:860
+msgid "You can't log in right now."
+msgstr "目前无法登录。"
+
+#: src/greeter/main.cpp:867
+msgid "The login service stopped."
+msgstr "登录服务已停止。"

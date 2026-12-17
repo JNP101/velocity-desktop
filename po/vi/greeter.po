@@ -1,0 +1,29 @@
+# Velocity OS: vi (greeter, the login screen). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. the login screen's date above the clock: weekday, month, day
+#: src/greeter/main.cpp:441
+msgid "%A, %B %-d"
+msgstr "%A, %-d tháng %-m"
+
+#: src/greeter/main.cpp:525
+msgid "Enter Password"
+msgstr "Nhập mật khẩu"
+
+#: src/greeter/main.cpp:548
+msgid "Caps Lock is on"
+msgstr "Caps Lock đang bật"
+
+#: src/greeter/main.cpp:761
+msgid "Can't reach the login service (greetd)."
+msgstr "Không thể kết nối tới dịch vụ đăng nhập (greetd)."
+
+#: src/greeter/main.cpp:860
+msgid "You can't log in right now."
+msgstr "Hiện không thể đăng nhập."
+
+#: src/greeter/main.cpp:867
+msgid "The login service stopped."
+msgstr "Dịch vụ đăng nhập đã dừng."

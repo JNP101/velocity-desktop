@@ -1,0 +1,316 @@
+# Velocity OS: ja (shell-extras). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/activity/main.cpp:31
+#: src/apps/settings/main.cpp:234
+#: src/shell/spotlight.cpp:53
+msgid "Network"
+msgstr "ネットワーク"
+
+#: src/apps/activity/main.cpp:821
+#: src/shell/launchpad.cpp:274
+#: src/shell/spotlight.cpp:618
+msgid "No Results"
+msgstr "結果なし"
+
+#: src/apps/settings/appaccess.cpp:84
+#: src/apps/settings/main.cpp:243
+#: src/shell/spotlight.cpp:62
+msgid "Notifications"
+msgstr "通知"
+
+#: src/apps/settings/main.cpp:232
+#: src/shell/spotlight.cpp:51
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/apps/settings/main.cpp:233
+#: src/shell/spotlight.cpp:52
+#: src/shell/topbar.cpp:382
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/apps/settings/main.cpp:235
+#: src/shell/spotlight.cpp:54
+#: src/shell/topbar.cpp:409
+msgid "Battery"
+msgstr "バッテリー"
+
+#: src/apps/settings/main.cpp:236
+#: src/shell/spotlight.cpp:55
+msgid "General"
+msgstr "一般"
+
+#: src/apps/settings/main.cpp:237
+#: src/shell/spotlight.cpp:56
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#: src/apps/settings/main.cpp:238
+#: src/shell/spotlight.cpp:57
+msgid "Appearance"
+msgstr "外観"
+
+#: src/apps/settings/main.cpp:239
+#: src/shell/spotlight.cpp:58
+#: src/shell/spotlight.cpp:79
+msgid "Control Center"
+msgstr "コントロールセンター"
+
+#: src/apps/settings/main.cpp:240
+#: src/shell/spotlight.cpp:59
+msgid "Desktop & Dock"
+msgstr "デスクトップと Dock"
+
+#: src/apps/settings/main.cpp:241
+#: src/shell/spotlight.cpp:60
+msgid "Displays"
+msgstr "ディスプレイ"
+
+#: src/apps/settings/main.cpp:242
+#: src/shell/spotlight.cpp:61
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#: src/apps/settings/main.cpp:244
+#: src/shell/shell.cpp:1551
+#: src/shell/shell.cpp:1706
+msgid "Sound"
+msgstr "サウンド"
+
+#: src/apps/settings/main.cpp:245
+#: src/shell/shell.cpp:1668
+#: src/shell/spotlight.cpp:64
+msgid "Focus"
+msgstr "集中モード"
+
+#: src/apps/settings/main.cpp:246
+#: src/shell/spotlight.cpp:65
+#: src/shell/topbar.cpp:130
+msgid "Lock Screen"
+msgstr "画面をロック"
+
+#: src/apps/settings/main.cpp:247
+#: src/shell/spotlight.cpp:66
+msgid "Privacy & Security"
+msgstr "プライバシーとセキュリティ"
+
+#: src/apps/settings/main.cpp:248
+#: src/shell/spotlight.cpp:67
+msgid "Users & Groups"
+msgstr "ユーザーとグループ"
+
+#: src/apps/settings/main.cpp:249
+#: src/shell/spotlight.cpp:68
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: src/apps/settings/main.cpp:250
+#: src/shell/spotlight.cpp:69
+msgid "Mouse"
+msgstr "マウス"
+
+#: src/apps/settings/main.cpp:251
+#: src/shell/spotlight.cpp:70
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: src/apps/settings/main.cpp:252
+#: src/shell/spotlight.cpp:71
+msgid "Printers & Scanners"
+msgstr "プリンタとスキャナ"
+
+#: src/shell/access.cpp:101
+msgid "Allow “%1” to connect?"
+msgstr "「%1」の接続を許可しますか？"
+
+#: src/shell/access.cpp:103
+msgid "A disk was connected. Allow Files and your apps to open it?"
+msgstr "ディスクが接続されました。ファイルとアプリがこのディスクを開くことを許可しますか？"
+
+#: src/shell/access.cpp:104
+msgid "“%1” was connected. Allow Files and your apps to open it?"
+msgstr "「%1」が接続されました。ファイルとアプリがこのディスクを開くことを許可しますか？"
+
+#: src/shell/access.cpp:105
+msgid "Only allow disks you know. It will open by itself next time."
+msgstr "知っているディスクだけを許可してください。次回からは自動的に開きます。"
+
+#: src/shell/access.cpp:171
+#: src/shell/screenshare.cpp:148
+#: src/shell/screenshare.cpp:222
+msgid "An app"
+msgstr "アプリ"
+
+#: src/shell/access.cpp:172
+msgid "Allow “%1” access?"
+msgstr "「%1」のアクセスを許可しますか？"
+
+#: src/shell/access.cpp:286
+msgid "+%1 more"
+msgstr "+%1件"
+
+#: src/shell/access.cpp:348
+msgid "Connected. It's in Files now."
+msgstr "接続しました。ファイルで開けます。"
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk: %1"
+msgstr "ディスクを開けませんでした：%1"
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk."
+msgstr "ディスクを開けませんでした。"
+
+#: src/shell/appmenus.cpp:841
+#: src/shell/appmenus.cpp:873
+#: src/shell/spotlight.cpp:294
+msgid "Application"
+msgstr "アプリ"
+
+#: src/shell/appmenus.cpp:1085
+#: src/shell/appmenus.cpp:1085
+msgid "Open…"
+msgstr "開く…"
+
+#: src/shell/appmenus.cpp:1088
+msgid "Save As…"
+msgstr "別名で保存…"
+
+#: src/shell/appmenus.cpp:1089
+msgid "Print…"
+msgstr "プリント…"
+
+#: src/shell/appmenus.cpp:1122
+msgid "Find…"
+msgstr "検索…"
+
+#: src/shell/appmenus.cpp:1128
+msgid "Reload"
+msgstr "再読み込み"
+
+#: src/shell/appmenus.cpp:1131
+msgid "Zoom In"
+msgstr "拡大"
+
+#: src/shell/appmenus.cpp:1132
+msgid "Zoom Out"
+msgstr "縮小"
+
+#: src/shell/appmenus.cpp:1133
+msgid "Actual Size"
+msgstr "実際のサイズ"
+
+#: src/shell/appmenus.cpp:1144
+msgid "Unzoom"
+msgstr "拡大/縮小を解除"
+
+#: src/shell/appmenus.cpp:1149
+msgid "Bring All to Front"
+msgstr "すべてを手前に移動"
+
+#: src/shell/appmenus.cpp:1179
+#: src/shell/appmenus.cpp:1180
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+#: src/shell/auth.cpp:244
+msgid "Authentication Required"
+msgstr "認証が必要です"
+
+#: src/shell/auth.cpp:245
+msgid "An application wants to make changes. Enter your password to allow this."
+msgstr "アプリが変更を加えようとしています。許可するにはパスワードを入力してください。"
+
+#: src/shell/auth.cpp:280
+msgid "Incorrect password. Try again."
+msgstr "パスワードが正しくありません。もう一度お試しください。"
+
+#: src/shell/auth.cpp:346
+msgid "Administrator Password"
+msgstr "管理者パスワード"
+
+#: src/shell/auth.cpp:349
+msgid "A command in Terminal needs your password to make changes."
+msgstr "ターミナルのコマンドが変更を加えるためにパスワードを必要としています。"
+
+#: src/shell/screenshare.cpp:43
+msgid "Built-in Display"
+msgstr "内蔵ディスプレイ"
+
+#: src/shell/screenshare.cpp:44
+#: src/shell/shell.cpp:1705
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: src/shell/screenshare.cpp:56
+msgid "Untitled Window"
+msgstr "名称未設定ウインドウ"
+
+#: src/shell/screenshare.cpp:256
+msgid "Install xdg-desktop-portal-wlr, then log in again."
+msgstr "xdg-desktop-portal-wlr をインストールしてから、ログインし直してください。"
+
+#: src/shell/spotlight.cpp:45
+#: src/shell/spotlight.cpp:335
+msgid "Actions"
+msgstr "アクション"
+
+#: src/shell/spotlight.cpp:46
+#: src/shell/spotlight.cpp:274
+#: src/shell/spotlight.cpp:337
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: src/shell/spotlight.cpp:76
+msgid "Mission Control"
+msgstr "Mission Control"
+
+#: src/shell/spotlight.cpp:77
+msgid "Apps (Launchpad)"
+msgstr "アプリ（Launchpad）"
+
+#: src/shell/spotlight.cpp:78
+msgid "Notification Center"
+msgstr "通知センター"
+
+#: src/shell/spotlight.cpp:81
+msgid "New Terminal Window"
+msgstr "新規ターミナルウインドウ"
+
+#: src/shell/spotlight.cpp:82
+msgid "Take Screenshot"
+msgstr "スクリーンショットを撮る"
+
+#: src/shell/spotlight.cpp:278
+msgid "Calculator · Return to copy"
+msgstr "計算機 · Return キーでコピー"
+
+#: src/shell/spotlight.cpp:321
+msgid "Action"
+msgstr "アクション"
+
+#: src/shell/spotlight.cpp:332
+msgid "Calculator"
+msgstr "計算機"
+
+#: src/shell/spotlight.cpp:353
+msgid "Copied"
+msgstr "コピーしました"
+
+#: src/shell/spotlight.cpp:584
+msgid "Spotlight Search"
+msgstr "Spotlight 検索"
+
+#: src/shell/spotlight.cpp:584
+msgid "Search Clipboard"
+msgstr "クリップボードを検索"
+
+#: src/shell/spotlight.cpp:618
+msgid "The clipboard is empty"
+msgstr "クリップボードは空です"
+
+msgid "Record Screen"
+msgstr "画面を収録"

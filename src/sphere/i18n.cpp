@@ -18,7 +18,7 @@ std::mutex mu;
 std::atomic<int> current{-1};   // Lang, -1 until resolved
 std::string chosen;             // the setting's value
 // catalogue of the language: "context\x04msgid" (or "msgid") -> msgstr
-std::unordered_map<std::string, std::string>* catalogue[2] = {};
+std::unordered_map<std::string, std::string>* catalogue[kLangCount] = {};
 std::unordered_set<std::string> interned;   // English text handed out by reference
 
 std::string configPath() {
@@ -45,12 +45,14 @@ std::string readSetting() {
     return v;
 }
 
+const char* const kCode[kLangCount] = {"en", "th", "vi", "zh_CN", "ja"};
+const char* const kNative[kLangCount] = {"English", "ไทย", "Tiếng Việt", "简体中文", "日本語"};
+const char* const kLocale[kLangCount] = {"en_US.UTF-8", "th_TH.UTF-8", "vi_VN", "zh_CN.UTF-8", "ja_JP.UTF-8"};
+
 Lang parse(const std::string& v, bool* ok) {
-    *ok = true;
-    if (v.rfind("th", 0) == 0) return Lang::Th;
-    if (v.rfind("en", 0) == 0 || v == "C" || v == "POSIX") return Lang::En;
-    *ok = false;
-    return Lang::En;
+    Lang l = Lang::En;
+    *ok = i18n::parse(v, &l);
+    return l;
 }
 
 Lang resolve() {
@@ -128,8 +130,7 @@ const std::unordered_map<std::string, std::string>* catalogueOf(Lang l) {
     if (!catalogue[i]) {
         catalogue[i] = new std::unordered_map<std::string, std::string>;
         for (const auto& c : i18n_catalogs::all)
-            if ((l == Lang::Th && !strcmp(c.lang, "th")) || (l == Lang::En && !strcmp(c.lang, "en")))
-                parsePo(c.po, *catalogue[i]);
+            if (!strcmp(c.lang, kCode[i])) parsePo(c.po, *catalogue[i]);
     }
     return catalogue[i];
 }
@@ -163,6 +164,31 @@ const char* const kDayEnInitial[] = {"S", "M", "T", "W", "T", "F", "S"};
 const char* const kDayTh[] = {"วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"};
 const char* const kDayThShort[] = {"อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."};
 const char* const kDayThInitial[] = {"อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"};
+const char* const kMonthVi[] = {"tháng 1", "tháng 2", "tháng 3", "tháng 4", "tháng 5", "tháng 6", "tháng 7",
+                                "tháng 8", "tháng 9", "tháng 10", "tháng 11", "tháng 12"};
+const char* const kMonthViShort[] = {"thg 1", "thg 2", "thg 3", "thg 4", "thg 5", "thg 6", "thg 7", "thg 8",
+                                     "thg 9", "thg 10", "thg 11", "thg 12"};
+const char* const kDayVi[] = {"Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"};
+const char* const kDayViShort[] = {"CN", "T2", "T3", "T4", "T5", "T6", "T7"};
+const char* const kMonthZh[] = {"一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月",
+                                "十一月", "十二月"};
+const char* const kMonthNum[] = {"1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"};
+const char* const kDayZh[] = {"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"};
+const char* const kDayZhShort[] = {"周日", "周一", "周二", "周三", "周四", "周五", "周六"};
+const char* const kDayZhInitial[] = {"日", "一", "二", "三", "四", "五", "六"};
+const char* const kDayJa[] = {"日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"};
+const char* const kDayJaShort[] = {"日", "月", "火", "水", "木", "金", "土"};
+
+// %p / %P: before and after noon
+const char* ampm(Lang l, bool am, bool lower) {
+    switch (l) {
+    case Lang::Th: return am ? "ก่อนเที่ยง" : "หลังเที่ยง";
+    case Lang::Vi: return am ? "SA" : "CH";
+    case Lang::Zh: return am ? "上午" : "下午";
+    case Lang::Ja: return am ? "午前" : "午後";
+    default: return lower ? (am ? "am" : "pm") : (am ? "AM" : "PM");
+    }
+}
 
 } // namespace
 
@@ -174,8 +200,23 @@ Lang lang() {
     return (Lang)current.load();
 }
 
-const char* code() { return lang() == Lang::Th ? "th" : "en"; }
+const char* code() { return code(lang()); }
+const char* code(Lang l) { int i = (int)l; return kCode[i >= 0 && i < kLangCount ? i : 0]; }
+const char* nativeName(Lang l) { int i = (int)l; return kNative[i >= 0 && i < kLangCount ? i : 0]; }
+const char* locale(Lang l) { int i = (int)l; return kLocale[i >= 0 && i < kLangCount ? i : 0]; }
 bool thai() { return lang() == Lang::Th; }
+
+bool parse(std::string_view v, Lang* out) {
+    auto is = [&](const char* p) { return v.substr(0, strlen(p)) == p; };
+    // the first of a list ("ja:en"); "zh" (any script for now) is Simplified Chinese
+    if (is("th")) *out = Lang::Th;
+    else if (is("vi")) *out = Lang::Vi;
+    else if (is("zh")) *out = Lang::Zh;
+    else if (is("ja")) *out = Lang::Ja;
+    else if (is("en") || v == "C" || v == "POSIX" || is("C.")) *out = Lang::En;
+    else return false;
+    return true;
+}
 
 void setLang(Lang l) { current = (int)l; }
 
@@ -247,26 +288,42 @@ std::string trn(std::string_view one, std::string_view many, long long n) {
 // ---- dates
 std::string monthName(int m, bool abbr) {
     m = ((m % 12) + 12) % 12;
-    if (thai()) return abbr ? kMonthThShort[m] : kMonthTh[m];
-    return abbr ? kMonthEnShort[m] : kMonthEn[m];
+    switch (lang()) {
+    case Lang::Th: return abbr ? kMonthThShort[m] : kMonthTh[m];
+    case Lang::Vi: return abbr ? kMonthViShort[m] : kMonthVi[m];
+    case Lang::Zh: return abbr ? kMonthNum[m] : kMonthZh[m];
+    case Lang::Ja: return kMonthNum[m];
+    default: return abbr ? kMonthEnShort[m] : kMonthEn[m];
+    }
 }
 
 std::string weekdayName(int d, bool abbr) {
     d = ((d % 7) + 7) % 7;
-    if (thai()) return abbr ? kDayThShort[d] : kDayTh[d];
-    return abbr ? kDayEnShort[d] : kDayEn[d];
+    switch (lang()) {
+    case Lang::Th: return abbr ? kDayThShort[d] : kDayTh[d];
+    case Lang::Vi: return abbr ? kDayViShort[d] : kDayVi[d];
+    case Lang::Zh: return abbr ? kDayZhShort[d] : kDayZh[d];
+    case Lang::Ja: return abbr ? kDayJaShort[d] : kDayJa[d];
+    default: return abbr ? kDayEnShort[d] : kDayEn[d];
+    }
 }
 
 std::string weekdayInitial(int d) {
     d = ((d % 7) + 7) % 7;
-    return thai() ? kDayThInitial[d] : kDayEnInitial[d];
+    switch (lang()) {
+    case Lang::Th: return kDayThInitial[d];
+    case Lang::Vi: return kDayViShort[d];
+    case Lang::Zh: return kDayZhInitial[d];
+    case Lang::Ja: return kDayJaShort[d];
+    default: return kDayEnInitial[d];
+    }
 }
 
 int year(int g) { return thai() ? g + 543 : g; }
 
 std::string strftime(std::string_view pat, const std::tm& t) {
     std::string out;
-    bool th = thai();
+    Lang l = lang();
     auto num = [&](int v, int width, bool pad) {
         char b[16];
         if (pad) snprintf(b, sizeof b, "%0*d", width, v);
@@ -297,8 +354,8 @@ std::string strftime(std::string_view pat, const std::tm& t) {
         case 'M': num(t.tm_min, 2, pad); break;
         case 'S': num(t.tm_sec, 2, pad); break;
         case 'j': num(t.tm_yday + 1, 3, pad); break;
-        case 'p': out += th ? (t.tm_hour < 12 ? "ก่อนเที่ยง" : "หลังเที่ยง") : (t.tm_hour < 12 ? "AM" : "PM"); break;
-        case 'P': out += th ? (t.tm_hour < 12 ? "ก่อนเที่ยง" : "หลังเที่ยง") : (t.tm_hour < 12 ? "am" : "pm"); break;
+        case 'p': out += ampm(l, t.tm_hour < 12, false); break;
+        case 'P': out += ampm(l, t.tm_hour < 12, true); break;
         case 'n': out += '\n'; break;
         case 't': out += '\t'; break;
         case '%': out += '%'; break;

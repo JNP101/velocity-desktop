@@ -1,0 +1,85 @@
+# Velocity OS: vi (setup). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Setup Assistant"
+msgstr "Trợ lý thiết lập"
+
+msgid "Get Started"
+msgstr "Bắt đầu"
+
+msgid "Select Your Language"
+msgstr "Chọn ngôn ngữ"
+
+msgid "Menus, apps and messages use it."
+msgstr "Dùng cho menu, ứng dụng và thông báo."
+
+msgid "Select Your Country or Region"
+msgstr "Chọn quốc gia hoặc vùng"
+
+msgid "Dates, times, numbers and money are written its way."
+msgstr "Ngày, giờ, số và tiền tệ được viết theo cách của nơi đó."
+
+msgid "Make Velocity OS work for you. You can change these, and more, in System Settings."
+msgstr "Điều chỉnh Velocity OS cho phù hợp với bạn. Bạn có thể thay đổi những điều này, và nhiều hơn nữa, trong Cài đặt hệ thống."
+
+msgid "Data & Privacy"
+msgstr "Dữ liệu & Quyền riêng tư"
+
+msgid "Velocity OS is designed to protect your information."
+msgstr "Velocity OS được thiết kế để bảo vệ thông tin của bạn."
+
+msgid "Written and Spoken Languages"
+msgstr "Ngôn ngữ viết và nói"
+
+msgid "The keyboard layouts you type with. Switch between them with Super+Space."
+msgstr "Các bố cục bàn phím bạn dùng để gõ. Chuyển đổi giữa chúng bằng Super+Space."
+
+msgid "Select Your Time Zone"
+msgstr "Chọn múi giờ"
+
+msgid "Click your area on the map, or search for a city."
+msgstr "Nhấp vào khu vực của bạn trên bản đồ, hoặc tìm kiếm một thành phố."
+
+msgid "Choose Your Look"
+msgstr "Chọn giao diện"
+
+msgid "Select an appearance. You can change it later in System Settings."
+msgstr "Chọn một giao diện. Bạn có thể thay đổi sau trong Cài đặt hệ thống."
+
+msgid "Your computer is ready. Everything you chose is in System Settings, if you change your mind."
+msgstr "Máy tính của bạn đã sẵn sàng. Mọi thứ bạn đã chọn đều có trong Cài đặt hệ thống, nếu bạn đổi ý."
+
+msgid "Fewer moving effects on the screen."
+msgstr "Ít hiệu ứng chuyển động trên màn hình hơn."
+
+msgid "Stronger edges and colors."
+msgstr "Viền và màu sắc rõ nét hơn."
+
+msgid "Larger text"
+msgstr "Chữ lớn hơn"
+
+msgid "Text a quarter bigger everywhere."
+msgstr "Chữ lớn hơn một phần tư ở mọi nơi."
+
+msgid "Your files stay on this computer"
+msgstr "Tệp của bạn ở lại trên máy tính này"
+
+msgid "Velocity OS doesn't send your documents, photos or messages anywhere."
+msgstr "Velocity OS không gửi tài liệu, ảnh hay tin nhắn của bạn đi đâu cả."
+
+msgid "No analytics"
+msgstr "Không có phân tích"
+
+msgid "Nothing about how you use the computer is collected or shared."
+msgstr "Không có gì về cách bạn dùng máy tính bị thu thập hay chia sẻ."
+
+msgid "You choose what apps can use"
+msgstr "Bạn chọn những gì ứng dụng được dùng"
+
+msgid "Apps ask before they use the camera, microphone or your files. Privacy & Security has the list."
+msgstr "Ứng dụng sẽ hỏi trước khi dùng camera, micrô hoặc tệp của bạn. Danh sách có trong Quyền riêng tư & Bảo mật."
+
+msgid "Used when you log in"
+msgstr "Được dùng khi bạn đăng nhập"

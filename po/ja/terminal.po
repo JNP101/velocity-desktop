@@ -1,0 +1,166 @@
+# Velocity OS: ja (terminal). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/terminal/main.cpp:189
+msgid "There is nothing to run."
+msgstr "実行するものがありません。"
+
+#: src/apps/terminal/main.cpp:191
+msgid "%1: command not found"
+msgstr "%1: コマンドが見つかりません"
+
+#: src/apps/terminal/main.cpp:430
+msgid "%1 — Terminal"
+msgstr "%1 — ターミナル"
+
+#: src/apps/terminal/main.cpp:661
+#: src/apps/terminal/main.cpp:789
+msgid "Clear Scrollback"
+msgstr "スクロールバックを消去"
+
+#: src/apps/terminal/main.cpp:780
+msgid "New Tab"
+msgstr "新規タブ"
+
+#: src/apps/terminal/main.cpp:782
+msgid "New %1 Tab"
+msgstr "新規%1タブ"
+
+#: src/apps/terminal/main.cpp:784
+msgid "Close Tab"
+msgstr "タブを閉じる"
+
+#: src/apps/terminal/main.cpp:787
+msgid "Shell"
+msgstr "シェル"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Next Tab"
+msgstr "次のタブを表示"
+
+#: src/apps/terminal/main.cpp:790
+msgid "Show Previous Tab"
+msgstr "前のタブを表示"
+
+#: src/apps/terminal/main.cpp:791
+msgid "Reset Terminal"
+msgstr "ターミナルをリセット"
+
+#: src/apps/terminal/main.cpp:861
+msgid "Shells"
+msgstr "シェル"
+
+#: src/apps/terminal/main.cpp:867
+msgid "Agents"
+msgstr "エージェント"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 line"
+msgstr "%1行さかのぼっています"
+
+#: src/apps/terminal/main.cpp:942
+msgid "Scrolled back %1 lines"
+msgstr "%1行さかのぼっています"
+
+
+# Terminal ▸ Settings… (prefs.cpp)
+msgid "Text"
+msgstr "テキスト"
+
+msgid "%1 pt"
+msgstr "%1 pt"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "Text is set in the system's monospaced font."
+msgstr "テキストにはシステムの等幅フォントが使われます。"
+
+msgid "Line spacing"
+msgstr "行間"
+
+msgid "Compact"
+msgstr "狭い"
+
+msgid "Relaxed"
+msgstr "広い"
+
+msgid "Cursor"
+msgstr "カーソル"
+
+msgid "A program may ask for a cursor of its own while it runs."
+msgstr "プログラムが実行中に独自のカーソルを要求することがあります。"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Underline"
+msgstr "下線"
+
+msgid "Bar"
+msgstr "縦棒"
+
+msgid "Blink"
+msgstr "点滅"
+
+msgid "Colors"
+msgstr "カラー"
+
+msgid "Follow the System"
+msgstr "システムに合わせる"
+
+msgid "Glass background"
+msgstr "ガラス背景"
+
+msgid "The desktop shows through behind the text, blurred."
+msgstr "テキストの背後にデスクトップがぼかして表示されます。"
+
+msgid "Tabs"
+msgstr "タブ"
+
+msgid "Mark tabs that ring the bell"
+msgstr "ベルを鳴らしたタブに印を付ける"
+
+msgid "A dot on a tab in the background when its program rings the bell."
+msgstr "バックグラウンドのタブでプログラムがベルを鳴らすと、そのタブに点が表示されます。"
+
+msgid "Login Shell (%1)"
+msgstr "ログインシェル（%1）"
+
+msgid "New Tabs"
+msgstr "新規タブ"
+
+msgid "Open in"
+msgstr "開く場所"
+
+msgid "The Same Folder"
+msgstr "同じフォルダ"
+
+msgid "Scrollback"
+msgstr "スクロールバック"
+
+msgid "Lines kept"
+msgstr "保持する行数"
+
+msgid "When the Shell Exits"
+msgstr "シェルの終了時"
+
+msgid "The tab"
+msgstr "タブ"
+
+msgid "Closes"
+msgstr "閉じる"
+
+msgid "Stays Open"
+msgstr "開いたまま"
+
+msgid "Other Terminals"
+msgstr "ほかのターミナル"
+
+msgid "Open kitty or Console instead, when installed"
+msgstr "インストールされている場合はkittyまたはConsoleを開く"
+
+msgid "Off: Velocity's own terminal always opens."
+msgstr "オフ：常にVelocity独自のターミナルを開きます。"

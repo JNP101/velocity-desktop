@@ -61,7 +61,7 @@ msgid "Larger text"
 msgstr "ข้อความใหญ่ขึ้น"
 
 msgid "Text a quarter bigger everywhere."
-msgstr "ข้อความทุกที่ใหญ่ขึ้นหนึ่งในสี่"
+msgstr "ข้อความทุกที่ใหญ่ขึ้น 25 เปอร์เซ็นต์"
 
 msgid "Your files stay on this computer"
 msgstr "ไฟล์ของคุณอยู่ในคอมพิวเตอร์เครื่องนี้"

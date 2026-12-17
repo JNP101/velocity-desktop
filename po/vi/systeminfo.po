@@ -1,0 +1,665 @@
+# Velocity OS: vi (systeminfo). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/general.cpp:649
+msgid "System Report…"
+msgstr "Báo cáo hệ thống…"
+
+#: src/apps/systeminfo/main.cpp:34
+#: src/apps/systeminfo/main.cpp:39
+#: src/apps/systeminfo/main.cpp:170
+msgid "System Information"
+msgstr "Thông tin hệ thống"
+
+#: src/apps/systeminfo/main.cpp:128
+msgid "Hardware"
+msgstr "Phần cứng"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Section"
+msgstr "Sao chép mục này"
+
+#: src/apps/systeminfo/main.cpp:377
+msgid "Copy Full Report"
+msgstr "Sao chép toàn bộ báo cáo"
+
+#: src/apps/systeminfo/main.cpp:379
+msgctxt "menu"
+msgid "View"
+msgstr "Xem"
+
+#: src/apps/systeminfo/report.cpp:423
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Built-in"
+msgstr "Tích hợp"
+
+#: src/apps/systeminfo/report.cpp:463
+msgid "Model Name"
+msgstr "Tên kiểu máy"
+
+#: src/apps/systeminfo/report.cpp:464
+msgid "Model Family"
+msgstr "Dòng máy"
+
+#: src/apps/systeminfo/report.cpp:469
+#: src/apps/systeminfo/report.cpp:519
+msgid "Cores"
+msgstr "Nhân"
+
+#: src/apps/systeminfo/report.cpp:478
+#: src/apps/systeminfo/report.cpp:795
+msgid "Firmware"
+msgstr "Firmware"
+
+#: src/apps/systeminfo/report.cpp:482
+msgid "Release Date"
+msgstr "Ngày phát hành"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Boot Mode"
+msgstr "Chế độ khởi động"
+
+#: src/apps/systeminfo/report.cpp:483
+#: src/apps/systeminfo/report.cpp:1325
+msgid "Legacy BIOS"
+msgstr "BIOS cũ (Legacy)"
+
+#: src/apps/systeminfo/report.cpp:490
+msgid "Motherboard"
+msgstr "Bo mạch chủ"
+
+#: src/apps/systeminfo/report.cpp:499
+msgid "Identifiers"
+msgstr "Mã định danh"
+
+#: src/apps/systeminfo/report.cpp:501
+msgid "Hardware UUID"
+msgstr "UUID phần cứng"
+
+#: src/apps/systeminfo/report.cpp:503
+msgid "Machine ID"
+msgstr "Machine ID"
+
+#: src/apps/systeminfo/report.cpp:505
+msgid "The serial number can be read only by an administrator."
+msgstr "Chỉ quản trị viên mới đọc được số sê-ri."
+
+#: src/apps/systeminfo/report.cpp:517
+#: src/apps/systeminfo/report.cpp:1324
+msgid "Architecture"
+msgstr "Kiến trúc"
+
+#: src/apps/systeminfo/report.cpp:518
+msgid "Processors"
+msgstr "Bộ xử lý"
+
+#: src/apps/systeminfo/report.cpp:524
+msgid "Performance Threads"
+msgstr "Luồng hiệu năng"
+
+#: src/apps/systeminfo/report.cpp:525
+msgid "Efficiency Threads"
+msgstr "Luồng tiết kiệm điện"
+
+#: src/apps/systeminfo/report.cpp:529
+msgid "Maximum Speed"
+msgstr "Tốc độ tối đa"
+
+#: src/apps/systeminfo/report.cpp:530
+msgid "Minimum Speed"
+msgstr "Tốc độ tối thiểu"
+
+#: src/apps/systeminfo/report.cpp:532
+msgid "Frequency Driver"
+msgstr "Trình điều khiển tần số"
+
+#: src/apps/systeminfo/report.cpp:534
+msgid "Family / Model / Stepping"
+msgstr "Family / Model / Stepping"
+
+#: src/apps/systeminfo/report.cpp:535
+msgid "Microcode"
+msgstr "Vi mã"
+
+#: src/apps/systeminfo/report.cpp:538
+msgid "Caches"
+msgstr "Bộ nhớ đệm"
+
+#: src/apps/systeminfo/report.cpp:546
+msgid "Data"
+msgstr "Dữ liệu"
+
+#: src/apps/systeminfo/report.cpp:547
+msgid "Instruction"
+msgstr "Lệnh"
+
+#: src/apps/systeminfo/report.cpp:550
+msgid "(shared by %1 threads)"
+msgstr "(dùng chung bởi %1 luồng)"
+
+#: src/apps/systeminfo/report.cpp:551
+msgid "(shared by all)"
+msgstr "(dùng chung cho tất cả)"
+
+#: src/apps/systeminfo/report.cpp:556
+msgid "Features"
+msgstr "Tính năng"
+
+#: src/apps/systeminfo/report.cpp:557
+#: src/apps/systeminfo/report.cpp:558
+#: src/apps/systeminfo/report.cpp:559
+msgid "Virtualization"
+msgstr "Ảo hóa"
+
+#: src/apps/systeminfo/report.cpp:559
+msgid "Running in a virtual machine"
+msgstr "Đang chạy trong máy ảo"
+
+#: src/apps/systeminfo/report.cpp:565
+msgid "Instruction Sets"
+msgstr "Tập lệnh"
+
+#: src/apps/systeminfo/report.cpp:566
+msgid "Hyper-Threading"
+msgstr "Hyper-Threading"
+
+#: src/apps/systeminfo/report.cpp:576
+msgid "Usable"
+msgstr "Có thể dùng"
+
+#: src/apps/systeminfo/report.cpp:580
+msgid "%1 (%2 used)"
+msgstr "%1 (đã dùng %2)"
+
+#: src/apps/systeminfo/report.cpp:608
+msgid "(rated %1 MT/s)"
+msgstr "(định mức %1 MT/s)"
+
+#: src/apps/systeminfo/report.cpp:609
+#: src/apps/systeminfo/report.cpp:877
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: src/apps/systeminfo/report.cpp:618
+msgid "Bank"
+msgstr "Bank"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "Slots"
+msgstr "Khe cắm"
+
+#: src/apps/systeminfo/report.cpp:623
+msgid "%1 of %2 in use"
+msgstr "Đang dùng %1 trên %2"
+
+#: src/apps/systeminfo/report.cpp:626
+msgid "Maximum Supported"
+msgstr "Hỗ trợ tối đa"
+
+#: src/apps/systeminfo/report.cpp:628
+msgid "Error Correction"
+msgstr "Sửa lỗi"
+
+#: src/apps/systeminfo/report.cpp:630
+msgid "The memory modules aren't listed: udev doesn't read them on this system."
+msgstr "Không liệt kê được các thanh bộ nhớ: udev không đọc chúng trên hệ thống này."
+
+#: src/apps/systeminfo/report.cpp:637
+msgid "Swap Space"
+msgstr "Không gian hoán đổi"
+
+#: src/apps/systeminfo/report.cpp:643
+msgid "Compressed (zram)"
+msgstr "Nén (zram)"
+
+#: src/apps/systeminfo/report.cpp:645
+msgid "%1, %2 used"
+msgstr "%1, đã dùng %2"
+
+#: src/apps/systeminfo/report.cpp:662
+msgid "Chip"
+msgstr "Chip"
+
+#: src/apps/systeminfo/report.cpp:663
+#: src/apps/systeminfo/report.cpp:834
+#: src/apps/systeminfo/report.cpp:894
+msgid "Driver"
+msgstr "Trình điều khiển"
+
+#: src/apps/systeminfo/report.cpp:665
+msgid "Bus"
+msgstr "Bus"
+
+#: src/apps/systeminfo/report.cpp:667
+#: src/apps/systeminfo/report.cpp:805
+#: src/apps/systeminfo/report.cpp:837
+msgid "Link"
+msgstr "Liên kết"
+
+#: src/apps/systeminfo/report.cpp:669
+#: src/apps/systeminfo/report.cpp:676
+#: src/apps/systeminfo/report.cpp:680
+msgid "Video Memory"
+msgstr "Bộ nhớ video"
+
+#: src/apps/systeminfo/report.cpp:677
+msgid "Driver Version"
+msgstr "Phiên bản trình điều khiển"
+
+#: src/apps/systeminfo/report.cpp:680
+msgid "Shared with the system"
+msgstr "Dùng chung với hệ thống"
+
+#: src/apps/systeminfo/report.cpp:682
+msgid "Main Graphics"
+msgstr "Đồ họa chính"
+
+#: src/apps/systeminfo/report.cpp:683
+msgid "Vendor ID"
+msgstr "ID nhà cung cấp"
+
+#: src/apps/systeminfo/report.cpp:684
+msgid "Device ID"
+msgstr "ID thiết bị"
+
+#: src/apps/systeminfo/report.cpp:689
+msgid "Drawing"
+msgstr "Kết xuất"
+
+#: src/apps/systeminfo/report.cpp:693
+msgid "Reduced"
+msgstr "Giảm bớt"
+
+#: src/apps/systeminfo/report.cpp:714
+msgid "Refresh Rate"
+msgstr "Tần số quét"
+
+#: src/apps/systeminfo/report.cpp:716
+msgid "Main Display"
+msgstr "Màn hình chính"
+
+#: src/apps/systeminfo/report.cpp:718
+msgid "Native Resolution"
+msgstr "Độ phân giải gốc"
+
+#: src/apps/systeminfo/report.cpp:721
+msgid "%1-inch (%2 × %3 cm)"
+msgstr "%1 inch (%2 × %3 cm)"
+
+#: src/apps/systeminfo/report.cpp:723
+msgid "Year Made"
+msgstr "Năm sản xuất"
+
+#: src/apps/systeminfo/report.cpp:727
+msgid "No graphics cards were found."
+msgstr "Không tìm thấy card đồ họa nào."
+
+#: src/apps/systeminfo/report.cpp:757
+msgid "(%1 free)"
+msgstr "(trống %1)"
+
+#: src/apps/systeminfo/report.cpp:774
+#: src/apps/systeminfo/report.cpp:1091
+msgid "Virtual"
+msgstr "Ảo"
+
+#: src/apps/systeminfo/report.cpp:783
+msgid "No disc"
+msgstr "Không có đĩa"
+
+#: src/apps/systeminfo/report.cpp:786
+msgid "bytes"
+msgstr "byte"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Optical Drive"
+msgstr "Ổ đĩa quang"
+
+#: src/apps/systeminfo/report.cpp:787
+msgid "Memory Card"
+msgstr "Thẻ nhớ"
+
+#: src/apps/systeminfo/report.cpp:816
+msgid "No disks were found."
+msgstr "Không tìm thấy ổ đĩa nào."
+
+#: src/apps/systeminfo/report.cpp:832
+msgid "Slot"
+msgstr "Khe cắm"
+
+#: src/apps/systeminfo/report.cpp:839
+msgid "Made For"
+msgstr "Sản xuất cho"
+
+#: src/apps/systeminfo/report.cpp:844
+msgid "No PCI devices were found."
+msgstr "Không tìm thấy thiết bị PCI nào."
+
+#: src/apps/systeminfo/report.cpp:860
+msgid "Buses"
+msgstr "Bus"
+
+#: src/apps/systeminfo/report.cpp:865
+msgid "Bus %1"
+msgstr "Bus %1"
+
+#: src/apps/systeminfo/report.cpp:873
+msgid "USB Hub"
+msgstr "Hub USB"
+
+#: src/apps/systeminfo/report.cpp:875
+msgid "Hub"
+msgstr "Hub"
+
+#: src/apps/systeminfo/report.cpp:878
+msgid "Port"
+msgstr "Cổng"
+
+#: src/apps/systeminfo/report.cpp:881
+msgid "USB Version"
+msgstr "Phiên bản USB"
+
+#: src/apps/systeminfo/report.cpp:883
+msgid "Power Needed"
+msgstr "Điện năng cần"
+
+#: src/apps/systeminfo/report.cpp:898
+msgid "Nothing is plugged into USB."
+msgstr "Không có gì được cắm vào USB."
+
+#: src/apps/systeminfo/report.cpp:920
+msgid "Card"
+msgstr "Card"
+
+#: src/apps/systeminfo/report.cpp:926
+msgid "not connected"
+msgstr "chưa cắm"
+
+#: src/apps/systeminfo/report.cpp:927
+msgid "in use"
+msgstr "đang dùng"
+
+#: src/apps/systeminfo/report.cpp:935
+msgid "Sound Server"
+msgstr "Máy chủ âm thanh"
+
+#: src/apps/systeminfo/report.cpp:937
+msgid "Default Output"
+msgstr "Đầu ra mặc định"
+
+#: src/apps/systeminfo/report.cpp:939
+msgid "Default Input"
+msgstr "Đầu vào mặc định"
+
+#: src/apps/systeminfo/report.cpp:940
+msgid "Outputs"
+msgstr "Đầu ra"
+
+#: src/apps/systeminfo/report.cpp:941
+msgid "Inputs"
+msgstr "Đầu vào"
+
+#: src/apps/systeminfo/report.cpp:944
+msgid "No sound cards were found."
+msgstr "Không tìm thấy card âm thanh nào."
+
+#: src/apps/systeminfo/report.cpp:959
+#: src/apps/systeminfo/report.cpp:971
+msgid "Bluetooth Controller"
+msgstr "Bộ điều khiển Bluetooth"
+
+#: src/apps/systeminfo/report.cpp:965
+msgid "Chipset"
+msgstr "Chipset"
+
+#: src/apps/systeminfo/report.cpp:980
+msgid "battery %1%%"
+msgstr "pin %1%%"
+
+#: src/apps/systeminfo/report.cpp:984
+msgid "This computer has no Bluetooth."
+msgstr "Máy này không có Bluetooth."
+
+#: src/apps/systeminfo/report.cpp:994
+msgid "Charge"
+msgstr "Mức pin"
+
+#: src/apps/systeminfo/report.cpp:995
+msgid "Charged"
+msgstr "Đã sạc đầy"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "Not Charging"
+msgstr "Không sạc"
+
+#: src/apps/systeminfo/report.cpp:996
+msgid "On Battery"
+msgstr "Đang dùng pin"
+
+#: src/apps/systeminfo/report.cpp:1020
+msgid "Design Capacity"
+msgstr "Dung lượng thiết kế"
+
+#: src/apps/systeminfo/report.cpp:1021
+msgid "Full Charge Capacity"
+msgstr "Dung lượng khi sạc đầy"
+
+#: src/apps/systeminfo/report.cpp:1026
+#: src/apps/systeminfo/report.cpp:1472
+msgid "Power"
+msgstr "Nguồn điện"
+
+#: src/apps/systeminfo/report.cpp:1036
+msgid "High Performance"
+msgstr "Hiệu năng cao"
+
+#: src/apps/systeminfo/report.cpp:1037
+msgid "Power Mode"
+msgstr "Chế độ nguồn điện"
+
+#: src/apps/systeminfo/report.cpp:1044
+msgid "Suspend to RAM (S3)"
+msgstr "Tạm ngưng vào RAM (S3)"
+
+#: src/apps/systeminfo/report.cpp:1045
+msgid "Modern Standby (s2idle)"
+msgstr "Modern Standby (s2idle)"
+
+#: src/apps/systeminfo/report.cpp:1047
+msgid "Hibernation"
+msgstr "Ngủ đông"
+
+#: src/apps/systeminfo/report.cpp:1075
+msgid "No cameras are connected."
+msgstr "Không có camera nào được kết nối."
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Keyboards"
+msgstr "Bàn phím"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Mice and Touchpads"
+msgstr "Chuột và bàn di chuột"
+
+#: src/apps/systeminfo/report.cpp:1081
+msgid "Game Controllers"
+msgstr "Tay cầm chơi game"
+
+#: src/apps/systeminfo/report.cpp:1129
+msgid "No input devices were found."
+msgstr "Không tìm thấy thiết bị nhập nào."
+
+#: src/apps/systeminfo/report.cpp:1140
+msgid "No printers are set up."
+msgstr "Chưa thiết lập máy in nào."
+
+#: src/apps/systeminfo/report.cpp:1194
+msgid "IPv4 Address"
+msgstr "Địa chỉ IPv4"
+
+#: src/apps/systeminfo/report.cpp:1196
+msgid "IPv6 Address"
+msgstr "Địa chỉ IPv6"
+
+#: src/apps/systeminfo/report.cpp:1198
+#: src/apps/systeminfo/report.cpp:1237
+msgid "Hardware Address"
+msgstr "Địa chỉ phần cứng"
+
+#: src/apps/systeminfo/report.cpp:1200
+msgid "Link Speed"
+msgstr "Tốc độ liên kết"
+
+#: src/apps/systeminfo/report.cpp:1212
+#: src/apps/systeminfo/report.cpp:1243
+msgid "Adapter"
+msgstr "Bộ điều hợp"
+
+#: src/apps/systeminfo/report.cpp:1221
+msgid "No network interfaces were found."
+msgstr "Không tìm thấy giao diện mạng nào."
+
+#: src/apps/systeminfo/report.cpp:1230
+msgid "This computer has no Wi-Fi."
+msgstr "Máy này không có Wi-Fi."
+
+#: src/apps/systeminfo/report.cpp:1246
+msgid "Current Network"
+msgstr "Mạng hiện tại"
+
+#: src/apps/systeminfo/report.cpp:1247
+msgid "Network Name"
+msgstr "Tên mạng"
+
+#: src/apps/systeminfo/report.cpp:1263
+msgid "Secured"
+msgstr "Bảo mật"
+
+#: src/apps/systeminfo/report.cpp:1264
+msgid "Known"
+msgstr "Đã biết"
+
+#: src/apps/systeminfo/report.cpp:1318
+#: src/apps/systeminfo/report.cpp:1320
+msgid "System Version"
+msgstr "Phiên bản hệ thống"
+
+#: src/apps/systeminfo/report.cpp:1323
+msgid "Kernel Version"
+msgstr "Phiên bản kernel"
+
+#: src/apps/systeminfo/report.cpp:1330
+msgid "Computer Name"
+msgstr "Tên máy tính"
+
+#: src/apps/systeminfo/report.cpp:1331
+msgid "Host Name"
+msgstr "Tên máy chủ (host)"
+
+#: src/apps/systeminfo/report.cpp:1339
+msgid "Time Since Boot"
+msgstr "Thời gian từ khi khởi động"
+
+#: src/apps/systeminfo/report.cpp:1344
+msgid "Display Server"
+msgstr "Máy chủ hiển thị"
+
+#: src/apps/systeminfo/report.cpp:1348
+msgid "Compositor"
+msgstr "Trình tổng hợp"
+
+#: src/apps/systeminfo/report.cpp:1349
+msgid "Login Shell"
+msgstr "Shell đăng nhập"
+
+#: src/apps/systeminfo/report.cpp:1351
+msgid "Init System"
+msgstr "Hệ thống init"
+
+#: src/apps/systeminfo/report.cpp:1356
+msgid "Packages"
+msgstr "Gói"
+
+#: src/apps/systeminfo/report.cpp:1378
+msgid "No applications were found."
+msgstr "Không tìm thấy ứng dụng nào."
+
+#: src/apps/systeminfo/report.cpp:1396
+msgid "used by %1"
+msgstr "được dùng bởi %1"
+
+#: src/apps/systeminfo/report.cpp:1405
+msgid "No kernel modules are loaded."
+msgstr "Không có mô-đun kernel nào được tải."
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 style"
+msgstr "%1 kiểu"
+
+#: src/apps/systeminfo/report.cpp:1422
+msgid "%1 styles"
+msgstr "%1 kiểu"
+
+#: src/apps/systeminfo/report.cpp:1425
+msgid "Fonts couldn't be listed (fc-list is missing)."
+msgstr "Không thể liệt kê phông chữ (thiếu fc-list)."
+
+#: src/apps/systeminfo/report.cpp:1435
+msgid "No apps open at login."
+msgstr "Không có ứng dụng nào mở khi đăng nhập."
+
+#: src/apps/systeminfo/report.cpp:1445
+msgid "System Locale"
+msgstr "Ngôn ngữ hệ thống (locale)"
+
+#: src/apps/systeminfo/report.cpp:1448
+msgid "Set Time Automatically"
+msgstr "Đặt giờ tự động"
+
+#: src/apps/systeminfo/report.cpp:1449
+msgid "Console Keyboard"
+msgstr "Bàn phím console"
+
+#: src/apps/systeminfo/report.cpp:1463
+msgid "Hardware Overview"
+msgstr "Tổng quan phần cứng"
+
+#: src/apps/systeminfo/report.cpp:1466
+msgid "Graphics & Displays"
+msgstr "Đồ họa & Màn hình"
+
+#: src/apps/systeminfo/report.cpp:1468
+msgid "PCI"
+msgstr "PCI"
+
+#: src/apps/systeminfo/report.cpp:1469
+msgid "USB"
+msgstr "USB"
+
+#: src/apps/systeminfo/report.cpp:1470
+msgid "Audio"
+msgstr "Âm thanh"
+
+#: src/apps/systeminfo/report.cpp:1473
+msgid "Cameras"
+msgstr "Camera"
+
+#: src/apps/systeminfo/report.cpp:1474
+msgid "Input Devices"
+msgstr "Thiết bị nhập"
+
+#: src/apps/systeminfo/report.cpp:1475
+msgid "Printers"
+msgstr "Máy in"
+
+#: src/apps/systeminfo/report.cpp:1476
+msgid "Interfaces"
+msgstr "Giao diện mạng"
+
+#: src/apps/systeminfo/report.cpp:1478
+msgid "System Software"
+msgstr "Phần mềm hệ thống"
+

@@ -115,7 +115,7 @@ msgid "Glass background"
 msgstr "พื้นหลังแบบกระจก"
 
 msgid "The desktop shows through behind the text, blurred."
-msgstr "เดสก์ท็อปจะมองเห็นแบบเบลออยู่หลังข้อความ"
+msgstr "มองเห็นเดสก์ท็อปแบบเบลอ ๆ อยู่หลังข้อความ"
 
 msgid "Tabs"
 msgstr "แท็บ"
@@ -127,7 +127,7 @@ msgid "A dot on a tab in the background when its program rings the bell."
 msgstr "แสดงจุดบนแท็บเบื้องหลังเมื่อโปรแกรมในแท็บนั้นส่งเสียงกระดิ่ง"
 
 msgid "Login Shell (%1)"
-msgstr "เชลล์ล็อกอิน (%1)"
+msgstr "เชลล์ตอนเข้าสู่ระบบ (%1)"
 
 msgid "New Tabs"
 msgstr "แท็บใหม่"
@@ -139,7 +139,7 @@ msgid "The Same Folder"
 msgstr "โฟลเดอร์เดิม"
 
 msgid "Scrollback"
-msgstr "ประวัติการเลื่อน"
+msgstr "ข้อความย้อนหลัง"
 
 msgid "Lines kept"
 msgstr "จำนวนบรรทัดที่เก็บ"

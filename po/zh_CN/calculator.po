@@ -1,0 +1,18 @@
+# Velocity OS: zh_CN (calculator). Glossary: docs/i18n.md
+# The keys' caps (sin, log₁₀, Rad, Rand, EE, mc...) are mathematical notation and stay as they are,
+# as calculators show them in Thai.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/calculator/main.cpp:304
+msgid "Basic"
+msgstr "基本"
+
+#: src/apps/calculator/main.cpp:304
+msgid "Scientific"
+msgstr "科学"
+
+#: src/apps/calculator/main.cpp:305
+msgid "Show Thousands Separators"
+msgstr "显示千位分隔符"

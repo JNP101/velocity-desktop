@@ -1,0 +1,359 @@
+# Velocity OS: zh_CN (installer). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Introduction"
+msgstr "介绍"
+
+msgid "Internet"
+msgstr "互联网"
+
+msgid "Destination"
+msgstr "目标位置"
+
+msgid "Review"
+msgstr "检查"
+
+msgid "Installation"
+msgstr "安装"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "Welcome to Velocity OS"
+msgstr "欢迎使用 Velocity OS"
+
+msgid "Connect to the internet"
+msgstr "连接到互联网"
+
+msgid "Disk setup"
+msgstr "磁盘设置"
+
+msgid "Create your account"
+msgstr "创建你的账户"
+
+msgid "Select your time zone"
+msgstr "选择你的时区"
+
+msgid "Review your choices"
+msgstr "检查你的选择"
+
+msgid "Installing Velocity OS"
+msgstr "正在安装 Velocity OS"
+
+msgid "Installation complete"
+msgstr "安装完成"
+
+msgid "Install Velocity OS"
+msgstr "安装 Velocity OS"
+
+msgid "Choose a passphrase."
+msgstr "请设置密码短语。"
+
+msgid "Use at least 8 characters."
+msgstr "至少使用 8 个字符。"
+
+msgid "The passphrases don't match."
+msgstr "密码短语不匹配。"
+
+msgid "The installation failed"
+msgstr "安装失败"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Go Back"
+msgstr "返回"
+
+msgid "Hide Details"
+msgstr "隐藏详细信息"
+
+msgid "Continue Testing"
+msgstr "继续试用"
+
+msgid "Choose your language, then install Velocity OS on this computer or keep trying it from this disk."
+msgstr "选择你的语言，然后将 Velocity OS 安装到这台电脑上，或继续从此磁盘试用。"
+
+msgid "Put Velocity OS on this computer's disk. You choose which disk next."
+msgstr "将 Velocity OS 安装到这台电脑的磁盘上。下一步将选择磁盘。"
+
+msgid "Try Velocity OS"
+msgstr "试用 Velocity OS"
+
+msgid "Keep using it from this disk. Nothing on the computer changes."
+msgstr "继续从此磁盘使用。电脑上的任何内容都不会更改。"
+
+msgid "Installing needs the Velocity OS live medium (the USB stick or DVD it starts from)."
+msgstr "安装需要 Velocity OS 的 live 介质（用来启动电脑的 U 盘或 DVD）。"
+
+msgid "Choose the layout of your keyboard."
+msgstr "选择你的键盘布局。"
+
+msgid "Also add English (US)"
+msgstr "同时添加英语（美国）"
+
+msgid "For typing passwords and commands. Switch layouts with Super+Space."
+msgstr "用于输入密码和命令。使用 Super+Space 切换布局。"
+
+msgid "Switch layouts with Super+Space."
+msgstr "使用 Super+Space 切换布局。"
+
+msgid "Type here to test your keyboard"
+msgstr "在此输入以测试键盘"
+
+msgid "Velocity OS downloads its software while it installs, so the computer needs to be online."
+msgstr "Velocity OS 会在安装过程中下载软件，因此电脑需要联网。"
+
+msgid "Connected with a cable"
+msgstr "已通过网线连接"
+
+msgid "Connected to “%1”"
+msgstr "已连接到“%1”"
+
+msgid "Connect a network cable. This computer has no Wi-Fi."
+msgstr "请连接网线。这台电脑没有 Wi-Fi。"
+
+msgid "Wi-Fi networks"
+msgstr "Wi-Fi 网络"
+
+msgid "Password for “%1”"
+msgstr "“%1”的密码"
+
+msgid "“%1” is an open network."
+msgstr "“%1”是开放网络。"
+
+msgid "What apps would you like to install to start with?"
+msgstr "你想先安装哪些应用？"
+
+msgid "Default selection"
+msgstr "默认组合"
+
+msgid "The desktop, Firefox and Text Editor."
+msgstr "桌面、Firefox 和 Text Editor。"
+
+msgid "Extended selection"
+msgstr "扩展组合"
+
+msgid "Also LibreOffice, GIMP, VLC and Thunderbird, for working offline."
+msgstr "另含 LibreOffice、GIMP、VLC 和 Thunderbird，可离线工作。"
+
+msgid "Minimal installation"
+msgstr "最小安装"
+
+msgid "Only the desktop and its own apps. Add more later with pacman."
+msgstr "仅桌面及其自带应用。之后可使用 pacman 添加更多软件。"
+
+msgid "Optimize your computer"
+msgstr "优化你的电脑"
+
+msgid "Install third-party software for graphics and Wi-Fi hardware"
+msgstr "安装用于显卡和 Wi-Fi 硬件的第三方软件"
+
+msgid "NVIDIA graphics and Broadcom Wi-Fi drivers, if the computer has them. They are not open source."
+msgstr "NVIDIA 显卡和 Broadcom Wi-Fi 驱动程序（如果电脑有这些硬件）。它们不是开源软件。"
+
+msgid "Download and install support for additional media formats"
+msgstr "下载并安装对更多媒体格式的支持"
+
+msgid "GStreamer and FFmpeg, for more kinds of video and music."
+msgstr "GStreamer 和 FFmpeg，可播放更多种类的视频和音乐。"
+
+msgid "Erase disk and install Velocity OS"
+msgstr "抹掉磁盘并安装 Velocity OS"
+
+msgid "Everything on the disk you choose is deleted: programs, documents, photos, music and other systems."
+msgstr "你所选磁盘上的所有内容都将被删除：程序、文稿、照片、音乐以及其他系统。"
+
+msgid "Velocity OS is running from this disk"
+msgstr "Velocity OS 正从此磁盘运行"
+
+msgid "Too small: Velocity OS needs at least 20 GB"
+msgstr "太小：Velocity OS 至少需要 20 GB"
+
+msgid "File system:"
+msgstr "文件系统："
+
+msgid "Snapshots and compression"
+msgstr "快照和压缩"
+
+msgid "The usual choice"
+msgstr "常用选择"
+
+msgid "Encrypt the disk"
+msgstr "加密磁盘"
+
+msgid "A passphrase is asked for every time the computer starts."
+msgstr "每次启动电脑时都需要输入密码短语。"
+
+msgid "Needs a computer that starts with UEFI."
+msgstr "需要使用 UEFI 启动的电脑。"
+
+msgid "Confirm passphrase"
+msgstr "确认密码短语"
+
+msgid "If you forget it, everything on the disk is lost."
+msgstr "如果忘记它，磁盘上的所有内容都将丢失。"
+
+msgid "Enter your name."
+msgstr "请输入你的名字。"
+
+msgid "The name can't have a colon."
+msgstr "名字不能包含冒号。"
+
+msgid "The computer's name can have letters, digits and hyphens."
+msgstr "电脑名称只能包含字母、数字和连字符。"
+
+msgid "The username starts with a letter and has lowercase letters, digits, - and _."
+msgstr "用户名须以字母开头，只能包含小写字母、数字、- 和 _。"
+
+msgid "Choose a password."
+msgstr "请设置密码。"
+
+msgid "The passwords don't match."
+msgstr "密码不匹配。"
+
+msgid "Your name"
+msgstr "你的名字"
+
+msgid "Computer's name"
+msgstr "电脑名称"
+
+msgid "The name it uses when it talks to other computers."
+msgstr "与其他电脑通信时使用的名称。"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Confirm password"
+msgstr "确认密码"
+
+msgid "Weak password"
+msgstr "密码较弱"
+
+msgid "Fair password"
+msgstr "密码一般"
+
+msgid "Good password"
+msgstr "密码良好"
+
+msgid "Strong password"
+msgstr "密码很强"
+
+msgid "Require my password to log in"
+msgstr "登录时需要我的密码"
+
+msgid "Velocity OS logs you in by itself when the computer starts."
+msgstr "电脑启动时，Velocity OS 会自动为你登录。"
+
+msgid "Search for a city or region"
+msgstr "搜索城市或地区"
+
+msgid "third-party drivers"
+msgstr "第三方驱动程序"
+
+msgid "media formats"
+msgstr "媒体格式"
+
+msgid "encrypted"
+msgstr "已加密"
+
+msgid "Login"
+msgstr "登录"
+
+msgid "With a password"
+msgstr "使用密码"
+
+msgid "Everything on “%1” will be erased."
+msgstr "“%1”上的所有内容都将被抹掉。"
+
+msgid "Everything in the Dock"
+msgstr "一切尽在 Dock"
+
+msgid "Your apps, folders and downloads are a click away. Drag them to put them in order."
+msgstr "你的应用、文件夹和下载内容一点即达。拖移它们即可调整顺序。"
+
+msgid "Glass"
+msgstr "玻璃"
+
+msgid "Windows, menus and controls show what is behind them, softly."
+msgstr "窗口、菜单和控件会柔和地透出背后的内容。"
+
+msgid "Your disks, network drives and phones in one place. Press Space to look at a file."
+msgstr "你的磁盘、网络驱动器和手机集中在一处。按下 Space 键即可查看文件。"
+
+msgid "Press Super+Space to find apps, files and settings."
+msgstr "按下 Super+Space 查找应用、文件和设置。"
+
+msgid "Wi-Fi, displays, keyboards, accounts and more, in one place."
+msgstr "Wi-Fi、显示器、键盘、账户等，集中在一处。"
+
+msgid "Starting…"
+msgstr "正在启动…"
+
+msgid "Velocity OS is ready to use"
+msgstr "Velocity OS 已可使用"
+
+msgid "Velocity OS couldn't be installed"
+msgstr "无法安装 Velocity OS"
+
+msgid "It is installed on “%1”. Restart the computer and take out the installation medium when it asks."
+msgstr "已安装到“%1”上。请重新启动电脑，并在提示时取出安装介质。"
+
+msgid "The disk may be partly set up; nothing else on the computer changed."
+msgstr "磁盘可能已被部分设置；电脑上的其他内容均未更改。"
+
+msgid "Erase “%1” and install Velocity OS?"
+msgstr "要抹掉“%1”并安装 Velocity OS 吗？"
+
+msgid "Everything on the disk is deleted. This can't be undone."
+msgstr "磁盘上的所有内容都将被删除。此操作无法撤销。"
+
+msgid "Erase and Install"
+msgstr "抹掉并安装"
+
+msgid "The installer couldn't be started."
+msgstr "无法启动安装器。"
+
+msgid "The installer stopped. Show Details has what it said."
+msgstr "安装器已停止。“显示详细信息”中有其输出内容。"
+
+msgid "Couldn't join the network."
+msgstr "无法加入网络。"
+
+msgid "Preparing the disk"
+msgstr "正在准备磁盘"
+
+msgid "Encrypting the disk"
+msgstr "正在加密磁盘"
+
+msgid "Formatting"
+msgstr "正在格式化"
+
+msgid "Downloading and installing the software"
+msgstr "正在下载并安装软件"
+
+msgid "Setting up the system"
+msgstr "正在设置系统"
+
+msgid "Setting up the encryption"
+msgstr "正在设置加密"
+
+msgid "Installing the boot loader"
+msgstr "正在安装引导加载程序"
+
+msgid "Finishing"
+msgstr "正在完成"
+
+#: src/apps/installer/main.cpp (Debian edition)
+msgid "Copying the system"
+msgstr "正在拷贝系统"
+
+msgid "Setting up the boot splash"
+msgstr "正在设置启动画面"
+
+msgid "Only the desktop and its own apps. Add more later with apt."
+msgstr "仅桌面及其自带应用。之后可使用 apt 添加更多软件。"
+
+msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
+msgstr "这台电脑以 BIOS（传统）模式启动。Velocity OS 只能安装在使用 UEFI 启动的电脑上：请在固件设置中开启 UEFI，然后再次从此磁盘启动。"

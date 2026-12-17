@@ -1,0 +1,683 @@
+# Velocity OS: ja (shell). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/main.cpp:556
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:662
+msgid "Connected"
+msgstr "接続済み"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:362
+msgid "Known Networks"
+msgstr "既知のネットワーク"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:367
+msgid "Other Networks"
+msgstr "ほかのネットワーク"
+
+#: src/apps/settings/main.cpp:729
+#: src/shell/topbar.cpp:419
+msgid "Charging"
+msgstr "充電中"
+
+#: src/apps/settings/main.cpp:729
+#: src/apps/settings/main.cpp:739
+#: src/shell/topbar.cpp:421
+msgid "Power Adapter"
+msgstr "電源アダプタ"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:431
+msgid "Low Power"
+msgstr "低電力"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:433
+msgid "High Power"
+msgstr "高パフォーマンス"
+
+#: src/apps/settings/main.cpp:754
+#: src/shell/topbar.cpp:425
+msgid "Energy Mode"
+msgstr "エネルギーモード"
+
+#: src/apps/settings/main.cpp:762
+#: src/apps/settings/main.cpp:769
+#: src/shell/topbar.cpp:126
+msgid "Sleep"
+msgstr "スリープ"
+
+#: src/shell/launchpad.cpp:107
+msgid "Results"
+msgstr "結果"
+
+#: src/shell/launchpad.cpp:117
+msgid "Suggestions"
+msgstr "おすすめ"
+
+#: src/shell/launchpad.cpp:226
+#: src/shell/shell.cpp:119
+msgid "Apps"
+msgstr "アプリ"
+
+#: src/shell/launchpad.cpp:248
+#: src/shell/topbar.cpp:672
+msgid "Show Less"
+msgstr "表示を減らす"
+
+#: src/shell/launchpad.cpp:248
+msgid "Show More"
+msgstr "さらに表示"
+
+#: src/shell/launchpad.cpp:312
+msgid "Couldn't open the application."
+msgstr "アプリを開けませんでした。"
+
+#: src/shell/missioncontrol.cpp:135
+msgid "No Windows"
+msgstr "ウインドウなし"
+
+#: src/shell/shell.cpp:120
+msgid "Browser"
+msgstr "ブラウザ"
+
+#: src/shell/shell.cpp:120
+msgid "Mail"
+msgstr "メール"
+
+#: src/shell/shell.cpp:121
+msgid "Maps"
+msgstr "マップ"
+
+#: src/shell/shell.cpp:121
+msgid "Photos"
+msgstr "写真"
+
+#: src/shell/shell.cpp:122
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: src/shell/shell.cpp:122
+msgid "Notes"
+msgstr "メモ"
+
+#: src/shell/shell.cpp:167
+msgid "Velocity OS wants to make changes."
+msgstr "Velocity OS が変更を加えようとしています。"
+
+#: src/shell/shell.cpp:1356
+msgid "%1 isn't part of Velocity OS yet."
+msgstr "%1はまだ Velocity OS にありません。"
+
+#: src/shell/shell.cpp:1393
+#: src/shell/shell.cpp:1409
+msgid "Hide"
+msgstr "隠す"
+
+#: src/shell/shell.cpp:1421
+msgid "Show Window"
+msgstr "ウインドウを表示"
+
+#: src/shell/shell.cpp:1425
+msgid "Open in Files"
+msgstr "ファイルで開く"
+
+#: src/shell/shell.cpp:1429
+#: src/shell/topbar.cpp:213
+msgid "Empty Trash"
+msgstr "ゴミ箱を空にする"
+
+#: src/shell/shell.cpp:1592
+msgid "Output"
+msgstr "出力"
+
+#: src/shell/shell.cpp:1592
+msgid "No output devices"
+msgstr "出力装置なし"
+
+#: src/shell/shell.cpp:1594
+msgid "Input"
+msgstr "入力"
+
+#: src/shell/shell.cpp:1594
+msgid "No microphones"
+msgstr "マイクなし"
+
+#: src/shell/shell.cpp:1600
+msgid "Audio Settings…"
+msgstr "サウンド設定…"
+
+#: src/shell/shell.cpp:1643
+msgid "Not Playing"
+msgstr "再生していません"
+
+#: src/shell/shell.cpp:2007
+#: src/shell/shell.cpp:2012
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#: src/shell/shell.cpp:2007
+msgid "Saved to Pictures ▸ Screenshots"
+msgstr "ピクチャ ▸ Screenshots に保存しました"
+
+#: src/shell/shell.cpp:2012
+msgid "Copied to the clipboard"
+msgstr "クリップボードにコピーしました"
+
+#: src/shell/shell.cpp:2441
+msgid "Screen Sharing Isn't Set Up"
+msgstr "画面共有が設定されていません"
+
+#: src/shell/shell.cpp:2480
+msgid "%a %b %-d"
+msgstr "%b%-d日(%a)"
+
+#: src/shell/shell.cpp:2480
+msgid "%b %-d"
+msgstr "%b%-d日"
+
+#: src/shell/topbar.cpp:108
+msgid "About This Computer"
+msgstr "このコンピュータについて"
+
+#: src/shell/topbar.cpp:108
+msgid "System Settings…"
+msgstr "システム設定…"
+
+#: src/shell/topbar.cpp:109
+msgid "Software Update…"
+msgstr "ソフトウェアアップデート…"
+
+#: src/shell/topbar.cpp:113
+msgid "Recent Items"
+msgstr "最近使った項目"
+
+#: src/shell/topbar.cpp:122
+msgid "No Recent Items"
+msgstr "最近使った項目なし"
+
+#: src/shell/topbar.cpp:124
+msgid "Force Quit…"
+msgstr "強制終了…"
+
+#: src/shell/topbar.cpp:127
+msgid "Restart…"
+msgstr "再起動…"
+
+#: src/shell/topbar.cpp:128
+msgid "Shut Down…"
+msgstr "システム終了…"
+
+#: src/shell/topbar.cpp:132
+msgid "Log Out %1…"
+msgstr "%1をログアウト…"
+
+#: src/shell/topbar.cpp:139
+msgid "Empty Trash…"
+msgstr "ゴミ箱を空にする…"
+
+#: src/shell/topbar.cpp:145
+msgid "New Files Window"
+msgstr "新規ファイルウインドウ"
+
+#: src/shell/topbar.cpp:145
+msgid "New Terminal"
+msgstr "新規ターミナル"
+
+#: src/shell/topbar.cpp:147
+msgid "as Icons"
+msgstr "アイコン"
+
+#: src/shell/topbar.cpp:147
+msgid "as List"
+msgstr "リスト"
+
+#: src/shell/topbar.cpp:161
+#: src/shell/topbar.cpp:326
+msgid "The request failed."
+msgstr "リクエストに失敗しました。"
+
+#: src/shell/topbar.cpp:196
+msgid "Restart"
+msgstr "再起動"
+
+#: src/shell/topbar.cpp:196
+msgid "Shut Down"
+msgstr "システム終了"
+
+#: src/shell/topbar.cpp:196
+msgid "Log Out"
+msgstr "ログアウト"
+
+#: src/shell/topbar.cpp:200
+msgid "Are you sure you want to restart your computer now?"
+msgstr "今すぐコンピュータを再起動してもよろしいですか？"
+
+#: src/shell/topbar.cpp:201
+msgid "Are you sure you want to shut down your computer now?"
+msgstr "今すぐコンピュータをシステム終了してもよろしいですか？"
+
+#: src/shell/topbar.cpp:202
+msgid "Are you sure you want to quit all applications and log out now?"
+msgstr "今すぐすべてのアプリを終了してログアウトしてもよろしいですか？"
+
+#: src/shell/topbar.cpp:203
+msgid "Applications that are open will be closed."
+msgstr "開いているアプリは終了します。"
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 item in the Trash?"
+msgstr "ゴミ箱の%1項目を完全に消去してもよろしいですか？"
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 items in the Trash?"
+msgstr "ゴミ箱の%1項目を完全に消去してもよろしいですか？"
+
+#: src/shell/topbar.cpp:213
+msgid "You can't undo this action."
+msgstr "この操作は取り消せません。"
+
+#: src/shell/topbar.cpp:234
+msgid "The README wasn't found next to velocity-shell."
+msgstr "velocity-shell と同じ場所に README が見つかりませんでした。"
+
+#: src/shell/topbar.cpp:237
+msgid "Not in this preview"
+msgstr "このプレビュー版にはありません"
+
+#: src/shell/topbar.cpp:237
+msgid "That command isn't implemented yet."
+msgstr "そのコマンドはまだ実装されていません。"
+
+#: src/shell/topbar.cpp:337
+msgid "No Wi-Fi hardware found"
+msgstr "Wi-Fi ハードウェアが見つかりません"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi Off"
+msgstr "Wi-Fi をオフにする"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi On"
+msgstr "Wi-Fi をオンにする"
+
+#: src/shell/topbar.cpp:370
+msgid "Looking for networks…"
+msgstr "ネットワークを検索中…"
+
+#: src/shell/topbar.cpp:373
+msgid "Disconnect from %1"
+msgstr "%1から接続解除"
+
+#: src/shell/topbar.cpp:378
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi 設定…"
+
+#: src/shell/topbar.cpp:384
+msgid "No Bluetooth hardware found"
+msgstr "Bluetooth ハードウェアが見つかりません"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth Off"
+msgstr "Bluetooth をオフにする"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth On"
+msgstr "Bluetooth をオンにする"
+
+#: src/shell/topbar.cpp:395
+msgid "Devices"
+msgstr "デバイス"
+
+#: src/shell/topbar.cpp:405
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth 設定…"
+
+#: src/shell/topbar.cpp:412
+msgid "Fully Charged"
+msgstr "充電完了"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 until full"
+msgstr "フル充電まで%1:%2"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 remaining"
+msgstr "残り%1:%2"
+
+#: src/shell/topbar.cpp:419
+msgid "Calculating…"
+msgstr "計算中…"
+
+#: src/shell/topbar.cpp:421
+msgid "Power Source: %1"
+msgstr "電源：%1"
+
+#: src/shell/topbar.cpp:436
+msgid "Battery Settings…"
+msgstr "バッテリー設定…"
+
+#: src/shell/topbar.cpp:438
+msgid "Screen Sharing"
+msgstr "画面共有"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing your screen"
+msgstr "%1が画面を共有しています"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing “%2”"
+msgstr "%1が「%2」を共有しています"
+
+#: src/shell/topbar.cpp:444
+msgid "Stop Sharing"
+msgstr "共有を停止"
+
+#: src/shell/topbar.cpp:446
+msgid "Input Sources"
+msgstr "入力ソース"
+
+#: src/shell/topbar.cpp:453
+msgid "Next Input Source"
+msgstr "次の入力ソース"
+
+#: src/shell/topbar.cpp:455
+msgid "Keyboard Settings…"
+msgstr "キーボード設定…"
+
+#: src/shell/topbar.cpp:458
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#: src/shell/topbar.cpp:460
+msgid "Focus Settings…"
+msgstr "集中モード設定…"
+
+#: src/shell/topbar.cpp:462
+msgid "Force Quit Applications"
+msgstr "アプリを強制終了"
+
+#: src/shell/topbar.cpp:469
+msgid "Do you want to force “%1” to quit?"
+msgstr "「%1」を強制終了しますか？"
+
+#: src/shell/topbar.cpp:469
+msgid "You will lose any unsaved changes."
+msgstr "保存していない変更はすべて失われます。"
+
+#: src/shell/topbar.cpp:474
+msgid "No Velocity OS apps are open"
+msgstr "開いている Velocity OS アプリはありません"
+
+#: src/shell/topbar.cpp:478
+msgid "Open %1…"
+msgstr "%1を開く…"
+
+#: src/shell/topbar.cpp:542
+msgid "Clear"
+msgstr "消去"
+
+#: src/shell/topbar.cpp:555
+msgid "No Notifications"
+msgstr "通知なし"
+
+#: src/shell/topbar.cpp:803
+msgid "Password"
+msgstr "パスワード"
+
+#: src/shell/topbar.cpp:827
+msgid "Checking…"
+msgstr "確認中…"
+
+#: src/shell/topbar.cpp:847
+msgid "“%1” wants to share your screen"
+msgstr "「%1」が画面の共有を求めています"
+
+#: src/shell/topbar.cpp:849
+msgid "Choose what %1 can see. It sees everything shown there until you stop sharing."
+msgstr "%1に見せる範囲を選択してください。共有を停止するまで、そこに表示されるものはすべて見えます。"
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screen"
+msgstr "画面全体"
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screens"
+msgstr "すべての画面"
+
+#: src/shell/topbar.cpp:947
+msgid "Share"
+msgstr "共有"
+
+
+#: src/shell/dockpop.cpp:159
+msgid "Minimized"
+msgstr "しまい済み"
+
+#: src/shell/dockpop.cpp:331
+msgid "No Items"
+msgstr "項目なし"
+
+#: src/shell/shell.cpp
+msgid "Hide Others"
+msgstr "ほかを隠す"
+
+msgid "Battery Fully Charged"
+msgstr "バッテリーのフル充電が完了しました"
+
+msgid "You can unplug the power adapter."
+msgstr "電源アダプタを外しても大丈夫です。"
+
+msgid "%1%% battery left. Your computer will turn off soon unless you plug it in."
+msgstr "バッテリー残量は%1%% です。電源につながないと、まもなくコンピュータの電源が切れます。"
+
+msgid "%1%% battery left. Plug in your computer, or save your work."
+msgstr "バッテリー残量は%1%% です。コンピュータを電源につなぐか、作業を保存してください。"
+
+msgid "%1%% battery left. Plug in your computer soon."
+msgstr "バッテリー残量は%1%% です。早めにコンピュータを電源につないでください。"
+
+msgid "About %1 min left."
+msgstr "残り約%1分です。"
+
+msgid "Battery Critically Low"
+msgstr "バッテリー残量わずか"
+
+msgid "Battery Very Low"
+msgstr "バッテリー残量が非常に少ない"
+
+msgid "Low Battery"
+msgstr "バッテリー残量低下"
+
+msgid "VPN · %1"
+msgstr "VPN · %1"
+
+msgid "The VPN server didn't accept the connection."
+msgstr "VPNサーバーが接続を受け入れませんでした。"
+
+msgid "VPN disconnected"
+msgstr "VPNの接続を解除しました"
+
+msgid "“%1” is no longer connected."
+msgstr "「%1」の接続が切れました。"
+
+msgid "%1 (Connecting…)"
+msgstr "%1（接続中…）"
+
+msgid "VPN Settings…"
+msgstr "VPN設定…"
+#: src/shell/access.cpp:362
+msgid "Allow “%1” to accept incoming network connections?"
+msgstr "「%1」に外部からのネットワーク接続の受け入れを許可しますか？"
+
+#: src/shell/access.cpp:363
+msgid "port %1"
+msgstr "ポート%1"
+
+#: src/shell/access.cpp:364
+msgid "It is waiting for other computers to connect on %1."
+msgstr "ほかのコンピュータから%1への接続を待機しています。"
+
+#: src/shell/access.cpp:365
+msgid "It was started from %1 and is waiting for other computers to connect on %2."
+msgstr "%1から起動され、ほかのコンピュータから%2への接続を待機しています。"
+
+#: src/shell/access.cpp:366
+msgid "Allowing opens this port in the firewall. You can change it in System Settings ▸ Firewall."
+msgstr "許可すると、ファイアウォールでこのポートが開きます。「システム設定 ▸ ファイアウォール」で変更できます。"
+
+#: src/shell/access.cpp:379
+msgid "Couldn't open the port for “%1”: %2"
+msgstr "「%1」のポートを開けませんでした：%2"
+
+#: src/shell/shell.cpp:1875
+msgid "Close All Minimized Windows"
+msgstr "しまったウインドウをすべて閉じる"
+
+#: src/shell/shell.cpp:1903
+msgid "Open in Terminal"
+msgstr "ターミナルで開く"
+
+#: src/shell/shell.cpp:1908
+msgid "Empty Trash Now"
+msgstr "今すぐゴミ箱を空にする"
+
+#: src/shell/clipboard.cpp:33
+msgid "Just now"
+msgstr "たった今"
+
+#: src/shell/clipboard.cpp:34
+msgid "%1 min ago"
+msgstr "%1分前"
+
+#: src/shell/clipboard.cpp:35
+msgid "%1 hr ago"
+msgstr "%1時間前"
+
+#: src/shell/clipboard.cpp:216
+msgid "Clear All"
+msgstr "すべて消去"
+
+#: src/shell/clipboard.cpp:233
+msgid "Nothing copied yet"
+msgstr "まだ何もコピーしていません"
+
+#: src/shell/clipboard.cpp:233
+msgid "No clipboard history here"
+msgstr "クリップボードの履歴はありません"
+
+#: src/shell/clipboard.cpp:234
+msgid "What you copy shows up here."
+msgstr "コピーした内容がここに表示されます。"
+
+#: src/shell/clipboard.cpp:235
+msgid "The compositor doesn't let the shell watch the clipboard."
+msgstr "コンポジタがシェルによるクリップボードの監視を許可していません。"
+
+#: src/shell/clipboard.cpp:295
+msgid "Super+V opens this list"
+msgstr "Super+Vでこのリストを開く"
+
+#: src/shell/clipboard.cpp:295
+msgid "Return copies · Delete removes · Esc closes"
+msgstr "Returnでコピー · Deleteで削除 · Escで閉じる"
+
+#: src/shell/spotlight.cpp:285
+msgid "On the clipboard"
+msgstr "クリップボード上"
+
+#: src/shell/spotlight.cpp:285
+msgid "Clipboard history · Return to copy"
+msgstr "クリップボードの履歴 · Returnでコピー"
+
+#: src/shell/shell.cpp:2836
+msgid "Saved and copied to the clipboard"
+msgstr "保存してクリップボードにコピーしました"
+
+
+#: src/shell/topbar.cpp (desktops)
+msgid "Desktops"
+msgstr "デスクトップ"
+
+msgid "%1 window"
+msgstr "%1個のウインドウ"
+
+msgid "%1 windows"
+msgstr "%1個のウインドウ"
+
+msgid "New Desktop"
+msgstr "新規デスクトップ"
+
+msgid "Move Window To"
+msgstr "ウインドウの移動先"
+
+msgid "All Desktops"
+msgstr "すべてのデスクトップ"
+
+msgid "Lineup"
+msgstr "Lineup"
+
+msgid "On · other apps wait on the left"
+msgstr "オン · ほかのアプリは左側で待機"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Category"
+msgstr "カテゴリ"
+
+msgid "%1 result"
+msgstr "%1件の結果"
+
+msgid "%1 results"
+msgstr "%1件の結果"
+
+msgid "Screen Recording"
+msgstr "画面収録"
+
+msgid "Saved to Videos ▸ Screen Recordings"
+msgstr "「ビデオ ▸ 画面収録」に保存しました"
+
+msgid "The recording couldn't be saved."
+msgstr "画面収録を保存できませんでした。"
+
+# the menu bar's menus with ⌥ held
+msgid "System Information…"
+msgstr "システム情報…"
+
+msgid "Log Out %1"
+msgstr "%1をログアウト"
+
+msgid "Interface Name"
+msgstr "インターフェイス名"
+
+msgid "Address"
+msgstr "アドレス"
+
+msgid "IP Address"
+msgstr "IPアドレス"
+
+msgid "Router"
+msgstr "ルーター"
+
+msgid "Channel"
+msgstr "チャンネル"
+
+msgid "%1 (%2 GHz)"
+msgstr "%1（%2 GHz）"
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Transmit Rate"
+msgstr "転送レート"
+
+msgid "%1 Mb/s"
+msgstr "%1 Mb/s"
+
+msgid "Condition"
+msgstr "状態"

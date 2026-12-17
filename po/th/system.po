@@ -53,7 +53,7 @@ msgstr "อื่น ๆ"
 
 #: src/sphere/appindex.cpp:377
 msgid "The application is no longer installed."
-msgstr "ไม่ได้ติดตั้งแอปนี้แล้ว"
+msgstr "แอปนี้ไม่มีในเครื่องแล้ว"
 
 #: src/sphere/appindex.cpp:387
 msgid "Couldn't start the application."
@@ -93,7 +93,7 @@ msgstr "ไม่สำเร็จ"
 
 #: src/sphere/system.cpp:218
 msgid "Unmanaged"
-msgstr "ไม่ได้จัดการ"
+msgstr "ไม่ได้อยู่ในการจัดการ"
 
 #: src/sphere/system.cpp:343
 msgid "No Wi-Fi device"

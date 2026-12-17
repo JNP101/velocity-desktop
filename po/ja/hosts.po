@@ -1,0 +1,130 @@
+# Velocity OS: ja (hosts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+#: src/apps/hosts/main.cpp:96
+#: src/apps/hosts/main.cpp:381
+#: src/sphere/app.cpp:35
+msgid "Hosts"
+msgstr "Hostsファイル"
+
+#: src/apps/hosts/main.cpp:303
+msgid "The hosts file couldn't be saved."
+msgstr "hostsファイルを保存できませんでした。"
+
+#: src/apps/hosts/main.cpp:306
+msgid "Another program changed the hosts file after it was opened here. Choose Revert to Saved to see it, then make your changes again."
+msgstr "ここで開いた後に、別のプログラムがhostsファイルを変更しました。「保存時の状態に戻す」を選択して確認してから、もう一度変更してください。"
+
+#: src/apps/hosts/main.cpp:308
+msgid "Try again."
+msgstr "もう一度試してください。"
+
+#: src/apps/hosts/main.cpp:317
+msgid "Block a Website"
+msgstr "Webサイトをブロック"
+
+#: src/apps/hosts/main.cpp:318
+msgid "This computer won't reach it: its name and its www. go to 0.0.0.0. Apps that look names up on their own may still reach it."
+msgstr "このコンピュータからはアクセスできなくなります。その名前とwww.付きの名前は0.0.0.0に向けられます。独自に名前解決を行うアプリは、引き続きアクセスできる場合があります。"
+
+#: src/apps/hosts/main.cpp:328
+msgid "Type a website's name, such as example.com"
+msgstr "Webサイト名を入力（例：example.com）"
+
+#: src/apps/hosts/main.cpp:365
+msgid "Don't Save"
+msgstr "保存しない"
+
+#: src/apps/hosts/main.cpp:383
+msgid "Edited"
+msgstr "編集済み"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Host Names"
+msgstr "ホスト名"
+
+#: src/apps/hosts/main.cpp:456
+msgid "Comment"
+msgstr "コメント"
+
+#: src/apps/hosts/main.cpp:465
+msgid "The hosts file can't be read."
+msgstr "hostsファイルを読み込めません。"
+
+#: src/apps/hosts/main.cpp:466
+msgid "No Entries"
+msgstr "エントリなし"
+
+#: src/apps/hosts/main.cpp:510
+msgid "Host names"
+msgstr "ホスト名"
+
+#: src/apps/hosts/main.cpp:550
+msgid "“%1” has no address"
+msgstr "「%1」にアドレスがありません"
+
+#: src/apps/hosts/main.cpp:551
+msgid "“%1” isn't an IP address"
+msgstr "「%1」はIPアドレスではありません"
+
+#: src/apps/hosts/main.cpp:552
+msgid "%1 has no host names"
+msgstr "%1にホスト名がありません"
+
+#: src/apps/hosts/main.cpp:553
+msgid "“%1”: a host name is letters, digits, dots and hyphens"
+msgstr "「%1」：ホスト名に使えるのは英字、数字、ピリオド、ハイフンのみです"
+
+#: src/apps/hosts/main.cpp:556
+msgid "%1 entries, %2 off"
+msgstr "%1件のエントリ、%2件がオフ"
+
+#: src/apps/hosts/main.cpp:557
+msgid "Changed by another program: Revert to Saved to see it"
+msgstr "別のプログラムによって変更されました：「保存時の状態に戻す」で確認できます"
+
+#: src/apps/hosts/main.cpp:757
+msgid "Save the changes to the hosts file?"
+msgstr "hostsファイルへの変更を保存しますか？"
+
+#: src/apps/hosts/main.cpp:758
+msgid "If you don't save, your changes are lost."
+msgstr "保存しない場合、変更内容は失われます。"
+
+#: src/apps/hosts/main.cpp:759
+msgid "Some entries aren't complete: fix them to save, or close without saving."
+msgstr "一部のエントリが不完全です。保存するには修正するか、保存せずに閉じてください。"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn On"
+msgstr "オンにする"
+
+#: src/apps/hosts/main.cpp:766
+msgid "Turn Off"
+msgstr "オフにする"
+
+#: src/apps/hosts/main.cpp:768
+msgid "New Entry"
+msgstr "新規エントリ"
+
+#: src/apps/hosts/main.cpp:769
+msgid "Block Website…"
+msgstr "Webサイトをブロック…"
+
+#: src/apps/hosts/main.cpp:772
+msgid "Revert to Saved"
+msgstr "保存時の状態に戻す"
+
+#: src/apps/hosts/main.cpp:779
+msgid "Delete Entry"
+msgstr "エントリを削除"
+
+#: src/apps/hosts/main.cpp:783
+msgid "Show System Entries"
+msgstr "システムのエントリを表示"
+
+#: src/apps/settings/general.cpp:51
+msgid "Hosts File"
+msgstr "Hostsファイル"
+

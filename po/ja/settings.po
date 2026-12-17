@@ -1,0 +1,3992 @@
+# Velocity OS: ja (settings). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/appaccess.cpp:40
+msgid "No session bus"
+msgstr "セッションバスがありません"
+
+#: src/apps/settings/appaccess.cpp:50
+msgid "The permission store (xdg-permission-store) isn't running."
+msgstr "アクセス権ストア（xdg-permission-store）が実行されていません。"
+
+#: src/apps/settings/appaccess.cpp:78
+#: src/apps/settings/main.cpp:2087
+msgid "Camera"
+msgstr "カメラ"
+
+#: src/apps/settings/appaccess.cpp:79
+#: src/apps/settings/main.cpp:2088
+msgid "Microphone"
+msgstr "マイク"
+
+#: src/apps/settings/appaccess.cpp:80
+#: src/apps/settings/main.cpp:2085
+msgid "Location Services"
+msgstr "位置情報サービス"
+
+#: src/apps/settings/appaccess.cpp:81
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+#: src/apps/settings/appaccess.cpp:82
+msgid "Background Apps"
+msgstr "バックグラウンドアプリ"
+
+#: src/apps/settings/main.cpp:149
+msgid "%1 second"
+msgstr "%1秒"
+
+#: src/apps/settings/main.cpp:149
+msgid "%1 seconds"
+msgstr "%1秒"
+
+#: src/apps/settings/main.cpp:150
+msgid "%1 minute"
+msgstr "%1分"
+
+#: src/apps/settings/main.cpp:150
+msgid "%1 minutes"
+msgstr "%1分"
+
+#: src/apps/settings/main.cpp:151
+msgid "%1 hour"
+msgstr "%1時間"
+
+#: src/apps/settings/main.cpp:151
+msgid "%1 hours"
+msgstr "%1時間"
+
+#: src/apps/settings/main.cpp:152
+msgid "%1 day"
+msgstr "%1日"
+
+#: src/apps/settings/main.cpp:152
+msgid "%1 days"
+msgstr "%1日"
+
+#: src/apps/settings/main.cpp:156
+msgid "Desktop Computer"
+msgstr "デスクトップコンピュータ"
+
+#: src/apps/settings/main.cpp:156
+msgid "Laptop"
+msgstr "ノートパソコン"
+
+#: src/apps/settings/main.cpp:156
+msgid "Convertible"
+msgstr "2-in-1パソコン"
+
+#: src/apps/settings/main.cpp:157
+#: src/apps/settings/main.cpp:1010
+msgid "Server"
+msgstr "サーバー"
+
+#: src/apps/settings/main.cpp:157
+msgid "Tablet"
+msgstr "タブレット"
+
+#: src/apps/settings/main.cpp:157
+msgid "Handset"
+msgstr "携帯電話"
+
+#: src/apps/settings/main.cpp:157
+msgid "Watch"
+msgstr "腕時計"
+
+#: src/apps/settings/main.cpp:158
+msgid "Embedded"
+msgstr "組み込みデバイス"
+
+#: src/apps/settings/main.cpp:158
+msgid "Virtual Machine"
+msgstr "仮想マシン"
+
+#: src/apps/settings/main.cpp:158
+msgid "Container"
+msgstr "コンテナ"
+
+#: src/apps/settings/main.cpp:426
+#: src/apps/settings/main.cpp:783
+#: src/apps/settings/main.cpp:783
+msgid "About"
+msgstr "情報"
+
+#: src/apps/settings/main.cpp:427
+#: src/apps/settings/main.cpp:794
+#: src/apps/settings/main.cpp:794
+msgid "Storage"
+msgstr "ストレージ"
+
+#: src/apps/settings/main.cpp:428
+#: src/apps/settings/main.cpp:797
+#: src/apps/settings/main.cpp:797
+msgid "Date & Time"
+msgstr "日付と時刻"
+
+#: src/apps/settings/main.cpp:429
+#: src/apps/settings/main.cpp:795
+#: src/apps/settings/main.cpp:795
+msgid "Login Items"
+msgstr "ログイン項目"
+
+#: src/apps/settings/main.cpp:430
+#: src/apps/settings/main.cpp:796
+#: src/apps/settings/main.cpp:796
+msgid "Language & Region"
+msgstr "言語と地域"
+
+#: src/apps/settings/main.cpp:431
+#: src/apps/settings/main.cpp:798
+#: src/apps/settings/main.cpp:798
+msgid "Sharing"
+msgstr "共有"
+
+#: src/apps/settings/main.cpp:433
+#: src/apps/settings/main.cpp:437
+#: src/apps/settings/main.cpp:789
+msgid "Software Update"
+msgstr "ソフトウェアアップデート"
+
+#: src/apps/settings/main.cpp:441
+#: src/apps/settings/main.cpp:2107
+#: src/apps/settings/main.cpp:2107
+msgid "Disks"
+msgstr "ディスク"
+
+#: src/apps/settings/main.cpp:529
+msgid "Couldn't join “%1”"
+msgstr "「%1」に接続できませんでした"
+
+#: src/apps/settings/main.cpp:529
+msgid "The network didn't accept the connection."
+msgstr "ネットワークが接続を受け付けませんでした。"
+
+#: src/apps/settings/main.cpp:536
+msgid "The Wi-Fi network “%1” requires a password."
+msgstr "Wi-Fiネットワーク「%1」にはパスワードが必要です。"
+
+#: src/apps/settings/main.cpp:536
+msgid "Enter the password to join the network."
+msgstr "ネットワークに接続するにはパスワードを入力してください。"
+
+#: src/apps/settings/main.cpp:536
+msgid "Join"
+msgstr "接続"
+
+#: src/apps/settings/main.cpp:544
+msgid "Set up Wi-Fi to wirelessly connect this computer to the internet. Turn on Wi-Fi, then choose a network to join."
+msgstr "Wi-Fiを設定して、このコンピュータをワイヤレスでインターネットに接続します。Wi-Fiをオンにしてから、接続するネットワークを選択してください。"
+
+#: src/apps/settings/main.cpp:548
+msgid "No Wi-Fi hardware installed"
+msgstr "Wi-Fiハードウェアがありません"
+
+#: src/apps/settings/main.cpp:562
+#: src/apps/settings/main.cpp:663
+#: src/apps/settings/main.cpp:673
+msgid "Connecting…"
+msgstr "接続中…"
+
+#: src/apps/settings/main.cpp:573
+msgid "Fair"
+msgstr "普通"
+
+#: src/apps/settings/main.cpp:573
+msgid "Weak"
+msgstr "弱い"
+
+#: src/apps/settings/main.cpp:577
+msgid "No other networks found"
+msgstr "ほかのネットワークが見つかりません"
+
+#: src/apps/settings/main.cpp:578
+msgid "Join a hidden network"
+msgstr "非公開ネットワークに接続"
+
+#: src/apps/settings/main.cpp:578
+#: src/apps/settings/main.cpp:1007
+msgid "Other…"
+msgstr "その他…"
+
+#: src/apps/settings/main.cpp:579
+msgid "Find and join a Wi-Fi network."
+msgstr "Wi-Fiネットワークを探して接続します。"
+
+#: src/apps/settings/main.cpp:579
+msgid "Enter the name of the network you want to join."
+msgstr "接続するネットワークの名前を入力してください。"
+
+#: src/apps/settings/main.cpp:579
+msgid "Next"
+msgstr "次へ"
+
+#: src/apps/settings/main.cpp:601
+#: src/apps/settings/main.cpp:700
+msgid "IP address"
+msgstr "IPアドレス"
+
+#: src/apps/settings/main.cpp:602
+msgid "Wi-Fi address"
+msgstr "Wi-Fiアドレス"
+
+#: src/apps/settings/main.cpp:603
+#: src/apps/settings/main.cpp:699
+msgid "Interface"
+msgstr "インターフェイス"
+
+#: src/apps/settings/main.cpp:607
+msgid "Disconnect from this network"
+msgstr "このネットワークから接続解除"
+
+#: src/apps/settings/main.cpp:607
+#: src/apps/settings/main.cpp:665
+msgid "Disconnect"
+msgstr "接続解除"
+
+#: src/apps/settings/main.cpp:608
+msgid "Remove the saved password and settings"
+msgstr "保存したパスワードと設定を削除"
+
+#: src/apps/settings/main.cpp:608
+msgid "Forget This Network…"
+msgstr "このネットワーク設定を削除…"
+
+#: src/apps/settings/main.cpp:633
+msgid "Connect to accessories you can use for activities such as streaming music, typing, and gaming."
+msgstr "音楽のストリーミング、タイピング、ゲームなどに使えるアクセサリを接続します。"
+
+#: src/apps/settings/main.cpp:637
+msgid "No Bluetooth adapter found"
+msgstr "Bluetoothアダプタが見つかりません"
+
+#: src/apps/settings/main.cpp:644
+msgid "Discoverable as “%1” while Bluetooth settings are open"
+msgstr "Bluetooth設定を開いている間は「%1」として検出可能"
+
+#: src/apps/settings/main.cpp:647
+msgid "My Devices"
+msgstr "自分のデバイス"
+
+#: src/apps/settings/main.cpp:647
+msgid "Nearby Devices"
+msgstr "近くのデバイス"
+
+#: src/apps/settings/main.cpp:663
+msgid "Connected · %1%%"
+msgstr "接続済み · %1%%"
+
+#: src/apps/settings/main.cpp:665
+#: src/apps/settings/main.cpp:673
+msgid "Connect"
+msgstr "接続"
+
+#: src/apps/settings/main.cpp:668
+msgid "Couldn't disconnect"
+msgstr "接続解除できませんでした"
+
+#: src/apps/settings/main.cpp:668
+msgid "Connection failed"
+msgstr "接続に失敗しました"
+
+#: src/apps/settings/main.cpp:675
+msgid "Pairing failed"
+msgstr "ペアリングに失敗しました"
+
+#: src/apps/settings/main.cpp:682
+msgid "Searching…"
+msgstr "検索中…"
+
+#: src/apps/settings/main.cpp:682
+msgid "No devices found"
+msgstr "デバイスが見つかりません"
+
+#: src/apps/settings/main.cpp:693
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/apps/settings/main.cpp:697
+msgid "Status"
+msgstr "状態"
+
+#: src/apps/settings/main.cpp:698
+msgid "Connection"
+msgstr "接続"
+
+#: src/apps/settings/main.cpp:701
+msgid "Hardware address"
+msgstr "ハードウェアアドレス"
+
+#: src/apps/settings/main.cpp:706
+msgid "Connected · %1"
+msgstr "接続済み · %1"
+
+#: src/apps/settings/main.cpp:711
+msgid "No network interfaces"
+msgstr "ネットワークインターフェイスがありません"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Firewall"
+msgstr "ファイアウォール"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Active"
+msgstr "有効"
+
+#: src/apps/settings/main.cpp:715
+#: src/apps/settings/main.cpp:2119
+msgid "Inactive"
+msgstr "無効"
+
+#: src/apps/settings/main.cpp:716
+#: src/apps/settings/main.cpp:1428
+msgid "Local hostname"
+msgstr "ローカルホスト名"
+
+#: src/apps/settings/main.cpp:727
+msgid "Battery Level"
+msgstr "バッテリー残量"
+
+#: src/apps/settings/main.cpp:733
+msgid "Until full"
+msgstr "フル充電まで"
+
+#: src/apps/settings/main.cpp:733
+msgid "Remaining"
+msgstr "残り時間"
+
+#: src/apps/settings/main.cpp:735
+msgid "Battery Health"
+msgstr "バッテリーの状態"
+
+#: src/apps/settings/main.cpp:735
+msgid "Service Recommended"
+msgstr "修理サービス推奨"
+
+#: src/apps/settings/main.cpp:736
+msgid "Maximum Capacity"
+msgstr "最大容量"
+
+#: src/apps/settings/main.cpp:738
+msgid "Cycle Count"
+msgstr "充放電回数"
+
+#: src/apps/settings/main.cpp:740
+msgid "Power Source"
+msgstr "電源"
+
+#: src/apps/settings/main.cpp:756
+msgid "Low Power saves energy; High Power may run the fans louder"
+msgstr "低電力は電力を節約し、高パフォーマンスではファンの音が大きくなることがあります"
+
+#: src/apps/settings/main.cpp:759
+msgid "Options"
+msgstr "オプション"
+
+#: src/apps/settings/main.cpp:760
+msgid "Battery percentage in the menu bar"
+msgstr "メニューバーにバッテリーのパーセントを表示"
+
+#: src/apps/settings/main.cpp:761
+msgid "Slightly dim the display when idle"
+msgstr "アイドル時にディスプレイを少し暗くする"
+
+#: src/apps/settings/main.cpp:763
+#: src/apps/settings/main.cpp:770
+msgid "Hibernate"
+msgstr "ハイバネーション"
+
+#: src/apps/settings/main.cpp:763
+msgid "Turn Display Off"
+msgstr "ディスプレイをオフにする"
+
+#: src/apps/settings/main.cpp:763
+#: src/apps/settings/main.cpp:770
+#: src/apps/settings/main.cpp:1618
+msgid "Do Nothing"
+msgstr "何もしない"
+
+#: src/apps/settings/main.cpp:764
+msgid "When idle on battery"
+msgstr "バッテリー使用中にアイドル状態のとき"
+
+#: src/apps/settings/main.cpp:765
+msgid "Sleep on battery after"
+msgstr "バッテリー使用時にスリープするまでの時間"
+
+#: src/apps/settings/main.cpp:768
+msgid "When idle on power adapter"
+msgstr "電源アダプタ使用中にアイドル状態のとき"
+
+#: src/apps/settings/main.cpp:769
+msgid "Power button"
+msgstr "電源ボタン"
+
+#: src/apps/settings/main.cpp:770
+#: src/apps/settings/main.cpp:2108
+msgid "Ask"
+msgstr "確認する"
+
+#: src/apps/settings/main.cpp:779
+msgid "Manage your overall setup and preferences for this computer, such as storage, login items and the date."
+msgstr "ストレージ、ログイン項目、日付など、このコンピュータ全体の設定を管理します。"
+
+#: src/apps/settings/main.cpp:786
+msgid "%1 available"
+msgstr "%1件のアップデート"
+
+#: src/apps/settings/main.cpp:787
+msgid "Installing…"
+msgstr "インストール中…"
+
+#: src/apps/settings/main.cpp:805
+msgid "Computer name"
+msgstr "コンピュータ名"
+
+#: src/apps/settings/main.cpp:805
+msgid "Other computers on your local network see this computer by this name."
+msgstr "ローカルネットワーク上のほかのコンピュータには、この名前で表示されます。"
+
+#: src/apps/settings/main.cpp:809
+msgid "Couldn't rename this computer"
+msgstr "このコンピュータの名前を変更できませんでした"
+
+#: src/apps/settings/main.cpp:818
+msgctxt "last checked"
+msgid "never"
+msgstr "なし"
+
+#: src/apps/settings/main.cpp:826
+#: src/apps/settings/main.cpp:1362
+msgid "%b %-d, %Y"
+msgstr "%Y年%-m月%-d日"
+
+#: src/apps/settings/main.cpp:840
+msgid "Checking for updates…"
+msgstr "アップデートを確認中…"
+
+#: src/apps/settings/main.cpp:842
+msgid "%1 update is available"
+msgstr "%1件のアップデートがあります"
+
+#: src/apps/settings/main.cpp:842
+msgid "%1 updates are available"
+msgstr "%1件のアップデートがあります"
+
+#: src/apps/settings/main.cpp:842
+msgid "Your system is up to date"
+msgstr "システムは最新の状態です"
+
+#: src/apps/settings/main.cpp:844
+msgid "Installing updates…"
+msgstr "アップデートをインストール中…"
+
+#: src/apps/settings/main.cpp:846
+msgid "Restart to finish installing updates"
+msgstr "再起動してアップデートのインストールを完了"
+
+#: src/apps/settings/main.cpp:847
+msgid "%1 update installed"
+msgstr "%1件のアップデートをインストールしました"
+
+#: src/apps/settings/main.cpp:847
+msgid "%1 updates installed"
+msgstr "%1件のアップデートをインストールしました"
+
+#: src/apps/settings/main.cpp:849
+msgid "Couldn't update the system"
+msgstr "システムをアップデートできませんでした"
+
+#: src/apps/settings/main.cpp:853
+#: src/apps/settings/updates.cpp:258
+msgid "Preparing…"
+msgstr "準備中…"
+
+#: src/apps/settings/main.cpp:855
+msgid "%1 security update"
+msgstr "%1件のセキュリティアップデート"
+
+#: src/apps/settings/main.cpp:855
+msgid "%1 security updates"
+msgstr "%1件のセキュリティアップデート"
+
+#: src/apps/settings/main.cpp:912
+msgid "Install all updates now"
+msgstr "すべてのアップデートを今すぐインストール"
+
+#: src/apps/settings/main.cpp:912
+msgid "Update Now"
+msgstr "今すぐアップデート"
+
+#: src/apps/settings/main.cpp:914
+msgid "You'll be asked for your password."
+msgstr "パスワードの入力を求められます。"
+
+#: src/apps/settings/main.cpp:918
+msgid "Some updates need a restart"
+msgstr "一部のアップデートには再起動が必要です"
+
+#: src/apps/settings/main.cpp:918
+msgid "Restart Now"
+msgstr "今すぐ再起動"
+
+#: src/apps/settings/main.cpp:919
+msgid "Restart now?"
+msgstr "今すぐ再起動しますか？"
+
+#: src/apps/settings/main.cpp:919
+msgid "Open apps will be closed."
+msgstr "開いているアプリは終了されます。"
+
+#: src/apps/settings/main.cpp:926
+msgid "Try again"
+msgstr "再試行"
+
+#: src/apps/settings/main.cpp:926
+msgid "Try Again"
+msgstr "再試行"
+
+#: src/apps/settings/main.cpp:928
+msgid "Last checked: %1"
+msgstr "最終確認：%1"
+
+#: src/apps/settings/main.cpp:928
+msgid "Check Now"
+msgstr "今すぐ確認"
+
+#: src/apps/settings/main.cpp:930
+msgid "Checking asks for your password. Install pacman-contrib to check without it."
+msgstr "確認にはパスワードが必要です。pacman-contribをインストールすると、パスワードなしで確認できます。"
+
+#: src/apps/settings/main.cpp:944
+#: src/apps/settings/main.cpp:969
+msgid "Download Server"
+msgstr "ダウンロードサーバー"
+
+#: src/apps/settings/main.cpp:951
+#: src/apps/settings/main.cpp:1200
+msgid "%1 Update"
+msgstr "%1件のアップデート"
+
+#: src/apps/settings/main.cpp:951
+#: src/apps/settings/main.cpp:1200
+msgid "%1 Updates"
+msgstr "%1件のアップデート"
+
+#: src/apps/settings/main.cpp:954
+msgid "See More"
+msgstr "さらに表示"
+
+#: src/apps/settings/main.cpp:954
+msgid "All Updates"
+msgstr "すべてのアップデート"
+
+#: src/apps/settings/main.cpp:955
+msgid "%1 more"
+msgstr "ほか%1件"
+
+#: src/apps/settings/main.cpp:960
+msgid "Show Details"
+msgstr "詳細を表示"
+
+#: src/apps/settings/main.cpp:960
+msgid "Details"
+msgstr "詳細"
+
+#: src/apps/settings/main.cpp:974
+msgctxt "mirror country"
+msgid "Other"
+msgstr "その他"
+
+#: src/apps/settings/main.cpp:975
+msgctxt "mirror country"
+msgid "Added"
+msgstr "手動で追加"
+
+#: src/apps/settings/main.cpp:980
+msgid "No answer"
+msgstr "応答なし"
+
+#: src/apps/settings/main.cpp:989
+msgid "First"
+msgstr "1番目"
+
+#: src/apps/settings/main.cpp:990
+msgid "No. %1"
+msgstr "%1番目"
+
+#: src/apps/settings/main.cpp:1009
+msgid "Download From"
+msgstr "ダウンロード元"
+
+#: src/apps/settings/main.cpp:1009
+msgid "Where %1's software and updates are downloaded from."
+msgstr "%1のソフトウェアとアップデートのダウンロード元です。"
+
+#: src/apps/settings/main.cpp:1012
+msgid "Use a Different Server"
+msgstr "別のサーバーを使用"
+
+#: src/apps/settings/main.cpp:1012
+msgid "Enter the address of a mirror, for example %1"
+msgstr "ミラーのアドレスを入力してください（例：%1）"
+
+#: src/apps/settings/main.cpp:1013
+msgid "Use"
+msgstr "使用"
+
+#: src/apps/settings/main.cpp:1015
+msgid "No server found in the software sources"
+msgstr "ソフトウェアソースにサーバーが見つかりません"
+
+#: src/apps/settings/main.cpp:1020
+msgid "Testing servers…"
+msgstr "サーバーをテスト中…"
+
+#: src/apps/settings/main.cpp:1020
+msgid "Find the fastest server"
+msgstr "最も速いサーバーを探す"
+
+#: src/apps/settings/main.cpp:1020
+#: src/apps/settings/main.cpp:1127
+msgid "Test Speed"
+msgstr "速度をテスト"
+
+#: src/apps/settings/main.cpp:1023
+msgid "Times the servers near you; this takes a few seconds."
+msgstr "近くのサーバーの速度を測定します。数秒かかります。"
+
+#: src/apps/settings/main.cpp:1038
+msgid "Free software supported by Canonical"
+msgstr "Canonicalがサポートするフリーソフトウェア"
+
+#: src/apps/settings/main.cpp:1038
+msgid "Free software"
+msgstr "フリーソフトウェア"
+
+#: src/apps/settings/main.cpp:1039
+msgid "Proprietary drivers for devices"
+msgstr "デバイス用のプロプライエタリドライバ"
+
+#: src/apps/settings/main.cpp:1040
+msgid "Free software maintained by the community"
+msgstr "コミュニティが保守するフリーソフトウェア"
+
+#: src/apps/settings/main.cpp:1041
+msgid "Software restricted by copyright or legal issues"
+msgstr "著作権や法的な問題で制限されたソフトウェア"
+
+#: src/apps/settings/main.cpp:1042
+msgid "Free software that depends on non-free software"
+msgstr "非フリーソフトウェアに依存するフリーソフトウェア"
+
+#: src/apps/settings/main.cpp:1043
+msgid "Software with restrictive licenses"
+msgstr "制限的なライセンスのソフトウェア"
+
+#: src/apps/settings/main.cpp:1044
+msgid "Firmware for devices"
+msgstr "デバイス用のファームウェア"
+
+#: src/apps/settings/main.cpp:1045
+msgid "Software from %1"
+msgstr "%1のソフトウェア"
+
+#: src/apps/settings/main.cpp:1056
+msgid "Other Software"
+msgstr "その他のソフトウェア"
+
+#: src/apps/settings/main.cpp:1068
+msgid "Source"
+msgstr "ソース"
+
+#: src/apps/settings/main.cpp:1068
+msgid "Binary"
+msgstr "バイナリ"
+
+#: src/apps/settings/main.cpp:1077
+msgid "No other software sources"
+msgstr "ほかのソフトウェアソースはありません"
+
+#: src/apps/settings/main.cpp:1082
+msgid "Mirrors in Use"
+msgstr "使用中のミラー"
+
+#: src/apps/settings/main.cpp:1082
+msgid "pacman tries them in this order and moves on when one fails."
+msgstr "pacmanはこの順番で試し、失敗すると次に進みます。"
+
+#: src/apps/settings/main.cpp:1085
+msgid "Don't Use"
+msgstr "使用しない"
+
+#: src/apps/settings/main.cpp:1099
+msgid "No mirror is in use"
+msgstr "使用中のミラーはありません"
+
+#: src/apps/settings/main.cpp:1099
+msgid "pacman can't download anything"
+msgstr "pacmanは何もダウンロードできません"
+
+#: src/apps/settings/main.cpp:1100
+msgid "Add a mirror by its address"
+msgstr "アドレスでミラーを追加"
+
+#: src/apps/settings/main.cpp:1100
+msgid "Add…"
+msgstr "追加…"
+
+#: src/apps/settings/main.cpp:1101
+msgid "Add a Mirror"
+msgstr "ミラーを追加"
+
+#: src/apps/settings/main.cpp:1101
+msgid "Enter the mirror's address, for example %1"
+msgstr "ミラーのアドレスを入力してください（例：%1）"
+
+#: src/apps/settings/main.cpp:1109
+msgid "More Mirrors"
+msgstr "そのほかのミラー"
+
+#: src/apps/settings/main.cpp:1116
+msgid "Country"
+msgstr "国"
+
+#: src/apps/settings/main.cpp:1122
+msgid "Downloading the mirror list…"
+msgstr "ミラーリストをダウンロード中…"
+
+#: src/apps/settings/main.cpp:1122
+msgid "Latest mirrors from archlinux.org"
+msgstr "archlinux.orgの最新ミラーリスト"
+
+#: src/apps/settings/main.cpp:1123
+msgid "Update List"
+msgstr "リストを更新"
+
+#: src/apps/settings/main.cpp:1126
+msgid "Testing mirrors…"
+msgstr "ミラーをテスト中…"
+
+#: src/apps/settings/main.cpp:1126
+msgid "Test the mirrors in use and in %1"
+msgstr "使用中のミラーと%1のミラーをテスト"
+
+#: src/apps/settings/main.cpp:1133
+msgid "Use the %1 fastest, in order"
+msgstr "最も速い%1個を順番に使用"
+
+#: src/apps/settings/main.cpp:1133
+msgid "Use Fastest"
+msgstr "最速のミラーを使用"
+
+#: src/apps/settings/main.cpp:1156
+msgid "No other mirrors in this list"
+msgstr "このリストにほかのミラーはありません"
+
+#: src/apps/settings/main.cpp:1156
+msgid "No other mirrors in %1"
+msgstr "%1にほかのミラーはありません"
+
+#: src/apps/settings/main.cpp:1160
+msgid "No supported package manager"
+msgstr "対応しているパッケージマネージャがありません"
+
+#: src/apps/settings/main.cpp:1160
+msgid "apt or pacman"
+msgstr "aptまたはpacman"
+
+#: src/apps/settings/main.cpp:1171
+msgid "Saving and reloading the package lists…"
+msgstr "保存してパッケージリストを再読み込み中…"
+
+#: src/apps/settings/main.cpp:1173
+msgid "You have changes that aren't saved yet"
+msgstr "保存されていない変更があります"
+
+#: src/apps/settings/main.cpp:1173
+msgid "No changes"
+msgstr "変更なし"
+
+#: src/apps/settings/main.cpp:1173
+msgid "Revert"
+msgstr "元に戻す"
+
+#: src/apps/settings/main.cpp:1176
+msgid "Save the changes and reload the package lists"
+msgstr "変更を保存してパッケージリストを再読み込み"
+
+#: src/apps/settings/main.cpp:1176
+msgid "Apply"
+msgstr "適用"
+
+#: src/apps/settings/main.cpp:1179
+msgid "You'll be asked for your password. A copy of each file is kept as %1."
+msgstr "パスワードの入力を求められます。各ファイルのコピーが%1として保存されます。"
+
+#: src/apps/settings/main.cpp:1188
+msgid "Security · %1"
+msgstr "セキュリティ · %1"
+
+#: src/apps/settings/main.cpp:1198
+msgid "Security Updates"
+msgstr "セキュリティアップデート"
+
+#: src/apps/settings/main.cpp:1198
+msgid "Other Updates"
+msgstr "その他のアップデート"
+
+#: src/apps/settings/main.cpp:1205
+msgid "No updates"
+msgstr "アップデートはありません"
+
+#: src/apps/settings/main.cpp:1214
+msgid "Package manager output"
+msgstr "パッケージマネージャの出力"
+
+#: src/apps/settings/main.cpp:1242
+msgid "%1 %2 · Version %3"
+msgstr "%1 %2 · バージョン%3"
+
+msgid "%1 · Version %2"
+msgstr "%1 · バージョン%2"
+
+#: src/apps/settings/main.cpp:1247
+msgid "Manufacturer"
+msgstr "メーカー"
+
+#: src/apps/settings/main.cpp:1248
+msgid "Chassis"
+msgstr "筐体"
+
+#: src/apps/settings/main.cpp:1249
+msgid "Processor"
+msgstr "プロセッサ"
+
+#: src/apps/settings/main.cpp:1251
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: src/apps/settings/main.cpp:1253
+msgid "Operating System"
+msgstr "オペレーティングシステム"
+
+#: src/apps/settings/main.cpp:1255
+msgid "Distribution"
+msgstr "ディストリビューション"
+
+#: src/apps/settings/main.cpp:1256
+msgid "Kernel"
+msgstr "カーネル"
+
+#: src/apps/settings/main.cpp:1259
+msgid "Session"
+msgstr "セッション"
+
+#: src/apps/settings/main.cpp:1271
+msgid "%1 available of %2"
+msgstr "%2中%1が使用可能"
+
+#: src/apps/settings/main.cpp:1272
+msgid "Storage Settings…"
+msgstr "ストレージ設定…"
+
+#: src/apps/settings/main.cpp:1287
+msgid "%1 of %2 used"
+msgstr "%2中%1を使用済み"
+
+#: src/apps/settings/main.cpp:1303
+msgid "Device"
+msgstr "デバイス"
+
+#: src/apps/settings/main.cpp:1304
+msgid "Format"
+msgstr "フォーマット"
+
+#: src/apps/settings/main.cpp:1305
+msgid "Available"
+msgstr "空き"
+
+#: src/apps/settings/main.cpp:1308
+msgid "Recommendations"
+msgstr "おすすめ"
+
+#: src/apps/settings/main.cpp:1309
+#: src/apps/settings/main.cpp:2122
+msgid "Empty Trash automatically"
+msgstr "ゴミ箱を自動的に空にする"
+
+#: src/apps/settings/main.cpp:1310
+msgid "Delete items that have been in the Trash for a while"
+msgstr "ゴミ箱にしばらく入っている項目を削除"
+
+#: src/apps/settings/main.cpp:1311
+#: src/apps/settings/main.cpp:2123
+msgid "Remove old temporary files"
+msgstr "古い一時ファイルを削除"
+
+#: src/apps/settings/main.cpp:1318
+msgid "Open at Login"
+msgstr "ログイン時に開く"
+
+#: src/apps/settings/main.cpp:1318
+msgid "These items open automatically when you log in."
+msgstr "これらの項目はログイン時に自動的に開きます。"
+
+#: src/apps/settings/main.cpp:1325
+msgid "No login items"
+msgstr "ログイン項目はありません"
+
+#: src/apps/settings/main.cpp:1340
+msgid "Preferred Languages"
+msgstr "優先する言語"
+
+#: src/apps/settings/main.cpp:1340
+msgid "The language of menus, dialogs and apps."
+msgstr "メニュー、ダイアログ、アプリの言語です。"
+
+#: src/apps/settings/main.cpp:1345
+msgid "Language"
+msgstr "言語"
+
+#: src/apps/settings/main.cpp:1348
+msgid "Automatic: the system's language (%1)"
+msgstr "自動：システムの言語（%1）"
+
+#: src/apps/settings/main.cpp:1351
+msgid "System language"
+msgstr "システムの言語"
+
+#: src/apps/settings/main.cpp:1353
+msgid "Region"
+msgstr "地域"
+
+#: src/apps/settings/main.cpp:1355
+msgid "Region formats"
+msgstr "地域のフォーマット"
+
+#: src/apps/settings/main.cpp:1356
+#: src/apps/settings/main.cpp:1389
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+#: src/apps/settings/main.cpp:1356
+#: src/apps/settings/main.cpp:1389
+msgid "Time Zone"
+msgstr "タイムゾーン"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "Time format"
+msgstr "時刻の表示形式"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "24-Hour"
+msgstr "24時間制"
+
+#: src/apps/settings/main.cpp:1357
+#: src/apps/settings/main.cpp:1392
+#: src/apps/settings/main.cpp:1585
+msgid "12-Hour"
+msgstr "12時間制"
+
+#: src/apps/settings/main.cpp:1361
+msgid "Date format"
+msgstr "日付の表示形式"
+
+#: src/apps/settings/main.cpp:1361
+msgid "%A, %B %-d, %Y"
+msgstr "%Y年%-m月%-d日 %A"
+
+#: src/apps/settings/main.cpp:1367
+#: src/apps/settings/main.cpp:1368
+#: src/apps/settings/main.cpp:2241
+msgid "Keyboard layout"
+msgstr "キーボードレイアウト"
+
+#: src/apps/settings/main.cpp:1380
+msgid "%b %-d, %Y at %-I:%M %p"
+msgstr "%Y年%-m月%-d日 %p %-I:%M"
+
+#: src/apps/settings/main.cpp:1381
+msgid "Set time and date automatically"
+msgstr "日付と時刻を自動的に設定"
+
+#: src/apps/settings/main.cpp:1381
+msgid "Synchronized with network time (NTP)"
+msgstr "ネットワーク時刻（NTP）と同期"
+
+#: src/apps/settings/main.cpp:1384
+msgid "Date and time"
+msgstr "日付と時刻"
+
+#: src/apps/settings/main.cpp:1387
+msgid "Set time zone automatically"
+msgstr "タイムゾーンを自動的に設定"
+
+#: src/apps/settings/main.cpp:1388
+msgid "Uses your current location"
+msgstr "現在地を使用"
+
+#: src/apps/settings/main.cpp:1391
+#: src/apps/settings/main.cpp:1584
+msgid "Clock"
+msgstr "時計"
+
+#: src/apps/settings/main.cpp:1393
+#: src/apps/settings/main.cpp:1586
+msgid "Show the day of the week"
+msgstr "曜日を表示"
+
+#: src/apps/settings/main.cpp:1394
+#: src/apps/settings/main.cpp:1587
+msgid "Show the date"
+msgstr "日付を表示"
+
+#: src/apps/settings/main.cpp:1395
+#: src/apps/settings/main.cpp:1588
+msgid "Display the time with seconds"
+msgstr "秒を表示"
+
+#: src/apps/settings/main.cpp:1411
+msgctxt "time zones"
+msgid "Other"
+msgstr "その他"
+
+#: src/apps/settings/main.cpp:1430
+msgid "Services"
+msgstr "サービス"
+
+#: src/apps/settings/main.cpp:1430
+#: src/apps/settings/main.cpp:1432
+msgid "Remote Login (SSH)"
+msgstr "リモートログイン（SSH）"
+
+#: src/apps/settings/main.cpp:1432
+msgid "File Sharing (Samba)"
+msgstr "ファイル共有（Samba）"
+
+#: src/apps/settings/main.cpp:1433
+msgid "Printer Sharing (CUPS)"
+msgstr "プリンタ共有（CUPS）"
+
+#: src/apps/settings/main.cpp:1433
+msgid "Local Network Discovery (Avahi)"
+msgstr "ローカルネットワーク検出（Avahi）"
+
+#: src/apps/settings/main.cpp:1434
+msgid "Remote Desktop"
+msgstr "リモートデスクトップ"
+
+#: src/apps/settings/main.cpp:1445
+msgid "Personalize this computer in ways that work best for you with accessibility features."
+msgstr "アクセシビリティ機能を使って、このコンピュータを使いやすいように調整できます。"
+
+#: src/apps/settings/main.cpp:1448
+msgid "Vision"
+msgstr "視覚"
+
+#: src/apps/settings/main.cpp:1449
+msgid "Screen Reader"
+msgstr "スクリーンリーダー"
+
+#: src/apps/settings/main.cpp:1449
+msgid "Describes items on the screen aloud"
+msgstr "画面上の項目を読み上げる"
+
+#: src/apps/settings/main.cpp:1451
+msgid "Magnify the screen"
+msgstr "画面を拡大"
+
+#: src/apps/settings/main.cpp:1452
+msgid "Increase contrast"
+msgstr "コントラストを上げる"
+
+#: src/apps/settings/main.cpp:1453
+msgid "Reduce motion"
+msgstr "動きを減らす"
+
+#: src/apps/settings/main.cpp:1457
+msgid "Small"
+msgstr "小"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+#: src/apps/settings/main.cpp:1561
+msgid "Medium"
+msgstr "中"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Large"
+msgstr "大"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Larger"
+msgstr "より大きく"
+
+#: src/apps/settings/main.cpp:1457
+msgid "Extra Large"
+msgstr "特大"
+
+#: src/apps/settings/main.cpp:1457
+#: src/apps/settings/main.cpp:1467
+msgid "Largest"
+msgstr "最大"
+
+#: src/apps/settings/main.cpp:1461
+msgid "Text size"
+msgstr "文字サイズ"
+
+#: src/apps/settings/main.cpp:1466
+msgid "Pointer size"
+msgstr "ポインタのサイズ"
+
+#: src/apps/settings/main.cpp:1470
+msgid "Hearing"
+msgstr "聴覚"
+
+#: src/apps/settings/main.cpp:1471
+msgid "Flash the screen"
+msgstr "画面を点滅"
+
+#: src/apps/settings/main.cpp:1471
+msgid "Flash the screen when an alert sound occurs"
+msgstr "通知音が鳴ったときに画面を点滅させる"
+
+#: src/apps/settings/main.cpp:1474
+msgid "Motor"
+msgstr "身体機能"
+
+#: src/apps/settings/main.cpp:1475
+msgid "On-screen keyboard"
+msgstr "スクリーンキーボード"
+
+#: src/apps/settings/main.cpp:1476
+msgid "Sticky keys"
+msgstr "固定キー"
+
+#: src/apps/settings/main.cpp:1476
+msgid "Press modifier keys one at a time"
+msgstr "修飾キーを1つずつ押す"
+
+#: src/apps/settings/main.cpp:1478
+msgid "Slow keys"
+msgstr "スローキー"
+
+#: src/apps/settings/main.cpp:1478
+msgid "Delay between a key press and its acceptance"
+msgstr "キーを押してから入力として受け付けるまでの時間"
+
+#: src/apps/settings/main.cpp:1480
+msgid "Mouse keys"
+msgstr "マウスキー"
+
+#: src/apps/settings/main.cpp:1480
+msgid "Move the pointer with the numeric keypad"
+msgstr "テンキーでポインタを動かす"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Light"
+msgstr "ライト"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Dark"
+msgstr "ダーク"
+
+#: src/apps/settings/main.cpp:1500
+msgid "Auto"
+msgstr "自動"
+
+#: src/apps/settings/main.cpp:1537
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: src/apps/settings/main.cpp:1557
+msgid "Always show scroll bars"
+msgstr "スクロールバーを常に表示"
+
+#: src/apps/settings/main.cpp:1558
+msgid "Font smoothing"
+msgstr "フォントのスムージング"
+
+#: src/apps/settings/main.cpp:1559
+#: src/apps/settings/main.cpp:1748
+msgid "Standard"
+msgstr "標準"
+
+#: src/apps/settings/main.cpp:1559
+msgid "Subpixel (LCD)"
+msgstr "サブピクセル（LCD）"
+
+#: src/apps/settings/main.cpp:1560
+msgid "Font hinting"
+msgstr "フォントのヒンティング"
+
+#: src/apps/settings/main.cpp:1561
+msgid "Slight"
+msgstr "弱"
+
+#: src/apps/settings/main.cpp:1561
+msgid "Full"
+msgstr "フル"
+
+#: src/apps/settings/main.cpp:1562
+msgid "Interface font"
+msgstr "インターフェイスのフォント"
+
+#: src/apps/settings/main.cpp:1563
+msgid "Icon theme"
+msgstr "アイコンテーマ"
+
+#: src/apps/settings/main.cpp:1571
+msgid "Control Center Modules"
+msgstr "コントロールセンターのモジュール"
+
+#: src/apps/settings/main.cpp:1571
+msgid "These modules always appear in Control Center."
+msgstr "これらのモジュールは常にコントロールセンターに表示されます。"
+
+#: src/apps/settings/main.cpp:1574
+msgid "Now Playing"
+msgstr "再生中"
+
+#: src/apps/settings/main.cpp:1575
+msgid "Show in Control Center"
+msgstr "コントロールセンターに表示"
+
+#: src/apps/settings/main.cpp:1577
+msgid "Menu Bar"
+msgstr "メニューバー"
+
+#: src/apps/settings/main.cpp:1578
+msgid "Battery percentage"
+msgstr "バッテリーの残量（%）"
+
+#: src/apps/settings/main.cpp:1579
+msgid "Spotlight"
+msgstr "Spotlight"
+
+#: src/apps/settings/main.cpp:1596
+msgid "Dock"
+msgstr "Dock"
+
+#: src/apps/settings/main.cpp:1603
+msgid "Magnification"
+msgstr "拡大"
+
+#: src/apps/settings/main.cpp:1606
+msgid "Enlarge icons under the pointer"
+msgstr "ポインタの下のアイコンを拡大"
+
+#: src/apps/settings/main.cpp:1607
+msgid "Show indicators for open applications"
+msgstr "起動中のアプリにインジケータを表示"
+
+#: src/apps/settings/main.cpp:1611
+msgid "Minimize windows into application icon"
+msgstr "ウインドウをアプリケーションアイコンにしまう"
+
+#: src/apps/settings/main.cpp:1614
+msgid "Off: each minimized window gets its own tile next to the Trash"
+msgstr "オフ：しまったウインドウごとにゴミ箱の横に専用の枠を表示"
+
+#: src/apps/settings/main.cpp:1616
+msgid "Windows"
+msgstr "ウインドウ"
+
+#: src/apps/settings/main.cpp:1617
+msgid "Double-click a window's title bar to"
+msgstr "ウインドウのタイトルバーをダブルクリックして"
+
+#: src/apps/settings/main.cpp:1619
+msgid "Drag windows to screen edges to tile"
+msgstr "ウインドウを画面の端にドラッグしてタイル表示"
+
+#: src/apps/settings/main.cpp:1620
+msgid "Focus follows the pointer"
+msgstr "フォーカスをポインタに追従"
+
+#: src/apps/settings/main.cpp:1624
+msgid "Hot corner shows all windows"
+msgstr "ホットコーナーですべてのウインドウを表示"
+
+#: src/apps/settings/main.cpp:1633
+msgid "This display setting isn't supported"
+msgstr "このディスプレイ設定には対応していません"
+
+#: src/apps/settings/main.cpp:1636
+msgid "Couldn't change the display"
+msgstr "ディスプレイを変更できませんでした"
+
+#: src/apps/settings/main.cpp:1638
+msgid "Log out to use the new setting"
+msgstr "新しい設定を使うにはログアウトしてください"
+
+#: src/apps/settings/main.cpp:1638
+msgid "Velocity OS sets up displays when you log in. The change is saved and takes effect the next time you log in."
+msgstr "Velocity OSはログイン時にディスプレイを設定します。変更は保存され、次回のログイン時に反映されます。"
+
+#: src/apps/settings/main.cpp:1654
+msgid "%1 · Main display"
+msgstr "%1 · メインディスプレイ"
+
+#: src/apps/settings/main.cpp:1657
+#: src/apps/settings/main.cpp:1754
+msgid "Brightness"
+msgstr "明るさ"
+
+#: src/apps/settings/main.cpp:1659
+msgid "Automatically adjust brightness"
+msgstr "明るさを自動調節"
+
+#: src/apps/settings/main.cpp:1666
+#: src/apps/settings/main.cpp:1698
+msgid "Resolution"
+msgstr "解像度"
+
+#: src/apps/settings/main.cpp:1667
+#: src/apps/settings/main.cpp:1727
+#: src/apps/settings/main.cpp:1729
+msgid "Refresh rate"
+msgstr "リフレッシュレート"
+
+#: src/apps/settings/main.cpp:1668
+#: src/apps/settings/main.cpp:1745
+msgid "Scale"
+msgstr "スケール"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Use as"
+msgstr "使用方法"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Main display"
+msgstr "メインディスプレイ"
+
+#: src/apps/settings/main.cpp:1673
+msgid "Extended display"
+msgstr "拡張ディスプレイ"
+
+#: src/apps/settings/main.cpp:1692
+#: src/apps/settings/main.cpp:1742
+msgid "%1 (Default)"
+msgstr "%1（デフォルト）"
+
+#: src/apps/settings/main.cpp:1715
+msgid "Variable (up to %1)"
+msgstr "可変（最大%1）"
+
+#: src/apps/settings/main.cpp:1741
+msgid "%1  ·  looks like %2"
+msgstr "%1  ·  %2相当"
+
+#: src/apps/settings/main.cpp:1748
+msgid "Rotation"
+msgstr "回転"
+
+#: src/apps/settings/main.cpp:1760
+msgid "Changes take effect the next time you log in."
+msgstr "変更は次回のログイン時に反映されます。"
+
+#: src/apps/settings/main.cpp:1762
+msgid "You'll be asked to keep a new setting; otherwise it reverts after 20 seconds."
+msgstr "新しい設定を維持するか確認されます。応答がない場合は20秒後に元に戻ります。"
+
+#: src/apps/settings/main.cpp:1766
+#: src/apps/settings/main.cpp:1767
+msgid "Night Shift"
+msgstr "Night Shift"
+
+#: src/apps/settings/main.cpp:1766
+msgid "Shifts the colors of the display to the warmer end of the spectrum after dark."
+msgstr "日没後に画面の色味を暖色系に調整します。"
+
+#: src/apps/settings/main.cpp:1768
+msgid "Sunset to sunrise"
+msgstr "日没から日の出まで"
+
+#: src/apps/settings/main.cpp:1769
+msgid "Follows your location's sunset"
+msgstr "現在地の日没時刻に合わせる"
+
+#: src/apps/settings/main.cpp:1774
+msgid "Color temperature"
+msgstr "色温度"
+
+#: src/apps/settings/main.cpp:1819
+msgid "Velocity OS built-in scene"
+msgstr "Velocity OS内蔵のシーン"
+
+#: src/apps/settings/main.cpp:1823
+msgid "Fit"
+msgstr "表示方法"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Fill Screen"
+msgstr "画面いっぱいに表示"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Fit to Screen"
+msgstr "画面に合わせる"
+
+#: src/apps/settings/main.cpp:1824
+msgid "Stretch to Fill Screen"
+msgstr "画面に合わせて伸縮"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Center"
+msgstr "中央に配置"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Tile"
+msgstr "並べて表示"
+
+#: src/apps/settings/main.cpp:1825
+msgid "Span Displays"
+msgstr "ディスプレイにまたがって表示"
+
+#: src/apps/settings/main.cpp:1826
+msgid "Use a picture of your own"
+msgstr "自分の写真を使う"
+
+#: src/apps/settings/main.cpp:1826
+msgid "Choose…"
+msgstr "選択…"
+
+#: src/apps/settings/main.cpp:1828
+msgid "Velocity OS shows its own wallpaper"
+msgstr "Velocity OS独自の壁紙を表示中"
+
+#: src/apps/settings/main.cpp:1828
+msgid "Use Desktop Wallpaper"
+msgstr "デスクトップの壁紙を使用"
+
+#: src/apps/settings/main.cpp:1887
+msgid "This file isn't a picture"
+msgstr "このファイルは画像ではありません"
+
+#: src/apps/settings/main.cpp:1887
+msgid "Choose a JPEG, PNG, WebP, HEIC or similar image."
+msgstr "JPEG、PNG、WebP、HEICなどの画像を選択してください。"
+
+#: src/apps/settings/main.cpp:1892
+msgid "Choose a Wallpaper"
+msgstr "壁紙を選択"
+
+#: src/apps/settings/main.cpp:1908
+msgid "No file chooser"
+msgstr "ファイル選択ダイアログがありません"
+
+#: src/apps/settings/main.cpp:1908
+msgid "Install xdg-desktop-portal-gtk (or zenity), or put pictures in ~/Pictures/Wallpapers."
+msgstr "xdg-desktop-portal-gtk（またはzenity）をインストールするか、~/Pictures/Wallpapersに画像を入れてください。"
+
+#: src/apps/settings/main.cpp:1915
+msgid "Show notification banners"
+msgstr "通知バナーを表示"
+
+#: src/apps/settings/main.cpp:1916
+msgid "Show previews on the lock screen"
+msgstr "ロック画面にプレビューを表示"
+
+#: src/apps/settings/main.cpp:1918
+msgid "Application Notifications"
+msgstr "アプリの通知"
+
+#: src/apps/settings/main.cpp:1923
+msgid "No applications have sent notifications"
+msgstr "通知を送信したアプリはまだありません"
+
+#: src/apps/settings/main.cpp:1935
+msgid "Audio Output"
+msgstr "オーディオ出力"
+
+#: src/apps/settings/main.cpp:1938
+msgid "Output volume"
+msgstr "出力音量"
+
+#: src/apps/settings/main.cpp:1939
+msgid "Mute"
+msgstr "消音"
+
+#: src/apps/settings/main.cpp:1953
+#: src/apps/settings/main.cpp:2000
+msgid "Not connected"
+msgstr "未接続"
+
+#: src/apps/settings/main.cpp:1977
+msgid "No sound cards found (ALSA)"
+msgstr "サウンドカードが見つかりません（ALSA）"
+
+#: src/apps/settings/main.cpp:1978
+msgid "Sound server"
+msgstr "サウンドサーバー"
+
+#: src/apps/settings/main.cpp:1978
+msgid "Not running (PipeWire or PulseAudio): outputs can't be switched"
+msgstr "実行されていません（PipeWireまたはPulseAudio）：出力を切り替えられません"
+
+#: src/apps/settings/main.cpp:1982
+msgid "Audio Input"
+msgstr "オーディオ入力"
+
+#: src/apps/settings/main.cpp:1985
+msgid "Input volume"
+msgstr "入力音量"
+
+#: src/apps/settings/main.cpp:1986
+msgid "Mute input"
+msgstr "入力を消音"
+
+#: src/apps/settings/main.cpp:2022
+msgid "No microphones found (ALSA)"
+msgstr "マイクが見つかりません（ALSA）"
+
+#: src/apps/settings/main.cpp:2026
+msgid "Sound Effects"
+msgstr "サウンドエフェクト"
+
+#: src/apps/settings/main.cpp:2027
+msgid "Play user interface sound effects"
+msgstr "ユーザーインターフェイスのサウンドエフェクトを再生"
+
+#: src/apps/settings/main.cpp:2028
+msgid "Play feedback when volume is changed"
+msgstr "音量を変更したときにフィードバック音を再生"
+
+#: src/apps/settings/main.cpp:2029
+msgid "Allow volume above 100%"
+msgstr "100%を超える音量を許可"
+
+#: src/apps/settings/main.cpp:2038
+msgid "Focus lets you silence notifications. Turn it on when you need to concentrate or step away."
+msgstr "集中モードを使うと通知を鳴らさないようにできます。集中したいときや席を外すときにオンにしてください。"
+
+#: src/apps/settings/main.cpp:2047
+msgid "Silences notification banners on this computer"
+msgstr "このコンピュータで通知バナーを表示しない"
+
+#: src/apps/settings/main.cpp:2050
+#: src/apps/settings/main.cpp:2071
+msgid "Show notifications on the lock screen"
+msgstr "ロック画面に通知を表示"
+
+#: src/apps/settings/main.cpp:2059
+msgid "Turn display off when inactive"
+msgstr "操作がないときはディスプレイをオフにする"
+
+#: src/apps/settings/main.cpp:2061
+#: src/apps/settings/main.cpp:2064
+msgid "Never"
+msgstr "しない"
+
+#: src/apps/settings/main.cpp:2062
+msgid "Sleep on power adapter when inactive"
+msgstr "電源アダプタ接続時、操作がないときはスリープ"
+
+#: src/apps/settings/main.cpp:2067
+msgid "Lock the screen when the display turns off"
+msgstr "ディスプレイがオフになったら画面をロック"
+
+#: src/apps/settings/main.cpp:2068
+msgid "Require password after the display turns off"
+msgstr "ディスプレイがオフになった後はパスワードを要求"
+
+#: src/apps/settings/main.cpp:2069
+msgid "Immediately"
+msgstr "すぐに"
+
+#: src/apps/settings/main.cpp:2073
+msgid "Login Window"
+msgstr "ログインウインドウ"
+
+#: src/apps/settings/main.cpp:2074
+msgid "Allow switching users"
+msgstr "ユーザーの切り替えを許可"
+
+#: src/apps/settings/main.cpp:2075
+msgid "Allow logging out"
+msgstr "ログアウトを許可"
+
+#: src/apps/settings/main.cpp:2076
+msgid "Allow locking the screen"
+msgstr "画面のロックを許可"
+
+#: src/apps/settings/main.cpp:2084
+msgid "Privacy"
+msgstr "プライバシー"
+
+#: src/apps/settings/main.cpp:2086
+msgid "Apps may use your approximate location"
+msgstr "アプリがおおよその位置情報を使用できる"
+
+#: src/apps/settings/main.cpp:2087
+msgid "Allow apps to use the camera"
+msgstr "アプリにカメラの使用を許可"
+
+#: src/apps/settings/main.cpp:2088
+msgid "Allow apps to use the microphone"
+msgstr "アプリにマイクの使用を許可"
+
+#: src/apps/settings/main.cpp:2090
+msgid "Recent files"
+msgstr "最近使ったファイル"
+
+#: src/apps/settings/main.cpp:2090
+msgid "Remember recently used files"
+msgstr "最近使ったファイルを記憶"
+
+#: src/apps/settings/main.cpp:2092
+msgid "Report technical problems"
+msgstr "技術的な問題を報告"
+
+#: src/apps/settings/main.cpp:2097
+msgid "Allowed Access"
+msgstr "許可したアクセス"
+
+#: src/apps/settings/main.cpp:2097
+msgid "Apps ask before they use these. Change your answers here."
+msgstr "アプリはこれらを使用する前に確認します。ここで回答を変更できます。"
+
+#: src/apps/settings/main.cpp:2108
+msgid "Always allowed"
+msgstr "常に許可"
+
+#: src/apps/settings/main.cpp:2108
+msgid "%1 allowed"
+msgstr "%1件を許可済み"
+
+#: src/apps/settings/main.cpp:2111
+msgid "Security"
+msgstr "セキュリティ"
+
+#: src/apps/settings/main.cpp:2112
+msgid "Protect against unknown USB devices"
+msgstr "不明なUSBデバイスから保護"
+
+#: src/apps/settings/main.cpp:2113
+msgid "Block new USB devices while the screen is locked"
+msgstr "画面のロック中は新しいUSBデバイスをブロック"
+
+#: src/apps/settings/main.cpp:2114
+msgid "Hide identity on the lock screen"
+msgstr "ロック画面でユーザー情報を隠す"
+
+#: src/apps/settings/main.cpp:2116
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#: src/apps/settings/main.cpp:2121
+msgid "Trash and Temporary Files"
+msgstr "ゴミ箱と一時ファイル"
+
+#: src/apps/settings/main.cpp:2124
+msgid "Remove files older than"
+msgstr "次の期間より古いファイルを削除"
+
+#: src/apps/settings/main.cpp:2156
+msgid "Apps that asked to use this. An app that is switched off is told no without asking again."
+msgstr "これを使用するよう求めたアプリです。オフにしたアプリは、再確認されずに拒否されます。"
+
+#: src/apps/settings/main.cpp:2168
+msgid "No apps have asked yet"
+msgstr "まだ要求したアプリはありません"
+
+#: src/apps/settings/main.cpp:2172
+msgid "Ask again"
+msgstr "もう一度確認"
+
+#: src/apps/settings/main.cpp:2172
+msgid "Reset"
+msgstr "リセット"
+
+#: src/apps/settings/main.cpp:2175
+msgid "Forget every answer: apps ask the next time they need it"
+msgstr "すべての回答を消去：アプリは次に必要になったときに確認します"
+
+#: src/apps/settings/main.cpp:2185
+msgid "Ask before opening new disks"
+msgstr "新しいディスクを開く前に確認"
+
+#: src/apps/settings/main.cpp:2188
+msgid "A disk you plug in opens only after you allow it"
+msgstr "接続したディスクは、許可した後にのみ開かれます"
+
+#: src/apps/settings/main.cpp:2190
+msgid "Allowed Disks"
+msgstr "許可したディスク"
+
+#: src/apps/settings/main.cpp:2194
+msgid "Forget"
+msgstr "許可を解除"
+
+#: src/apps/settings/main.cpp:2200
+msgid "No disks yet"
+msgstr "ディスクはまだありません"
+
+#: src/apps/settings/main.cpp:2210
+msgid "Admin"
+msgstr "管理者"
+
+#: src/apps/settings/main.cpp:2210
+msgctxt "account"
+msgid "Standard"
+msgstr "通常"
+
+#: src/apps/settings/main.cpp:2211
+msgid "%1 · Current user"
+msgstr "%1 · 現在のユーザー"
+
+#: src/apps/settings/main.cpp:2218
+msgid "Show the user list at login"
+msgstr "ログイン時にユーザーのリストを表示"
+
+#: src/apps/settings/main.cpp:2227
+msgid "Key repeat"
+msgstr "キーのリピート"
+
+#: src/apps/settings/main.cpp:2230
+msgid "Key repeat rate"
+msgstr "キーのリピート速度"
+
+#: src/apps/settings/main.cpp:2234
+msgid "Delay until repeat"
+msgstr "リピート入力認識までの時間"
+
+#: src/apps/settings/main.cpp:2239
+msgid "Text Input"
+msgstr "テキスト入力"
+
+#: src/apps/settings/main.cpp:2242
+msgid "Use a different input source for each window"
+msgstr "ウインドウごとに異なる入力ソースを使用"
+
+#: src/apps/settings/main.cpp:2250
+#: src/apps/settings/main.cpp:2279
+msgid "Tracking speed"
+msgstr "軌跡の速さ"
+
+#: src/apps/settings/main.cpp:2254
+#: src/apps/settings/main.cpp:2287
+msgid "Natural scrolling"
+msgstr "ナチュラルスクロール"
+
+#: src/apps/settings/main.cpp:2254
+#: src/apps/settings/main.cpp:2287
+msgid "Content tracks finger movement"
+msgstr "コンテンツが指の動きに合わせて動く"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Primary mouse button"
+msgstr "主ボタン"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Left"
+msgstr "左"
+
+#: src/apps/settings/main.cpp:2255
+msgid "Right"
+msgstr "右"
+
+#: src/apps/settings/main.cpp:2259
+msgid "Pointer acceleration"
+msgstr "ポインタの加速"
+
+#: src/apps/settings/main.cpp:2264
+msgid "Double-click speed"
+msgstr "ダブルクリックの間隔"
+
+#: src/apps/settings/main.cpp:2275
+msgid "No trackpad settings on this system"
+msgstr "このシステムにはトラックパッドの設定がありません"
+
+#: src/apps/settings/main.cpp:2278
+msgid "Point & Click"
+msgstr "ポイントとクリック"
+
+#: src/apps/settings/main.cpp:2281
+msgid "Tap to click"
+msgstr "タップでクリック"
+
+#: src/apps/settings/main.cpp:2281
+msgid "Tap with one finger"
+msgstr "1本指でタップ"
+
+#: src/apps/settings/main.cpp:2282
+msgid "Secondary click"
+msgstr "副ボタンのクリック"
+
+#: src/apps/settings/main.cpp:2283
+msgid "Click with Two Fingers"
+msgstr "2本指でクリック"
+
+#: src/apps/settings/main.cpp:2283
+msgid "Click in Bottom Right Corner"
+msgstr "右下隅をクリック"
+
+#: src/apps/settings/main.cpp:2284
+msgid "Disable while typing"
+msgstr "入力中は無効にする"
+
+#: src/apps/settings/main.cpp:2286
+msgid "Scroll & Zoom"
+msgstr "スクロールと拡大/縮小"
+
+#: src/apps/settings/main.cpp:2288
+msgid "Two-finger scrolling"
+msgstr "2本指でスクロール"
+
+#: src/apps/settings/main.cpp:2289
+msgid "Edge scrolling"
+msgstr "端でスクロール"
+
+#: src/apps/settings/main.cpp:2293
+msgid "Off with an External Mouse"
+msgstr "外部マウス接続時はオフ"
+
+#: src/apps/settings/main.cpp:2304
+msgid "%1 · Default"
+msgstr "%1 · デフォルト"
+
+#: src/apps/settings/main.cpp:2309
+msgid "No printers"
+msgstr "プリンタがありません"
+
+#: src/apps/settings/main.cpp:2309
+msgid "Add one in CUPS: %1"
+msgstr "CUPSで追加：%1"
+
+#: src/apps/settings/main.cpp:2683
+msgid "Velocity Account"
+msgstr "Velocityアカウント"
+
+#: src/apps/settings/mirrors.cpp:436
+msgid "Couldn't test the servers (is curl installed?)."
+msgstr "サーバーをテストできませんでした（curlはインストールされていますか？）。"
+
+#: src/apps/settings/mirrors.cpp:437
+msgid "None of the servers answered. Check the network connection."
+msgstr "どのサーバーからも応答がありませんでした。ネットワーク接続を確認してください。"
+
+#: src/apps/settings/mirrors.cpp:438
+msgid "%1 of %2 servers answered."
+msgstr "%2台のサーバーのうち%1台が応答しました。"
+
+#: src/apps/settings/mirrors.cpp:443
+msgid "Couldn't download the mirror list from archlinux.org."
+msgstr "archlinux.orgからミラーリストをダウンロードできませんでした。"
+
+#: src/apps/settings/mirrors.cpp:462
+msgid "%1 new mirrors in %2."
+msgstr "%2に新しいミラーが%1件あります。"
+
+#: src/apps/settings/mirrors.cpp:463
+msgid "The list for %1 is up to date."
+msgstr "%1のリストは最新です。"
+
+#: src/apps/settings/mirrors.cpp:468
+#: src/apps/settings/updates.cpp:269
+msgid "Authentication was cancelled."
+msgstr "認証はキャンセルされました。"
+
+#: src/apps/settings/mirrors.cpp:468
+msgid "You aren't allowed to change the system's software sources."
+msgstr "システムのソフトウェアソースを変更する権限がありません。"
+
+#: src/apps/settings/mirrors.cpp:476
+msgid "Couldn't save the changes (exit status %1)."
+msgstr "変更を保存できませんでした（終了ステータス%1）。"
+
+#: src/apps/settings/mirrors.cpp:495
+msgid "Saved, but the package lists couldn't be reloaded from the new server."
+msgstr "保存しましたが、新しいサーバーからパッケージリストを再読み込みできませんでした。"
+
+#: src/apps/settings/mirrors.cpp:496
+msgid "Saved. The package lists come from the new servers now."
+msgstr "保存しました。パッケージリストは新しいサーバーから取得されます。"
+
+#: src/apps/settings/mirrors.cpp:577
+msgid "Main server"
+msgstr "メインサーバー"
+
+#: src/apps/settings/mirrors.cpp:577
+msgid "Main server (worldwide)"
+msgstr "メインサーバー（全世界）"
+
+#: src/apps/settings/mirrors.cpp:580
+msgid "Server for %1"
+msgstr "%1のサーバー"
+
+#: src/apps/settings/mirrors.cpp:698
+msgid "archlinux.org has no list for %1."
+msgstr "archlinux.orgには%1のリストがありません。"
+
+#: src/apps/settings/mirrors.cpp:704
+msgid "Couldn't start curl."
+msgstr "curlを起動できませんでした。"
+
+#: src/apps/settings/mirrors.cpp:738
+msgid "Couldn't start the speed test."
+msgstr "速度テストを開始できませんでした。"
+
+#: src/apps/settings/mirrors.cpp:804
+msgid "Couldn't start pkexec."
+msgstr "pkexecを起動できませんでした。"
+
+#: src/apps/settings/updates.cpp:225
+#: src/apps/settings/updates.cpp:262
+msgid "Downloading updates…"
+msgstr "アップデートをダウンロード中…"
+
+#: src/apps/settings/updates.cpp:230
+msgid "Preparing to configure %1"
+msgstr "%1の設定を準備中"
+
+#: src/apps/settings/updates.cpp:230
+msgid "Preparing to remove %1"
+msgstr "%1の削除を準備中"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Preparing %1"
+msgstr "%1を準備中"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Unpacking %1"
+msgstr "%1を展開中"
+
+#: src/apps/settings/updates.cpp:231
+msgid "Configuring %1"
+msgstr "%1を設定中"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Installing %1"
+msgstr "%1をインストール中"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Installed %1"
+msgstr "%1をインストールしました"
+
+#: src/apps/settings/updates.cpp:232
+msgid "Removing %1"
+msgstr "%1を削除中"
+
+#: src/apps/settings/updates.cpp:233
+msgid "Removed %1"
+msgstr "%1を削除しました"
+
+#: src/apps/settings/updates.cpp:233
+msgid "Running %1"
+msgstr "%1を実行中"
+
+#: src/apps/settings/updates.cpp:249
+msgid "Upgrading %1 (%2 of %3)"
+msgstr "%1をアップグレード中（%2/%3）"
+
+#: src/apps/settings/updates.cpp:250
+msgid "Installing %1 (%2 of %3)"
+msgstr "%1をインストール中（%2/%3）"
+
+#: src/apps/settings/updates.cpp:251
+msgid "Reinstalling %1 (%2 of %3)"
+msgstr "%1を再インストール中（%2/%3）"
+
+#: src/apps/settings/updates.cpp:252
+msgid "Removing %1 (%2 of %3)"
+msgstr "%1を削除中（%2/%3）"
+
+#: src/apps/settings/updates.cpp:270
+msgid "You aren't allowed to install software, or pkexec isn't available."
+msgstr "ソフトウェアをインストールする権限がないか、pkexecを使用できません。"
+
+#: src/apps/settings/updates.cpp:273
+msgid "The package manager stopped with an error (exit status %1)."
+msgstr "パッケージマネージャがエラーで停止しました（終了ステータス%1）。"
+
+#: src/apps/settings/updates.cpp:303
+msgid "Couldn't reach the package servers to check for updates."
+msgstr "アップデートを確認するためのパッケージサーバーに接続できませんでした。"
+
+#: src/apps/settings/updates.cpp:356
+#: src/apps/settings/updates.cpp:369
+msgid "Couldn't start the package manager."
+msgstr "パッケージマネージャを起動できませんでした。"
+
+#: src/apps/settings/updates.cpp:366
+msgid "Waiting for authentication…"
+msgstr "認証を待っています…"
+
+#: src/apps/settings/main.cpp:1777
+msgid "Couldn't arrange the displays"
+msgstr "ディスプレイを配置できませんでした"
+
+#: src/apps/settings/main.cpp:1790
+msgid "Arrangement"
+msgstr "配置"
+
+#: src/apps/settings/main.cpp:1790
+msgid "Drag the displays to arrange them. The white bar marks the main display."
+msgstr "ディスプレイをドラッグして配置します。白いバーはメインディスプレイを示します。"
+
+#: src/apps/settings/main.cpp:1791
+msgid "Where the displays are."
+msgstr "ディスプレイの位置です。"
+
+#: src/apps/settings/main.cpp:1955
+msgid "Click a display to give it a wallpaper of its own, or the space around them for all displays."
+msgstr "ディスプレイをクリックするとそのディスプレイ専用の壁紙を設定でき、周りの空白部分をクリックするとすべてのディスプレイに設定できます。"
+
+#: src/apps/settings/main.cpp:1957
+msgid "All Displays"
+msgstr "すべてのディスプレイ"
+
+#: src/apps/settings/main.cpp:1965
+msgid "Wallpaper for"
+msgstr "壁紙の設定先"
+
+#: src/apps/settings/main.cpp:2015
+msgid "This display has its own wallpaper"
+msgstr "このディスプレイには専用の壁紙があります"
+
+#: src/apps/settings/main.cpp:2015
+msgid "Use the Same as All Displays"
+msgstr "すべてのディスプレイと同じにする"
+
+
+#: src/apps/settings/main.cpp
+msgid "Magnification size"
+msgstr "拡大サイズ"
+
+#: src/apps/settings/main.cpp
+msgid "Hide the Dock"
+msgstr "Dockを隠す"
+
+#: src/apps/settings/main.cpp
+msgid "When a window touches it"
+msgstr "ウインドウが重なったとき"
+
+#: src/apps/settings/main.cpp
+msgid "Automatically"
+msgstr "自動"
+
+#: src/apps/settings/main.cpp
+msgid "Reveal it by moving the pointer to the bottom edge"
+msgstr "ポインタを下端に移動すると表示されます"
+
+#: src/apps/settings/main.cpp
+msgid "Animate opening applications"
+msgstr "起動中のアプリをアニメーション表示"
+
+#: src/apps/settings/main.cpp
+msgid "Bounce the icon while an app starts"
+msgstr "アプリの起動中にアイコンを弾ませる"
+
+msgid "Up to 200%"
+msgstr "最大200%"
+
+msgid "Allow volume above 100%?"
+msgstr "100%を超える音量を許可しますか？"
+
+msgid "The volume can then go up to 200%. Above 100% the sound is boosted in software: it can distort, damage your speakers and harm your hearing, above all with headphones. Lower the volume before you go past 100%."
+msgstr "音量は最大200%まで上げられるようになります。100%を超えると音はソフトウェアで増幅されるため、音割れが起きたり、スピーカーが破損したり、聴覚を損なったりするおそれがあります。特にヘッドフォン使用時はご注意ください。100%を超える前に音量を下げてください。"
+
+msgid "Up to 200%. Sound may distort and can harm your hearing."
+msgstr "最大200%。音が割れたり、聴覚を損なったりするおそれがあります。"
+
+msgid "Running system services (systemd). Turn them on or off; they stay so after a restart."
+msgstr "実行中のシステムサービス（systemd）です。オン/オフを切り替えられ、再起動後もその状態が維持されます。"
+
+msgid "Running system services (systemd). Unlock with an administrator's password to turn them on or off."
+msgstr "実行中のシステムサービス（systemd）です。オン/オフを切り替えるには、管理者のパスワードでロックを解除してください。"
+
+msgid "Unlocked"
+msgstr "ロック解除済み"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Unlock…"
+msgstr "ロックを解除…"
+
+msgid "Changes need no password for a few minutes."
+msgstr "数分間はパスワードなしで変更できます。"
+
+msgid "Administrator rights are needed to make changes."
+msgstr "変更するには管理者権限が必要です。"
+
+msgid "Not installed"
+msgstr "未インストール"
+
+msgid "Couldn't turn the service on"
+msgstr "サービスをオンにできませんでした"
+
+msgid "Couldn't turn the service off"
+msgstr "サービスをオフにできませんでした"
+
+msgid "On until the next restart"
+msgstr "次の再起動までオン"
+
+msgid "Starts at the next restart"
+msgstr "次の再起動時に開始"
+
+msgid "Locked"
+msgstr "ロック"
+
+msgid "The formats of dates, times, numbers and money, and the units apps use."
+msgstr "日付、時刻、数値、通貨の表示形式と、アプリで使う単位です。"
+
+msgid "Apps outside Velocity OS use these after you log out and back in."
+msgstr "Velocity OS以外のアプリでは、ログアウトして再度ログインした後にこれらが使われます。"
+
+msgid "Not installed on this computer"
+msgstr "このコンピュータにはインストールされていません"
+
+msgid "Install…"
+msgstr "インストール…"
+
+msgid "Couldn't install the region's formats"
+msgstr "地域の表示形式をインストールできませんでした"
+
+msgid "Generating the locale needs an administrator's password."
+msgstr "localeの生成には管理者のパスワードが必要です。"
+
+msgid "Its formats need to be generated (locale-gen) before apps can use them."
+msgstr "アプリで使えるようにするには、先に表示形式を生成（locale-gen）する必要があります。"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Short date"
+msgstr "短い日付"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Numbers"
+msgstr "数値"
+
+msgid "Currency"
+msgstr "通貨"
+
+msgid "Measurement units"
+msgstr "測定単位"
+
+msgid "Metric"
+msgstr "メートル法"
+
+msgid "US"
+msgstr "米国"
+
+msgid "First day of week"
+msgstr "週の最初の曜日"
+
+msgid "Switch between them in the menu bar or with a shortcut."
+msgstr "メニューバーまたはショートカットで切り替えられます。"
+
+msgid "Input method (%1)"
+msgstr "インプットメソッド（%1）"
+
+msgid "Used first"
+msgstr "最初に使用"
+
+msgid "Add Input Source…"
+msgstr "入力ソースを追加…"
+
+msgid "Add Input Source"
+msgstr "入力ソースを追加"
+
+msgid "Switch input sources with"
+msgstr "入力ソースの切り替え"
+
+msgid "Suggested"
+msgstr "おすすめ"
+
+msgid "All Languages"
+msgstr "すべての言語"
+
+msgid "Choose a layout. The variants type some characters on other keys."
+msgstr "配列を選択してください。バリエーションでは一部の文字が別のキーに割り当てられます。"
+
+msgid "The formats of the system's language"
+msgstr "システム言語の表示形式"
+
+msgid "On This Computer"
+msgstr "このコンピュータ上"
+
+msgid "Other Regions"
+msgstr "ほかの地域"
+
+msgid "Their formats need to be generated first: after you choose one, Language & Region offers to, with an administrator's password."
+msgstr "先に表示形式を生成する必要があります。地域を選択すると、「言語と地域」で管理者のパスワードを使って生成するよう案内されます。"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Add VPN Configuration…"
+msgstr "VPN構成を追加…"
+
+msgid "Add VPN Configuration"
+msgstr "VPN構成を追加"
+
+msgid "Couldn't connect to “%1”"
+msgstr "「%1」に接続できませんでした"
+
+msgid "The password for “%1”. It is kept with the VPN's settings."
+msgstr "「%1」のパスワードです。VPNの設定と一緒に保存されます。"
+
+msgid "Couldn't save the password"
+msgstr "パスワードを保存できませんでした"
+
+msgid "User Name"
+msgstr "ユーザー名"
+
+msgid "Your user name on “%1”."
+msgstr "「%1」でのユーザー名です。"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "This VPN configuration was removed."
+msgstr "このVPN構成は削除されました。"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "User name"
+msgstr "ユーザー名"
+
+msgid "User name and password"
+msgstr "ユーザー名とパスワード"
+
+msgid "Change…"
+msgstr "変更…"
+
+msgid "Certificates, routes and other options"
+msgstr "証明書、経路、その他のオプション"
+
+msgid "Edit…"
+msgstr "編集…"
+
+msgid "Remove this VPN and its settings"
+msgstr "このVPNとその設定を削除"
+
+msgid "Remove VPN…"
+msgstr "VPNを削除…"
+
+msgid "Remove “%1”?"
+msgstr "「%1」を削除しますか？"
+
+msgid "Its settings, keys and saved password are deleted from this computer."
+msgstr "設定、鍵、保存されたパスワードがこのコンピュータから削除されます。"
+
+msgid "Couldn't remove the VPN"
+msgstr "VPNを削除できませんでした"
+
+msgid "Couldn't add the VPN"
+msgstr "VPNを追加できませんでした"
+
+msgid "Choose a VPN Configuration"
+msgstr "VPN構成を選択"
+
+msgid "Install xdg-desktop-portal-gtk (or zenity)."
+msgstr "xdg-desktop-portal-gtk（またはzenity）をインストールしてください。"
+
+msgid "Import the configuration file your VPN provider or administrator gave you, or enter the settings yourself."
+msgstr "VPNプロバイダや管理者から受け取った構成ファイルを読み込むか、設定を自分で入力します。"
+
+msgid "Import from File…"
+msgstr "ファイルから読み込む…"
+
+msgid "WireGuard (.conf), OpenVPN (.ovpn), Cisco (.pcf) and others"
+msgstr "WireGuard（.conf）、OpenVPN（.ovpn）、Cisco（.pcf）など"
+
+msgid "Enter Settings"
+msgstr "設定を入力"
+
+msgid "Other kinds of VPN need their NetworkManager plugin, such as network-manager-openvpn."
+msgstr "ほかの種類のVPNには、network-manager-openvpnなどの対応するNetworkManagerプラグインが必要です。"
+
+msgid "%1: import its configuration file. Other kinds need their NetworkManager plugin."
+msgstr "%1：構成ファイルを読み込みます。ほかの種類には対応するNetworkManagerプラグインが必要です。"
+
+msgid "Other Settings in Connection Editor…"
+msgstr "Connection Editorでその他の設定…"
+
+msgid "The name shown in the menu bar and in Network settings."
+msgstr "メニューバーと「ネットワーク」設定に表示される名前です。"
+
+msgid "This Computer (Interface)"
+msgstr "このコンピュータ（Interface）"
+
+msgid "Private key"
+msgstr "秘密鍵"
+
+msgid "Required"
+msgstr "必須"
+
+msgid "Paste the private key from your configuration, or generate a new one."
+msgstr "構成の秘密鍵をペーストするか、新しく生成します。"
+
+msgid "Public key"
+msgstr "公開鍵"
+
+msgid "Not a valid key"
+msgstr "有効な鍵ではありません"
+
+msgid "Give this one to the server's administrator"
+msgstr "この鍵をサーバーの管理者に渡してください"
+
+msgid "No key yet?"
+msgstr "鍵がまだありませんか？"
+
+msgid "Generate Key Pair"
+msgstr "鍵ペアを生成"
+
+msgid "Couldn't make a key"
+msgstr "鍵を作成できませんでした"
+
+msgid "Install wireguard-tools (or openssl)."
+msgstr "wireguard-tools（またはopenssl）をインストールしてください。"
+
+msgid "IP addresses"
+msgstr "IPアドレス"
+
+msgid "This computer's address in the VPN, such as 10.0.0.2/32 (several: separate them with commas)."
+msgstr "VPN内でのこのコンピュータのアドレスです（例：10.0.0.2/32）。複数ある場合はカンマで区切ります。"
+
+msgid "DNS servers"
+msgstr "DNSサーバー"
+
+msgid "Name servers to use while connected, such as 10.0.0.1 (optional)."
+msgstr "接続中に使用するネームサーバー（例：10.0.0.1）です。省略可能です。"
+
+msgid "Server (Peer)"
+msgstr "サーバー（Peer）"
+
+msgid "The server's public key."
+msgstr "サーバーの公開鍵です。"
+
+msgid "Endpoint"
+msgstr "Endpoint"
+
+msgid "The server's address and port, such as vpn.example.com:51820."
+msgstr "サーバーのアドレスとポート（例：vpn.example.com:51820）です。"
+
+msgid "Allowed IPs"
+msgstr "Allowed IPs"
+
+msgid "All traffic"
+msgstr "すべてのトラフィック"
+
+msgid "What goes through the VPN: leave empty for all traffic (0.0.0.0/0, ::/0), or list networks such as 10.0.0.0/24."
+msgstr "VPNを通すトラフィックです。空欄にするとすべてのトラフィック（0.0.0.0/0, ::/0）が対象になります。10.0.0.0/24のようにネットワークを指定することもできます。"
+
+msgid "Preshared key"
+msgstr "事前共有鍵"
+
+msgid "An extra shared secret, if the server uses one (optional)."
+msgstr "サーバーが使用している場合の追加の共有シークレットです（省略可）。"
+
+msgid "Ready to add"
+msgstr "追加できます"
+
+msgid "Fill in the required settings"
+msgstr "必須の設定を入力してください"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "The VPN server's name or address, such as vpn.example.com."
+msgstr "VPNサーバーの名前またはアドレス（例：vpn.example.com）です。"
+
+msgid "Your user name on the VPN."
+msgstr "VPNでのユーザー名です。"
+
+msgid "Ask when connecting"
+msgstr "接続時に確認"
+
+msgid "Kept with the VPN's settings. Leave it empty to be asked when you connect."
+msgstr "VPNの設定と一緒に保存されます。空欄にすると接続時に尋ねられます。"
+
+msgid "Shared secret"
+msgstr "共有シークレット"
+
+msgid "The IPsec pre-shared key, if the server uses L2TP over IPsec."
+msgstr "サーバーがL2TP over IPsecを使用する場合のIPsec事前共有鍵です。"
+
+msgid "PPTP is not secure: use it only if the server offers nothing else."
+msgstr "PPTPは安全ではありません。サーバーがほかの方式に対応していない場合にのみ使用してください。"
+
+msgid "The VPN server didn't accept the connection. Check the server address, your user name and password, and that the network allows VPNs."
+msgstr "VPNサーバーが接続を受け付けませんでした。サーバーのアドレス、ユーザー名とパスワード、およびネットワークがVPNを許可しているかを確認してください。"
+
+msgid "Full: blurred glass. Lite: flat panels, for graphics cards that can't keep up."
+msgstr "フル：ぼかしガラス。軽量：フラットなパネル。処理が追いつかないグラフィックカード向けです。"
+
+msgid "Graphics card"
+msgstr "グラフィックカード"
+
+msgid "Effects"
+msgstr "エフェクト"
+
+msgid "Lite"
+msgstr "軽量"
+
+msgid "Full, unless this graphics card is too slow for it"
+msgstr "フル（このグラフィックカードが遅すぎる場合を除く）"
+
+msgid "Blur always, whatever it costs"
+msgstr "負荷に関係なく常にぼかす"
+
+msgid "No blur: flat panels"
+msgstr "ぼかしなし：フラットなパネル"
+
+msgid "Now"
+msgstr "現在"
+
+msgid "Blur takes %1 ms a frame (up to %2 ms is smooth)"
+msgstr "ぼかしに1フレームあたり%1 ms（%2 ms以下ならスムーズ）"
+
+msgid "This graphics card was measured too slow for blur"
+msgstr "測定の結果、このグラフィックカードはぼかしには遅すぎます"
+
+msgid "The blur was too slow on this graphics card"
+msgstr "このグラフィックカードではぼかしが遅すぎました"
+
+msgid "Chosen above"
+msgstr "上で選択済み"
+
+msgid "No graphics acceleration (software rendering)"
+msgstr "グラフィックアクセラレーションなし（ソフトウェアレンダリング）"
+
+msgid "The renderer has no blur: choose OpenGL ES below"
+msgstr "このレンダラーはぼかしに対応していません：下でOpenGL ESを選択してください"
+
+msgid "Measure the graphics card again"
+msgstr "グラフィックカードを再測定"
+
+msgid "Measure Again"
+msgstr "再測定"
+
+msgid "Renderer"
+msgstr "レンダラー"
+
+msgid "Software"
+msgstr "ソフトウェア"
+
+msgid "Now %1. Blur needs OpenGL ES."
+msgstr "現在は%1です。ぼかしにはOpenGL ESが必要です。"
+
+msgid "Now %1; takes effect the next time you log in."
+msgstr "現在は%1です。次回ログイン時に反映されます。"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Account name"
+msgstr "アカウント名"
+
+msgid "Account type"
+msgstr "アカウントの種類"
+
+msgid "Add User…"
+msgstr "ユーザーを追加…"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Administrators can install software, change system settings and manage users"
+msgstr "管理者はソフトウェアのインストール、システム設定の変更、ユーザーの管理ができます"
+
+msgid "Allow this user to administer this computer"
+msgstr "このユーザーにこのコンピュータの管理を許可"
+
+msgid "Allow this user to log in"
+msgstr "このユーザーのログインを許可"
+
+msgid "An administrator's password is needed for this."
+msgstr "この操作には管理者のパスワードが必要です。"
+
+msgid "A new password for %1."
+msgstr "%1の新しいパスワードです。"
+
+msgid "Automatic login"
+msgstr "自動ログイン"
+
+msgid "Change Password…"
+msgstr "パスワードを変更…"
+
+msgid "Change Password"
+msgstr "パスワードを変更"
+
+msgid "Choose a Picture"
+msgstr "画像を選択"
+
+msgid "Chooses a password at the next login"
+msgstr "次回ログイン時にパスワードを設定"
+
+msgid "Couldn't change automatic login"
+msgstr "自動ログインを変更できませんでした"
+
+msgid "Couldn't change the account"
+msgstr "アカウントを変更できませんでした"
+
+msgid "Couldn't change the account type"
+msgstr "アカウントの種類を変更できませんでした"
+
+msgid "Couldn't change the name"
+msgstr "名前を変更できませんでした"
+
+msgid "Couldn't change the password"
+msgstr "パスワードを変更できませんでした"
+
+msgid "Couldn't change the picture"
+msgstr "画像を変更できませんでした"
+
+msgid "Couldn't create the user"
+msgstr "ユーザーを作成できませんでした"
+
+msgid "Couldn't delete the user"
+msgstr "ユーザーを削除できませんでした"
+
+msgid "Couldn't reset the password"
+msgstr "パスワードをリセットできませんでした"
+
+msgid "Create User"
+msgstr "ユーザーを作成"
+
+msgid "Delete “%1”?"
+msgstr "「%1」を削除しますか？"
+
+msgid "Delete this user and their settings"
+msgstr "このユーザーとその設定を削除"
+
+msgid "Delete User…"
+msgstr "ユーザーを削除…"
+
+msgid "Delete User"
+msgstr "ユーザーを削除"
+
+msgid "Enter a new password."
+msgstr "新しいパスワードを入力してください。"
+
+msgid "Enter the new password again."
+msgstr "新しいパスワードをもう一度入力してください。"
+
+msgid "Enter the password again."
+msgstr "パスワードをもう一度入力してください。"
+
+msgid "Enter the same new password twice."
+msgstr "同じ新しいパスワードを2回入力してください。"
+
+msgid "Enter the same password twice."
+msgstr "同じパスワードを2回入力してください。"
+
+msgid "Enter your current password."
+msgstr "現在のパスワードを入力してください。"
+
+msgid "Full name"
+msgstr "フルネーム"
+
+msgid "Groups"
+msgstr "グループ"
+
+msgid "Home folder"
+msgstr "ホームフォルダ"
+
+msgid "Keep the home folder"
+msgstr "ホームフォルダを残す"
+
+msgid "Last login"
+msgstr "最終ログイン"
+
+msgid "Leave it empty to let them choose one when they first log in."
+msgstr "空欄にすると、初回ログイン時にユーザーが自分で設定できます。"
+
+msgid "Log in automatically"
+msgstr "自動的にログイン"
+
+msgid "Logs in without a password when the computer starts"
+msgstr "コンピュータの起動時にパスワードなしでログイン"
+
+msgid "Lowercase letters, digits, - and _, such as somchai."
+msgstr "小文字、数字、-、_を使用できます（例：somchai）。"
+
+msgid "New User"
+msgstr "新規ユーザー"
+
+msgid "New user account"
+msgstr "新規ユーザーアカウント"
+
+msgid "Password changed"
+msgstr "パスワードを変更しました"
+
+msgid "Ready to create"
+msgstr "作成できます"
+
+msgid "Reset Password…"
+msgstr "パスワードをリセット…"
+
+msgid "Reset Password"
+msgstr "パスワードをリセット"
+
+msgid "Set at first login"
+msgstr "初回ログイン時に設定"
+
+msgid "The account and everything in %1 are deleted. This can't be undone."
+msgstr "アカウントと%1内のすべてが削除されます。この操作は取り消せません。"
+
+msgid "The account is removed; the home folder %1 stays on this computer."
+msgstr "アカウントは削除されますが、ホームフォルダ%1はこのコンピュータに残ります。"
+
+msgid "The account name is the name of the home folder and can't be changed later."
+msgstr "アカウント名はホームフォルダの名前になり、あとから変更できません。"
+
+msgid "The name shown at login and in the menu bar."
+msgstr "ログイン時とメニューバーに表示される名前です。"
+
+msgid "The passwords don't match"
+msgstr "パスワードが一致しません"
+
+msgid "The person's name, as shown at login."
+msgstr "ログイン時に表示される本人の名前です。"
+
+msgid "This user no longer exists."
+msgstr "このユーザーはもう存在しません。"
+
+msgid "Turned off"
+msgstr "無効"
+
+msgid "Turned off: the account and its files are kept"
+msgstr "無効：アカウントとファイルは保持されます"
+
+msgid "Unlock to add, change or delete users."
+msgstr "ユーザーを追加、変更、削除するにはロックを解除してください。"
+
+msgid "User ID"
+msgstr "ユーザーID"
+
+msgid "Use the new password the next time you log in or unlock."
+msgstr "次回のログインまたはロック解除時に新しいパスワードを使用してください。"
+
+msgid "You can add, change and delete users."
+msgstr "ユーザーを追加、変更、削除できます。"
+
+msgid "wireless network internet hotspot password ssid airport"
+msgstr "ワイヤレス 無線 ネットワーク インターネット テザリング ホットスポット パスワード ssid wifi"
+
+msgid "devices pair headphones speaker keyboard mouse controller"
+msgstr "デバイス ペアリング ヘッドフォン スピーカー キーボード マウス コントローラ"
+
+msgid "ethernet wired vpn wireguard openvpn proxy ip address dns network drives"
+msgstr "イーサネット 有線 vpn wireguard openvpn プロキシ ipアドレス dns ネットワークドライブ"
+
+msgid "power energy charging low power mode sleep"
+msgstr "電源 エネルギー 充電 バッテリー 低電力モード スリープ"
+
+msgid "system computer"
+msgstr "システム コンピュータ"
+
+msgid "computer name hostname version serial memory processor graphics model"
+msgstr "コンピュータ名 ホスト名 hostname バージョン シリアル番号 メモリ プロセッサ グラフィックス モデル"
+
+msgid "upgrade updates packages download server mirror"
+msgstr "アップグレード アップデート パッケージ ダウンロード サーバー ミラー"
+
+msgid "disk space free used capacity"
+msgstr "ディスク 容量 空き 使用済み"
+
+msgid "startup autostart open at login apps"
+msgstr "起動 自動起動 ログイン時に開く アプリ"
+
+msgid "language thai english region format input sources keyboard layout"
+msgstr "言語 タイ語 英語 日本語 地域 書式 入力ソース キーボード配列"
+
+msgid "clock time zone 24-hour date"
+msgstr "時計 時刻 時間帯 タイムゾーン 24時間 日付"
+
+msgid "reduce motion transparency zoom contrast larger text vision"
+msgstr "動きを減らす 透明度 拡大/縮小 ズーム コントラスト 大きな文字 視覚"
+
+msgid "menu bar status items modules"
+msgstr "メニューバー ステータス項目 モジュール"
+
+msgid "desktop dock magnification hide minimize hot corners windows"
+msgstr "デスクトップ dock 拡大 隠す しまう ホットコーナー ウインドウ"
+
+msgid "monitor screen resolution brightness night shift scale refresh rate graphics renderer gpu nvidia touch screen"
+msgstr "モニタ 画面 解像度 明るさ night shift スケール 拡大縮小 リフレッシュレート グラフィックス レンダラー gpu nvidia タッチスクリーン"
+
+msgid "background picture desktop image photo"
+msgstr "背景 画像 デスクトップ 写真 壁紙"
+
+msgid "alerts banners badges"
+msgstr "通知 アラート バナー バッジ"
+
+msgid "volume output input microphone speakers headphones alert sound"
+msgstr "音量 出力 入力 マイク スピーカー ヘッドフォン 通知音"
+
+msgid "do not disturb silence"
+msgstr "おやすみモード 消音 サイレント"
+
+msgid "screen saver require password login window lock"
+msgstr "スクリーンセーバ パスワードを要求 ログインウインドウ ロック"
+
+msgid "permissions camera microphone location files disks security"
+msgstr "権限 カメラ マイク 位置情報 ファイル ディスク セキュリティ"
+
+msgid "external disks usb drives allow"
+msgstr "外部ディスク usb ドライブ 許可"
+
+msgid "accounts user administrator password guest login group"
+msgstr "アカウント ユーザー 管理者 パスワード ゲスト ログイン グループ"
+
+msgid "shortcuts key repeat layout input sources typing"
+msgstr "ショートカット キーのリピート 配列 入力ソース タイピング"
+
+msgid "pointer tracking speed scrolling natural"
+msgstr "ポインタ 軌跡の速さ スクロール ナチュラル"
+
+msgid "tap to click gestures scrolling natural touch"
+msgstr "タップでクリック ジェスチャ スクロール ナチュラル タッチ"
+
+msgid "print printer scanner cups"
+msgstr "プリント 印刷 プリンタ スキャナ cups"
+#: src/apps/settings/main.cpp:1217
+msgid "%1 min"
+msgstr "%1分"
+
+#: src/apps/settings/main.cpp:1218
+msgid "%1 h"
+msgstr "%1時間"
+
+#: src/apps/settings/main.cpp:1219
+msgid "%1 h %2 min"
+msgstr "%1時間%2分"
+
+#: src/apps/settings/main.cpp:1345
+msgid "Battery Usage"
+msgstr "バッテリーの使用状況"
+
+#: src/apps/settings/main.cpp:1357
+msgid "Last 24 Hours"
+msgstr "過去24時間"
+
+#: src/apps/settings/main.cpp:1357
+msgid "Last 7 Days"
+msgstr "過去7日間"
+
+#: src/apps/settings/main.cpp:1378
+msgid "No usage recorded yet"
+msgstr "使用記録はまだありません"
+
+#: src/apps/settings/main.cpp:1435
+msgid "Power Draw on Battery"
+msgstr "バッテリー使用時の消費電力"
+
+#: src/apps/settings/main.cpp:1454
+#: src/apps/settings/main.cpp:1459
+#: src/apps/settings/main.cpp:1459
+msgid "%1 W"
+msgstr "%1 W"
+
+#: src/apps/settings/main.cpp:1468
+msgid "Last charged to %1"
+msgstr "前回%1まで充電"
+
+#: src/apps/settings/main.cpp:1478
+#: src/apps/settings/main.cpp:1494
+#: src/apps/settings/main.cpp:1537
+msgid "Time on Battery"
+msgstr "バッテリー駆動時間"
+
+#: src/apps/settings/main.cpp:1479
+#: src/apps/settings/main.cpp:1536
+msgid "Battery Used"
+msgstr "使用したバッテリー"
+
+#: src/apps/settings/main.cpp:1483
+msgid "Average Power Draw"
+msgstr "平均消費電力"
+
+#: src/apps/settings/main.cpp:1491
+msgid "Battery Used per Day"
+msgstr "1日あたりのバッテリー使用量"
+
+#: src/apps/settings/main.cpp:1522
+msgid "Plugged in"
+msgstr "電源に接続中"
+
+#: src/apps/settings/main.cpp:1535
+msgid "Daily Average"
+msgstr "1日の平均"
+
+#: src/apps/settings/main.cpp:1554
+msgid "Charging · %1 until full"
+msgstr "充電中 · フル充電まであと%1"
+
+#: src/apps/settings/main.cpp:1555
+msgid "Power Adapter · Fully charged"
+msgstr "電源アダプタ · フル充電済み"
+
+#: src/apps/settings/main.cpp:1556
+msgid "On battery · %1 remaining"
+msgstr "バッテリー駆動 · 残り%1"
+
+#: src/apps/settings/main.cpp:1556
+msgid "On battery"
+msgstr "バッテリー駆動"
+
+#: src/apps/settings/main.cpp:1557
+msgid "Power Adapter · Not charging"
+msgstr "電源アダプタ · 充電していません"
+
+#: src/apps/settings/main.cpp:271
+msgid "ufw ports incoming connections block allow security network"
+msgstr "ufw ポート 受信接続 ブロック 許可 セキュリティ ネットワーク ファイアウォール"
+
+#: src/apps/settings/main.cpp:1644
+msgid "TCP and UDP"
+msgstr "TCPとUDP"
+
+#: src/apps/settings/main.cpp:1647
+msgid "System Service"
+msgstr "システムサービス"
+
+#: src/apps/settings/main.cpp:1665
+msgid "Allow a Port"
+msgstr "ポートを許可"
+
+#: src/apps/settings/main.cpp:1665
+msgid "Other computers can connect to this port: 8080/tcp, 53/udp, or a range such as 6000:6010/tcp."
+msgstr "ほかのコンピュータがこのポートに接続できるようになります。例：8080/tcp、53/udp、または6000:6010/tcpのような範囲。"
+
+#: src/apps/settings/main.cpp:1674
+msgid "“%1” isn't a port. Type a number from 1 to 65535, with /tcp or /udp if you like."
+msgstr "「%1」はポートではありません。1〜65535の数字を入力してください。必要に応じて/tcpまたは/udpを付けられます。"
+
+#: src/apps/settings/main.cpp:1675
+#: src/apps/settings/main.cpp:1827
+msgid "Couldn't add the rule"
+msgstr "ルールを追加できませんでした"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Isn't Installed"
+msgstr "ファイアウォールがインストールされていません"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Is On"
+msgstr "ファイアウォールはオンです"
+
+#: src/apps/settings/main.cpp:1696
+msgid "Firewall Is Off"
+msgstr "ファイアウォールはオフです"
+
+#: src/apps/settings/main.cpp:1697
+msgid "Install ufw to block connections you didn't allow."
+msgstr "ufwをインストールすると、許可していない接続をブロックできます。"
+
+#: src/apps/settings/main.cpp:1698
+msgid "Other computers can connect to any app that waits for them."
+msgstr "ほかのコンピュータは、接続を待ち受けているどのアプリにも接続できます。"
+
+#: src/apps/settings/main.cpp:1699
+msgid "On, but connections get in unless a rule blocks them."
+msgstr "オンですが、ルールでブロックしない限り接続は通過します。"
+
+#: src/apps/settings/main.cpp:1700
+msgid "Connections from other computers are blocked unless you allow them."
+msgstr "ほかのコンピュータからの接続は、許可しない限りブロックされます。"
+
+#: src/apps/settings/main.cpp:1723
+msgid "To install it"
+msgstr "インストール方法"
+
+#: src/apps/settings/main.cpp:1723
+msgid "Type it in Terminal, then open this pane again"
+msgstr "ターミナルで入力してから、このパネルをもう一度開いてください"
+
+#: src/apps/settings/main.cpp:1728
+msgid "Couldn't turn the firewall on"
+msgstr "ファイアウォールをオンにできませんでした"
+
+#: src/apps/settings/main.cpp:1728
+msgid "Couldn't turn the firewall off"
+msgstr "ファイアウォールをオフにできませんでした"
+
+#: src/apps/settings/main.cpp:1731
+msgid "Changes ask for an administrator's password"
+msgstr "変更には管理者のパスワードが必要です"
+
+#: src/apps/settings/main.cpp:1739
+msgid "Incoming Connections"
+msgstr "受信接続"
+
+#: src/apps/settings/main.cpp:1741
+msgid "Connections from other computers"
+msgstr "ほかのコンピュータからの接続"
+
+#: src/apps/settings/main.cpp:1741
+msgid "Block"
+msgstr "ブロック"
+
+#: src/apps/settings/main.cpp:1744
+msgid "Couldn't change the firewall"
+msgstr "ファイアウォールを変更できませんでした"
+
+#: src/apps/settings/main.cpp:1747
+msgid "Everything gets in except what a rule blocks"
+msgstr "ルールでブロックしたもの以外はすべて通過"
+
+#: src/apps/settings/main.cpp:1747
+msgid "Only the ports you allow are open"
+msgstr "許可したポートのみ開く"
+
+#: src/apps/settings/main.cpp:1752
+msgid "Ask before an app accepts connections"
+msgstr "アプリが接続を受け付ける前に確認"
+
+#: src/apps/settings/main.cpp:1756
+msgid "When an app starts waiting for other computers, you choose"
+msgstr "アプリがほかのコンピュータからの接続を待ち受け始めたときに選択できます"
+
+#: src/apps/settings/main.cpp:1761
+#: src/apps/settings/main.cpp:1763
+msgid "Rules"
+msgstr "ルール"
+
+#: src/apps/settings/main.cpp:1761
+msgid "An allowed port is open to whatever app is listening on it."
+msgstr "許可したポートは、そのポートで待ち受けているどのアプリにも開放されます。"
+
+#: src/apps/settings/main.cpp:1763
+msgid "Show…"
+msgstr "表示…"
+
+#: src/apps/settings/main.cpp:1764
+msgid "Reading them asks for an administrator's password"
+msgstr "ルールの読み取りには管理者のパスワードが必要です"
+
+#: src/apps/settings/main.cpp:1771
+#: src/apps/settings/main.cpp:1833
+#: src/apps/settings/main.cpp:1852
+msgid "Allowed"
+msgstr "許可"
+
+#: src/apps/settings/main.cpp:1771
+msgid "Allowed, limited"
+msgstr "許可（制限付き）"
+
+#: src/apps/settings/main.cpp:1772
+msgid "Refused"
+msgstr "拒否"
+
+#: src/apps/settings/main.cpp:1772
+#: src/apps/settings/main.cpp:1831
+#: src/apps/settings/main.cpp:1833
+msgid "Blocked"
+msgstr "ブロック"
+
+#: src/apps/settings/main.cpp:1773
+#: src/apps/settings/main.cpp:1787
+msgid "Ports %1–%2"
+msgstr "ポート%1–%2"
+
+#: src/apps/settings/main.cpp:1773
+#: src/apps/settings/main.cpp:1787
+#: src/apps/settings/main.cpp:1818
+msgid "Port %1"
+msgstr "ポート%1"
+
+#: src/apps/settings/main.cpp:1789
+msgid "from %1"
+msgstr "%1から"
+
+#: src/apps/settings/main.cpp:1795
+msgid "Couldn't remove the rule"
+msgstr "ルールを削除できませんでした"
+
+#: src/apps/settings/main.cpp:1803
+msgid "No rules yet"
+msgstr "ルールはまだありません"
+
+#: src/apps/settings/main.cpp:1806
+msgid "Open a port for other computers"
+msgstr "ほかのコンピュータ向けにポートを開く"
+
+#: src/apps/settings/main.cpp:1806
+msgid "Add Rule…"
+msgstr "ルールを追加…"
+
+#: src/apps/settings/main.cpp:1812
+msgid "Waiting for Connections"
+msgstr "接続待ち受け中"
+
+#: src/apps/settings/main.cpp:1812
+msgid "Apps and services on this computer that other computers can try to reach."
+msgstr "ほかのコンピュータが接続を試みることができる、このコンピュータ上のアプリとサービスです。"
+
+#: src/apps/settings/main.cpp:1833
+msgid "Firewall off"
+msgstr "ファイアウォール：オフ"
+
+#: src/apps/settings/main.cpp:1839
+msgid "Nothing is waiting for other computers"
+msgstr "ほかのコンピュータからの接続を待ち受けているものはありません"
+
+#: src/apps/settings/main.cpp:1840
+msgid "Only on this computer"
+msgstr "このコンピュータのみ"
+
+#: src/apps/settings/main.cpp:1840
+msgid "Not reachable from other computers"
+msgstr "ほかのコンピュータからは接続できません"
+
+#: src/apps/settings/main.cpp:1843
+msgid "Apps You Answered"
+msgstr "回答済みのアプリ"
+
+#: src/apps/settings/main.cpp:1843
+msgid "What you said when an app asked. Forget one and it asks again."
+msgstr "アプリに尋ねられたときの回答です。回答を消去すると、アプリは再度尋ねます。"
+
+#: src/apps/settings/main.cpp:1852
+msgid "Not allowed"
+msgstr "許可しない"
+
+#: src/apps/settings/main.cpp:1855
+msgid "No apps yet"
+msgstr "アプリはまだありません"
+
+#: src/apps/settings/main.cpp:4222
+msgid "More Gestures"
+msgstr "その他のジェスチャ"
+
+#: src/apps/settings/main.cpp:4222
+msgid "Two-finger gestures, such as pinch to zoom, go to the app you are using."
+msgstr "ピンチで拡大/縮小などの2本指ジェスチャは、使用中のアプリに送られます。"
+
+#: src/apps/settings/main.cpp:4231
+msgid "Swipe up with three fingers, down to leave"
+msgstr "3本指で上にスワイプ、下にスワイプで終了"
+
+#: src/apps/settings/main.cpp:4232
+msgid "Switch between apps"
+msgstr "アプリを切り替える"
+
+#: src/apps/settings/main.cpp:4232
+msgid "Swipe left or right with three fingers"
+msgstr "3本指で左右にスワイプ"
+
+#: src/apps/settings/main.cpp:4233
+msgid "Launchpad"
+msgstr "Launchpad"
+
+#: src/apps/settings/main.cpp:4233
+msgid "Pinch with your thumb and three fingers, spread to leave"
+msgstr "親指と3本指でピンチ、広げて終了"
+
+#: src/apps/settings/main.cpp:2819
+msgid "Glass in the menu bar, the Dock, menus, sidebars and controls."
+msgstr "メニューバー、Dock、メニュー、サイドバー、コントロールのガラス効果です。"
+
+#: src/apps/settings/main.cpp:2865
+msgid "Opacity"
+msgstr "不透明度"
+
+#: src/apps/settings/main.cpp:2870
+msgid "Tint glass with the accent color"
+msgstr "ガラスをアクセントカラーで色付け"
+
+#: src/apps/settings/main.cpp:2876
+msgid "Edge highlights"
+msgstr "縁のハイライト"
+
+#: src/apps/settings/main.cpp:2881
+msgid "Light catching the rim of glass"
+msgstr "ガラスの縁に光が当たる効果"
+
+#: src/apps/settings/main.cpp:2882
+msgid "Back to the standard glass"
+msgstr "標準のガラスに戻す"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Clear"
+msgstr "クリア"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Standard"
+msgstr "標準"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Realistic"
+msgstr "リアル"
+
+#: src/apps/settings/main.cpp:2830
+msgctxt "glass"
+msgid "Frosted"
+msgstr "すりガラス"
+
+#: src/apps/settings/main.cpp:283
+msgid "dark mode light mode accent color highlight theme glass transparency font fonts typeface"
+msgstr "ダークモード ライトモード アクセントカラー ハイライトカラー テーマ ガラス 透明度 フォント 書体"
+
+#: src/apps/settings/main.cpp:589
+#: src/apps/settings/main.cpp:2974
+#: src/apps/settings/main.cpp:2974
+msgid "Advanced"
+msgstr "詳細"
+
+#: src/apps/settings/main.cpp:2975
+#: src/apps/settings/main.cpp:2999
+msgid "Fonts"
+msgstr "フォント"
+
+#: src/apps/settings/main.cpp:2999
+msgid "Velocity OS apps change at once. Other apps use the fonts the next time they open."
+msgstr "Velocity OSのアプリはすぐに変わります。ほかのアプリは次回起動時にこのフォントを使用します。"
+
+#: src/apps/settings/main.cpp:3001
+#: src/apps/settings/main.cpp:3081
+msgid "Default (%1)"
+msgstr "デフォルト（%1）"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "International"
+msgstr "インターナショナル"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "Chinese, Japanese, Korean"
+msgstr "中国語、日本語、韓国語"
+
+#: src/apps/settings/main.cpp:3003
+#: src/apps/settings/main.cpp:3074
+msgid "Monospaced"
+msgstr "等幅"
+
+#: src/apps/settings/main.cpp:3004
+msgid "Latin, Greek, Cyrillic and most other writing"
+msgstr "ラテン文字、ギリシャ文字、キリル文字、その他ほとんどの文字"
+
+#: src/apps/settings/main.cpp:3004
+msgid "Thai text"
+msgstr "タイ語のテキスト"
+
+#: src/apps/settings/main.cpp:3005
+msgid "Han characters, kana and Hangul"
+msgstr "漢字、かな、ハングル"
+
+#: src/apps/settings/main.cpp:3005
+msgid "Code, Terminal"
+msgstr "コード、ターミナル"
+
+#: src/apps/settings/main.cpp:3028
+msgid "Other Apps"
+msgstr "ほかのアプリ"
+
+#: src/apps/settings/main.cpp:3028
+msgid "GTK 3 and 4, Qt, browsers and other apps that ask fontconfig."
+msgstr "GTK 3と4、Qt、ブラウザなど、fontconfigを使用するアプリです。"
+
+#: src/apps/settings/main.cpp:3029
+msgid "Use these fonts in other apps"
+msgstr "ほかのアプリでもこれらのフォントを使用"
+
+#: src/apps/settings/main.cpp:3036
+msgid "Text size in other apps"
+msgstr "ほかのアプリの文字サイズ"
+
+#: src/apps/settings/main.cpp:3050
+msgid "Back to the standard fonts"
+msgstr "標準のフォントに戻す"
+
+#: src/apps/settings/main.cpp:3075
+msgid "%1 fonts on this computer"
+msgstr "このコンピュータ上の%1個のフォント"
+
+
+msgid "Changing the password…"
+msgstr "パスワードを変更中…"
+
+msgid "Creating the account…"
+msgstr "アカウントを作成中…"
+
+msgid "Setting up a home folder for %1."
+msgstr "%1のホームフォルダを設定しています。"
+
+msgid "The package manager downloads the lists from the new servers. This can take a minute."
+msgstr "パッケージマネージャが新しいサーバーからリストをダウンロードします。1分ほどかかることがあります。"
+
+msgid "Default Apps"
+msgstr "デフォルトのアプリ"
+
+msgid "default browser web email mail open with file types pictures music videos pdf text editor"
+msgstr "デフォルト ブラウザ ウェブ メール このアプリで開く ファイルの種類 写真 ピクチャ ミュージック 音楽 ビデオ pdf テキストエディタ"
+
+msgid "Web Browser"
+msgstr "ウェブブラウザ"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "Folders"
+msgstr "フォルダ"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "PDF Documents"
+msgstr "PDF書類"
+
+msgid "Pictures"
+msgstr "ピクチャ"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+msgid "Choose the app that opens links, email addresses and each kind of file when you open them."
+msgstr "リンク、メールアドレス、各種ファイルを開くときに使うアプリを選択します。"
+
+msgid "No app installed"
+msgstr "アプリがインストールされていません"
+
+msgid "The default app couldn't be changed."
+msgstr "デフォルトのアプリを変更できませんでした。"
+
+msgid "Not chosen: apps ask which one to use"
+msgstr "未選択：使用するアプリを毎回確認"
+
+msgid "Use the apps that came with the system"
+msgstr "システム付属のアプリを使用"
+
+msgid "Reset…"
+msgstr "リセット…"
+
+msgid "Use the apps that came with the system?"
+msgstr "システム付属のアプリを使用しますか？"
+
+msgid "The defaults chosen here go back to the ones your system was set up with."
+msgstr "ここで選択したデフォルトのアプリは、システムのセットアップ時の状態に戻ります。"
+
+msgid "Boot Manager"
+msgstr "ブートマネージャ"
+
+msgid "grub boot menu startup kernel parameters modules driver blacklist timeout default entry dual boot"
+msgstr "grub ブートメニュー 起動 カーネル パラメータ モジュール ドライバ ブラックリスト タイムアウト デフォルト項目 デュアルブート"
+
+msgid "Kernel Modules"
+msgstr "カーネルモジュール"
+
+msgid "Installed Kernels"
+msgstr "インストール済みのカーネル"
+
+msgid "Updating the boot menu…"
+msgstr "ブートメニューを更新中…"
+
+msgid "The change couldn't be made."
+msgstr "変更できませんでした。"
+
+msgid "The change couldn't be made"
+msgstr "変更できませんでした"
+
+msgid "Choose what happens when this computer starts: the boot menu, the kernel and its modules. Changes count from the next restart."
+msgstr "このコンピュータの起動時の動作（ブートメニュー、カーネルとそのモジュール）を選択します。変更は次回の再起動から有効になります。"
+
+msgid "Boot Menu"
+msgstr "ブートメニュー"
+
+msgid "Reading…"
+msgstr "読み込み中…"
+
+msgid "This computer doesn't start with GRUB"
+msgstr "このコンピュータはGRUBで起動していません"
+
+msgid "Show the menu"
+msgstr "メニューを表示"
+
+msgid "Always"
+msgstr "常に"
+
+msgid "As a countdown"
+msgstr "カウントダウン表示"
+
+msgid "Only when Esc is held"
+msgstr "Escを押している間のみ"
+
+msgid "Start right away"
+msgstr "すぐに起動"
+
+msgid "Until I choose"
+msgstr "選択するまで"
+
+msgid "Wait before starting"
+msgstr "起動前の待機時間"
+
+msgid "The first entry"
+msgstr "最初の項目"
+
+msgid "The one used last time"
+msgstr "前回使用した項目"
+
+msgid "Start"
+msgstr "起動する項目"
+
+msgid "The menu's entries can be read once Velocity OS is installed with its system files."
+msgstr "Velocity OSをシステムファイルとともにインストールすると、メニューの項目を読み込めます。"
+
+msgid "Look for other systems"
+msgstr "ほかのシステムを検索"
+
+msgid "Windows or another Linux on this computer gets an entry in the menu"
+msgstr "このコンピュータ上のWindowsやほかのLinuxがメニューに追加されます"
+
+msgid "%1 installed"
+msgstr "%1個インストール済み"
+
+msgid "Running: %1"
+msgstr "実行中：%1"
+
+msgid "Show messages while starting"
+msgstr "起動中にメッセージを表示"
+
+msgid "Instead of the startup animation, what the system is doing"
+msgstr "起動アニメーションの代わりにシステムの処理内容を表示"
+
+msgid "Kernel Parameters"
+msgstr "カーネルパラメータ"
+
+msgid "What the kernel is told when this computer starts, separated by spaces (for example: quiet splash nvidia-drm.modeset=1). A wrong parameter can keep the computer from starting: the boot menu's other entries still work."
+msgstr "このコンピュータの起動時にカーネルに渡す値です。スペースで区切ります（例：quiet splash nvidia-drm.modeset=1）。誤ったパラメータでコンピュータが起動しなくなることがありますが、ブートメニューのほかの項目は引き続き使用できます。"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "That's too long."
+msgstr "長すぎます。"
+
+msgid "Only letters, digits, spaces and . _ , : = / + @ % ~ - can be used."
+msgstr "使用できるのは英字、数字、スペース、および . _ , : = / + @ % ~ - のみです。"
+
+msgid "None"
+msgstr "なし"
+
+msgid "The kernel's drivers and features that load when they are needed."
+msgstr "必要なときに読み込まれるカーネルのドライバと機能です。"
+
+msgid "%1 loaded"
+msgstr "%1個読み込み済み"
+
+msgid "%1 blocked"
+msgstr "%1個ブロック中"
+
+msgid "Velocity OS keeps these choices in %1."
+msgstr "Velocity OSはこれらの設定を%1に保存します。"
+
+msgid "The boot menu has an entry for each. Your package manager installs and removes them."
+msgstr "ブートメニューには各カーネルの項目があります。カーネルのインストールと削除はパッケージマネージャが行います。"
+
+msgid "Running now · installed %1"
+msgstr "実行中 · %1にインストール"
+
+msgid "No kernels found in /boot"
+msgstr "/bootにカーネルが見つかりません"
+
+msgid "A module's name is letters, digits, _ and -."
+msgstr "モジュール名には英字、数字、_、-を使用できます。"
+
+msgid "These don't load by themselves, at startup or when a device needs them."
+msgstr "これらのモジュールは、起動時にもデバイスが必要としたときにも自動では読み込まれません。"
+
+msgid "Unblock"
+msgstr "ブロック解除"
+
+msgid "Updating the startup files…"
+msgstr "起動ファイルを更新中…"
+
+msgid "No modules blocked"
+msgstr "ブロック中のモジュールはありません"
+
+msgid "Block a Module…"
+msgstr "モジュールをブロック…"
+
+msgid "Block a Module"
+msgstr "モジュールをブロック"
+
+msgid "The module's name, as the list of loaded modules shows it (for example: nouveau)."
+msgstr "読み込み済みモジュールの一覧に表示される名前です（例：nouveau）。"
+
+msgid "Load at Startup"
+msgstr "起動時に読み込む"
+
+msgid "These load every time the computer starts, needed or not."
+msgstr "これらのモジュールは、必要かどうかにかかわらず起動のたびに読み込まれます。"
+
+msgid "Remove"
+msgstr "取り除く"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "None added"
+msgstr "追加されていません"
+
+msgid "Add a Module…"
+msgstr "モジュールを追加…"
+
+msgid "Load a Module at Startup"
+msgstr "起動時にモジュールを読み込む"
+
+msgid "The module's name (for example: v4l2loopback)."
+msgstr "モジュール名です（例：v4l2loopback）。"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Loaded Now (%1)"
+msgstr "現在読み込み済み（%1）"
+
+msgid "Used by %1"
+msgstr "%1が使用中"
+
+msgid "A kernel module"
+msgstr "カーネルモジュール"
+
+msgid "Loaded"
+msgstr "読み込み済み"
+
+msgid "Not loaded"
+msgstr "未読み込み"
+
+msgid "Size in memory"
+msgstr "メモリ上のサイズ"
+
+msgid "Used by"
+msgstr "使用元"
+
+msgid "%1 users"
+msgstr "%1件"
+
+msgid "Nothing"
+msgstr "なし"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "License"
+msgstr "ライセンス"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "At Startup"
+msgstr "起動時"
+
+msgid "Load at every start"
+msgstr "起動のたびに読み込む"
+
+msgid "Keeps it from loading by itself; it stays loaded until the next restart"
+msgstr "自動で読み込まれないようにします。次回の再起動までは読み込まれたままです"
+
+msgid "Given to the module each time it loads, separated by spaces (for example: modeset=1). Leave it empty for none."
+msgstr "読み込むたびにモジュールに渡す値です。スペースで区切ります（例：modeset=1）。不要な場合は空欄のままにします。"
+
+msgid "Only letters, digits, spaces and _ . , : = + - can be used."
+msgstr "使用できるのは英字、数字、スペース、および _ . , : = + - のみです。"
+
+msgid "Parameters"
+msgstr "パラメータ"
+
+msgid "What its options can set."
+msgstr "オプションで設定できる項目です。"
+
+msgid "Unload it now"
+msgstr "今すぐ読み込みを解除"
+
+msgid "Unload"
+msgstr "読み込み解除"
+
+msgid "Unload “%1”?"
+msgstr "「%1」の読み込みを解除しますか？"
+
+msgid "Devices and programs using it stop working until it is loaded again. Some modules can't be unloaded while in use."
+msgstr "これを使用しているデバイスやプログラムは、再度読み込まれるまで動作しなくなります。使用中は読み込みを解除できないモジュールもあります。"
+
+msgid "Unloading…"
+msgstr "読み込み解除中…"
+
+msgid "In use: it can't be unloaded now"
+msgstr "使用中：現在は読み込みを解除できません"
+
+msgid "Load it now"
+msgstr "今すぐ読み込む"
+
+msgid "Load"
+msgstr "読み込む"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Not authorized"
+msgstr "許可されていません"
+
+msgid "A Linux kernel"
+msgstr "Linux カーネル"
+
+msgid "Another EFI program"
+msgstr "別の EFI プログラム"
+
+msgid "The firmware settings"
+msgstr "ファームウェア設定"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Shut down"
+msgstr "システム終了"
+
+msgid "Velocity OS (my settings)"
+msgstr "Velocity OS（自分の設定）"
+
+msgid "Firmware Settings"
+msgstr "ファームウェア設定"
+
+msgid "Shut Down"
+msgstr "システム終了"
+
+msgid "New Boot Item"
+msgstr "新規起動項目"
+
+msgid "Boot Item"
+msgstr "起動項目"
+
+msgid "Your Items"
+msgstr "自分の項目"
+
+msgid "A kernel with parameters of its own, another system, the firmware settings…"
+msgstr "独自のパラメータを持つカーネル、別のシステム、ファームウェア設定…"
+
+msgid "Add an Item…"
+msgstr "項目を追加…"
+
+msgid "Place them"
+msgstr "配置"
+
+msgid "Before the system's entries"
+msgstr "システムの項目の前"
+
+msgid "After the system's entries"
+msgstr "システムの項目の後"
+
+msgid "System Entries"
+msgstr "システムの項目"
+
+msgid "Made again each time the menu is made: copy one to change it."
+msgstr "メニューを作成するたびに作り直されます。変更するにはコピーしてください。"
+
+msgid "Submenu"
+msgstr "サブメニュー"
+
+msgid "Boot Entry"
+msgstr "起動項目"
+
+msgid "How the System Lists Them"
+msgstr "システムによる表示方法"
+
+msgid "Recovery mode entries"
+msgstr "リカバリモードの項目"
+
+msgid "A way into a root shell for repairs, for each kernel"
+msgstr "カーネルごとに、修復用の root shell に入る項目"
+
+msgid "Older kernels in a submenu"
+msgstr "古いカーネルをサブメニューにまとめる"
+
+msgid "Off: every kernel has an entry in the menu itself"
+msgstr "オフ：すべてのカーネルがメニュー本体に項目を持ちます"
+
+msgid "System name"
+msgstr "システム名"
+
+msgid "System Name"
+msgstr "システム名"
+
+msgid "What the system's entries are called in the boot menu (for example: Velocity OS)."
+msgstr "起動メニューでのシステムの項目の名前です（例：Velocity OS）。"
+
+msgid "This entry isn't in the menu any more"
+msgstr "この項目はもうメニューにありません"
+
+msgid "Made by the system: changes to it would be undone the next time the menu is made. Make a copy to change it."
+msgstr "システムが作成した項目です。変更しても次にメニューを作成するときに元に戻ります。変更するにはコピーを作成してください。"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Starts by default"
+msgstr "デフォルトで起動"
+
+msgid "Start it by default"
+msgstr "デフォルトで起動する"
+
+msgid "Make a copy to change"
+msgstr "コピーを作成して変更"
+
+msgid "Copy…"
+msgstr "コピー…"
+
+msgid "%1 (copy)"
+msgstr "%1（コピー）"
+
+msgid "Starts the same kernel; its name and parameters are yours to change"
+msgstr "同じカーネルを起動します。名前とパラメータは自由に変更できます"
+
+msgid "It appears in the boot menu once it is saved."
+msgstr "保存すると起動メニューに表示されます。"
+
+msgid "Changes count once they are saved."
+msgstr "変更は保存すると有効になります。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "What the boot menu shows for it."
+msgstr "起動メニューに表示される名前です。"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "It starts"
+msgstr "起動するもの"
+
+msgid "Linux"
+msgstr "Linux"
+
+msgid "What the kernel is told when this item starts it, separated by spaces (for example: nomodeset). Without root=, it starts this system."
+msgstr "この項目でカーネルを起動するときに渡す値です。スペースで区切ります（例：nomodeset）。root= がない場合はこのシステムを起動します。"
+
+msgid "EFI Program"
+msgstr "EFI プログラム"
+
+msgid "On the EFI system partition, for example /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi for Windows."
+msgstr "EFI システムパーティション上にあります。例：Windows の場合は /boot/efi/EFI/Microsoft/Boot/bootmgfw.efi。"
+
+msgid "Program"
+msgstr "プログラム"
+
+msgid "Its full path, ending in .efi."
+msgstr "フルパスで、末尾は .efi です。"
+
+msgid "Add it to the boot menu"
+msgstr "起動メニューに追加"
+
+msgid "Save the changes"
+msgstr "変更を保存"
+
+msgid "Move up in the menu"
+msgstr "メニュー内で上に移動"
+
+msgid "Move Up"
+msgstr "上に移動"
+
+msgid "Move down in the menu"
+msgstr "メニュー内で下に移動"
+
+msgid "Move Down"
+msgstr "下に移動"
+
+msgid "Remove it from the boot menu"
+msgstr "起動メニューから取り除く"
+
+msgid "Remove…"
+msgstr "取り除く…"
+
+msgid "It is taken out of the boot menu. The kernel or program it starts stays."
+msgstr "起動メニューから取り除かれます。起動するカーネルやプログラムはそのまま残ります。"
+
+msgid "Boot Items"
+msgstr "起動項目"
+
+msgid "%1 in the menu"
+msgstr "メニューに%1項目"
+
+msgid "The item needs a name."
+msgstr "項目には名前が必要です。"
+
+msgid "That name is too long."
+msgstr "名前が長すぎます。"
+
+msgid "A name can't have quotes, backslashes, $ or `."
+msgstr "名前には引用符、バックスラッシュ、$、` を使用できません。"
+
+msgid "Choose a kernel."
+msgstr "カーネルを選択してください。"
+
+msgid "The initramfs's path can't be used."
+msgstr "initramfs のパスを使用できません。"
+
+msgid "The kernel parameters are too long."
+msgstr "カーネルパラメータが長すぎます。"
+
+msgid "An EFI program's path starts with / and ends in .efi."
+msgstr "EFI プログラムのパスは / で始まり .efi で終わります。"
+
+msgid "Choose what the item does."
+msgstr "項目の動作を選択してください。"
+
+msgid "Kept apart from your files and settings, and replaced whole: a new version starts at the next restart, and the one before stays a restart away."
+msgstr "ファイルや設定とは分けて保管され、まるごと入れ替わります。新しいバージョンは次の再起動から使われ、前のバージョンも残るので再起動すれば戻せます。"
+
+msgid "System B"
+msgstr "システム B"
+
+msgid "System A"
+msgstr "システム A"
+
+msgid "Working…"
+msgstr "処理中…"
+
+msgid "The update couldn't be installed"
+msgstr "アップデートをインストールできませんでした"
+
+msgid "System"
+msgstr "システム"
+
+msgid "%1 · running"
+msgstr "%1 · 実行中"
+
+msgid "Empty"
+msgstr "空にする"
+
+msgid "Restart to start the new version"
+msgstr "再起動して新しいバージョンを開始"
+
+msgid "Restart…"
+msgstr "再起動…"
+
+msgid "Save your work first: apps that are open close."
+msgstr "先に作業を保存してください。開いているアプリは終了します。"
+
+msgid "Updates"
+msgstr "アップデート"
+
+msgid "A Velocity OS update is a .system file (with its .sha256 beside it, checked when there is one)."
+msgstr "Velocity OS のアップデートは .system ファイルです（横に .sha256 ファイルがあれば検証されます）。"
+
+msgid "Install an update from a file"
+msgstr "ファイルからアップデートをインストール"
+
+msgid "Choose a Velocity OS update"
+msgstr "Velocity OS のアップデートを選択"
+
+msgid "Velocity OS update"
+msgstr "Velocity OS のアップデート"
+
+msgid "Install one (xdg-desktop-portal or zenity), or run: sudo velocity-system update FILE"
+msgstr "ファイル選択ツール（xdg-desktop-portal または zenity）をインストールするか、次を実行してください：sudo velocity-system update FILE"
+
+msgid "Start %1 at the next restart"
+msgstr "次回の再起動で%1を起動"
+
+msgid "Use…"
+msgstr "使用…"
+
+msgid "Start the other version?"
+msgstr "もう一方のバージョンを起動しますか？"
+
+msgid "At the next restart the computer starts the other version. If it doesn't start, restart again for this one."
+msgstr "次回の再起動時、コンピュータはもう一方のバージョンで起動します。起動しない場合は、もう一度再起動するとこのバージョンに戻ります。"
+
+msgid "Use It"
+msgstr "使用"
+
+msgid "Your Data"
+msgstr "自分のデータ"
+
+msgid "Home folders, accounts, settings and Flatpak apps: they stay when the system is replaced."
+msgstr "ホームフォルダ、アカウント、設定、Flatpak アプリは、システムを入れ替えても残ります。"
+
+msgid "Used"
+msgstr "使用済み"
+
+msgid "%1 of %2"
+msgstr "%1/%2"
+
+msgid "Encrypted"
+msgstr "暗号化済み"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Couldn't start velocity-system."
+msgstr "velocity-system を起動できませんでした。"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "Checking"
+msgstr "確認中"
+
+msgid "Checking what was written"
+msgstr "書き込んだ内容を確認中"
+
+msgid "Putting its kernel in place"
+msgstr "カーネルを配置中"
+
+msgid "Writing the new version"
+msgstr "新しいバージョンを書き込み中"
+
+msgid "Auto: light by day, dark from 19:00 to 07:00."
+msgstr "自動：日中はライト、19:00 から 07:00 まではダーク。"
+
+msgid "The language of menus, dialogs and apps. Velocity OS's apps change at once; other apps after you log out and back in."
+msgstr "メニュー、ダイアログ、アプリの言語です。Velocity OS のアプリはすぐに切り替わり、ほかのアプリはログアウトして再ログインすると切り替わります。"
+
+msgid "%1 isn't installed for other apps"
+msgstr "%1はほかのアプリ用にインストールされていません"
+
+msgid "Couldn't install the language"
+msgstr "言語をインストールできませんでした"
+
+msgid "Velocity OS's own apps use it already. Other apps need its locale (locale-gen)."
+msgstr "Velocity OS のアプリではすでに使えます。ほかのアプリにはこの言語のロケールが必要です（locale-gen）。"
+
+msgid "Beside the Icon"
+msgstr "アイコンの横"
+
+msgid "Inside the Icon"
+msgstr "アイコンの中"
+#: src/apps/settings/general.cpp:48
+#: src/apps/settings/general.cpp:49
+#: src/apps/settings/main.cpp:113
+msgid "Memory Compression"
+msgstr "メモリ圧縮"
+
+#: src/apps/settings/memory.cpp:22
+msgid "%1 (best compression)"
+msgstr "%1（最高圧縮）"
+
+#: src/apps/settings/memory.cpp:23
+msgid "%1 (fastest)"
+msgstr "%1（最速）"
+
+#: src/apps/settings/memory.cpp:24
+msgid "%1 (balanced)"
+msgstr "%1（バランス）"
+
+#: src/apps/settings/memory.cpp:34
+msgid "Memory apps aren't using is kept compressed in RAM (ZRAM) rather than on the disk, so more apps fit before the computer slows down."
+msgstr "アプリが使っていないメモリは、ディスクではなく RAM 内に圧縮して保持されます（ZRAM）。そのため、コンピュータが遅くなる前により多くのアプリを開けます。"
+
+#: src/apps/settings/memory.cpp:57
+msgid "zram-generator isn't installed"
+msgstr "zram-generator がインストールされていません"
+
+#: src/apps/settings/memory.cpp:58
+msgid "Memory compression is set up at startup by zram-generator."
+msgstr "メモリ圧縮は起動時に zram-generator によって設定されます。"
+
+#: src/apps/settings/memory.cpp:73
+msgid "Changes apply now, with an administrator's password"
+msgstr "変更はすぐに適用されます（管理者のパスワードが必要）"
+
+#: src/apps/settings/memory.cpp:75
+msgid "Compress Memory"
+msgstr "メモリを圧縮"
+
+#: src/apps/settings/memory.cpp:80
+msgid "Using up to %1"
+msgstr "最大%1まで使用"
+
+#: src/apps/settings/memory.cpp:80
+msgid "From the next start"
+msgstr "次回の起動から"
+
+#: src/apps/settings/memory.cpp:89
+msgid "%1% of memory (%2)"
+msgstr "メモリの%1%（%2）"
+
+#: src/apps/settings/memory.cpp:101
+msgid "The most it holds, before compression"
+msgstr "保持できる最大量（圧縮前）"
+
+#: src/apps/settings/memory.cpp:118
+msgid "System Default (%1)"
+msgstr "システムのデフォルト（%1）"
+
+#: src/apps/settings/memory.cpp:119
+msgid "%1 (recommended)"
+msgstr "%1（推奨）"
+
+#: src/apps/settings/memory.cpp:127
+msgid "Swappiness"
+msgstr "Swappiness"
+
+#: src/apps/settings/memory.cpp:132
+msgid "How soon memory is compressed: now %1"
+msgstr "メモリを圧縮し始める早さ：現在%1"
+
+#: src/apps/settings/memory.cpp:140
+msgid "Holding"
+msgstr "保持中"
+
+#: src/apps/settings/memory.cpp:142
+msgid "Compressed To"
+msgstr "圧縮後"
+
+#: src/apps/settings/memory.cpp:144
+msgid "Memory Used"
+msgstr "使用中のメモリ"
+
+#: src/apps/settings/memory.cpp:145
+msgid "Memory Saved"
+msgstr "節約されたメモリ"
+
+#: src/apps/settings/memory.cpp:149
+msgid "Priority"
+msgstr "優先度"
+
+#: src/apps/settings/memory.cpp:154
+msgid "Swap on Disk"
+msgstr "ディスク上のスワップ"
+
+#: src/apps/settings/memory.cpp:157
+msgid "%1, priority %2"
+msgstr "%1、優先度%2"
+
+#: src/apps/settings/settings.h:287
+msgid "zram swap ram memory compressed swappiness zstd lz4"
+msgstr "zram swap ram メモリ 圧縮 スワップ swappiness zstd lz4"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning on memory compression…"
+msgstr "メモリ圧縮をオンにしています…"
+
+#: src/apps/settings/zram.cpp:244
+msgid "Turning off memory compression…"
+msgstr "メモリ圧縮をオフにしています…"
+
+#: src/apps/settings/zram.cpp:247
+msgid "Installing zram-generator…"
+msgstr "zram-generator をインストール中…"
+

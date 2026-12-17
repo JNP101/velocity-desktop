@@ -1,0 +1,683 @@
+# Velocity OS: vi (shell). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/settings/main.cpp:556
+#: src/apps/settings/main.cpp:598
+#: src/apps/settings/main.cpp:662
+msgid "Connected"
+msgstr "Đã kết nối"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:362
+msgid "Known Networks"
+msgstr "Mạng đã biết"
+
+#: src/apps/settings/main.cpp:566
+#: src/shell/topbar.cpp:367
+msgid "Other Networks"
+msgstr "Mạng khác"
+
+#: src/apps/settings/main.cpp:729
+#: src/shell/topbar.cpp:419
+msgid "Charging"
+msgstr "Đang sạc"
+
+#: src/apps/settings/main.cpp:729
+#: src/apps/settings/main.cpp:739
+#: src/shell/topbar.cpp:421
+msgid "Power Adapter"
+msgstr "Bộ sạc"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:431
+msgid "Low Power"
+msgstr "Nguồn điện thấp"
+
+#: src/apps/settings/main.cpp:744
+#: src/shell/topbar.cpp:433
+msgid "High Power"
+msgstr "Hiệu suất cao"
+
+#: src/apps/settings/main.cpp:754
+#: src/shell/topbar.cpp:425
+msgid "Energy Mode"
+msgstr "Chế độ năng lượng"
+
+#: src/apps/settings/main.cpp:762
+#: src/apps/settings/main.cpp:769
+#: src/shell/topbar.cpp:126
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: src/shell/launchpad.cpp:107
+msgid "Results"
+msgstr "Kết quả"
+
+#: src/shell/launchpad.cpp:117
+msgid "Suggestions"
+msgstr "Gợi ý"
+
+#: src/shell/launchpad.cpp:226
+#: src/shell/shell.cpp:119
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: src/shell/launchpad.cpp:248
+#: src/shell/topbar.cpp:672
+msgid "Show Less"
+msgstr "Hiện ít hơn"
+
+#: src/shell/launchpad.cpp:248
+msgid "Show More"
+msgstr "Hiện thêm"
+
+#: src/shell/launchpad.cpp:312
+msgid "Couldn't open the application."
+msgstr "Không thể mở ứng dụng."
+
+#: src/shell/missioncontrol.cpp:135
+msgid "No Windows"
+msgstr "Không có cửa sổ"
+
+#: src/shell/shell.cpp:120
+msgid "Browser"
+msgstr "Trình duyệt"
+
+#: src/shell/shell.cpp:120
+msgid "Mail"
+msgstr "Thư"
+
+#: src/shell/shell.cpp:121
+msgid "Maps"
+msgstr "Bản đồ"
+
+#: src/shell/shell.cpp:121
+msgid "Photos"
+msgstr "Ảnh"
+
+#: src/shell/shell.cpp:122
+msgid "Calendar"
+msgstr "Lịch"
+
+#: src/shell/shell.cpp:122
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: src/shell/shell.cpp:167
+msgid "Velocity OS wants to make changes."
+msgstr "Velocity OS muốn thực hiện thay đổi."
+
+#: src/shell/shell.cpp:1356
+msgid "%1 isn't part of Velocity OS yet."
+msgstr "%1 chưa có trong Velocity OS."
+
+#: src/shell/shell.cpp:1393
+#: src/shell/shell.cpp:1409
+msgid "Hide"
+msgstr "Ẩn"
+
+#: src/shell/shell.cpp:1421
+msgid "Show Window"
+msgstr "Hiện cửa sổ"
+
+#: src/shell/shell.cpp:1425
+msgid "Open in Files"
+msgstr "Mở trong Tệp"
+
+#: src/shell/shell.cpp:1429
+#: src/shell/topbar.cpp:213
+msgid "Empty Trash"
+msgstr "Dọn sạch Thùng rác"
+
+#: src/shell/shell.cpp:1592
+msgid "Output"
+msgstr "Đầu ra"
+
+#: src/shell/shell.cpp:1592
+msgid "No output devices"
+msgstr "Không có thiết bị đầu ra"
+
+#: src/shell/shell.cpp:1594
+msgid "Input"
+msgstr "Đầu vào"
+
+#: src/shell/shell.cpp:1594
+msgid "No microphones"
+msgstr "Không có micrô"
+
+#: src/shell/shell.cpp:1600
+msgid "Audio Settings…"
+msgstr "Cài đặt âm thanh…"
+
+#: src/shell/shell.cpp:1643
+msgid "Not Playing"
+msgstr "Không phát"
+
+#: src/shell/shell.cpp:2007
+#: src/shell/shell.cpp:2012
+msgid "Screenshot"
+msgstr "Ảnh chụp màn hình"
+
+#: src/shell/shell.cpp:2007
+msgid "Saved to Pictures ▸ Screenshots"
+msgstr "Đã lưu vào Hình ảnh ▸ Screenshots"
+
+#: src/shell/shell.cpp:2012
+msgid "Copied to the clipboard"
+msgstr "Đã sao chép vào bảng nhớ tạm"
+
+#: src/shell/shell.cpp:2441
+msgid "Screen Sharing Isn't Set Up"
+msgstr "Chưa thiết lập chia sẻ màn hình"
+
+#: src/shell/shell.cpp:2480
+msgid "%a %b %-d"
+msgstr "%a, %-d %b"
+
+#: src/shell/shell.cpp:2480
+msgid "%b %-d"
+msgstr "%-d %b"
+
+#: src/shell/topbar.cpp:108
+msgid "About This Computer"
+msgstr "Giới thiệu về máy này"
+
+#: src/shell/topbar.cpp:108
+msgid "System Settings…"
+msgstr "Cài đặt hệ thống…"
+
+#: src/shell/topbar.cpp:109
+msgid "Software Update…"
+msgstr "Cập nhật phần mềm…"
+
+#: src/shell/topbar.cpp:113
+msgid "Recent Items"
+msgstr "Mục gần đây"
+
+#: src/shell/topbar.cpp:122
+msgid "No Recent Items"
+msgstr "Không có mục gần đây"
+
+#: src/shell/topbar.cpp:124
+msgid "Force Quit…"
+msgstr "Buộc thoát…"
+
+#: src/shell/topbar.cpp:127
+msgid "Restart…"
+msgstr "Khởi động lại…"
+
+#: src/shell/topbar.cpp:128
+msgid "Shut Down…"
+msgstr "Tắt máy…"
+
+#: src/shell/topbar.cpp:132
+msgid "Log Out %1…"
+msgstr "Đăng xuất %1…"
+
+#: src/shell/topbar.cpp:139
+msgid "Empty Trash…"
+msgstr "Dọn sạch Thùng rác…"
+
+#: src/shell/topbar.cpp:145
+msgid "New Files Window"
+msgstr "Cửa sổ Tệp mới"
+
+#: src/shell/topbar.cpp:145
+msgid "New Terminal"
+msgstr "Terminal mới"
+
+#: src/shell/topbar.cpp:147
+msgid "as Icons"
+msgstr "Dạng biểu tượng"
+
+#: src/shell/topbar.cpp:147
+msgid "as List"
+msgstr "Dạng danh sách"
+
+#: src/shell/topbar.cpp:161
+#: src/shell/topbar.cpp:326
+msgid "The request failed."
+msgstr "Yêu cầu không thành công."
+
+#: src/shell/topbar.cpp:196
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: src/shell/topbar.cpp:196
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+#: src/shell/topbar.cpp:196
+msgid "Log Out"
+msgstr "Đăng xuất"
+
+#: src/shell/topbar.cpp:200
+msgid "Are you sure you want to restart your computer now?"
+msgstr "Bạn có chắc chắn muốn khởi động lại máy tính ngay bây giờ?"
+
+#: src/shell/topbar.cpp:201
+msgid "Are you sure you want to shut down your computer now?"
+msgstr "Bạn có chắc chắn muốn tắt máy tính ngay bây giờ?"
+
+#: src/shell/topbar.cpp:202
+msgid "Are you sure you want to quit all applications and log out now?"
+msgstr "Bạn có chắc chắn muốn thoát mọi ứng dụng và đăng xuất ngay bây giờ?"
+
+#: src/shell/topbar.cpp:203
+msgid "Applications that are open will be closed."
+msgstr "Các ứng dụng đang mở sẽ bị đóng."
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 item in the Trash?"
+msgstr "Bạn có chắc chắn muốn xóa vĩnh viễn %1 mục trong Thùng rác?"
+
+#: src/shell/topbar.cpp:211
+msgid "Are you sure you want to permanently erase the %1 items in the Trash?"
+msgstr "Bạn có chắc chắn muốn xóa vĩnh viễn %1 mục trong Thùng rác?"
+
+#: src/shell/topbar.cpp:213
+msgid "You can't undo this action."
+msgstr "Bạn không thể hoàn tác thao tác này."
+
+#: src/shell/topbar.cpp:234
+msgid "The README wasn't found next to velocity-shell."
+msgstr "Không tìm thấy README bên cạnh velocity-shell."
+
+#: src/shell/topbar.cpp:237
+msgid "Not in this preview"
+msgstr "Chưa có trong bản xem trước này"
+
+#: src/shell/topbar.cpp:237
+msgid "That command isn't implemented yet."
+msgstr "Lệnh đó chưa được triển khai."
+
+#: src/shell/topbar.cpp:337
+msgid "No Wi-Fi hardware found"
+msgstr "Không tìm thấy phần cứng Wi-Fi"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi Off"
+msgstr "Tắt Wi-Fi"
+
+#: src/shell/topbar.cpp:340
+msgid "Turn Wi-Fi On"
+msgstr "Bật Wi-Fi"
+
+#: src/shell/topbar.cpp:370
+msgid "Looking for networks…"
+msgstr "Đang tìm mạng…"
+
+#: src/shell/topbar.cpp:373
+msgid "Disconnect from %1"
+msgstr "Ngắt kết nối khỏi %1"
+
+#: src/shell/topbar.cpp:378
+msgid "Wi-Fi Settings…"
+msgstr "Cài đặt Wi-Fi…"
+
+#: src/shell/topbar.cpp:384
+msgid "No Bluetooth hardware found"
+msgstr "Không tìm thấy phần cứng Bluetooth"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth Off"
+msgstr "Tắt Bluetooth"
+
+#: src/shell/topbar.cpp:386
+msgid "Turn Bluetooth On"
+msgstr "Bật Bluetooth"
+
+#: src/shell/topbar.cpp:395
+msgid "Devices"
+msgstr "Thiết bị"
+
+#: src/shell/topbar.cpp:405
+msgid "Bluetooth Settings…"
+msgstr "Cài đặt Bluetooth…"
+
+#: src/shell/topbar.cpp:412
+msgid "Fully Charged"
+msgstr "Đã sạc đầy"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 until full"
+msgstr "Còn %1:%2 đến khi đầy"
+
+#: src/shell/topbar.cpp:418
+msgid "%1:%2 remaining"
+msgstr "Còn lại %1:%2"
+
+#: src/shell/topbar.cpp:419
+msgid "Calculating…"
+msgstr "Đang tính…"
+
+#: src/shell/topbar.cpp:421
+msgid "Power Source: %1"
+msgstr "Nguồn điện: %1"
+
+#: src/shell/topbar.cpp:436
+msgid "Battery Settings…"
+msgstr "Cài đặt pin…"
+
+#: src/shell/topbar.cpp:438
+msgid "Screen Sharing"
+msgstr "Chia sẻ màn hình"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing your screen"
+msgstr "%1 đang chia sẻ màn hình của bạn"
+
+#: src/shell/topbar.cpp:442
+msgid "%1 is sharing “%2”"
+msgstr "%1 đang chia sẻ “%2”"
+
+#: src/shell/topbar.cpp:444
+msgid "Stop Sharing"
+msgstr "Dừng chia sẻ"
+
+#: src/shell/topbar.cpp:446
+msgid "Input Sources"
+msgstr "Nguồn nhập"
+
+#: src/shell/topbar.cpp:453
+msgid "Next Input Source"
+msgstr "Nguồn nhập tiếp theo"
+
+#: src/shell/topbar.cpp:455
+msgid "Keyboard Settings…"
+msgstr "Cài đặt bàn phím…"
+
+#: src/shell/topbar.cpp:458
+msgid "Do Not Disturb"
+msgstr "Không làm phiền"
+
+#: src/shell/topbar.cpp:460
+msgid "Focus Settings…"
+msgstr "Cài đặt Tập trung…"
+
+#: src/shell/topbar.cpp:462
+msgid "Force Quit Applications"
+msgstr "Buộc thoát ứng dụng"
+
+#: src/shell/topbar.cpp:469
+msgid "Do you want to force “%1” to quit?"
+msgstr "Buộc “%1” thoát?"
+
+#: src/shell/topbar.cpp:469
+msgid "You will lose any unsaved changes."
+msgstr "Bạn sẽ mất mọi thay đổi chưa lưu."
+
+#: src/shell/topbar.cpp:474
+msgid "No Velocity OS apps are open"
+msgstr "Không có ứng dụng Velocity OS nào đang mở"
+
+#: src/shell/topbar.cpp:478
+msgid "Open %1…"
+msgstr "Mở %1…"
+
+#: src/shell/topbar.cpp:542
+msgid "Clear"
+msgstr "Xóa sạch"
+
+#: src/shell/topbar.cpp:555
+msgid "No Notifications"
+msgstr "Không có thông báo"
+
+#: src/shell/topbar.cpp:803
+msgid "Password"
+msgstr "Mật khẩu"
+
+#: src/shell/topbar.cpp:827
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: src/shell/topbar.cpp:847
+msgid "“%1” wants to share your screen"
+msgstr "“%1” muốn chia sẻ màn hình của bạn"
+
+#: src/shell/topbar.cpp:849
+msgid "Choose what %1 can see. It sees everything shown there until you stop sharing."
+msgstr "Chọn những gì %1 có thể thấy. Nó sẽ thấy mọi thứ hiển thị ở đó cho đến khi bạn dừng chia sẻ."
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screen"
+msgstr "Toàn bộ màn hình"
+
+#: src/shell/topbar.cpp:891
+msgid "Entire Screens"
+msgstr "Tất cả màn hình"
+
+#: src/shell/topbar.cpp:947
+msgid "Share"
+msgstr "Chia sẻ"
+
+
+#: src/shell/dockpop.cpp:159
+msgid "Minimized"
+msgstr "Đã thu nhỏ"
+
+#: src/shell/dockpop.cpp:331
+msgid "No Items"
+msgstr "Không có mục nào"
+
+#: src/shell/shell.cpp
+msgid "Hide Others"
+msgstr "Ẩn ứng dụng khác"
+
+msgid "Battery Fully Charged"
+msgstr "Pin đã sạc đầy"
+
+msgid "You can unplug the power adapter."
+msgstr "Bạn có thể rút bộ sạc."
+
+msgid "%1%% battery left. Your computer will turn off soon unless you plug it in."
+msgstr "Còn %1%% pin. Máy tính sẽ sớm tắt nếu bạn không cắm sạc."
+
+msgid "%1%% battery left. Plug in your computer, or save your work."
+msgstr "Còn %1%% pin. Hãy cắm sạc cho máy tính, hoặc lưu công việc của bạn."
+
+msgid "%1%% battery left. Plug in your computer soon."
+msgstr "Còn %1%% pin. Hãy sớm cắm sạc cho máy tính."
+
+msgid "About %1 min left."
+msgstr "Còn khoảng %1 phút."
+
+msgid "Battery Critically Low"
+msgstr "Pin cực yếu"
+
+msgid "Battery Very Low"
+msgstr "Pin rất yếu"
+
+msgid "Low Battery"
+msgstr "Pin yếu"
+
+msgid "VPN · %1"
+msgstr "VPN · %1"
+
+msgid "The VPN server didn't accept the connection."
+msgstr "Máy chủ VPN không chấp nhận kết nối."
+
+msgid "VPN disconnected"
+msgstr "Đã ngắt kết nối VPN"
+
+msgid "“%1” is no longer connected."
+msgstr "“%1” không còn được kết nối."
+
+msgid "%1 (Connecting…)"
+msgstr "%1 (Đang kết nối…)"
+
+msgid "VPN Settings…"
+msgstr "Cài đặt VPN…"
+#: src/shell/access.cpp:362
+msgid "Allow “%1” to accept incoming network connections?"
+msgstr "Cho phép “%1” nhận kết nối mạng đến?"
+
+#: src/shell/access.cpp:363
+msgid "port %1"
+msgstr "cổng %1"
+
+#: src/shell/access.cpp:364
+msgid "It is waiting for other computers to connect on %1."
+msgstr "Ứng dụng đang chờ các máy tính khác kết nối qua %1."
+
+#: src/shell/access.cpp:365
+msgid "It was started from %1 and is waiting for other computers to connect on %2."
+msgstr "Ứng dụng được mở từ %1 và đang chờ các máy tính khác kết nối qua %2."
+
+#: src/shell/access.cpp:366
+msgid "Allowing opens this port in the firewall. You can change it in System Settings ▸ Firewall."
+msgstr "Nếu cho phép, cổng này sẽ được mở trong tường lửa. Bạn có thể thay đổi trong Cài đặt hệ thống ▸ Tường lửa."
+
+#: src/shell/access.cpp:379
+msgid "Couldn't open the port for “%1”: %2"
+msgstr "Không thể mở cổng cho “%1”: %2"
+
+#: src/shell/shell.cpp:1875
+msgid "Close All Minimized Windows"
+msgstr "Đóng mọi cửa sổ đã thu nhỏ"
+
+#: src/shell/shell.cpp:1903
+msgid "Open in Terminal"
+msgstr "Mở trong Terminal"
+
+#: src/shell/shell.cpp:1908
+msgid "Empty Trash Now"
+msgstr "Dọn sạch Thùng rác ngay"
+
+#: src/shell/clipboard.cpp:33
+msgid "Just now"
+msgstr "Vừa xong"
+
+#: src/shell/clipboard.cpp:34
+msgid "%1 min ago"
+msgstr "%1 phút trước"
+
+#: src/shell/clipboard.cpp:35
+msgid "%1 hr ago"
+msgstr "%1 giờ trước"
+
+#: src/shell/clipboard.cpp:216
+msgid "Clear All"
+msgstr "Xóa sạch tất cả"
+
+#: src/shell/clipboard.cpp:233
+msgid "Nothing copied yet"
+msgstr "Chưa sao chép gì"
+
+#: src/shell/clipboard.cpp:233
+msgid "No clipboard history here"
+msgstr "Không có lịch sử bảng nhớ tạm"
+
+#: src/shell/clipboard.cpp:234
+msgid "What you copy shows up here."
+msgstr "Những gì bạn sao chép sẽ hiện ở đây."
+
+#: src/shell/clipboard.cpp:235
+msgid "The compositor doesn't let the shell watch the clipboard."
+msgstr "Trình tổng hợp không cho phép shell theo dõi bảng nhớ tạm."
+
+#: src/shell/clipboard.cpp:295
+msgid "Super+V opens this list"
+msgstr "Super+V mở danh sách này"
+
+#: src/shell/clipboard.cpp:295
+msgid "Return copies · Delete removes · Esc closes"
+msgstr "Return: sao chép · Delete: xóa · Esc: đóng"
+
+#: src/shell/spotlight.cpp:285
+msgid "On the clipboard"
+msgstr "Trong bảng nhớ tạm"
+
+#: src/shell/spotlight.cpp:285
+msgid "Clipboard history · Return to copy"
+msgstr "Lịch sử bảng nhớ tạm · Return để sao chép"
+
+#: src/shell/shell.cpp:2836
+msgid "Saved and copied to the clipboard"
+msgstr "Đã lưu và sao chép vào bảng nhớ tạm"
+
+
+#: src/shell/topbar.cpp (desktops)
+msgid "Desktops"
+msgstr "Màn hình nền"
+
+msgid "%1 window"
+msgstr "%1 cửa sổ"
+
+msgid "%1 windows"
+msgstr "%1 cửa sổ"
+
+msgid "New Desktop"
+msgstr "Màn hình nền mới"
+
+msgid "Move Window To"
+msgstr "Chuyển cửa sổ đến"
+
+msgid "All Desktops"
+msgstr "Tất cả màn hình nền"
+
+msgid "Lineup"
+msgstr "Lineup"
+
+msgid "On · other apps wait on the left"
+msgstr "Bật · ứng dụng khác chờ ở bên trái"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Category"
+msgstr "Danh mục"
+
+msgid "%1 result"
+msgstr "%1 kết quả"
+
+msgid "%1 results"
+msgstr "%1 kết quả"
+
+msgid "Screen Recording"
+msgstr "Ghi màn hình"
+
+msgid "Saved to Videos ▸ Screen Recordings"
+msgstr "Đã lưu vào Video ▸ Bản ghi màn hình"
+
+msgid "The recording couldn't be saved."
+msgstr "Không thể lưu bản ghi màn hình."
+
+# the menu bar's menus with ⌥ held
+msgid "System Information…"
+msgstr "Thông tin hệ thống…"
+
+msgid "Log Out %1"
+msgstr "Đăng xuất %1"
+
+msgid "Interface Name"
+msgstr "Tên giao diện mạng"
+
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "IP Address"
+msgstr "Địa chỉ IP"
+
+msgid "Router"
+msgstr "Bộ định tuyến"
+
+msgid "Channel"
+msgstr "Kênh"
+
+msgid "%1 (%2 GHz)"
+msgstr "%1 (%2 GHz)"
+
+msgid "Signal"
+msgstr "Tín hiệu"
+
+msgid "Transmit Rate"
+msgstr "Tốc độ truyền"
+
+msgid "%1 Mb/s"
+msgstr "%1 Mb/s"
+
+msgid "Condition"
+msgstr "Tình trạng"

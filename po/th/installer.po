@@ -157,7 +157,7 @@ msgid "Download and install support for additional media formats"
 msgstr "ดาวน์โหลดและติดตั้งการรองรับไฟล์สื่อเพิ่มเติม"
 
 msgid "GStreamer and FFmpeg, for more kinds of video and music."
-msgstr "GStreamer และ FFmpeg สำหรับวิดีโอและเพลงได้หลายรูปแบบขึ้น"
+msgstr "GStreamer และ FFmpeg สำหรับเปิดวิดีโอและเพลงได้หลายรูปแบบขึ้น"
 
 msgid "Erase disk and install Velocity OS"
 msgstr "ลบข้อมูลในดิสก์และติดตั้ง Velocity OS"

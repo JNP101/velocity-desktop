@@ -1,0 +1,10 @@
+# Velocity OS: zh_CN (about). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "About This Computer"
+msgstr "关于本机"
+
+msgid "More Info…"
+msgstr "更多信息…"

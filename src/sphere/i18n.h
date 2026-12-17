@@ -1,5 +1,6 @@
 #pragma once
-// Velocity OS's user-interface languages: English (the source text) and Thai.
+// Velocity OS's user-interface languages: English (the source text), Thai, Vietnamese, Simplified
+// Chinese and Japanese.
 //
 //   label(tr("Move to Trash"), ...)                 -> "ย้ายไปที่ถังขยะ" when Thai is on
 //   trc("menu", "View")                             -> the same English text in a context of its own
@@ -8,7 +9,7 @@
 //   i18n::strftime(tr("%b %-d, %Y at %H:%M"), tm)   -> month / day names and the year (B.E. in Thai)
 //
 // The catalogues are po/<lang>/*.po (gettext's PO format), built into the program, so no locale needs
-// to be generated on the machine. The language: $VELOCITY_LANG, else `language = en | th` in
+// to be generated on the machine. The language: $VELOCITY_LANG, else `language = en | th | vi | zh_CN | ja` in
 // ~/.config/velocityos/settings.conf (System Settings > General > Language & Region), else the
 // locale ($LANGUAGE, $LC_ALL, $LC_MESSAGES, $LANG). Apps re-read it with the "settings" message
 // and draw again: tr() is looked up every time, so strings change language at once.
@@ -27,15 +28,23 @@
 
 namespace i18n {
 
-enum class Lang { En, Th };
+enum class Lang { En, Th, Vi, Zh, Ja };
+constexpr int kLangCount = 5;
 
 Lang lang();
-const char* code();            // "en" / "th"
+const char* code();            // "en" / "th" / "vi" / "zh_CN" / "ja" (also po/<code>/)
+const char* code(Lang l);
+// the language's own name: "English", "ไทย", "Tiếng Việt", "简体中文", "日本語"
+const char* nativeName(Lang l);
+// the locale a session in the language uses: "en_US.UTF-8", "th_TH.UTF-8", ...
+const char* locale(Lang l);
+// from a setting's value or a locale ("th", "zh_CN.UTF-8", "ja:en"); false if none of ours
+bool parse(std::string_view v, Lang* out);
 bool thai();                   // lang() == Lang::Th
 void setLang(Lang l);          // for this process (tests, tools)
 // Reads the setting again (after the "settings" message); true when the language changed.
 bool reload();
-// the setting's value: "" (follow the system), "en" or "th"
+// the setting's value: "" (follow the system), or a language's code
 std::string setting();
 
 // the translation of `en` (in `context`), or `en` itself; the reference stays valid. Text without a
@@ -70,13 +79,13 @@ std::string trcf(std::string_view context, std::string_view en, const A&... a) {
     const std::string s[] = {detail::str(a)..., std::string()};
     return formatv(trc(context, en), s, sizeof...(A));
 }
-// singular for n == 1, else plural (Thai has one form for both); %1 is n
+// singular for n == 1, else plural (Thai, Vietnamese, Chinese and Japanese use the plural's one form); %1 is n
 std::string trn(std::string_view one, std::string_view many, long long n);
 
 // ---- dates and numbers
 // strftime with the month / weekday names of the language (%a %A %b %B %h), the year in
-// Thai's Buddhist era (%Y %y %C +543) and %p as ก่อนเที่ยง / หลังเที่ยง; also %-d %-m %-H %-I
-// (no padding). Pass a translated pattern: tr("%b %-d, %Y at %H:%M").
+// Thai's Buddhist era (%Y %y %C +543) and %p in the language (ก่อนเที่ยง, SA, 上午, 午前); also %-d
+// %-m %-H %-I (no padding). Pass a translated pattern: tr("%b %-d, %Y at %H:%M").
 std::string strftime(std::string_view pattern, const std::tm& t);
 std::string monthName(int month0, bool abbreviated = false);
 std::string weekdayName(int wday0, bool abbreviated = false);   // 0 = Sunday

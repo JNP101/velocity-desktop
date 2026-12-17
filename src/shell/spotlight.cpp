@@ -343,7 +343,8 @@ std::vector<Shell::SpResult> Shell::computeSpotlightResults() const {
         for (int i = 0; i < (int)apps.size(); i++) {
             const auto& a = apps[i];
             int r = q.empty() ? 0 : rankOf(a.name, q);
-            if (r < 0 && !q.empty() && !a.nameTh.empty()) r = rankOf(a.nameTh, q);
+            for (const auto& n : a.nameIn)   // its names in the other languages
+                if (r < 0 && !q.empty() && !n.empty()) r = rankOf(n, q);
             // `search` (lower case): the English name first, then generic names, keywords, the Thai names
             if (r < 0 && !q.empty() && (rankOf(a.search, q) == 0 || (thaiQ && a.search.find(q) != std::string::npos)))
                 r = 3;

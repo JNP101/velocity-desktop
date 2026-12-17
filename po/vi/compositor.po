@@ -1,0 +1,46 @@
+# Velocity OS: vi (compositor). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/compositor/screenshot.cpp:254
+#: src/tools/screenshot.cpp:154
+msgid "Screenshot %Y-%m-%d at %H.%M.%S"
+msgstr "Ảnh chụp màn hình %Y-%m-%d lúc %H.%M.%S"
+
+#: src/compositor/screenshot.cpp:480
+msgid "Capture"
+msgstr "Chụp"
+
+
+#: src/compositor/spaces.cpp
+msgid "Desktop %1"
+msgstr "Màn hình nền %1"
+
+msgid "Screen Mode"
+msgstr "Chế độ màn hình"
+
+msgid "Screen Mode: only one screen is connected"
+msgstr "Chế độ màn hình: chỉ có một màn hình được kết nối"
+
+msgid "Display Settings…"
+msgstr "Cài đặt màn hình…"
+
+msgid "Main Display Only"
+msgstr "Chỉ màn hình chính"
+
+msgid "Extend"
+msgstr "Mở rộng"
+
+msgid "Other Screens Only"
+msgstr "Chỉ các màn hình khác"
+
+msgctxt "screen mode"
+msgid "Mirror"
+msgstr "Phản chiếu"
+
+msgid "Record"
+msgstr "Ghi"
+
+msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
+msgstr "Bản ghi màn hình %Y-%m-%d lúc %H.%M.%S"

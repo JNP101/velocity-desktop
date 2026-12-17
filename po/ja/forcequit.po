@@ -1,0 +1,25 @@
+# Velocity OS: ja (forcequit). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "If an app doesn't respond for a while, select its name and click Force Quit."
+msgstr "アプリがしばらく応答しない場合は、その名前を選択して「強制終了」をクリックしてください。"
+
+msgid "No apps are open"
+msgstr "開いているアプリはありません"
+
+msgid "Relaunch"
+msgstr "再度開く"
+
+msgid "You can open this window by pressing Option-Command-Esc."
+msgstr "Option-Command-Escを押すとこのウインドウを開けます。"
+
+msgid "Do you want to relaunch “%1”?"
+msgstr "「%1」を再度開きますか？"
+
+msgid "Do you want to force %1 app to quit?"
+msgstr "%1個のアプリを強制終了しますか？"
+
+msgid "Do you want to force %1 apps to quit?"
+msgstr "%1個のアプリを強制終了しますか？"

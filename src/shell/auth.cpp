@@ -332,8 +332,9 @@ void Shell::startPolkitAgent() {
     }
     // polkit translates the actions' messages for this locale: the user-interface language's
     const char* locale = getenv("LANG");
-    if (i18n::thai()) locale = "th_TH.UTF-8";
-    else if (locale && !strncmp(locale, "th", 2)) locale = "C";
+    i18n::Lang sys;
+    if (i18n::lang() != i18n::Lang::En) locale = i18n::locale(i18n::lang());
+    else if (locale && i18n::parse(locale, &sys) && sys != i18n::Lang::En) locale = "C";
     GVariant* r = g_dbus_connection_call_sync(
         bus, "org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority",
             "org.freedesktop.PolicyKit1.Authority",

@@ -1,0 +1,167 @@
+# Velocity OS: zh_CN (packages.po). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/packages/main.cpp:258
+#: src/apps/packages/main.cpp:776
+#: src/sphere/app.cpp:34
+msgid "Package Installer"
+msgstr "软件包安装器"
+
+#: src/apps/packages/main.cpp:302
+msgid "This computer can't install .deb packages: it doesn't use apt and dpkg."
+msgstr "本机无法安装 .deb 软件包：它不使用 apt 和 dpkg。"
+
+#: src/apps/packages/main.cpp:311
+msgid "This file isn't a package that can be installed, or it is damaged."
+msgstr "此文件不是可安装的软件包，或已损坏。"
+
+#: src/apps/packages/main.cpp:348
+msgid "This package is made for %1 computers, and this one is %2."
+msgstr "此软件包适用于 %1 电脑，而本机是 %2。"
+
+#: src/apps/packages/main.cpp:520
+msgid "Some of the software this package needs can't be installed."
+msgstr "无法安装此软件包所需的部分软件。"
+
+#: src/apps/packages/main.cpp:533
+msgid "Reinstall"
+msgstr "重新安装"
+
+#: src/apps/packages/main.cpp:534
+msgid "Upgrade"
+msgstr "升级"
+
+#: src/apps/packages/main.cpp:535
+msgid "Downgrade"
+msgstr "降级"
+
+#: src/apps/packages/main.cpp:554
+#: src/apps/packages/main.cpp:622
+msgid "Waiting for permission…"
+msgstr "正在等待授权…"
+
+#: src/apps/packages/main.cpp:604
+msgid "Downloading what it needs…"
+msgstr "正在下载所需内容…"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” was removed"
+msgstr "已移除“%1”"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” is installed"
+msgstr "已安装“%1”"
+
+#: src/apps/packages/main.cpp:647
+msgid "apt stopped with an error (exit status %1)."
+msgstr "apt 因出错而停止（退出状态 %1）。"
+
+#: src/apps/packages/main.cpp:784
+msgid "Open a .deb package to install it."
+msgstr "打开 .deb 软件包以安装。"
+
+#: src/apps/packages/main.cpp:785
+msgid "Double-click one in Files, or drag it onto this window."
+msgstr "在文件管理器中连按一个软件包，或将它拖到此窗口。"
+
+#: src/apps/packages/main.cpp:800
+msgid "Version %1"
+msgstr "版本 %1"
+
+#: src/apps/packages/main.cpp:806
+msgid "Removed"
+msgstr "已移除"
+
+#: src/apps/packages/main.cpp:806
+msgid "Installed"
+msgstr "已安装"
+
+#: src/apps/packages/main.cpp:811
+msgid "This version is installed"
+msgstr "已安装此版本"
+
+#: src/apps/packages/main.cpp:814
+msgid "Version %1 is installed: this one is newer"
+msgstr "已安装版本 %1：此版本较新"
+
+#: src/apps/packages/main.cpp:817
+msgid "A newer version (%1) is installed"
+msgstr "已安装更新的版本（%1）"
+
+#: src/apps/packages/main.cpp:868
+msgid "Package:"
+msgstr "软件包："
+
+#: src/apps/packages/main.cpp:869
+msgid "Version:"
+msgstr "版本："
+
+#: src/apps/packages/main.cpp:870
+msgid "Installed:"
+msgstr "已安装："
+
+#: src/apps/packages/main.cpp:871
+msgid "Architecture:"
+msgstr "架构："
+
+#: src/apps/packages/main.cpp:873
+msgid "Section:"
+msgstr "分类："
+
+#: src/apps/packages/main.cpp:874
+msgid "Maintainer:"
+msgstr "维护者："
+
+#: src/apps/packages/main.cpp:875
+msgid "Homepage:"
+msgstr "主页："
+
+#: src/apps/packages/main.cpp:879
+msgid "Also installs:"
+msgstr "同时安装："
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 package"
+msgstr "%1 个软件包"
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 packages"
+msgstr "%1 个软件包"
+
+#: src/apps/packages/main.cpp:884
+msgid "Removes:"
+msgstr "移除："
+
+#: src/apps/packages/main.cpp:886
+msgid "Needs:"
+msgstr "依赖："
+
+#: src/apps/packages/main.cpp:926
+msgid "Checking what it needs…"
+msgstr "正在检查所需内容…"
+
+msgid "Reading the package…"
+msgstr "正在读取软件包…"
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more package will be installed with it."
+msgstr "还将同时安装另外 %1 个软件包。"
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more packages will be installed with it."
+msgstr "还将同时安装另外 %1 个软件包。"
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” was removed."
+msgstr "已移除“%1”。"
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” is installed."
+msgstr "已安装“%1”。"
+
+#: src/apps/packages/main.cpp:1007
+msgid "The app is taken off this computer. Your own files and settings for it stay."
+msgstr "该应用将从本机移除。你为它保存的文件和设置会保留。"
+

@@ -1,0 +1,1218 @@
+# Velocity OS: vi (files). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/files/common.cpp:52
+msgid "Zero bytes"
+msgstr "0 byte"
+
+#: src/apps/files/info.cpp:40
+msgid "General:"
+msgstr "Chung:"
+
+#: src/apps/files/info.cpp:40
+msgid "More Info:"
+msgstr "Thông tin thêm:"
+
+#: src/apps/files/info.cpp:40
+msgid "Name & Extension:"
+msgstr "Tên & phần mở rộng:"
+
+#: src/apps/files/info.cpp:40
+msgid "Comments:"
+msgstr "Ghi chú:"
+
+#: src/apps/files/info.cpp:41
+msgid "Open with:"
+msgstr "Mở bằng:"
+
+#: src/apps/files/info.cpp:41
+msgid "Preview:"
+msgstr "Xem trước:"
+
+#: src/apps/files/info.cpp:41
+msgid "Sharing & Permissions:"
+msgstr "Chia sẻ & quyền:"
+
+#: src/apps/files/info.cpp:50
+msgid "Read & Write"
+msgstr "Đọc & ghi"
+
+#: src/apps/files/info.cpp:50
+msgid "Read only"
+msgstr "Chỉ đọc"
+
+#: src/apps/files/info.cpp:50
+msgid "Write only (Drop Box)"
+msgstr "Chỉ ghi (hộp nhận)"
+
+#: src/apps/files/info.cpp:50
+msgid "No Access"
+msgstr "Không có quyền truy cập"
+
+#: src/apps/files/info.cpp:99
+msgid "%1 Info"
+msgstr "Thông tin về %1"
+
+#: src/apps/files/info.cpp:172
+msgid "Comments can't be saved here (%1)."
+msgstr "Không thể lưu ghi chú ở đây (%1)."
+
+#: src/apps/files/info.cpp:238
+msgid "The item couldn't be changed: %1"
+msgstr "Không thể thay đổi mục này: %1"
+
+#: src/apps/files/info.cpp:246
+msgid "All documents of the kind “%1” now open with %2."
+msgstr "Từ giờ, mọi tài liệu thuộc loại “%1” sẽ mở bằng %2."
+
+#: src/apps/files/info.cpp:249
+msgid "The default couldn't be changed."
+msgstr "Không thể đổi ứng dụng mặc định."
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:350
+msgid "Kind:"
+msgstr "Loại:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:355
+#: src/apps/files/info.cpp:360
+msgid "Size:"
+msgstr "Kích thước:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:362
+msgid "Where:"
+msgstr "Vị trí:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:363
+msgid "Created:"
+msgstr "Ngày tạo:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:364
+msgid "Modified:"
+msgstr "Ngày sửa:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:372
+msgid "Dimensions:"
+msgstr "Kích thước ảnh:"
+
+#: src/apps/files/info.cpp:306
+#: src/apps/files/info.cpp:373
+msgid "Last opened:"
+msgstr "Mở lần cuối:"
+
+#: src/apps/files/info.cpp:317
+#: src/apps/files/main.cpp:905
+msgid "Modified: %1"
+msgstr "Ngày sửa: %1"
+
+#: src/apps/files/info.cpp:323
+msgid "Add Tags…"
+msgstr "Thêm thẻ…"
+
+#: src/apps/files/info.cpp:349
+msgid "Volume"
+msgstr "Volume"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 item"
+msgstr "%2 trên ổ đĩa cho %1 mục"
+
+#: src/apps/files/info.cpp:353
+msgid "%2 on disk for %1 items"
+msgstr "%2 trên ổ đĩa cho %1 mục"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 byte (%2 on disk)"
+msgstr "%1 byte (%2 trên ổ đĩa)"
+
+#: src/apps/files/info.cpp:360
+msgid "%1 bytes (%2 on disk)"
+msgstr "%1 byte (%2 trên ổ đĩa)"
+
+#: src/apps/files/info.cpp:366
+msgid "Stationery pad"
+msgstr "Mẫu tài liệu"
+
+#: src/apps/files/info.cpp:368
+msgid "Locked"
+msgstr "Đã khóa"
+
+#: src/apps/files/info.cpp:380
+msgid "Hide extension"
+msgstr "Ẩn phần mở rộng"
+
+#: src/apps/files/info.cpp:393
+#: src/apps/files/info.cpp:484
+#: src/apps/files/main.cpp:952
+msgid "%1 (default)"
+msgstr "%1 (mặc định)"
+
+#: src/apps/files/info.cpp:401
+msgid "Use this application to open all documents like this one."
+msgstr "Dùng ứng dụng này để mở mọi tài liệu như tài liệu này."
+
+#: src/apps/files/info.cpp:408
+msgid "Change All…"
+msgstr "Thay đổi tất cả…"
+
+#: src/apps/files/info.cpp:420
+msgid "You can read and write"
+msgstr "Bạn có thể đọc và ghi"
+
+#: src/apps/files/info.cpp:420
+msgid "You can only read"
+msgstr "Bạn chỉ có thể đọc"
+
+#: src/apps/files/info.cpp:420
+msgid "You have no access"
+msgstr "Bạn không có quyền truy cập"
+
+#: src/apps/files/info.cpp:428
+msgid "Privilege"
+msgstr "Quyền"
+
+#: src/apps/files/info.cpp:433
+msgid "%1 (Me)"
+msgstr "%1 (Tôi)"
+
+#: src/apps/files/info.cpp:437
+msgid "everyone"
+msgstr "mọi người"
+
+#: src/apps/files/main.cpp:49
+msgid "Favorites"
+msgstr "Mục ưa thích"
+
+#: src/apps/files/main.cpp:58
+msgid "Locations"
+msgstr "Vị trí"
+
+#: src/apps/files/main.cpp:292
+msgid "Choose a Folder"
+msgstr "Chọn thư mục"
+
+#: src/apps/files/main.cpp:444
+msgid "The name “%1” can't be used."
+msgstr "Không thể dùng tên “%1”."
+
+#: src/apps/files/main.cpp:454
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr "“%1” đã tồn tại. Bạn có muốn thay thế không?"
+
+#: src/apps/files/main.cpp:455
+msgid "A file with the same name already exists in “%1”. Replacing it will overwrite its current contents."
+msgstr "Đã có một tệp cùng tên trong “%1”. Thay thế sẽ ghi đè nội dung hiện tại của tệp đó."
+
+#: src/apps/files/main.cpp:492
+msgid "Save As:"
+msgstr "Lưu thành:"
+
+#: src/apps/files/main.cpp:539
+msgid "Choose"
+msgstr "Chọn"
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be moved."
+msgstr "Không thể di chuyển các mục."
+
+#: src/apps/files/main.cpp:658
+msgid "The items couldn't be copied."
+msgstr "Không thể sao chép các mục."
+
+#: src/apps/files/main.cpp:745
+msgid "“%1” can't be opened."
+msgstr "Không thể mở “%1”."
+
+#: src/apps/files/main.cpp:752
+msgid "“%1” is in the Trash."
+msgstr "“%1” đang ở trong Thùng rác."
+
+#: src/apps/files/main.cpp:752
+msgid "To use this item, first drag it out of the Trash (or use Put Back)."
+msgstr "Để dùng mục này, trước tiên hãy kéo nó ra khỏi Thùng rác (hoặc dùng Đặt lại chỗ cũ)."
+
+#: src/apps/files/main.cpp:758
+msgid "The document “%1” couldn't be opened."
+msgstr "Không thể mở tài liệu “%1”."
+
+#: src/apps/files/main.cpp:796
+msgid "“%1” can't be renamed."
+msgstr "Không thể đổi tên “%1”."
+
+#: src/apps/files/main.cpp:808
+#: src/apps/files/ops.cpp:87
+msgid "The folder couldn't be created."
+msgstr "Không thể tạo thư mục."
+
+#: src/apps/files/main.cpp:821
+#: src/apps/files/main.cpp:1571
+msgid "The items couldn't be moved to the Trash."
+msgstr "Không thể chuyển các mục vào Thùng rác."
+
+#: src/apps/files/main.cpp:830
+msgid "The item couldn't be put back."
+msgstr "Không thể đặt mục về lại chỗ cũ."
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/main.cpp:886
+#: src/apps/files/main.cpp:891
+msgid "Kind: %1"
+msgstr "Loại: %1"
+
+#: src/apps/files/main.cpp:879
+#: src/apps/files/ops.cpp:189
+msgid "Folder"
+msgstr "Thư mục"
+
+#: src/apps/files/main.cpp:880
+#: src/apps/files/main.cpp:896
+msgid "Contains: %1"
+msgstr "Chứa: %1"
+
+#: src/apps/files/main.cpp:881
+#: src/apps/files/main.cpp:900
+msgid "Where: %1"
+msgstr "Vị trí: %1"
+
+#: src/apps/files/main.cpp:882
+msgid "Available: %1"
+msgstr "Còn trống: %1"
+
+#: src/apps/files/main.cpp:887
+msgid "ID: %1"
+msgstr "ID: %1"
+
+#: src/apps/files/main.cpp:898
+msgid "Size: %1"
+msgstr "Kích thước: %1"
+
+#: src/apps/files/main.cpp:903
+msgid "Originally in: %1"
+msgstr "Vị trí cũ: %1"
+
+#: src/apps/files/main.cpp:906
+msgid "(and %1 more selected)"
+msgstr "(và %1 mục khác được chọn)"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste Item"
+msgstr "Dán mục"
+
+#: src/apps/files/main.cpp:939
+#: src/apps/files/main.cpp:1018
+msgid "Paste %1 Items"
+msgstr "Dán %1 mục"
+
+#: src/apps/files/main.cpp:950
+msgid "Open With"
+msgstr "Mở bằng"
+
+#: src/apps/files/main.cpp:957
+#: src/apps/files/main.cpp:1025
+msgid "Put Back"
+msgstr "Đặt lại chỗ cũ"
+
+#: src/apps/files/main.cpp:958
+#: src/apps/files/main.cpp:1025
+msgid "Move to Trash"
+msgstr "Chuyển vào Thùng rác"
+
+#: src/apps/files/main.cpp:960
+#: src/apps/files/main.cpp:978
+#: src/apps/files/main.cpp:1022
+msgid "Get Info"
+msgstr "Xem thông tin"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look “%1”"
+msgstr "Xem nhanh “%1”"
+
+#: src/apps/files/main.cpp:961
+msgid "Quick Look %1 Items"
+msgstr "Xem nhanh %1 mục"
+
+#: src/apps/files/main.cpp:964
+#: src/apps/files/main.cpp:1024
+msgid "Duplicate"
+msgstr "Nhân bản"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy “%1”"
+msgstr "Sao chép “%1”"
+
+#: src/apps/files/main.cpp:966
+msgid "Copy %1 Items"
+msgstr "Sao chép %1 mục"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut “%1”"
+msgstr "Cắt “%1”"
+
+#: src/apps/files/main.cpp:967
+msgid "Cut %1 Items"
+msgstr "Cắt %1 mục"
+
+#: src/apps/files/main.cpp:971
+#: src/apps/files/main.cpp:991
+#: src/apps/files/main.cpp:1021
+msgid "New Terminal at Folder"
+msgstr "Mở Terminal tại thư mục này"
+
+#: src/apps/files/main.cpp:975
+#: src/apps/files/main.cpp:1020
+msgid "New Folder"
+msgstr "Thư mục mới"
+
+#: src/apps/files/main.cpp:984
+msgid "Sort By"
+msgstr "Sắp xếp theo"
+
+#: src/apps/files/main.cpp:990
+#: src/apps/files/main.cpp:1037
+msgid "Show Hidden Files"
+msgstr "Hiện tệp ẩn"
+
+#: src/apps/files/main.cpp:1022
+msgid "Quick Look"
+msgstr "Xem nhanh"
+
+#: src/apps/files/main.cpp:1033
+msgid "Sort by Name"
+msgstr "Sắp xếp theo tên"
+
+#: src/apps/files/main.cpp:1034
+msgid "Sort by Date Modified"
+msgstr "Sắp xếp theo ngày sửa"
+
+#: src/apps/files/main.cpp:1035
+msgid "Sort by Size"
+msgstr "Sắp xếp theo kích thước"
+
+#: src/apps/files/main.cpp:1036
+msgid "Sort by Kind"
+msgstr "Sắp xếp theo loại"
+
+#: src/apps/files/main.cpp:1038
+msgid "Back"
+msgstr "Quay lại"
+
+#: src/apps/files/main.cpp:1038
+msgid "Forward"
+msgstr "Tiếp"
+
+#: src/apps/files/main.cpp:1039
+msgid "Enclosing Folder"
+msgstr "Thư mục cha"
+
+#: src/apps/files/main.cpp:1064
+msgid "The document couldn't be opened."
+msgstr "Không thể mở tài liệu."
+
+#: src/apps/files/main.cpp:1106
+msgid "Are you sure you want to permanently erase the item in the Trash?"
+msgstr "Bạn có chắc chắn muốn xóa vĩnh viễn mục trong Thùng rác không?"
+
+#: src/apps/files/main.cpp:1108
+msgid "You can't undo this action."
+msgstr "Bạn không thể hoàn tác thao tác này."
+
+#: src/apps/files/main.cpp:1111
+msgid "Some items couldn't be erased."
+msgstr "Không thể xóa một số mục."
+
+#: src/apps/files/main.cpp:1581
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be moved into itself."
+msgstr "Không thể di chuyển “%1” vào chính nó."
+
+#: src/apps/files/main.cpp:1582
+#: src/apps/files/ops.cpp:298
+msgid "“%1” can't be copied into itself."
+msgstr "Không thể sao chép “%1” vào chính nó."
+
+#: src/apps/files/main.cpp:1731
+msgid "Empty"
+msgstr "Dọn sạch"
+
+#: src/apps/files/main.cpp:1816
+msgid "The Trash is empty"
+msgstr "Thùng rác trống"
+
+#: src/apps/files/main.cpp:1816
+msgid "This folder is empty"
+msgstr "Thư mục này trống"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 item…"
+msgstr "Đang di chuyển %1 mục…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Moving %1 items…"
+msgstr "Đang di chuyển %1 mục…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 item…"
+msgstr "Đang sao chép %1 mục…"
+
+#: src/apps/files/main.cpp:1868
+msgid "Copying %1 items…"
+msgstr "Đang sao chép %1 mục…"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 item, %2 available"
+msgstr "%1 mục, còn trống %2"
+
+#: src/apps/files/main.cpp:1872
+msgid "%1 items, %2 available"
+msgstr "%1 mục, còn trống %2"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected, %3 available"
+msgstr "Đã chọn %1 trên %2 mục, còn trống %3"
+
+#: src/apps/files/main.cpp:1874
+msgid "%1 of %2 selected"
+msgstr "Đã chọn %1 trên %2 mục"
+
+#: src/apps/files/ops.cpp:57
+msgid "copy"
+msgstr "bản sao"
+
+#: src/apps/files/ops.cpp:75
+msgid "A name can't be empty."
+msgstr "Tên không được để trống."
+
+#: src/apps/files/ops.cpp:76
+msgid "The name “%1” is reserved by the system."
+msgstr "Tên “%1” được dành riêng cho hệ thống."
+
+#: src/apps/files/ops.cpp:77
+msgid "A name can't contain “/”."
+msgstr "Tên không được chứa “/”."
+
+#: src/apps/files/ops.cpp:78
+msgid "The name is too long."
+msgstr "Tên quá dài."
+
+#: src/apps/files/ops.cpp:85
+msgid "untitled folder"
+msgstr "thư mục không tiêu đề"
+
+#: src/apps/files/ops.cpp:101
+msgid "The name “%1” is already taken. Please choose a different name."
+msgstr "Tên “%1” đã được dùng. Vui lòng chọn tên khác."
+
+#: src/apps/files/ops.cpp:122
+msgid "“%1” can't be moved to the Trash: %2"
+msgstr "Không thể chuyển “%1” vào Thùng rác: %2"
+
+#: src/apps/files/ops.cpp:122
+msgid "unknown error"
+msgstr "lỗi không rõ"
+
+#: src/apps/files/ops.cpp:143
+msgid "Velocity OS doesn't know where “%1” came from."
+msgstr "Velocity OS không biết “%1” đến từ đâu."
+
+#: src/apps/files/ops.cpp:144
+msgid "An item named “%1” already exists in “%2”."
+msgstr "Một mục có tên “%1” đã tồn tại trong “%2”."
+
+#: src/apps/files/ops.cpp:192
+#: src/apps/files/ops.cpp:198
+msgid "Document"
+msgstr "Tài liệu"
+
+#: src/apps/files/ops.cpp:223
+msgid "The application couldn't be opened."
+msgstr "Không thể mở ứng dụng."
+
+#: src/apps/files/ops.cpp:236
+msgid "There is no application set to open the document “%1”."
+msgstr "Chưa có ứng dụng nào được đặt để mở tài liệu “%1”."
+
+#: src/apps/files/ops.cpp:266
+msgid "The application isn't installed any more."
+msgstr "Ứng dụng này không còn được cài đặt."
+
+#: src/apps/files/ops.cpp:308
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be moved: %2"
+msgstr "Không thể di chuyển “%1”: %2"
+
+#: src/apps/files/ops.cpp:320
+msgid "“%1” couldn't be copied: %2"
+msgstr "Không thể sao chép “%1”: %2"
+
+#: src/apps/files/quicklook.cpp:319
+msgid "(empty document)"
+msgstr "(tài liệu trống)"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Rendering the document…"
+msgstr "Đang hiển thị tài liệu…"
+
+#: src/apps/files/quicklook.cpp:324
+msgid "Loading the movie…"
+msgstr "Đang tải video…"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open in Files"
+msgstr "Mở trong Tệp"
+
+#: src/apps/files/quicklook.cpp:332
+msgid "Open with %1"
+msgstr "Mở bằng %1"
+
+#: src/apps/files/quicklook.cpp:399
+msgid "Last modified %1"
+msgstr "Sửa lần cuối %1"
+
+
+#. shown in Terminal after a program run from Files ends
+#: src/apps/files/main.cpp:789
+msgid "Process completed"
+msgstr "Tiến trình đã kết thúc"
+
+#: src/apps/files/main.cpp:794
+msgid "Terminal couldn't be opened."
+msgstr "Không thể mở Terminal."
+
+msgid "Connect to Server…"
+msgstr "Kết nối với máy chủ…"
+
+msgid "Looking for shared folders…"
+msgstr "Đang tìm thư mục chia sẻ…"
+
+msgid "Looking for computers…"
+msgstr "Đang tìm máy tính…"
+
+msgid "Couldn't list what this server shares"
+msgstr "Không thể liệt kê nội dung máy chủ này chia sẻ"
+
+msgid "No shared folders"
+msgstr "Không có thư mục chia sẻ"
+
+msgid "No computers found"
+msgstr "Không tìm thấy máy tính nào"
+
+msgid "Connect to a share by its address instead."
+msgstr "Thay vào đó, hãy kết nối tới thư mục chia sẻ bằng địa chỉ của nó."
+
+msgid "Computers and NAS that share files on this network show here (SMB, Bonjour, WS-Discovery)."
+msgstr "Máy tính và NAS chia sẻ tệp trên mạng này sẽ hiện ở đây (SMB, Bonjour, WS-Discovery)."
+
+msgid "Connecting to “%1”…"
+msgstr "Đang kết nối với “%1”…"
+
+msgid "There was a problem connecting to the server “%1”."
+msgstr "Đã xảy ra sự cố khi kết nối với máy chủ “%1”."
+
+msgid "The login was cancelled."
+msgstr "Đã hủy đăng nhập."
+
+msgid "Can't connect to that address"
+msgstr "Không thể kết nối tới địa chỉ đó"
+
+msgid "“%1” couldn't be disconnected."
+msgstr "Không thể ngắt kết nối “%1”."
+
+msgid "“%1” couldn't be ejected."
+msgstr "Không thể tháo “%1”."
+
+msgid "Connect to Server"
+msgstr "Kết nối với máy chủ"
+
+msgid "SMB, NFS, AFP, SFTP, FTP or WebDAV, such as smb://nas.local/share, nfs://server/export or sftp://user@host"
+msgstr "SMB, NFS, AFP, SFTP, FTP hoặc WebDAV, ví dụ smb://nas.local/share, nfs://server/export hoặc sftp://user@host"
+
+msgid "Recent Servers"
+msgstr "Máy chủ gần đây"
+
+msgid "Enter your name and password"
+msgstr "Nhập tên và mật khẩu của bạn"
+
+msgid "Guest"
+msgstr "Khách"
+
+msgid "Registered User"
+msgstr "Người dùng đã đăng ký"
+
+msgid "Name:"
+msgstr "Tên:"
+
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+msgid "Domain:"
+msgstr "Miền:"
+
+msgid "Remember this password"
+msgstr "Ghi nhớ mật khẩu này"
+
+msgid "Enter a server address, such as smb://nas.local/share."
+msgstr "Nhập địa chỉ máy chủ, ví dụ smb://nas.local/share."
+
+msgid "“%1” isn't a kind of server Files can connect to. Use SMB, NFS, AFP, SFTP, FTP or WebDAV."
+msgstr "“%1” không phải loại máy chủ mà Tệp có thể kết nối. Hãy dùng SMB, NFS, AFP, SFTP, FTP hoặc WebDAV."
+
+msgid "A server address has no spaces."
+msgstr "Địa chỉ máy chủ không được có dấu cách."
+
+msgid "The server couldn't be reached."
+msgstr "Không thể kết nối tới máy chủ."
+
+msgid "The server wasn't found. Check its name, and that this computer is on the same network."
+msgstr "Không tìm thấy máy chủ. Hãy kiểm tra tên của nó và đảm bảo máy tính này ở cùng mạng."
+
+msgid "The name or password isn't right, or this user isn't allowed on that share."
+msgstr "Tên hoặc mật khẩu không đúng, hoặc người dùng này không được phép truy cập thư mục chia sẻ đó."
+
+msgid "The server didn't answer."
+msgstr "Máy chủ không phản hồi."
+
+msgid "This kind of server isn't supported here: install GVFS's backends (gvfs-backends, gvfs-smb, gvfs-nfs...)."
+msgstr "Loại máy chủ này chưa được hỗ trợ ở đây: hãy cài các backend của GVFS (gvfs-backends, gvfs-smb, gvfs-nfs...)."
+
+msgid "The share is connected, but it can't be opened as a folder: GVFS's FUSE helper (gvfsd-fuse) isn't running."
+msgstr "Đã kết nối thư mục chia sẻ, nhưng không thể mở nó như một thư mục: trình trợ giúp FUSE của GVFS (gvfsd-fuse) không chạy."
+
+msgid "It isn't connected."
+msgstr "Chưa được kết nối."
+
+msgid "Shared Folder"
+msgstr "Thư mục chia sẻ"
+
+msgid "%1 Volume"
+msgstr "Volume %1"
+
+msgid "Delete Immediately…"
+msgstr "Xóa ngay…"
+
+msgid "Copy “%1” as Pathname"
+msgstr "Sao chép đường dẫn của “%1”"
+
+msgid "Copy as Pathname"
+msgstr "Sao chép đường dẫn"
+
+msgid "Move Item Here"
+msgstr "Di chuyển mục tới đây"
+
+msgid "Move Items Here"
+msgstr "Di chuyển các mục đến đây"
+
+msgid "as Columns"
+msgstr "Dạng cột"
+
+msgid "as Gallery"
+msgstr "Dạng bộ sưu tập"
+
+msgid "Library"
+msgstr "Thư viện"
+
+msgid "Are you sure you want to delete “%1”?"
+msgstr "Bạn có chắc chắn muốn xóa “%1” không?"
+
+msgid "Are you sure you want to delete these %1 items?"
+msgstr "Bạn có chắc chắn muốn xóa %1 mục này không?"
+
+msgid "This item will be deleted immediately. You can't undo this action."
+msgstr "Mục này sẽ bị xóa ngay lập tức. Bạn không thể hoàn tác thao tác này."
+
+msgid "These items will be deleted immediately. You can't undo this action."
+msgstr "Các mục này sẽ bị xóa ngay lập tức. Bạn không thể hoàn tác thao tác này."
+
+msgid "Some items couldn't be deleted."
+msgstr "Không thể xóa một số mục."
+
+msgid "Search:"
+msgstr "Tìm kiếm:"
+
+msgid "“%1”"
+msgstr "“%1”"
+
+msgid "Showing the first 2,000"
+msgstr "Đang hiện 2.000 mục đầu tiên"
+
+msgid "Empty folder"
+msgstr "Thư mục trống"
+
+msgid "Modified %1"
+msgstr "Đã sửa %1"
+
+msgid "“%1” is read-only"
+msgstr "“%1” ở chế độ chỉ đọc"
+
+msgid "Windows didn't shut down fully (it was hibernated, or Fast Startup is on), so this drive was opened read-only. Shut Windows down fully to change files on it."
+msgstr "Windows chưa tắt hẳn (máy đã ngủ đông hoặc Fast Startup đang bật), nên ổ đĩa này được mở ở chế độ chỉ đọc. Hãy tắt hẳn Windows để thay đổi tệp trên ổ này."
+#: src/apps/files/main.cpp:1078
+msgid "A folder named “%1” already exists in this location."
+msgstr "Đã có thư mục tên “%1” ở vị trí này."
+
+#: src/apps/files/main.cpp:1079
+msgid "An item named “%1” already exists in this location."
+msgstr "Đã có một mục tên “%1” ở vị trí này."
+
+#: src/apps/files/main.cpp:1081
+msgid "Replacing it moves the folder that's there, and everything in it, to the Trash."
+msgstr "Nếu thay thế, thư mục hiện có cùng mọi thứ bên trong sẽ được chuyển vào Thùng rác."
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're moving?"
+msgstr "Bạn có muốn thay thế bằng mục đang di chuyển không?"
+
+#: src/apps/files/main.cpp:1083
+msgid "Do you want to replace it with the one you're copying?"
+msgstr "Bạn có muốn thay thế bằng mục đang sao chép không?"
+
+#: src/apps/files/main.cpp:1085
+msgid "The one there is older (%1)."
+msgstr "Mục hiện có cũ hơn (%1)."
+
+#: src/apps/files/main.cpp:1086
+msgid "The one there is newer (%1)."
+msgstr "Mục hiện có mới hơn (%1)."
+
+#: src/apps/files/main.cpp:1087
+msgid "What's there goes to the Trash."
+msgstr "Mục hiện có sẽ được chuyển vào Thùng rác."
+
+#: src/apps/files/main.cpp:1089
+msgid "Stop"
+msgstr "Dừng"
+
+#: src/apps/files/main.cpp:1089
+msgid "Skip"
+msgstr "Bỏ qua"
+
+#: src/apps/files/main.cpp:1089
+msgid "Keep Both"
+msgstr "Giữ cả hai"
+
+#: src/apps/files/main.cpp:1091
+msgid "Apply to All"
+msgstr "Áp dụng cho tất cả"
+
+#: src/apps/files/main.cpp:1099
+msgid "A few seconds left"
+msgstr "Còn vài giây"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 second left"
+msgstr "Còn khoảng %1 giây"
+
+#: src/apps/files/main.cpp:1100
+msgid "About %1 seconds left"
+msgstr "Còn khoảng %1 giây"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minute left"
+msgstr "Còn khoảng %1 phút"
+
+#: src/apps/files/main.cpp:1101
+msgid "About %1 minutes left"
+msgstr "Còn khoảng %1 phút"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hour left"
+msgstr "Còn khoảng %1 giờ"
+
+#: src/apps/files/main.cpp:1102
+msgid "About %1 hours left"
+msgstr "Còn khoảng %1 giờ"
+
+#: src/apps/files/main.cpp:1131
+msgid "Moving “%1” to “%2”"
+msgstr "Đang di chuyển “%1” đến “%2”"
+
+#: src/apps/files/main.cpp:1131
+msgid "Copying “%1” to “%2”"
+msgstr "Đang sao chép “%1” đến “%2”"
+
+#: src/apps/files/main.cpp:1132
+msgid "Moving %1 items to “%2”"
+msgstr "Đang di chuyển %1 mục đến “%2”"
+
+#: src/apps/files/main.cpp:1132
+msgid "Copying %1 items to “%2”"
+msgstr "Đang sao chép %1 mục đến “%2”"
+
+#: src/apps/files/main.cpp:1142
+msgid "Waiting for your answer…"
+msgstr "Đang chờ bạn trả lời…"
+
+#: src/apps/files/main.cpp:1145
+msgid "%1 of %2 items"
+msgstr "%1 trên %2 mục"
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be redone."
+msgstr "Không thể làm lại thao tác."
+
+#: src/apps/files/main.cpp:1190
+msgid "The action couldn't be undone."
+msgstr "Không thể hoàn tác thao tác."
+
+#: src/apps/files/main.cpp:1694
+msgid "Invert Selection"
+msgstr "Đảo vùng chọn"
+
+#: src/apps/files/ops.cpp:493
+msgid "“%1”: %2"
+msgstr "“%1”: %2"
+
+#: src/apps/files/ops.cpp:575
+msgid "“%1” couldn't be replaced: %2"
+msgstr "Không thể thay thế “%1”: %2"
+
+#: src/apps/files/undo.cpp:136
+msgid "“%1” isn't in the Trash any more."
+msgstr "“%1” không còn trong Thùng rác."
+
+#: src/apps/files/undo.cpp:165
+msgid "“%1” couldn't be found."
+msgstr "Không tìm thấy “%1”."
+
+#: src/apps/files/undo.cpp:238
+msgid "Redo Rename"
+msgstr "Làm lại đổi tên"
+
+#: src/apps/files/undo.cpp:238
+msgid "Undo Rename"
+msgstr "Hoàn tác đổi tên"
+
+#: src/apps/files/undo.cpp:239
+msgid "Redo New Folder"
+msgstr "Làm lại tạo thư mục mới"
+
+#: src/apps/files/undo.cpp:239
+msgid "Undo New Folder"
+msgstr "Hoàn tác tạo thư mục mới"
+
+#: src/apps/files/undo.cpp:240
+msgid "Redo Move to Trash"
+msgstr "Làm lại chuyển vào Thùng rác"
+
+#: src/apps/files/undo.cpp:240
+msgid "Undo Move to Trash"
+msgstr "Hoàn tác chuyển vào Thùng rác"
+
+#: src/apps/files/undo.cpp:241
+msgid "Redo Put Back"
+msgstr "Làm lại đặt lại chỗ cũ"
+
+#: src/apps/files/undo.cpp:241
+msgid "Undo Put Back"
+msgstr "Hoàn tác đặt lại chỗ cũ"
+
+#: src/apps/files/undo.cpp:242
+msgid "Redo Duplicate"
+msgstr "Làm lại nhân bản"
+
+#: src/apps/files/undo.cpp:242
+msgid "Undo Duplicate"
+msgstr "Hoàn tác nhân bản"
+
+#: src/apps/files/undo.cpp:244
+msgid "Redo Move of “%1”"
+msgstr "Làm lại di chuyển “%1”"
+
+#: src/apps/files/undo.cpp:244
+msgid "Undo Move of “%1”"
+msgstr "Hoàn tác di chuyển “%1”"
+
+#: src/apps/files/undo.cpp:245
+msgid "Redo Move of %1 Items"
+msgstr "Làm lại di chuyển %1 mục"
+
+#: src/apps/files/undo.cpp:245
+msgid "Undo Move of %1 Items"
+msgstr "Hoàn tác di chuyển %1 mục"
+
+#: src/apps/files/undo.cpp:247
+msgid "Redo Copy of “%1”"
+msgstr "Làm lại sao chép “%1”"
+
+#: src/apps/files/undo.cpp:247
+msgid "Undo Copy of “%1”"
+msgstr "Hoàn tác sao chép “%1”"
+
+#: src/apps/files/undo.cpp:248
+msgid "Redo Copy of %1 Items"
+msgstr "Làm lại sao chép %1 mục"
+
+#: src/apps/files/undo.cpp:248
+msgid "Undo Copy of %1 Items"
+msgstr "Hoàn tác sao chép %1 mục"
+
+#: src/apps/files/common.cpp:126
+#: src/apps/files/main.cpp:69
+#: src/apps/files/main.cpp:1806
+msgid "This Computer"
+msgstr "Máy này"
+
+#: src/apps/files/main.cpp:3133
+msgid "“%1”: %2 available of %3"
+msgstr "“%1”: còn trống %2 trên %3"
+
+#: src/apps/files/ops.cpp:259
+msgid "Local Disk"
+msgstr "Ổ đĩa cục bộ"
+
+#: src/apps/files/ops.cpp:260
+msgid "Removable Disk"
+msgstr "Ổ đĩa rời"
+
+#: src/apps/files/ops.cpp:261
+msgid "Network Drive"
+msgstr "Ổ đĩa mạng"
+
+#: src/apps/files/quicklook.cpp:460
+msgid "Loading…"
+msgstr "Đang tải…"
+
+#: src/apps/files/quicklook.cpp:771
+msgid "No sound output"
+msgstr "Không có đầu ra âm thanh"
+
+#: src/apps/files/main.cpp:1629
+msgid "%1 alias"
+msgstr "%1 bí danh"
+
+#: src/apps/files/main.cpp:1641
+msgid "The alias couldn't be made."
+msgstr "Không thể tạo bí danh."
+
+#: src/apps/files/main.cpp:1660
+msgid "The alias “%1” can't be opened because the original item can't be found."
+msgstr "Không thể mở bí danh “%1” vì không tìm thấy mục gốc."
+
+#: src/apps/files/main.cpp:1661
+msgid "It points to %1, which isn't there now: it was moved, renamed or deleted, or is on a disk that isn't connected."
+msgstr "Nó trỏ đến %1, nhưng mục này hiện không còn ở đó: nó đã bị di chuyển, đổi tên hoặc xóa, hoặc nằm trên một ổ đĩa chưa được kết nối."
+
+#: src/apps/files/main.cpp:1663
+msgid "Delete Alias"
+msgstr "Xóa bí danh"
+
+#: src/apps/files/main.cpp:1798
+#: src/apps/files/main.cpp:1880
+msgid "Make Alias"
+msgstr "Tạo bí danh"
+
+#: src/apps/files/main.cpp:1802
+#: src/apps/files/main.cpp:1881
+msgid "Show Original"
+msgstr "Hiện bản gốc"
+
+#: src/apps/files/common.cpp:115
+msgid "Alias"
+msgstr "Bí danh"
+
+#: src/apps/files/info.cpp:365
+msgid "Original:"
+msgstr "Bản gốc:"
+
+#: src/apps/files/info.cpp:365
+msgid "%1 (can't be found)"
+msgstr "%1 (không tìm thấy)"
+
+#: src/apps/files/undo.cpp:243
+msgid "Redo Make Alias"
+msgstr "Làm lại tạo bí danh"
+
+#: src/apps/files/undo.cpp:243
+msgid "Undo Make Alias"
+msgstr "Hoàn tác tạo bí danh"
+
+
+#: src/apps/files/main.cpp src/apps/files/archive.cpp (archives)
+msgid "Expand “%1”"
+msgstr "Giải nén “%1”"
+
+msgid "Expand %1 Archives"
+msgstr "Giải nén %1 tệp nén"
+
+msgid "Compress “%1”"
+msgstr "Nén “%1”"
+
+msgid "Compress %1 Items"
+msgstr "Nén %1 mục"
+
+msgid "Compress"
+msgstr "Nén"
+
+msgid "Expanding “%1”"
+msgstr "Đang giải nén “%1”"
+
+msgid "Compressing “%1”"
+msgstr "Đang nén “%1”"
+
+msgid "Compressing %1 items"
+msgstr "Đang nén %1 mục"
+
+msgid "Expanding…"
+msgstr "Đang giải nén…"
+
+msgid "Compressing…"
+msgstr "Đang nén…"
+
+msgid "The archive couldn't be expanded."
+msgstr "Không thể giải nén tệp nén."
+
+msgid "The items couldn't be compressed."
+msgstr "Không thể nén các mục."
+
+msgid "Undo Expand"
+msgstr "Hoàn tác giải nén"
+
+msgid "Redo Expand"
+msgstr "Làm lại giải nén"
+
+msgid "Undo Compress"
+msgstr "Hoàn tác nén"
+
+msgid "Redo Compress"
+msgstr "Làm lại nén"
+
+msgid "Archive"
+msgstr "Tệp nén"
+
+msgid "expanded"
+msgstr "đã giải nén"
+
+msgid "Archives can't be opened: libarchive isn't installed."
+msgstr "Không thể mở tệp nén: chưa cài libarchive."
+
+msgid "Archives can't be made: libarchive isn't installed."
+msgstr "Không thể tạo tệp nén: chưa cài libarchive."
+
+msgid "“%1” couldn't be expanded: %2"
+msgstr "Không thể giải nén “%1”: %2"
+
+msgid "It isn't an archive Files can open."
+msgstr "Đây không phải tệp nén mà Tệp có thể mở."
+
+msgid "The archive is protected by a password."
+msgstr "Tệp nén được bảo vệ bằng mật khẩu."
+
+msgid "The archive is damaged."
+msgstr "Tệp nén bị hỏng."
+
+msgid "“%1” is empty."
+msgstr "“%1” trống."
+
+# Quick Look: Markdown callouts and the label under text
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "Tip"
+msgstr "Mẹo"
+
+msgid "Important"
+msgstr "Quan trọng"
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgid "Caution"
+msgstr "Thận trọng"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Plain Text"
+msgstr "Văn bản thuần"
+
+msgid "only the start is shown"
+msgstr "chỉ hiện phần đầu"
+
+msgid "%1 line"
+msgstr "%1 dòng"
+
+msgid "%1 lines"
+msgstr "%1 dòng"
+
+# Files ▸ Settings… (prefs.cpp)
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+msgid "New windows open"
+msgstr "Cửa sổ mới mở tại"
+
+msgid "Reopen windows from last time"
+msgstr "Mở lại các cửa sổ từ lần trước"
+
+msgid "When Files opens from the Dock, the windows open when it quit come back."
+msgstr "Khi mở Tệp từ Dock, các cửa sổ đang mở lúc thoát sẽ được mở lại."
+
+msgid "When searching, look in"
+msgstr "Khi tìm kiếm, tìm trong"
+
+msgid "The Current Folder"
+msgstr "Thư mục hiện tại"
+
+msgid "Hidden places can still be opened from the Go menu."
+msgstr "Các vị trí bị ẩn vẫn có thể mở từ menu Đi."
+
+msgid "System Disk"
+msgstr "Ổ đĩa hệ thống"
+
+msgid "Other Disks"
+msgstr "Ổ đĩa khác"
+
+msgid "Servers"
+msgstr "Máy chủ"
+
+msgid "Sorting"
+msgstr "Sắp xếp"
+
+msgid "Keep folders on top"
+msgstr "Giữ thư mục ở trên cùng"
+
+msgid "When Sorting by Name"
+msgstr "Khi sắp xếp theo tên"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Ask before emptying the Trash"
+msgstr "Hỏi trước khi dọn sạch Thùng rác"
+
+msgid "Emptying the Trash erases its items for good."
+msgstr "Dọn sạch Thùng rác sẽ xóa vĩnh viễn các mục trong đó."
+
+msgid "“%1” is in use."
+msgstr "“%1” đang được sử dụng."
+
+msgid "These %1 items are in use."
+msgstr "%1 mục này đang được sử dụng."
+
+msgid "%1 of these items are in use."
+msgstr "%1 trong số các mục này đang được sử dụng."
+
+msgid "%1 has “%2” open (process %3)."
+msgstr "%1 đang mở “%2” (tiến trình %3)."
+
+msgid "%1 is working in “%2” (process %3)."
+msgstr "%1 đang làm việc trong “%2” (tiến trình %3)."
+
+msgid "%1 is running from “%2” (process %3)."
+msgstr "%1 đang chạy từ “%2” (tiến trình %3)."
+
+msgid "%1 has “%2” open."
+msgstr "%1 đang mở “%2”."
+
+msgid "…and %1 more."
+msgstr "…và %1 mục khác."
+
+msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
+msgstr "Chưa có gì bị thay đổi. Hãy đóng nó trong chương trình đang dùng (hoặc thoát chương trình đó), rồi thử lại."

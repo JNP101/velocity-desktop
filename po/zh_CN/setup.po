@@ -1,0 +1,85 @@
+# Velocity OS: zh_CN (setup). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Setup Assistant"
+msgstr "设置助理"
+
+msgid "Get Started"
+msgstr "开始使用"
+
+msgid "Select Your Language"
+msgstr "选择你的语言"
+
+msgid "Menus, apps and messages use it."
+msgstr "菜单、应用和信息都会使用它。"
+
+msgid "Select Your Country or Region"
+msgstr "选择你的国家或地区"
+
+msgid "Dates, times, numbers and money are written its way."
+msgstr "日期、时间、数字和货币将按该地区的方式书写。"
+
+msgid "Make Velocity OS work for you. You can change these, and more, in System Settings."
+msgstr "让 Velocity OS 适合你。你可以在系统设置中更改这些以及更多选项。"
+
+msgid "Data & Privacy"
+msgstr "数据与隐私"
+
+msgid "Velocity OS is designed to protect your information."
+msgstr "Velocity OS 旨在保护你的信息。"
+
+msgid "Written and Spoken Languages"
+msgstr "书面和口头语言"
+
+msgid "The keyboard layouts you type with. Switch between them with Super+Space."
+msgstr "你用来输入的键盘布局。使用 Super+Space 在它们之间切换。"
+
+msgid "Select Your Time Zone"
+msgstr "选择你的时区"
+
+msgid "Click your area on the map, or search for a city."
+msgstr "在地图上点按你所在的区域，或搜索城市。"
+
+msgid "Choose Your Look"
+msgstr "选择你的外观"
+
+msgid "Select an appearance. You can change it later in System Settings."
+msgstr "选择一种外观。你以后可以在系统设置中更改。"
+
+msgid "Your computer is ready. Everything you chose is in System Settings, if you change your mind."
+msgstr "你的电脑已准备就绪。如果你改变主意，所选的一切都可以在系统设置中找到。"
+
+msgid "Fewer moving effects on the screen."
+msgstr "减少屏幕上的动态效果。"
+
+msgid "Stronger edges and colors."
+msgstr "边缘和颜色更鲜明。"
+
+msgid "Larger text"
+msgstr "更大的文字"
+
+msgid "Text a quarter bigger everywhere."
+msgstr "所有文字都放大四分之一。"
+
+msgid "Your files stay on this computer"
+msgstr "你的文件保留在这台电脑上"
+
+msgid "Velocity OS doesn't send your documents, photos or messages anywhere."
+msgstr "Velocity OS 不会将你的文稿、照片或信息发送到任何地方。"
+
+msgid "No analytics"
+msgstr "没有分析数据收集"
+
+msgid "Nothing about how you use the computer is collected or shared."
+msgstr "不会收集或共享任何有关你如何使用电脑的信息。"
+
+msgid "You choose what apps can use"
+msgstr "由你决定应用可以使用什么"
+
+msgid "Apps ask before they use the camera, microphone or your files. Privacy & Security has the list."
+msgstr "应用在使用摄像头、麦克风或你的文件之前会先询问。列表位于“隐私与安全性”中。"
+
+msgid "Used when you log in"
+msgstr "登录时使用"

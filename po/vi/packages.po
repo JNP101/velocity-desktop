@@ -1,0 +1,167 @@
+# Velocity OS: vi (packages.po). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/packages/main.cpp:258
+#: src/apps/packages/main.cpp:776
+#: src/sphere/app.cpp:34
+msgid "Package Installer"
+msgstr "Trình cài đặt gói"
+
+#: src/apps/packages/main.cpp:302
+msgid "This computer can't install .deb packages: it doesn't use apt and dpkg."
+msgstr "Máy này không thể cài đặt gói .deb: máy không dùng apt và dpkg."
+
+#: src/apps/packages/main.cpp:311
+msgid "This file isn't a package that can be installed, or it is damaged."
+msgstr "Tệp này không phải là gói có thể cài đặt, hoặc đã bị hỏng."
+
+#: src/apps/packages/main.cpp:348
+msgid "This package is made for %1 computers, and this one is %2."
+msgstr "Gói này dành cho máy %1, còn máy này là %2."
+
+#: src/apps/packages/main.cpp:520
+msgid "Some of the software this package needs can't be installed."
+msgstr "Không thể cài đặt một số phần mềm mà gói này cần."
+
+#: src/apps/packages/main.cpp:533
+msgid "Reinstall"
+msgstr "Cài đặt lại"
+
+#: src/apps/packages/main.cpp:534
+msgid "Upgrade"
+msgstr "Nâng cấp"
+
+#: src/apps/packages/main.cpp:535
+msgid "Downgrade"
+msgstr "Hạ cấp"
+
+#: src/apps/packages/main.cpp:554
+#: src/apps/packages/main.cpp:622
+msgid "Waiting for permission…"
+msgstr "Đang chờ cấp quyền…"
+
+#: src/apps/packages/main.cpp:604
+msgid "Downloading what it needs…"
+msgstr "Đang tải về các thành phần cần thiết…"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” was removed"
+msgstr "Đã gỡ bỏ “%1”"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” is installed"
+msgstr "Đã cài đặt “%1”"
+
+#: src/apps/packages/main.cpp:647
+msgid "apt stopped with an error (exit status %1)."
+msgstr "apt đã dừng do lỗi (mã thoát %1)."
+
+#: src/apps/packages/main.cpp:784
+msgid "Open a .deb package to install it."
+msgstr "Mở một gói .deb để cài đặt."
+
+#: src/apps/packages/main.cpp:785
+msgid "Double-click one in Files, or drag it onto this window."
+msgstr "Nhấp đúp vào một gói trong Tệp, hoặc kéo nó vào cửa sổ này."
+
+#: src/apps/packages/main.cpp:800
+msgid "Version %1"
+msgstr "Phiên bản %1"
+
+#: src/apps/packages/main.cpp:806
+msgid "Removed"
+msgstr "Đã gỡ bỏ"
+
+#: src/apps/packages/main.cpp:806
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+#: src/apps/packages/main.cpp:811
+msgid "This version is installed"
+msgstr "Phiên bản này đã được cài đặt"
+
+#: src/apps/packages/main.cpp:814
+msgid "Version %1 is installed: this one is newer"
+msgstr "Đã cài phiên bản %1: bản này mới hơn"
+
+#: src/apps/packages/main.cpp:817
+msgid "A newer version (%1) is installed"
+msgstr "Đã cài một phiên bản mới hơn (%1)"
+
+#: src/apps/packages/main.cpp:868
+msgid "Package:"
+msgstr "Gói:"
+
+#: src/apps/packages/main.cpp:869
+msgid "Version:"
+msgstr "Phiên bản:"
+
+#: src/apps/packages/main.cpp:870
+msgid "Installed:"
+msgstr "Đã cài:"
+
+#: src/apps/packages/main.cpp:871
+msgid "Architecture:"
+msgstr "Kiến trúc:"
+
+#: src/apps/packages/main.cpp:873
+msgid "Section:"
+msgstr "Mục:"
+
+#: src/apps/packages/main.cpp:874
+msgid "Maintainer:"
+msgstr "Người bảo trì:"
+
+#: src/apps/packages/main.cpp:875
+msgid "Homepage:"
+msgstr "Trang chủ:"
+
+#: src/apps/packages/main.cpp:879
+msgid "Also installs:"
+msgstr "Cài thêm:"
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 package"
+msgstr "%1 gói"
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 packages"
+msgstr "%1 gói"
+
+#: src/apps/packages/main.cpp:884
+msgid "Removes:"
+msgstr "Gỡ bỏ:"
+
+#: src/apps/packages/main.cpp:886
+msgid "Needs:"
+msgstr "Cần:"
+
+#: src/apps/packages/main.cpp:926
+msgid "Checking what it needs…"
+msgstr "Đang kiểm tra các thành phần cần thiết…"
+
+msgid "Reading the package…"
+msgstr "Đang đọc gói…"
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more package will be installed with it."
+msgstr "Sẽ cài thêm %1 gói khác cùng với gói này."
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more packages will be installed with it."
+msgstr "Sẽ cài thêm %1 gói khác cùng với gói này."
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” was removed."
+msgstr "Đã gỡ bỏ “%1”."
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” is installed."
+msgstr "Đã cài đặt “%1”."
+
+#: src/apps/packages/main.cpp:1007
+msgid "The app is taken off this computer. Your own files and settings for it stay."
+msgstr "Ứng dụng sẽ được gỡ khỏi máy này. Các tệp và cài đặt riêng của bạn cho ứng dụng vẫn được giữ lại."
+

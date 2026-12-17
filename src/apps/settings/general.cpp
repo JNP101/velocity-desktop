@@ -330,7 +330,7 @@ Page SystemSettings::downloadServer() {
     auto ordinal = [](int i) {
         int n = i + 1;
         if (n == 1) return tr("First");
-        if (i18n::thai()) return trf("No. %1", n);   // ลำดับที่ 2
+        if (i18n::lang() != i18n::Lang::En) return trf("No. %1", n);   // ลำดับที่ 2, 第 2 ...
         static const char* sfx[] = {"th", "st", "nd", "rd"};
         int k = n % 100 >= 11 && n % 100 <= 13 ? 0 : n % 10 <= 3 ? n % 10 : 0;
         return std::to_string(n) + sfx[k];

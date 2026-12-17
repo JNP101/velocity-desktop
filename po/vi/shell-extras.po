@@ -1,0 +1,316 @@
+# Velocity OS: vi (shell-extras). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/activity/main.cpp:31
+#: src/apps/settings/main.cpp:234
+#: src/shell/spotlight.cpp:53
+msgid "Network"
+msgstr "Mạng"
+
+#: src/apps/activity/main.cpp:821
+#: src/shell/launchpad.cpp:274
+#: src/shell/spotlight.cpp:618
+msgid "No Results"
+msgstr "Không có kết quả"
+
+#: src/apps/settings/appaccess.cpp:84
+#: src/apps/settings/main.cpp:243
+#: src/shell/spotlight.cpp:62
+msgid "Notifications"
+msgstr "Thông báo"
+
+#: src/apps/settings/main.cpp:232
+#: src/shell/spotlight.cpp:51
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/apps/settings/main.cpp:233
+#: src/shell/spotlight.cpp:52
+#: src/shell/topbar.cpp:382
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/apps/settings/main.cpp:235
+#: src/shell/spotlight.cpp:54
+#: src/shell/topbar.cpp:409
+msgid "Battery"
+msgstr "Pin"
+
+#: src/apps/settings/main.cpp:236
+#: src/shell/spotlight.cpp:55
+msgid "General"
+msgstr "Chung"
+
+#: src/apps/settings/main.cpp:237
+#: src/shell/spotlight.cpp:56
+msgid "Accessibility"
+msgstr "Trợ năng"
+
+#: src/apps/settings/main.cpp:238
+#: src/shell/spotlight.cpp:57
+msgid "Appearance"
+msgstr "Giao diện"
+
+#: src/apps/settings/main.cpp:239
+#: src/shell/spotlight.cpp:58
+#: src/shell/spotlight.cpp:79
+msgid "Control Center"
+msgstr "Trung tâm điều khiển"
+
+#: src/apps/settings/main.cpp:240
+#: src/shell/spotlight.cpp:59
+msgid "Desktop & Dock"
+msgstr "Màn hình nền & Dock"
+
+#: src/apps/settings/main.cpp:241
+#: src/shell/spotlight.cpp:60
+msgid "Displays"
+msgstr "Màn hình"
+
+#: src/apps/settings/main.cpp:242
+#: src/shell/spotlight.cpp:61
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+#: src/apps/settings/main.cpp:244
+#: src/shell/shell.cpp:1551
+#: src/shell/shell.cpp:1706
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: src/apps/settings/main.cpp:245
+#: src/shell/shell.cpp:1668
+#: src/shell/spotlight.cpp:64
+msgid "Focus"
+msgstr "Tập trung"
+
+#: src/apps/settings/main.cpp:246
+#: src/shell/spotlight.cpp:65
+#: src/shell/topbar.cpp:130
+msgid "Lock Screen"
+msgstr "Khóa màn hình"
+
+#: src/apps/settings/main.cpp:247
+#: src/shell/spotlight.cpp:66
+msgid "Privacy & Security"
+msgstr "Quyền riêng tư & Bảo mật"
+
+#: src/apps/settings/main.cpp:248
+#: src/shell/spotlight.cpp:67
+msgid "Users & Groups"
+msgstr "Người dùng & Nhóm"
+
+#: src/apps/settings/main.cpp:249
+#: src/shell/spotlight.cpp:68
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+#: src/apps/settings/main.cpp:250
+#: src/shell/spotlight.cpp:69
+msgid "Mouse"
+msgstr "Chuột"
+
+#: src/apps/settings/main.cpp:251
+#: src/shell/spotlight.cpp:70
+msgid "Trackpad"
+msgstr "Bàn di chuột"
+
+#: src/apps/settings/main.cpp:252
+#: src/shell/spotlight.cpp:71
+msgid "Printers & Scanners"
+msgstr "Máy in & Máy quét"
+
+#: src/shell/access.cpp:101
+msgid "Allow “%1” to connect?"
+msgstr "Cho phép “%1” kết nối?"
+
+#: src/shell/access.cpp:103
+msgid "A disk was connected. Allow Files and your apps to open it?"
+msgstr "Một ổ đĩa vừa được kết nối. Cho phép Tệp và các ứng dụng của bạn mở nó?"
+
+#: src/shell/access.cpp:104
+msgid "“%1” was connected. Allow Files and your apps to open it?"
+msgstr "“%1” vừa được kết nối. Cho phép Tệp và các ứng dụng của bạn mở nó?"
+
+#: src/shell/access.cpp:105
+msgid "Only allow disks you know. It will open by itself next time."
+msgstr "Chỉ cho phép những ổ đĩa bạn biết. Lần sau nó sẽ tự mở."
+
+#: src/shell/access.cpp:171
+#: src/shell/screenshare.cpp:148
+#: src/shell/screenshare.cpp:222
+msgid "An app"
+msgstr "Một ứng dụng"
+
+#: src/shell/access.cpp:172
+msgid "Allow “%1” access?"
+msgstr "Cho phép “%1” truy cập?"
+
+#: src/shell/access.cpp:286
+msgid "+%1 more"
+msgstr "+%1 mục khác"
+
+#: src/shell/access.cpp:348
+msgid "Connected. It's in Files now."
+msgstr "Đã kết nối. Ổ đĩa hiện có trong Tệp."
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk: %1"
+msgstr "Không thể mở ổ đĩa: %1"
+
+#: src/shell/access.cpp:351
+msgid "Couldn't open the disk."
+msgstr "Không thể mở ổ đĩa."
+
+#: src/shell/appmenus.cpp:841
+#: src/shell/appmenus.cpp:873
+#: src/shell/spotlight.cpp:294
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: src/shell/appmenus.cpp:1085
+#: src/shell/appmenus.cpp:1085
+msgid "Open…"
+msgstr "Mở…"
+
+#: src/shell/appmenus.cpp:1088
+msgid "Save As…"
+msgstr "Lưu thành…"
+
+#: src/shell/appmenus.cpp:1089
+msgid "Print…"
+msgstr "In…"
+
+#: src/shell/appmenus.cpp:1122
+msgid "Find…"
+msgstr "Tìm…"
+
+#: src/shell/appmenus.cpp:1128
+msgid "Reload"
+msgstr "Tải lại"
+
+#: src/shell/appmenus.cpp:1131
+msgid "Zoom In"
+msgstr "Phóng to"
+
+#: src/shell/appmenus.cpp:1132
+msgid "Zoom Out"
+msgstr "Thu nhỏ"
+
+#: src/shell/appmenus.cpp:1133
+msgid "Actual Size"
+msgstr "Kích thước thực"
+
+#: src/shell/appmenus.cpp:1144
+msgid "Unzoom"
+msgstr "Bỏ thu phóng"
+
+#: src/shell/appmenus.cpp:1149
+msgid "Bring All to Front"
+msgstr "Đưa tất cả ra trước"
+
+#: src/shell/appmenus.cpp:1179
+#: src/shell/appmenus.cpp:1180
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+#: src/shell/auth.cpp:244
+msgid "Authentication Required"
+msgstr "Cần xác thực"
+
+#: src/shell/auth.cpp:245
+msgid "An application wants to make changes. Enter your password to allow this."
+msgstr "Một ứng dụng muốn thực hiện thay đổi. Hãy nhập mật khẩu để cho phép."
+
+#: src/shell/auth.cpp:280
+msgid "Incorrect password. Try again."
+msgstr "Mật khẩu không đúng. Hãy thử lại."
+
+#: src/shell/auth.cpp:346
+msgid "Administrator Password"
+msgstr "Mật khẩu quản trị viên"
+
+#: src/shell/auth.cpp:349
+msgid "A command in Terminal needs your password to make changes."
+msgstr "Một lệnh trong Terminal cần mật khẩu của bạn để thực hiện thay đổi."
+
+#: src/shell/screenshare.cpp:43
+msgid "Built-in Display"
+msgstr "Màn hình tích hợp"
+
+#: src/shell/screenshare.cpp:44
+#: src/shell/shell.cpp:1705
+msgid "Display"
+msgstr "Màn hình"
+
+#: src/shell/screenshare.cpp:56
+msgid "Untitled Window"
+msgstr "Cửa sổ không tiêu đề"
+
+#: src/shell/screenshare.cpp:256
+msgid "Install xdg-desktop-portal-wlr, then log in again."
+msgstr "Hãy cài đặt xdg-desktop-portal-wlr, rồi đăng nhập lại."
+
+#: src/shell/spotlight.cpp:45
+#: src/shell/spotlight.cpp:335
+msgid "Actions"
+msgstr "Thao tác"
+
+#: src/shell/spotlight.cpp:46
+#: src/shell/spotlight.cpp:274
+#: src/shell/spotlight.cpp:337
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+#: src/shell/spotlight.cpp:76
+msgid "Mission Control"
+msgstr "Mission Control"
+
+#: src/shell/spotlight.cpp:77
+msgid "Apps (Launchpad)"
+msgstr "Ứng dụng (Launchpad)"
+
+#: src/shell/spotlight.cpp:78
+msgid "Notification Center"
+msgstr "Trung tâm thông báo"
+
+#: src/shell/spotlight.cpp:81
+msgid "New Terminal Window"
+msgstr "Cửa sổ Terminal mới"
+
+#: src/shell/spotlight.cpp:82
+msgid "Take Screenshot"
+msgstr "Chụp ảnh màn hình"
+
+#: src/shell/spotlight.cpp:278
+msgid "Calculator · Return to copy"
+msgstr "Máy tính · nhấn Return để sao chép"
+
+#: src/shell/spotlight.cpp:321
+msgid "Action"
+msgstr "Thao tác"
+
+#: src/shell/spotlight.cpp:332
+msgid "Calculator"
+msgstr "Máy tính"
+
+#: src/shell/spotlight.cpp:353
+msgid "Copied"
+msgstr "Đã sao chép"
+
+#: src/shell/spotlight.cpp:584
+msgid "Spotlight Search"
+msgstr "Tìm kiếm Spotlight"
+
+#: src/shell/spotlight.cpp:584
+msgid "Search Clipboard"
+msgstr "Tìm trong bảng nhớ tạm"
+
+#: src/shell/spotlight.cpp:618
+msgid "The clipboard is empty"
+msgstr "Bảng nhớ tạm trống"
+
+msgid "Record Screen"
+msgstr "Ghi màn hình"

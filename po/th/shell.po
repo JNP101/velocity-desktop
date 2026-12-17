@@ -528,7 +528,7 @@ msgstr "เปิดจาก %1 และกำลังรอให้คอ�
 
 #: src/shell/access.cpp:366
 msgid "Allowing opens this port in the firewall. You can change it in System Settings ▸ Firewall."
-msgstr "ถ้าอนุญาต พอร์ตนี้จะเปิดในไฟร์วอลล์ เปลี่ยนได้ที่ การตั้งค่าระบบ ▸ ไฟร์วอลล์"
+msgstr "ถ้าอนุญาต พอร์ตนี้จะเปิดในไฟร์วอลล์ เปลี่ยนได้ที่ ตั้งค่าระบบ ▸ ไฟร์วอลล์"
 
 #: src/shell/access.cpp:379
 msgid "Couldn't open the port for “%1”: %2"

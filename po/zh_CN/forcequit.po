@@ -1,0 +1,25 @@
+# Velocity OS: zh_CN (forcequit). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "If an app doesn't respond for a while, select its name and click Force Quit."
+msgstr "如果某个应用长时间没有响应，请选择其名称，然后点按“强制退出”。"
+
+msgid "No apps are open"
+msgstr "没有打开的应用"
+
+msgid "Relaunch"
+msgstr "重新打开"
+
+msgid "You can open this window by pressing Option-Command-Esc."
+msgstr "按下 Option-Command-Esc 即可打开此窗口。"
+
+msgid "Do you want to relaunch “%1”?"
+msgstr "要重新打开“%1”吗？"
+
+msgid "Do you want to force %1 app to quit?"
+msgstr "要强制退出 %1 个应用吗？"
+
+msgid "Do you want to force %1 apps to quit?"
+msgstr "要强制退出 %1 个应用吗？"

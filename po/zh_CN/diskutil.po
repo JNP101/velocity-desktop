@@ -1,0 +1,1035 @@
+# Velocity OS: zh_CN (diskutil). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/diskutil/main.cpp:86
+#: src/apps/diskutil/main.cpp:120
+msgid "Linux Swap"
+msgstr "Linux Swap"
+
+#: src/apps/diskutil/main.cpp:87
+msgid "Encrypted (LUKS)"
+msgstr "已加密（LUKS）"
+
+#: src/apps/diskutil/main.cpp:88
+msgid "LVM Physical Volume"
+msgstr "LVM Physical Volume"
+
+#: src/apps/diskutil/main.cpp:89
+msgid "ZFS Pool Member"
+msgstr "ZFS Pool 成员"
+
+#: src/apps/diskutil/main.cpp:96
+#: src/apps/diskutil/main.cpp:516
+#: src/apps/diskutil/main.cpp:610
+msgid "Unformatted"
+msgstr "未格式化"
+
+#: src/apps/diskutil/main.cpp:100
+#: src/apps/diskutil/main.cpp:501
+#: src/apps/diskutil/main.cpp:552
+msgid "Disk Image"
+msgstr "磁盘映像"
+
+#: src/apps/diskutil/main.cpp:103
+msgid "SD Card"
+msgstr "SD 卡"
+
+#: src/apps/diskutil/main.cpp:109
+#: src/apps/diskutil/main.cpp:2234
+msgid "GUID Partition Map"
+msgstr "GUID 分区图"
+
+#: src/apps/diskutil/main.cpp:110
+#: src/apps/diskutil/main.cpp:2234
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: src/apps/diskutil/main.cpp:111
+msgid "No Partition Map"
+msgstr "无分区图"
+
+#: src/apps/diskutil/main.cpp:116
+msgid "Linux ext4 (Encrypted)"
+msgstr "Linux ext4（已加密）"
+
+#: src/apps/diskutil/main.cpp:341
+msgid "Disk Images"
+msgstr "磁盘映像"
+
+#: src/apps/diskutil/main.cpp:341
+#: src/apps/diskutil/main.cpp:552
+msgid "External"
+msgstr "外置"
+
+#: src/apps/diskutil/main.cpp:341
+#: src/apps/diskutil/main.cpp:552
+msgid "Internal"
+msgstr "内置"
+
+#: src/apps/diskutil/main.cpp:366
+msgid "LVM Volume Groups"
+msgstr "LVM Volume Group"
+
+#: src/apps/diskutil/main.cpp:382
+msgid "ZFS Pools"
+msgstr "ZFS Pool"
+
+#: src/apps/diskutil/main.cpp:493
+#: src/apps/diskutil/main.cpp:868
+#: src/sphere/app.cpp:29
+msgid "Disk Utility"
+msgstr "磁盘工具"
+
+#: src/apps/diskutil/main.cpp:501
+msgid "External Physical Disk"
+msgstr "外置物理磁盘"
+
+#: src/apps/diskutil/main.cpp:501
+msgid "Internal Physical Disk"
+msgstr "内置物理磁盘"
+
+#: src/apps/diskutil/main.cpp:506
+msgid "Encrypted"
+msgstr "已加密"
+
+#: src/apps/diskutil/main.cpp:508
+#: src/apps/diskutil/main.cpp:1973
+msgid "In Use"
+msgstr "使用中"
+
+#: src/apps/diskutil/main.cpp:509
+msgid "No Volume Group"
+msgstr "无 Volume Group"
+
+#: src/apps/diskutil/main.cpp:509
+#: src/apps/diskutil/main.cpp:510
+msgid "In “%1”"
+msgstr "在“%1”中"
+
+#: src/apps/diskutil/main.cpp:511
+#: src/apps/diskutil/main.cpp:517
+#: src/apps/diskutil/main.cpp:519
+msgid "Mounted"
+msgstr "已装载"
+
+#: src/apps/diskutil/main.cpp:511
+#: src/apps/diskutil/main.cpp:517
+#: src/apps/diskutil/main.cpp:519
+msgid "Not Mounted"
+msgstr "未装载"
+
+#: src/apps/diskutil/main.cpp:514
+msgid "LVM Volume Group"
+msgstr "LVM Volume Group"
+
+#: src/apps/diskutil/main.cpp:514
+msgid "%1 logical volumes"
+msgstr "%1 个 Logical Volume"
+
+#: src/apps/diskutil/main.cpp:516
+msgid "LVM Logical Volume"
+msgstr "LVM Logical Volume"
+
+#: src/apps/diskutil/main.cpp:518
+#: src/apps/diskutil/main.cpp:590
+msgid "ZFS Pool"
+msgstr "ZFS Pool"
+
+#: src/apps/diskutil/main.cpp:519
+msgid "ZFS Dataset"
+msgstr "ZFS Dataset"
+
+#: src/apps/diskutil/main.cpp:552
+msgid "Location"
+msgstr "位置"
+
+#: src/apps/diskutil/main.cpp:553
+#: src/apps/diskutil/main.cpp:578
+#: src/apps/diskutil/main.cpp:599
+msgid "Capacity"
+msgstr "容量"
+
+#: src/apps/diskutil/main.cpp:555
+msgid "Child count"
+msgstr "宗卷数量"
+
+#: src/apps/diskutil/main.cpp:556
+msgid "Partition Map"
+msgstr "分区图"
+
+#: src/apps/diskutil/main.cpp:557
+msgid "Hard Disk"
+msgstr "硬盘"
+
+#: src/apps/diskutil/main.cpp:557
+msgid "Solid State"
+msgstr "固态硬盘"
+
+#: src/apps/diskutil/main.cpp:559
+msgid "Serial Number"
+msgstr "序列号"
+
+#: src/apps/diskutil/main.cpp:561
+msgid "Model"
+msgstr "型号"
+
+#: src/apps/diskutil/main.cpp:562
+msgid "Vendor"
+msgstr "制造商"
+
+#: src/apps/diskutil/main.cpp:563
+#: src/apps/diskutil/main.cpp:586
+msgid "Size (bytes)"
+msgstr "大小（字节）"
+
+#: src/apps/diskutil/main.cpp:564
+msgid "Removable"
+msgstr "可移除"
+
+#: src/apps/diskutil/main.cpp:564
+#: src/apps/diskutil/main.cpp:565
+#: src/apps/diskutil/main.cpp:591
+msgid "Yes"
+msgstr "是"
+
+#: src/apps/diskutil/main.cpp:564
+#: src/apps/diskutil/main.cpp:565
+#: src/apps/diskutil/main.cpp:591
+msgid "No"
+msgstr "否"
+
+#: src/apps/diskutil/main.cpp:565
+#: src/apps/diskutil/main.cpp:593
+msgid "Read-Only"
+msgstr "只读"
+
+#: src/apps/diskutil/main.cpp:566
+msgid "Image File"
+msgstr "映像文件"
+
+#: src/apps/diskutil/main.cpp:576
+#: src/apps/diskutil/main.cpp:609
+#: src/apps/diskutil/main.cpp:632
+msgid "Mount Point"
+msgstr "装载点"
+
+#: src/apps/diskutil/main.cpp:576
+msgid "Swap (in use)"
+msgstr "交换（使用中）"
+
+#: src/apps/diskutil/main.cpp:580
+#: src/apps/diskutil/main.cpp:613
+#: src/apps/diskutil/main.cpp:634
+msgid "Used"
+msgstr "已使用"
+
+#: src/apps/diskutil/main.cpp:581
+msgid "Partition Map Entry"
+msgstr "分区图条目"
+
+#: src/apps/diskutil/main.cpp:583
+#: src/apps/diskutil/main.cpp:604
+msgid "UUID"
+msgstr "UUID"
+
+#: src/apps/diskutil/main.cpp:585
+msgid "Offset"
+msgstr "偏移量"
+
+#: src/apps/diskutil/main.cpp:587
+msgid "Partition Type"
+msgstr "分区类型"
+
+#: src/apps/diskutil/main.cpp:588
+msgid "Unlocked As"
+msgstr "解锁为"
+
+#: src/apps/diskutil/main.cpp:589
+#: src/apps/diskutil/main.cpp:614
+msgid "Volume Group"
+msgstr "Volume Group"
+
+#: src/apps/diskutil/main.cpp:591
+msgid "Boot"
+msgstr "启动"
+
+#: src/apps/diskutil/main.cpp:592
+msgid "System"
+msgstr "系统"
+
+#: src/apps/diskutil/main.cpp:600
+#: src/apps/diskutil/main.cpp:624
+#: src/apps/diskutil/main.cpp:975
+msgid "Free"
+msgstr "可用"
+
+#: src/apps/diskutil/main.cpp:601
+msgid "Logical Volumes"
+msgstr "Logical Volume"
+
+#: src/apps/diskutil/main.cpp:602
+msgid "Physical Volumes"
+msgstr "Physical Volume"
+
+#: src/apps/diskutil/main.cpp:603
+msgid "Extent Size"
+msgstr "Extent 大小"
+
+#: src/apps/diskutil/main.cpp:616
+msgid "State"
+msgstr "状态"
+
+#: src/apps/diskutil/main.cpp:621
+msgid "Health"
+msgstr "健康状况"
+
+#: src/apps/diskutil/main.cpp:623
+msgid "Allocated"
+msgstr "已分配"
+
+#: src/apps/diskutil/main.cpp:625
+msgid "Fragmentation"
+msgstr "碎片率"
+
+#: src/apps/diskutil/main.cpp:626
+msgid "Datasets"
+msgstr "Dataset"
+
+#: src/apps/diskutil/main.cpp:633
+msgid "Volume (zvol)"
+msgstr "宗卷（zvol）"
+
+#: src/apps/diskutil/main.cpp:633
+msgid "Filesystem"
+msgstr "文件系统"
+
+#: src/apps/diskutil/main.cpp:636
+msgid "Referenced"
+msgstr "引用"
+
+#: src/apps/diskutil/main.cpp:637
+msgid "Compression"
+msgstr "压缩"
+
+#: src/apps/diskutil/main.cpp:638
+msgid "Snapshots"
+msgstr "快照"
+
+#: src/apps/diskutil/main.cpp:903
+msgid "No Disks"
+msgstr "无磁盘"
+
+#: src/apps/diskutil/main.cpp:904
+msgid "UDisks2 isn't running."
+msgstr "UDisks2 未运行。"
+
+#: src/apps/diskutil/main.cpp:929
+msgid "One volume"
+msgstr "1 个宗卷"
+
+#: src/apps/diskutil/main.cpp:929
+#: src/apps/diskutil/main.cpp:931
+msgid "Shared by %1 volumes"
+msgstr "由 %1 个宗卷共享"
+
+#: src/apps/diskutil/main.cpp:929
+msgid "No Volumes"
+msgstr "无宗卷"
+
+#: src/apps/diskutil/main.cpp:933
+msgid "Shared by %1 datasets"
+msgstr "由 %1 个 Dataset 共享"
+
+#: src/apps/diskutil/main.cpp:956
+msgid "LVM isn't available: install udisks2-lvm2 (and lvm2) to see and manage its volume group."
+msgstr "LVM 不可用：请安装 udisks2-lvm2（和 lvm2）以查看和管理其 Volume Group。"
+
+#: src/apps/diskutil/main.cpp:958
+msgid "ZFS isn't available: install zfs-utils to see and manage its pool."
+msgstr "ZFS 不可用：请安装 zfs-utils 以查看和管理其 Pool。"
+
+#: src/apps/diskutil/main.cpp:960
+msgid "This volume is in use by the system: it can't be erased, partitioned or unmounted while Velocity OS runs from it."
+msgstr "系统正在使用此宗卷：Velocity OS 从中运行时，无法将其抹掉、分区或卸载。"
+
+#: src/apps/diskutil/main.cpp:974
+msgid "Reserved"
+msgstr "保留"
+
+#: src/apps/diskutil/main.cpp:977
+msgid "Not mounted: usage unknown"
+msgstr "未装载：使用情况未知"
+
+#: src/apps/diskutil/main.cpp:986
+#: src/apps/diskutil/main.cpp:1102
+#: src/apps/diskutil/main.cpp:1966
+msgid "Free Space"
+msgstr "可用空间"
+
+#: src/apps/diskutil/main.cpp:989
+msgid "Unallocated"
+msgstr "未分配"
+
+#: src/apps/diskutil/main.cpp:1144
+#: src/apps/diskutil/main.cpp:3054
+msgid "Partition…"
+msgstr "分区…"
+
+#: src/apps/diskutil/main.cpp:1145
+#: src/apps/diskutil/main.cpp:3055
+msgid "Erase…"
+msgstr "抹掉…"
+
+#: src/apps/diskutil/main.cpp:1146
+#: src/apps/diskutil/main.cpp:3057
+msgid "Eject"
+msgstr "推出"
+
+#: src/apps/diskutil/main.cpp:1152
+#: src/apps/diskutil/main.cpp:1167
+#: src/apps/diskutil/main.cpp:3056
+msgid "Rename…"
+msgstr "重命名…"
+
+#: src/apps/diskutil/main.cpp:1153
+msgid "Show Volume Group"
+msgstr "显示 Volume Group"
+
+#: src/apps/diskutil/main.cpp:1154
+msgid "Show Pool"
+msgstr "显示 Pool"
+
+#: src/apps/diskutil/main.cpp:1158
+msgid "Use for a Volume Group…"
+msgstr "用于 Volume Group…"
+
+#: src/apps/diskutil/main.cpp:1161
+msgid "New Logical Volume…"
+msgstr "新建 Logical Volume…"
+
+#: src/apps/diskutil/main.cpp:1162
+#: src/apps/diskutil/main.cpp:3047
+msgid "Delete Volume Group…"
+msgstr "删除 Volume Group…"
+
+#: src/apps/diskutil/main.cpp:1165
+msgid "Resize…"
+msgstr "调整大小…"
+
+#: src/apps/diskutil/main.cpp:1166
+msgid "Deactivate"
+msgstr "停用"
+
+#: src/apps/diskutil/main.cpp:1166
+msgid "Activate"
+msgstr "启用"
+
+#: src/apps/diskutil/main.cpp:1170
+#: src/apps/diskutil/main.cpp:1174
+msgid "New Dataset…"
+msgstr "新建 Dataset…"
+
+#: src/apps/diskutil/main.cpp:1171
+#: src/apps/diskutil/main.cpp:2605
+msgid "Scrub"
+msgstr "Scrub"
+
+#: src/apps/diskutil/main.cpp:1175
+#: src/apps/diskutil/main.cpp:2584
+msgid "Take Snapshot"
+msgstr "创建快照"
+
+#: src/apps/diskutil/main.cpp:1252
+msgid "The operation failed."
+msgstr "操作失败。"
+
+#: src/apps/diskutil/main.cpp:1463
+#: src/apps/diskutil/main.cpp:1862
+msgid "Working…"
+msgstr "正在处理…"
+
+#: src/apps/diskutil/main.cpp:1580
+msgid "A Master Boot Record holds at most four partitions."
+msgstr "Master Boot Record 最多只能包含 4 个分区。"
+
+#: src/apps/diskutil/main.cpp:1600
+msgid "“%1” can't be shrunk to make room."
+msgstr "无法缩小“%1”以腾出空间。"
+
+#: src/apps/diskutil/main.cpp:1605
+msgid "“%1” is too full to be split."
+msgstr "“%1”太满，无法拆分。"
+
+#: src/apps/diskutil/main.cpp:1630
+msgid "“%1” is in use by the system and can't be removed."
+msgstr "系统正在使用“%1”，无法移除。"
+
+#: src/apps/diskutil/main.cpp:1646
+msgid "“%1” can't be shrunk (%2)."
+msgstr "无法缩小“%1”（%2）。"
+
+#: src/apps/diskutil/main.cpp:1647
+msgid "“%1” can't be grown (%2)."
+msgstr "无法扩展“%1”（%2）。"
+
+#: src/apps/diskutil/main.cpp:1670
+msgid "Delete “%1” (%2)"
+msgstr "删除“%1”（%2）"
+
+#: src/apps/diskutil/main.cpp:1676
+msgid "Shrink “%1” from %2 to %3"
+msgstr "将“%1”从 %2 缩小到 %3"
+
+#: src/apps/diskutil/main.cpp:1683
+msgid "Format “%1” as %2"
+msgstr "将“%1”格式化为 %2"
+
+#: src/apps/diskutil/main.cpp:1692
+msgid "Create “%1” (%2, %3)"
+msgstr "创建“%1”（%2，%3）"
+
+#: src/apps/diskutil/main.cpp:1699
+msgid "Grow “%1” from %2 to %3"
+msgstr "将“%1”从 %2 扩展到 %3"
+
+#: src/apps/diskutil/main.cpp:1705
+msgid "Rename “%1” to “%2”"
+msgstr "将“%1”重命名为“%2”"
+
+#: src/apps/diskutil/main.cpp:1810
+msgid "Partition device “%1”?"
+msgstr "要对设备“%1”进行分区吗？"
+
+#: src/apps/diskutil/main.cpp:1830
+msgid "Partitioning stopped."
+msgstr "分区已停止。"
+
+#: src/apps/diskutil/main.cpp:1830
+msgid "Partitioning is complete."
+msgstr "分区已完成。"
+
+#: src/apps/diskutil/main.cpp:1831
+msgid "Partitioning…"
+msgstr "正在分区…"
+
+#: src/apps/diskutil/main.cpp:1832
+msgid "These changes will be made in this order. Deleting or formatting a partition erases what is on it, and this can't be undone."
+msgstr "这些更改将按以下顺序执行。删除或格式化分区会抹掉其中的所有内容，且无法撤销。"
+
+#: src/apps/diskutil/main.cpp:1865
+msgid "Partition"
+msgstr "分区"
+
+#: src/apps/diskutil/main.cpp:1874
+msgid "Click + to add a partition, − to delete one. Drag a partition's edge, or type a size, to resize it."
+msgstr "点击 + 添加分区，点击 − 删除分区。拖移分区边缘或输入大小即可调整大小。"
+
+#: src/apps/diskutil/main.cpp:2002
+msgid "%1 pending changes"
+msgstr "%1 项待执行的更改"
+
+#: src/apps/diskutil/main.cpp:2008
+msgid "Partition Information"
+msgstr "分区信息"
+
+#: src/apps/diskutil/main.cpp:2055
+msgid "From %1 to %2"
+msgstr "从 %1 到 %2"
+
+#: src/apps/diskutil/main.cpp:2056
+msgid "Used: %1"
+msgstr "已使用：%1"
+
+#: src/apps/diskutil/main.cpp:2061
+msgid "Everything on it will be erased."
+msgstr "其中的所有内容都将被抹掉。"
+
+#: src/apps/diskutil/main.cpp:2062
+msgid "Free space: click + to make a partition in it."
+msgstr "可用空间：点击 + 在其中创建分区。"
+
+#: src/apps/diskutil/main.cpp:2099
+msgid "The volume couldn't be locked."
+msgstr "无法锁定宗卷。"
+
+#: src/apps/diskutil/main.cpp:2106
+#: src/apps/diskutil/main.cpp:2112
+msgid "The volume couldn't be unmounted."
+msgstr "无法卸载宗卷。"
+
+#: src/apps/diskutil/main.cpp:2107
+#: src/apps/diskutil/main.cpp:2113
+#: src/apps/diskutil/main.cpp:2179
+msgid "The volume couldn't be mounted."
+msgstr "无法装载宗卷。"
+
+#: src/apps/diskutil/main.cpp:2119
+msgid "The dataset couldn't be mounted or unmounted."
+msgstr "无法装载或卸载 Dataset。"
+
+#: src/apps/diskutil/main.cpp:2134
+msgid "The volumes couldn't be unmounted."
+msgstr "无法卸载这些宗卷。"
+
+#: src/apps/diskutil/main.cpp:2147
+msgid "The disk couldn't be ejected."
+msgstr "无法推出磁盘。"
+
+#: src/apps/diskutil/main.cpp:2154
+msgid "Unlock “%1”"
+msgstr "解锁“%1”"
+
+#: src/apps/diskutil/main.cpp:2155
+msgid "Enter the passphrase to unlock this encrypted volume."
+msgstr "输入密码短语以解锁此加密宗卷。"
+
+#: src/apps/diskutil/main.cpp:2158
+#: src/apps/diskutil/main.cpp:2240
+msgid "Passphrase"
+msgstr "密码短语"
+
+#: src/apps/diskutil/main.cpp:2160
+msgid "Unlock"
+msgstr "解锁"
+
+#: src/apps/diskutil/main.cpp:2162
+msgid "Enter the passphrase."
+msgstr "请输入密码短语。"
+
+#: src/apps/diskutil/main.cpp:2165
+msgid "Unlocking…"
+msgstr "正在解锁…"
+
+#: src/apps/diskutil/main.cpp:2171
+msgid "The passphrase is wrong."
+msgstr "密码短语不正确。"
+
+#: src/apps/diskutil/main.cpp:2192
+msgid "Rename Volume"
+msgstr "重命名宗卷"
+
+#: src/apps/diskutil/main.cpp:2193
+msgid "The name shows in Files and in this list."
+msgstr "此名称会显示在文件管理器和此列表中。"
+
+#: src/apps/diskutil/main.cpp:2201
+msgid "Renaming the volume"
+msgstr "正在重命名宗卷"
+
+#: src/apps/diskutil/main.cpp:2202
+msgid "Renamed."
+msgstr "已重命名。"
+
+#: src/apps/diskutil/main.cpp:2211
+msgid "Nothing can be made here."
+msgstr "此处无法创建任何内容。"
+
+#: src/apps/diskutil/main.cpp:2211
+msgid "No filesystem tools are installed (mkfs.*)."
+msgstr "未安装任何文件系统工具（mkfs.*）。"
+
+#: src/apps/diskutil/main.cpp:2215
+msgid "Erase “%1”?"
+msgstr "要抹掉“%1”吗？"
+
+#: src/apps/diskutil/main.cpp:2216
+msgid "Erasing this disk deletes all its volumes and all the data on them, and can't be undone. Choose a name, format and scheme."
+msgstr "抹掉此磁盘会删除其中的所有宗卷及其全部数据，且无法撤销。请选择名称、格式和分区方案。"
+
+#: src/apps/diskutil/main.cpp:2217
+msgid "Erasing this volume deletes all the data on it, and can't be undone. Choose a name and format."
+msgstr "抹掉此宗卷会删除其中的所有数据，且无法撤销。请选择名称和格式。"
+
+#: src/apps/diskutil/main.cpp:2233
+msgid "Scheme"
+msgstr "分区方案"
+
+#: src/apps/diskutil/main.cpp:2243
+msgid "Verify"
+msgstr "验证"
+
+#: src/apps/diskutil/main.cpp:2245
+msgid "Erase"
+msgstr "抹掉"
+
+#: src/apps/diskutil/main.cpp:2255
+msgid "Choose a passphrase of at least 4 characters."
+msgstr "请设置至少 4 个字符的密码短语。"
+
+#: src/apps/diskutil/main.cpp:2256
+msgid "The passphrases don't match."
+msgstr "密码短语不匹配。"
+
+#: src/apps/diskutil/main.cpp:2258
+msgid "An MS-DOS (FAT) name has at most 11 characters."
+msgstr "MS-DOS (FAT) 名称最多 11 个字符。"
+
+#: src/apps/diskutil/main.cpp:2270
+msgid "Erasing “%1”…"
+msgstr "正在抹掉“%1”…"
+
+#: src/apps/diskutil/main.cpp:2271
+msgid "Unmounting its volumes"
+msgstr "正在卸载其宗卷"
+
+#: src/apps/diskutil/main.cpp:2271
+msgid "Writing a new %1"
+msgstr "正在写入新的 %1"
+
+#: src/apps/diskutil/main.cpp:2272
+#: src/apps/diskutil/main.cpp:2438
+msgid "Creating “%1” (%2)"
+msgstr "正在创建“%1”（%2）"
+
+#: src/apps/diskutil/main.cpp:2273
+msgid "Unmounting"
+msgstr "正在卸载"
+
+#: src/apps/diskutil/main.cpp:2273
+#: src/apps/diskutil/main.cpp:2439
+msgid "Formatting as %1"
+msgstr "正在格式化为 %1"
+
+#: src/apps/diskutil/main.cpp:2295
+msgid "Erase process is complete."
+msgstr "抹掉已完成。"
+
+#: src/apps/diskutil/main.cpp:2318
+msgid "Run First Aid on “%1”?"
+msgstr "要对“%1”运行急救吗？"
+
+#: src/apps/diskutil/main.cpp:2319
+msgid "First Aid checks the volume for errors, and repairs it if needed. Mounted volumes are unmounted while they are checked, then mounted again."
+msgstr "急救会检查宗卷是否有错误，并在需要时进行修复。已装载的宗卷在检查期间会被卸载，之后再重新装载。"
+
+#: src/apps/diskutil/main.cpp:2320
+msgid "Run"
+msgstr "运行"
+
+#: src/apps/diskutil/main.cpp:2324
+msgid "Running First Aid…"
+msgstr "正在运行急救…"
+
+#: src/apps/diskutil/main.cpp:2326
+msgid "Checking “%1”"
+msgstr "正在检查“%1”"
+
+#: src/apps/diskutil/main.cpp:2333
+msgid "First Aid found no problems."
+msgstr "急救未发现问题。"
+
+#: src/apps/diskutil/main.cpp:2334
+msgid "First Aid found problems on %1 volumes."
+msgstr "急救在 %1 个宗卷上发现了问题。"
+
+#: src/apps/diskutil/main.cpp:2335
+msgid "“%1” needs repair."
+msgstr "“%1”需要修复。"
+
+#: src/apps/diskutil/main.cpp:2336
+msgid "%1 volumes need repair."
+msgstr "%1 个宗卷需要修复。"
+
+#: src/apps/diskutil/main.cpp:2338
+msgid "Repair"
+msgstr "修复"
+
+#: src/apps/diskutil/main.cpp:2343
+msgid "Repairing…"
+msgstr "正在修复…"
+
+#: src/apps/diskutil/main.cpp:2345
+msgid "Repairing “%1”"
+msgstr "正在修复“%1”"
+
+#: src/apps/diskutil/main.cpp:2348
+msgid "First Aid process is complete."
+msgstr "急救已完成。"
+
+#: src/apps/diskutil/main.cpp:2374
+msgid "“%1” has errors"
+msgstr "“%1”有错误"
+
+#: src/apps/diskutil/main.cpp:2399
+msgid "Add a logical volume to “%1”"
+msgstr "向“%1”添加 Logical Volume"
+
+#: src/apps/diskutil/main.cpp:2400
+msgid "%1 free in the volume group."
+msgstr "Volume Group 中有 %1 可用。"
+
+#: src/apps/diskutil/main.cpp:2424
+msgid "A logical volume's name uses letters, digits and . _ + - only."
+msgstr "Logical Volume 名称只能包含字母、数字和 . _ + - 字符。"
+
+#: src/apps/diskutil/main.cpp:2426
+#: src/apps/diskutil/main.cpp:2546
+msgid "Enter a size, like 20 GB."
+msgstr "输入大小，例如 20 GB。"
+
+#: src/apps/diskutil/main.cpp:2427
+msgid "There is only %1 free."
+msgstr "只有 %1 可用。"
+
+#: src/apps/diskutil/main.cpp:2437
+msgid "Creating the logical volume…"
+msgstr "正在创建 Logical Volume…"
+
+#: src/apps/diskutil/main.cpp:2440
+msgid "The logical volume is ready."
+msgstr "Logical Volume 已就绪。"
+
+#: src/apps/diskutil/main.cpp:2448
+msgid "Add a dataset to “%1”"
+msgstr "向“%1”添加 Dataset"
+
+#: src/apps/diskutil/main.cpp:2449
+msgid "A dataset is a filesystem in the pool, with its own settings and snapshots. It is mounted under its parent."
+msgstr "Dataset 是 Pool 中的文件系统，拥有自己的设置和快照。它会装载在其上级 Dataset 之下。"
+
+#: src/apps/diskutil/main.cpp:2452
+msgid "untitled"
+msgstr "untitled"
+
+#: src/apps/diskutil/main.cpp:2458
+#: src/apps/diskutil/main.cpp:2587
+msgid "The name can't be empty or have / @ or spaces in it."
+msgstr "名称不能为空，也不能包含 / @ 或空格。"
+
+#: src/apps/diskutil/main.cpp:2464
+msgid "Creating “%1”"
+msgstr "正在创建“%1”"
+
+#: src/apps/diskutil/main.cpp:2465
+msgid "The dataset is ready."
+msgstr "Dataset 已就绪。"
+
+#: src/apps/diskutil/main.cpp:2480
+msgid "Delete the partition “%1”?"
+msgstr "要删除分区“%1”吗？"
+
+#: src/apps/diskutil/main.cpp:2481
+msgid "Everything on it will be lost. Its space becomes free space on the disk."
+msgstr "其中的所有内容都将丢失，其空间将成为磁盘上的可用空间。"
+
+#: src/apps/diskutil/main.cpp:2485
+#: src/apps/diskutil/main.cpp:2496
+#: src/apps/diskutil/main.cpp:2507
+msgid "Deleting “%1”"
+msgstr "正在删除“%1”"
+
+#: src/apps/diskutil/main.cpp:2486
+msgid "The partition was deleted."
+msgstr "分区已删除。"
+
+#: src/apps/diskutil/main.cpp:2491
+msgid "Delete the logical volume “%1”?"
+msgstr "要删除 Logical Volume“%1”吗？"
+
+#: src/apps/diskutil/main.cpp:2492
+msgid "Everything on it will be lost. Its space goes back to the volume group."
+msgstr "其中的所有内容都将丢失，其空间将归还给 Volume Group。"
+
+#: src/apps/diskutil/main.cpp:2497
+msgid "The logical volume was deleted."
+msgstr "Logical Volume 已删除。"
+
+#: src/apps/diskutil/main.cpp:2502
+msgid "Delete the volume group “%1”?"
+msgstr "要删除 Volume Group“%1”吗？"
+
+#: src/apps/diskutil/main.cpp:2503
+msgid "Its %1 logical volumes and everything on them will be lost, and its partitions freed."
+msgstr "其中的 %1 个 Logical Volume 及其所有内容都将丢失，其分区将被释放。"
+
+#: src/apps/diskutil/main.cpp:2508
+msgid "The volume group was deleted."
+msgstr "Volume Group 已删除。"
+
+#: src/apps/diskutil/main.cpp:2514
+msgid "Destroy the dataset “%1”?"
+msgstr "要销毁 Dataset“%1”吗？"
+
+#: src/apps/diskutil/main.cpp:2515
+msgid "It, the datasets in it and all their snapshots will be destroyed. This can't be undone."
+msgstr "此 Dataset、其中的 Dataset 及其所有快照都将被销毁。此操作无法撤销。"
+
+#: src/apps/diskutil/main.cpp:2516
+msgid "Destroy"
+msgstr "销毁"
+
+#: src/apps/diskutil/main.cpp:2519
+msgid "Destroying “%1”"
+msgstr "正在销毁“%1”"
+
+#: src/apps/diskutil/main.cpp:2520
+msgid "The dataset was destroyed."
+msgstr "Dataset 已销毁。"
+
+#: src/apps/diskutil/main.cpp:2534
+msgid "Resize “%1”"
+msgstr "调整“%1”的大小"
+
+#: src/apps/diskutil/main.cpp:2535
+msgid "Now %1; up to %2 (what is free in the volume group). Its filesystem is resized with it."
+msgstr "当前为 %1；最大可到 %2（Volume Group 中的可用空间）。其文件系统会一并调整大小。"
+
+#: src/apps/diskutil/main.cpp:2538
+msgid "New Size"
+msgstr "新大小"
+
+#: src/apps/diskutil/main.cpp:2542
+msgid "Resize"
+msgstr "调整大小"
+
+#: src/apps/diskutil/main.cpp:2547
+msgid "At most %1."
+msgstr "最多 %1。"
+
+#: src/apps/diskutil/main.cpp:2548
+msgid "At least %1: that much is used."
+msgstr "至少 %1：已经使用了这么多。"
+
+#: src/apps/diskutil/main.cpp:2555
+msgid "Resizing to %1"
+msgstr "正在将大小调整为 %1"
+
+#: src/apps/diskutil/main.cpp:2556
+msgid "Resized."
+msgstr "已调整大小。"
+
+#: src/apps/diskutil/main.cpp:2566
+msgid "The logical volume couldn't be changed."
+msgstr "无法更改 Logical Volume。"
+
+#: src/apps/diskutil/main.cpp:2575
+msgid "Take a snapshot of “%1”"
+msgstr "为“%1”创建快照"
+
+#: src/apps/diskutil/main.cpp:2576
+msgid "A snapshot keeps the dataset as it is now; it takes no space until the files change."
+msgstr "快照会保留 Dataset 当前的状态；在文件发生更改之前不占用空间。"
+
+#: src/apps/diskutil/main.cpp:2593
+msgid "The snapshot was taken."
+msgstr "已创建快照。"
+
+#: src/apps/diskutil/main.cpp:2603
+msgid "Scrub the pool “%1”?"
+msgstr "要对 Pool“%1”执行 Scrub 吗？"
+
+#: src/apps/diskutil/main.cpp:2604
+msgid "A scrub reads every block in the pool and repairs what doesn't match its checksum from the other copies. It runs in the background; the pool stays usable."
+msgstr "Scrub 会读取 Pool 中的每个块，并用其他副本修复与校验和不符的部分。它在后台运行，期间 Pool 仍可正常使用。"
+
+#: src/apps/diskutil/main.cpp:2608
+msgid "Starting a scrub of “%1”"
+msgstr "正在开始对“%1”执行 Scrub"
+
+#: src/apps/diskutil/main.cpp:2609
+msgid "The scrub is running."
+msgstr "Scrub 正在运行。"
+
+#: src/apps/diskutil/main.cpp:2617
+msgid "LVM isn't available."
+msgstr "LVM 不可用。"
+
+#: src/apps/diskutil/main.cpp:2617
+msgid "Install udisks2-lvm2 (and lvm2) to make volume groups."
+msgstr "安装 udisks2-lvm2（和 lvm2）以创建 Volume Group。"
+
+#: src/apps/diskutil/main.cpp:2628
+msgid "No partition is free for a volume group."
+msgstr "没有可用于 Volume Group 的空闲分区。"
+
+#: src/apps/diskutil/main.cpp:2628
+msgid "Make a partition first (Partition…), or unmount one."
+msgstr "请先创建分区（分区…），或卸载一个分区。"
+
+#: src/apps/diskutil/main.cpp:2630
+msgid "New Volume Group"
+msgstr "新建 Volume Group"
+
+#: src/apps/diskutil/main.cpp:2631
+msgid "The partitions you choose become LVM physical volumes: what is on them now is erased."
+msgstr "你选择的分区将成为 LVM Physical Volume：其中现有的内容将被抹掉。"
+
+#: src/apps/diskutil/main.cpp:2649
+msgid "A volume group's name uses letters, digits and . _ + - only."
+msgstr "Volume Group 名称只能包含字母、数字和 . _ + - 字符。"
+
+#: src/apps/diskutil/main.cpp:2652
+msgid "Choose at least one partition."
+msgstr "请至少选择一个分区。"
+
+#: src/apps/diskutil/main.cpp:2660
+msgid "Creating “%1” on %2 partitions"
+msgstr "正在 %2 个分区上创建“%1”"
+
+#: src/apps/diskutil/main.cpp:2661
+msgid "The volume group is ready."
+msgstr "Volume Group 已就绪。"
+
+#: src/apps/diskutil/main.cpp:2774
+msgid "Keep (%1)"
+msgstr "保留（%1）"
+
+#: src/apps/diskutil/main.cpp:2782
+msgid "use Erase"
+msgstr "使用“抹掉”"
+
+#: src/apps/diskutil/main.cpp:3044
+msgid "Unmount"
+msgstr "卸载"
+
+#: src/apps/diskutil/main.cpp:3044
+msgid "Mount"
+msgstr "装载"
+
+#: src/apps/diskutil/main.cpp:3045
+msgid "Add Logical Volume…"
+msgstr "添加 Logical Volume…"
+
+#: src/apps/diskutil/main.cpp:3046
+msgid "Add Dataset…"
+msgstr "添加 Dataset…"
+
+#: src/apps/diskutil/main.cpp:3046
+msgid "Add Partition…"
+msgstr "添加分区…"
+
+#: src/apps/diskutil/main.cpp:3047
+msgid "Delete Logical Volume…"
+msgstr "删除 Logical Volume…"
+
+#: src/apps/diskutil/main.cpp:3048
+msgid "Destroy Dataset…"
+msgstr "销毁 Dataset…"
+
+#: src/apps/diskutil/main.cpp:3048
+msgid "Delete Partition…"
+msgstr "删除分区…"
+
+#: src/apps/diskutil/main.cpp:3050
+msgid "New Volume Group…"
+msgstr "新建 Volume Group…"
+
+#: src/apps/diskutil/main.cpp:3051
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/apps/diskutil/main.cpp:3054
+msgid "First Aid…"
+msgstr "急救…"
+
+
+msgid "Unlocking “%1”…"
+msgstr "正在解锁“%1”…"
+
+msgid "Renaming the volume…"
+msgstr "正在重命名宗卷…"
+
+msgid "The volume couldn't be renamed."
+msgstr "无法重命名宗卷。"

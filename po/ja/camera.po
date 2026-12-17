@@ -1,0 +1,110 @@
+# Velocity OS: ja (camera). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# the synthetic camera of VELOCITY_CAMERA_TEST=1 (src/apps/camera/capture.h)
+msgid "Test Camera"
+msgstr "テスト用カメラ"
+
+# file name of a photo (i18n::strftime), as compositor.po's screenshot names
+msgid "Photo %Y-%m-%d at %H.%M.%S"
+msgstr "写真 %Y-%m-%d %H.%M.%S"
+
+# ---- menus and buttons
+msgid "Take Photo"
+msgstr "写真を撮る"
+
+msgid "Show in Files"
+msgstr "ファイルで表示"
+
+msgid "Show Photos Folder"
+msgstr "写真フォルダを表示"
+
+msgid "Mirror"
+msgstr "左右反転"
+
+msgid "3-Second Countdown"
+msgstr "3秒のカウントダウン"
+
+# the menu that lists the cameras (FaceTime's Video menu)
+msgid "Video"
+msgstr "ビデオ"
+
+msgid "No Camera"
+msgstr "カメラなし"
+
+msgid "Choose a Camera"
+msgstr "カメラを選択"
+
+msgid "Open Privacy & Security"
+msgstr "プライバシーとセキュリティを開く"
+
+# ---- the toolbar's subtitle and the photo strip
+msgid "%1 photo"
+msgstr "%1枚の写真"
+
+msgid "%1 photos"
+msgstr "%1枚の写真"
+
+msgid "No Photos"
+msgstr "写真はありません"
+
+msgid "The photos you take appear here."
+msgstr "撮影した写真はここに表示されます。"
+
+# ---- what the preview says without a picture
+msgid "No Camera Connected"
+msgstr "カメラが接続されていません"
+
+msgid "Starting “%1”…"
+msgstr "「%1」を起動中…"
+
+msgid "Connect a camera to your computer. It appears here as soon as it is plugged in."
+msgstr "コンピュータにカメラを接続してください。接続するとすぐにここに表示されます。"
+
+msgid "“%1” was disconnected. Connect a camera to your computer to continue."
+msgstr "「%1」の接続が解除されました。続けるには、コンピュータにカメラを接続してください。"
+
+msgid "The Camera Is in Use"
+msgstr "カメラは使用中です"
+
+msgid "Another app is using “%1”. Quit that app, then try again."
+msgstr "ほかのアプリが「%1」を使用しています。そのアプリを終了してから、もう一度お試しください。"
+
+msgid "Camera Access Denied"
+msgstr "カメラへのアクセスが拒否されました"
+
+msgid "You don't have permission to use “%1”. An administrator can add you to the “video” group."
+msgstr "「%1」を使用する権限がありません。管理者があなたを「video」グループに追加できます。"
+
+msgid "Camera Access Is Turned Off"
+msgstr "カメラへのアクセスがオフです"
+
+msgid "This app isn't allowed to use the camera. You can allow it in System Settings ▸ Privacy & Security ▸ Camera."
+msgstr "このアプリはカメラの使用を許可されていません。「システム設定 ▸ プライバシーとセキュリティ ▸ カメラ」で許可できます。"
+
+msgid "This Camera Isn't Supported"
+msgstr "このカメラはサポートされていません"
+
+msgid "“%1” doesn't offer a picture format Camera can show (YUYV)."
+msgstr "「%1」はカメラで表示できる画像形式（YUYV）に対応していません。"
+
+msgid "The Camera Isn't Sending Pictures"
+msgstr "カメラから映像が届いていません"
+
+msgid "“%1” is on but sends nothing. If it has a privacy shutter or switch, open it."
+msgstr "「%1」はオンですが、何も送信されていません。プライバシーシャッターやスイッチがある場合は開いてください。"
+
+msgid "The Camera Couldn't Be Started"
+msgstr "カメラを起動できませんでした"
+
+# ---- alerts
+msgid "The photo couldn't be saved."
+msgstr "写真を保存できませんでした。"
+
+msgid "“%1” couldn't be written: %2"
+msgstr "「%1」に書き込めませんでした：%2"
+
+msgid "The photo couldn't be moved to the Trash."
+msgstr "写真をゴミ箱に入れられませんでした。"

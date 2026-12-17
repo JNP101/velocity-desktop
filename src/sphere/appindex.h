@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "sphere/i18n.h"
+
 namespace sphere::apps {
 
 enum Category { Productivity = 1, Creativity, Utilities, Developer, Entertainment, Social, Games, Other,
@@ -15,7 +17,9 @@ const char* categoryName(int c);   // English: show it with tr()
 struct App {
     std::string id;          // desktop id ("org.gnome.Nautilus.desktop") or "sphere:<appId>"
     std::string name, generic, comment;            // English (the entry's untranslated keys)
-    std::string nameTh, genericTh, commentTh;      // Name[th] & co., "" if the entry has none
+    // Name[th], Name[vi], Name[zh_CN], Name[ja] & co., by i18n::Lang; "" if the entry has none
+    std::string nameIn[i18n::kLangCount], genericIn[i18n::kLangCount], commentIn[i18n::kLangCount];
+    const std::string& localName() const { return nameIn[(int)i18n::lang()]; }   // "" if none
     // what to show, in the user-interface language (sphere/i18n.h); sort and match on `name`
     const std::string& displayName() const;
     const std::string& displayGeneric() const;

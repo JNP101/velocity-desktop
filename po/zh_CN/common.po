@@ -1,0 +1,264 @@
+# Velocity OS: Thai (common: libsphere's base menus, app names, words every part uses).
+# Glossary and style: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Files"
+msgstr "文件管理器"
+
+# Spotlight: the group of file results (not the app)
+msgctxt "search results"
+msgid "Files"
+msgstr "文件"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "System Settings"
+msgstr "系统设置"
+
+msgid "Activity Monitor"
+msgstr "活动监视器"
+
+msgid "Preview"
+msgstr "预览"
+
+msgid "Calculator"
+msgstr "计算器"
+
+msgid "Camera"
+msgstr "相机"
+
+msgid "About %1"
+msgstr "关于 %1"
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "Hide %1"
+msgstr "隐藏 %1"
+
+msgid "Hide Others"
+msgstr "隐藏其他"
+
+msgid "Show All"
+msgstr "全部显示"
+
+msgid "Quit %1"
+msgstr "退出 %1"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "Close Window"
+msgstr "关闭窗口"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "%1 Help"
+msgstr "%1 帮助"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgctxt "menu"
+msgid "View"
+msgstr "显示"
+
+msgid "Go"
+msgstr "前往"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Cut"
+msgstr "剪切"
+
+msgid "Copy"
+msgstr "拷贝"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Find"
+msgstr "查找"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "OK"
+msgstr "好"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Save"
+msgstr "存储"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Replace"
+msgstr "替换"
+
+msgid "Allow"
+msgstr "允许"
+
+msgid "Don't Allow"
+msgstr "不允许"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Force Quit"
+msgstr "强制退出"
+
+msgid "New Window"
+msgstr "新建窗口"
+
+msgid "Enter Full Screen"
+msgstr "进入全屏"
+
+msgid "Exit Full Screen"
+msgstr "退出全屏"
+
+msgid "Trash"
+msgstr "废纸篓"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Documents"
+msgstr "文稿"
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Applications"
+msgstr "应用程序"
+
+msgid "Home"
+msgstr "个人"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Pictures"
+msgstr "图片"
+
+msgid "Movies"
+msgstr "影片"
+
+msgid "Videos"
+msgstr "视频"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Kind"
+msgstr "种类"
+
+msgid "Date Modified"
+msgstr "修改日期"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "On"
+msgstr "开"
+
+msgid "Off"
+msgstr "关"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "None"
+msgstr "无"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Untitled"
+msgstr "未命名"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "%1 item"
+msgstr "%1 个项目"
+
+msgid "%1 items"
+msgstr "%1 个项目"
+
+msgid "%1 of %2"
+msgstr "%1，共 %2"
+
+msgid "Today at %1"
+msgstr "今天 %1"
+
+msgid "Yesterday at %1"
+msgstr "昨天 %1"
+
+msgid "%b %-d, %Y at %H:%M"
+msgstr "%Y年%-m月%-d日 %H:%M"
+
+msgid "%A, %B %-d, %Y at %H:%M"
+msgstr "%Y年%-m月%-d日 %A %H:%M"
+
+msgid "English"
+msgstr "英语"
+
+msgid "Thai"
+msgstr "泰语"
+
+msgid "Stopping…"
+msgstr "正在停止…"
+
+# an app's own settings window (sphere/prefs.cpp): "Files Settings"
+msgid "%1 Settings"
+msgstr "%1 设置"

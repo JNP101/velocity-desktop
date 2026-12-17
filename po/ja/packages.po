@@ -1,0 +1,167 @@
+# Velocity OS: ja (packages.po). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/packages/main.cpp:258
+#: src/apps/packages/main.cpp:776
+#: src/sphere/app.cpp:34
+msgid "Package Installer"
+msgstr "パッケージインストーラ"
+
+#: src/apps/packages/main.cpp:302
+msgid "This computer can't install .deb packages: it doesn't use apt and dpkg."
+msgstr "このコンピュータには.debパッケージをインストールできません。aptとdpkgを使用していないためです。"
+
+#: src/apps/packages/main.cpp:311
+msgid "This file isn't a package that can be installed, or it is damaged."
+msgstr "このファイルはインストールできるパッケージではないか、破損しています。"
+
+#: src/apps/packages/main.cpp:348
+msgid "This package is made for %1 computers, and this one is %2."
+msgstr "このパッケージは%1のコンピュータ用ですが、このコンピュータは%2です。"
+
+#: src/apps/packages/main.cpp:520
+msgid "Some of the software this package needs can't be installed."
+msgstr "このパッケージに必要なソフトウェアの一部をインストールできません。"
+
+#: src/apps/packages/main.cpp:533
+msgid "Reinstall"
+msgstr "再インストール"
+
+#: src/apps/packages/main.cpp:534
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: src/apps/packages/main.cpp:535
+msgid "Downgrade"
+msgstr "ダウングレード"
+
+#: src/apps/packages/main.cpp:554
+#: src/apps/packages/main.cpp:622
+msgid "Waiting for permission…"
+msgstr "許可を待っています…"
+
+#: src/apps/packages/main.cpp:604
+msgid "Downloading what it needs…"
+msgstr "必要なものをダウンロード中…"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” was removed"
+msgstr "「%1」を削除しました"
+
+#: src/apps/packages/main.cpp:634
+msgid "“%1” is installed"
+msgstr "「%1」をインストールしました"
+
+#: src/apps/packages/main.cpp:647
+msgid "apt stopped with an error (exit status %1)."
+msgstr "aptがエラーで停止しました（終了ステータス%1）。"
+
+#: src/apps/packages/main.cpp:784
+msgid "Open a .deb package to install it."
+msgstr ".debパッケージを開いてインストールします。"
+
+#: src/apps/packages/main.cpp:785
+msgid "Double-click one in Files, or drag it onto this window."
+msgstr "「ファイル」でパッケージをダブルクリックするか、このウインドウにドラッグしてください。"
+
+#: src/apps/packages/main.cpp:800
+msgid "Version %1"
+msgstr "バージョン%1"
+
+#: src/apps/packages/main.cpp:806
+msgid "Removed"
+msgstr "削除済み"
+
+#: src/apps/packages/main.cpp:806
+msgid "Installed"
+msgstr "インストール済み"
+
+#: src/apps/packages/main.cpp:811
+msgid "This version is installed"
+msgstr "このバージョンはインストール済みです"
+
+#: src/apps/packages/main.cpp:814
+msgid "Version %1 is installed: this one is newer"
+msgstr "バージョン%1がインストール済みです。こちらの方が新しいバージョンです"
+
+#: src/apps/packages/main.cpp:817
+msgid "A newer version (%1) is installed"
+msgstr "より新しいバージョン（%1）がインストール済みです"
+
+#: src/apps/packages/main.cpp:868
+msgid "Package:"
+msgstr "パッケージ："
+
+#: src/apps/packages/main.cpp:869
+msgid "Version:"
+msgstr "バージョン："
+
+#: src/apps/packages/main.cpp:870
+msgid "Installed:"
+msgstr "インストール済み："
+
+#: src/apps/packages/main.cpp:871
+msgid "Architecture:"
+msgstr "アーキテクチャ："
+
+#: src/apps/packages/main.cpp:873
+msgid "Section:"
+msgstr "セクション："
+
+#: src/apps/packages/main.cpp:874
+msgid "Maintainer:"
+msgstr "メンテナ："
+
+#: src/apps/packages/main.cpp:875
+msgid "Homepage:"
+msgstr "ホームページ："
+
+#: src/apps/packages/main.cpp:879
+msgid "Also installs:"
+msgstr "同時にインストール："
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 package"
+msgstr "%1個のパッケージ"
+
+#: src/apps/packages/main.cpp:879
+msgid "%1 packages"
+msgstr "%1個のパッケージ"
+
+#: src/apps/packages/main.cpp:884
+msgid "Removes:"
+msgstr "削除："
+
+#: src/apps/packages/main.cpp:886
+msgid "Needs:"
+msgstr "依存関係："
+
+#: src/apps/packages/main.cpp:926
+msgid "Checking what it needs…"
+msgstr "必要なものを確認中…"
+
+msgid "Reading the package…"
+msgstr "パッケージを読み込み中…"
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more package will be installed with it."
+msgstr "ほかに%1個のパッケージが一緒にインストールされます。"
+
+#: src/apps/packages/main.cpp:929
+msgid "%1 more packages will be installed with it."
+msgstr "ほかに%1個のパッケージが一緒にインストールされます。"
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” was removed."
+msgstr "「%1」を削除しました。"
+
+#: src/apps/packages/main.cpp:942
+msgid "“%1” is installed."
+msgstr "「%1」をインストールしました。"
+
+#: src/apps/packages/main.cpp:1007
+msgid "The app is taken off this computer. Your own files and settings for it stay."
+msgstr "アプリはこのコンピュータから削除されます。このアプリ用のあなたのファイルや設定は残ります。"
+

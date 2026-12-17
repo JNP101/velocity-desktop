@@ -1,0 +1,359 @@
+# Velocity OS: vi (installer). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Introduction"
+msgstr "Giới thiệu"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Destination"
+msgstr "Đích"
+
+msgid "Review"
+msgstr "Xem lại"
+
+msgid "Installation"
+msgstr "Cài đặt"
+
+msgid "Summary"
+msgstr "Tóm tắt"
+
+msgid "Welcome to Velocity OS"
+msgstr "Chào mừng đến với Velocity OS"
+
+msgid "Connect to the internet"
+msgstr "Kết nối Internet"
+
+msgid "Disk setup"
+msgstr "Thiết lập ổ đĩa"
+
+msgid "Create your account"
+msgstr "Tạo tài khoản của bạn"
+
+msgid "Select your time zone"
+msgstr "Chọn múi giờ của bạn"
+
+msgid "Review your choices"
+msgstr "Xem lại các lựa chọn của bạn"
+
+msgid "Installing Velocity OS"
+msgstr "Đang cài đặt Velocity OS"
+
+msgid "Installation complete"
+msgstr "Cài đặt hoàn tất"
+
+msgid "Install Velocity OS"
+msgstr "Cài đặt Velocity OS"
+
+msgid "Choose a passphrase."
+msgstr "Hãy chọn cụm mật khẩu."
+
+msgid "Use at least 8 characters."
+msgstr "Dùng ít nhất 8 ký tự."
+
+msgid "The passphrases don't match."
+msgstr "Cụm mật khẩu không khớp."
+
+msgid "The installation failed"
+msgstr "Cài đặt không thành công"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Go Back"
+msgstr "Quay lại"
+
+msgid "Hide Details"
+msgstr "Ẩn chi tiết"
+
+msgid "Continue Testing"
+msgstr "Tiếp tục dùng thử"
+
+msgid "Choose your language, then install Velocity OS on this computer or keep trying it from this disk."
+msgstr "Chọn ngôn ngữ, sau đó cài đặt Velocity OS lên máy tính này hoặc tiếp tục dùng thử từ đĩa này."
+
+msgid "Put Velocity OS on this computer's disk. You choose which disk next."
+msgstr "Cài Velocity OS lên ổ đĩa của máy tính này. Bạn sẽ chọn ổ đĩa ở bước tiếp theo."
+
+msgid "Try Velocity OS"
+msgstr "Dùng thử Velocity OS"
+
+msgid "Keep using it from this disk. Nothing on the computer changes."
+msgstr "Tiếp tục dùng từ đĩa này. Không có gì trên máy tính bị thay đổi."
+
+msgid "Installing needs the Velocity OS live medium (the USB stick or DVD it starts from)."
+msgstr "Cần có phương tiện live của Velocity OS để cài đặt (USB hoặc DVD dùng để khởi động máy)."
+
+msgid "Choose the layout of your keyboard."
+msgstr "Chọn bố cục bàn phím của bạn."
+
+msgid "Also add English (US)"
+msgstr "Thêm cả tiếng Anh (US)"
+
+msgid "For typing passwords and commands. Switch layouts with Super+Space."
+msgstr "Để nhập mật khẩu và lệnh. Chuyển bố cục bằng Super+Space."
+
+msgid "Switch layouts with Super+Space."
+msgstr "Chuyển bố cục bằng Super+Space."
+
+msgid "Type here to test your keyboard"
+msgstr "Nhập vào đây để thử bàn phím"
+
+msgid "Velocity OS downloads its software while it installs, so the computer needs to be online."
+msgstr "Velocity OS tải phần mềm về trong khi cài đặt, nên máy tính cần kết nối Internet."
+
+msgid "Connected with a cable"
+msgstr "Đã kết nối bằng cáp"
+
+msgid "Connected to “%1”"
+msgstr "Đã kết nối với “%1”"
+
+msgid "Connect a network cable. This computer has no Wi-Fi."
+msgstr "Hãy cắm cáp mạng. Máy tính này không có Wi-Fi."
+
+msgid "Wi-Fi networks"
+msgstr "Mạng Wi-Fi"
+
+msgid "Password for “%1”"
+msgstr "Mật khẩu cho “%1”"
+
+msgid "“%1” is an open network."
+msgstr "“%1” là mạng mở."
+
+msgid "What apps would you like to install to start with?"
+msgstr "Bạn muốn cài những ứng dụng nào ngay từ đầu?"
+
+msgid "Default selection"
+msgstr "Bộ mặc định"
+
+msgid "The desktop, Firefox and Text Editor."
+msgstr "Môi trường desktop, Firefox và Text Editor."
+
+msgid "Extended selection"
+msgstr "Bộ mở rộng"
+
+msgid "Also LibreOffice, GIMP, VLC and Thunderbird, for working offline."
+msgstr "Thêm cả LibreOffice, GIMP, VLC và Thunderbird để làm việc ngoại tuyến."
+
+msgid "Minimal installation"
+msgstr "Cài đặt tối thiểu"
+
+msgid "Only the desktop and its own apps. Add more later with pacman."
+msgstr "Chỉ có môi trường desktop và các ứng dụng đi kèm. Cài thêm sau bằng pacman."
+
+msgid "Optimize your computer"
+msgstr "Tối ưu hóa máy tính của bạn"
+
+msgid "Install third-party software for graphics and Wi-Fi hardware"
+msgstr "Cài phần mềm bên thứ ba cho phần cứng đồ họa và Wi-Fi"
+
+msgid "NVIDIA graphics and Broadcom Wi-Fi drivers, if the computer has them. They are not open source."
+msgstr "Trình điều khiển đồ họa NVIDIA và Wi-Fi Broadcom, nếu máy tính có. Chúng không phải mã nguồn mở."
+
+msgid "Download and install support for additional media formats"
+msgstr "Tải về và cài đặt hỗ trợ cho các định dạng media bổ sung"
+
+msgid "GStreamer and FFmpeg, for more kinds of video and music."
+msgstr "GStreamer và FFmpeg, để phát nhiều loại video và nhạc hơn."
+
+msgid "Erase disk and install Velocity OS"
+msgstr "Xóa ổ đĩa và cài đặt Velocity OS"
+
+msgid "Everything on the disk you choose is deleted: programs, documents, photos, music and other systems."
+msgstr "Mọi thứ trên ổ đĩa bạn chọn sẽ bị xóa: chương trình, tài liệu, ảnh, nhạc và các hệ điều hành khác."
+
+msgid "Velocity OS is running from this disk"
+msgstr "Velocity OS đang chạy từ ổ đĩa này"
+
+msgid "Too small: Velocity OS needs at least 20 GB"
+msgstr "Quá nhỏ: Velocity OS cần ít nhất 20 GB"
+
+msgid "File system:"
+msgstr "Hệ thống tệp:"
+
+msgid "Snapshots and compression"
+msgstr "Snapshot và nén"
+
+msgid "The usual choice"
+msgstr "Lựa chọn thông dụng"
+
+msgid "Encrypt the disk"
+msgstr "Mã hóa ổ đĩa"
+
+msgid "A passphrase is asked for every time the computer starts."
+msgstr "Cụm mật khẩu sẽ được hỏi mỗi lần máy tính khởi động."
+
+msgid "Needs a computer that starts with UEFI."
+msgstr "Cần máy tính khởi động bằng UEFI."
+
+msgid "Confirm passphrase"
+msgstr "Xác nhận cụm mật khẩu"
+
+msgid "If you forget it, everything on the disk is lost."
+msgstr "Nếu bạn quên nó, mọi thứ trên ổ đĩa sẽ bị mất."
+
+msgid "Enter your name."
+msgstr "Hãy nhập tên của bạn."
+
+msgid "The name can't have a colon."
+msgstr "Tên không được chứa dấu hai chấm."
+
+msgid "The computer's name can have letters, digits and hyphens."
+msgstr "Tên máy tính chỉ được chứa chữ cái, chữ số và dấu gạch nối."
+
+msgid "The username starts with a letter and has lowercase letters, digits, - and _."
+msgstr "Tên người dùng bắt đầu bằng một chữ cái và chỉ gồm chữ thường, chữ số, - và _."
+
+msgid "Choose a password."
+msgstr "Hãy chọn mật khẩu."
+
+msgid "The passwords don't match."
+msgstr "Mật khẩu không khớp."
+
+msgid "Your name"
+msgstr "Tên của bạn"
+
+msgid "Computer's name"
+msgstr "Tên máy tính"
+
+msgid "The name it uses when it talks to other computers."
+msgstr "Tên dùng khi giao tiếp với các máy tính khác."
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "Confirm password"
+msgstr "Xác nhận mật khẩu"
+
+msgid "Weak password"
+msgstr "Mật khẩu yếu"
+
+msgid "Fair password"
+msgstr "Mật khẩu tạm được"
+
+msgid "Good password"
+msgstr "Mật khẩu tốt"
+
+msgid "Strong password"
+msgstr "Mật khẩu mạnh"
+
+msgid "Require my password to log in"
+msgstr "Yêu cầu mật khẩu của tôi để đăng nhập"
+
+msgid "Velocity OS logs you in by itself when the computer starts."
+msgstr "Velocity OS tự động đăng nhập cho bạn khi máy tính khởi động."
+
+msgid "Search for a city or region"
+msgstr "Tìm thành phố hoặc khu vực"
+
+msgid "third-party drivers"
+msgstr "trình điều khiển bên thứ ba"
+
+msgid "media formats"
+msgstr "định dạng media"
+
+msgid "encrypted"
+msgstr "đã mã hóa"
+
+msgid "Login"
+msgstr "Đăng nhập"
+
+msgid "With a password"
+msgstr "Bằng mật khẩu"
+
+msgid "Everything on “%1” will be erased."
+msgstr "Mọi thứ trên “%1” sẽ bị xóa."
+
+msgid "Everything in the Dock"
+msgstr "Mọi thứ trong Dock"
+
+msgid "Your apps, folders and downloads are a click away. Drag them to put them in order."
+msgstr "Ứng dụng, thư mục và tệp tải về của bạn chỉ cách một cú nhấp. Kéo chúng để sắp xếp thứ tự."
+
+msgid "Glass"
+msgstr "Kính"
+
+msgid "Windows, menus and controls show what is behind them, softly."
+msgstr "Cửa sổ, menu và các điều khiển hiện mờ nhẹ những gì phía sau."
+
+msgid "Your disks, network drives and phones in one place. Press Space to look at a file."
+msgstr "Ổ đĩa, ổ mạng và điện thoại của bạn ở cùng một nơi. Nhấn Space để xem một tệp."
+
+msgid "Press Super+Space to find apps, files and settings."
+msgstr "Nhấn Super+Space để tìm ứng dụng, tệp và cài đặt."
+
+msgid "Wi-Fi, displays, keyboards, accounts and more, in one place."
+msgstr "Wi-Fi, màn hình, bàn phím, tài khoản và nhiều hơn nữa, ở cùng một nơi."
+
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+msgid "Velocity OS is ready to use"
+msgstr "Velocity OS đã sẵn sàng"
+
+msgid "Velocity OS couldn't be installed"
+msgstr "Không thể cài đặt Velocity OS"
+
+msgid "It is installed on “%1”. Restart the computer and take out the installation medium when it asks."
+msgstr "Velocity OS đã được cài lên “%1”. Hãy khởi động lại máy tính và rút phương tiện cài đặt ra khi được yêu cầu."
+
+msgid "The disk may be partly set up; nothing else on the computer changed."
+msgstr "Ổ đĩa có thể đã được thiết lập một phần; những phần khác trên máy tính không thay đổi."
+
+msgid "Erase “%1” and install Velocity OS?"
+msgstr "Xóa “%1” và cài đặt Velocity OS?"
+
+msgid "Everything on the disk is deleted. This can't be undone."
+msgstr "Mọi thứ trên ổ đĩa sẽ bị xóa. Không thể hoàn tác thao tác này."
+
+msgid "Erase and Install"
+msgstr "Xóa và cài đặt"
+
+msgid "The installer couldn't be started."
+msgstr "Không thể khởi động trình cài đặt."
+
+msgid "The installer stopped. Show Details has what it said."
+msgstr "Trình cài đặt đã dừng. Xem nội dung thông báo trong Hiện chi tiết."
+
+msgid "Couldn't join the network."
+msgstr "Không thể kết nối mạng."
+
+msgid "Preparing the disk"
+msgstr "Đang chuẩn bị ổ đĩa"
+
+msgid "Encrypting the disk"
+msgstr "Đang mã hóa ổ đĩa"
+
+msgid "Formatting"
+msgstr "Đang định dạng"
+
+msgid "Downloading and installing the software"
+msgstr "Đang tải về và cài đặt phần mềm"
+
+msgid "Setting up the system"
+msgstr "Đang thiết lập hệ thống"
+
+msgid "Setting up the encryption"
+msgstr "Đang thiết lập mã hóa"
+
+msgid "Installing the boot loader"
+msgstr "Đang cài đặt trình khởi động"
+
+msgid "Finishing"
+msgstr "Đang hoàn tất"
+
+#: src/apps/installer/main.cpp (Debian edition)
+msgid "Copying the system"
+msgstr "Đang sao chép hệ thống"
+
+msgid "Setting up the boot splash"
+msgstr "Đang thiết lập màn hình khởi động"
+
+msgid "Only the desktop and its own apps. Add more later with apt."
+msgstr "Chỉ có môi trường desktop và các ứng dụng đi kèm. Cài thêm sau bằng apt."
+
+msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
+msgstr "Máy tính này đã khởi động ở chế độ BIOS (legacy). Velocity OS chỉ cài được trên máy tính khởi động bằng UEFI: hãy bật UEFI trong cài đặt firmware, rồi khởi động lại từ đĩa này."
