@@ -36,6 +36,7 @@ struct Proc {
     std::string buf;    // partial line
     std::string out;    // everything (List)
     bool synced = false; // List: against package databases fetched just now
+    bool fetched = false; // List (apt): the package lists were fetched first
 } gP;
 
 const char* fake() {
@@ -97,10 +98,36 @@ time_t mtime(const char* path) {
     return stat(path, &st) == 0 ? st.st_mtime : 0;
 }
 
+// apt: the package lists as the user fetches them, without a password (as pacman's checkupdates does): a
+// copy of /var/lib/apt/lists in the cache folder that apt-get update refreshes as the user. Listing from the
+// system's own lists showed only what was known the last time root ran apt update - a few of the updates,
+// or none, until someone ran it by hand. The copy starts as links to the system's files (and takes the
+// system's again whenever they are newer), so only what changed since is downloaded; apt's binary caches
+// stay in memory (they were 100+ MB on disk, for a list read in under a second).
+std::string aptLists() {
+    const char* c = getenv("XDG_CACHE_HOME");
+    const char* h = getenv("HOME");
+    std::string base = c && *c ? c : std::string(h && *h ? h : "/tmp") + "/.cache";
+    return base + "/velocityos/apt-lists";
+}
+std::string shq(const std::string& s) {
+    std::string o = "'";
+    for (char ch : s) o += ch == '\'' ? std::string("'\\''") : std::string(1, ch);
+    return o + "'";
+}
+std::string aptOpts() {
+    return " -o Dir::State::Lists=" + shq(aptLists()) + " -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache=";
+}
+constexpr const char* kAptStamp = "/.velocity-fetched";   // in aptLists(): the last fetch that went well
+constexpr const char* kFetchFailed = "VELOCITY-FETCH-FAILED";
+// the lists fetched at most this long ago are used as they are when the pane opens (Check Now: always)
+constexpr time_t kAptFresh = 3600;
+
 void readLastCheck() {
     if (gS.pm == Pm::Apt) {
         gS.lastCheck = mtime("/var/lib/apt/periodic/update-success-stamp");
         if (!gS.lastCheck) gS.lastCheck = mtime("/var/lib/apt/lists");
+        gS.lastCheck = std::max(gS.lastCheck, mtime((aptLists() + kAptStamp).c_str()));
     } else if (gS.pm == Pm::Pacman) {
         if (!gS.lastCheck) gS.lastCheck = mtime("/var/lib/pacman/sync");
     }
@@ -182,11 +209,25 @@ std::string pacmanListCmd(bool refresh) {
     return "pacman -Qu 2>/dev/null; exit 0";   // (pacman -Qu's 1 is "nothing to upgrade")
 }
 
-// fetching the package lists asks for the password
+// fetching the package lists asks for the password (apt: never now, the user's copy is fetched)
 bool refreshAsks() {
     if (fake()) return false;
-    return gS.pm == Pm::Apt || (gS.pm == Pm::Pacman && !exists("/usr/bin/checkupdates") &&
-                                !exists("/usr/bin/fakeroot"));
+    return gS.pm == Pm::Pacman && !exists("/usr/bin/checkupdates") && !exists("/usr/bin/fakeroot");
+}
+
+// apt: what can be upgraded, against the user's copy of the lists (aptLists), fetched first when asked.
+// A fetch that fails (offline, a server down) still lists from what is there, and says so. apt-get update
+// exits 0 even when no server answered (each is a warning): fetched means one did ("Hit:" or "Get:"); one
+// source down among several is apt's own "old ones used instead".
+std::string aptListCmd(bool fetch) {
+    std::string L = shq(aptLists()), opts = aptOpts();
+    std::string s = "L=" + L + "; mkdir -p \"$L/partial\" || exit 1; "
+                    "for f in /var/lib/apt/lists/*_*; do [ -f \"$f\" ] || continue; n=\"$L/${f##*/}\"; "
+                    "if [ ! -e \"$n\" ] || [ \"$f\" -nt \"$n\" ]; then ln -sfn \"$f\" \"$n\"; fi; done; ";
+    if (fetch)
+        s += "if apt-get -q update -o Debug::NoLocking=1" + opts + " 2>&1 | grep -q '^\\(Hit\\|Get\\):'; then "
+             ": > \"$L" + kAptStamp + "\"; else echo " + kFetchFailed + "; fi; ";
+    return s + "apt list --upgradable" + opts + " 2>/dev/null";
 }
 
 std::string listCmd(bool refresh) {
@@ -202,15 +243,13 @@ std::string listCmd(bool refresh) {
                "linux-firmware/resolute-updates 20251111.git1-0ubuntu1 all [upgradable from: 20251021.git2-0ubuntu1]\\n"
                "mesa-vulkan-drivers/resolute-updates 25.2.5-1ubuntu1 amd64 [upgradable from: 25.2.4-1ubuntu2]\\n'";
     }
-    if (gS.pm == Pm::Apt) return "apt list --upgradable 2>/dev/null";
+    if (gS.pm == Pm::Apt) return aptListCmd(refresh);
     if (gS.pm == Pm::Pacman) return pacmanListCmd(refresh);
     return "true";
 }
 
-std::string refreshCmd() {
-    if (fake()) return "sleep 1; echo 'Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease'";
-    return "pkexec apt-get -q update";
-}
+// (the fake apt's Check Now; the real apt fetches as the user, in aptListCmd)
+std::string refreshCmd() { return "sleep 1; echo 'Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease'"; }
 
 std::string installCmd() {
     if (const char* f = fake()) {
@@ -223,10 +262,14 @@ std::string installCmd() {
                " echo \"pmstatus:$p:$n.0:Installing $p\"; sleep ${VELOCITY_UPDATE_FAKE_STEP:-0.6}; done";
     }
     if (gS.pm == Pm::Apt)
-        // no questions (config files: keep the local version), no removals; Status-Fd for the progress
-        return "pkexec env DEBIAN_FRONTEND=noninteractive LC_ALL=C apt-get -y -q "
-               "-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o APT::Status-Fd=1 "
-               "upgrade --with-new-pkgs";
+        // the system's own lists fetched first (one password for both): upgrading from stale ones installed
+        // only what they knew of, or asked the servers for versions gone from them. Then no questions (config
+        // files: keep the local version), no removals; Status-Fd for the progress. (A list that couldn't be
+        // fetched doesn't stop the upgrade: the rest still installs.)
+        return "pkexec env DEBIAN_FRONTEND=noninteractive LC_ALL=C sh -c '"
+               "apt-get -q update; "
+               "apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "
+               "-o APT::Status-Fd=1 upgrade --with-new-pkgs'";
     return "pkexec env LC_ALL=C pacman -Syu --noconfirm --noprogressbar";
 }
 
@@ -266,6 +309,11 @@ void installLine(const std::string& l) {
                 return;
             }
         gS.stage = Text::verbatim(text);
+        return;
+    }
+    // apt-get update before the upgrade: "Hit:1 http://...", "Get:2 http://..."
+    if (l.rfind("Hit:", 0) == 0 || l.rfind("Get:", 0) == 0 || l.rfind("Ign:", 0) == 0) {
+        gS.stage = N_("Checking for updates…");
         return;
     }
     if (l.rfind("dpkg:", 0) == 0 || l.rfind("E:", 0) == 0 || l.rfind("error:", 0) == 0) logLine(l);
@@ -336,6 +384,15 @@ void finished(int code) {
         if (pacman) parsePacman(p.out);
         else parseApt(p.out);
         sortPkgs();
+        if (!pacman && !fake() && p.fetched) {
+            readLastCheck();
+            // offline, or the servers down: what the lists had, unless there is nothing to show
+            if (p.out.find(kFetchFailed) != std::string::npos && gS.pkgs.empty()) {
+                gS.state = State::Failed;
+                gS.error = N_("Couldn't reach the package servers to check for updates.");
+                return;
+            }
+        }
         // checkupdates exits 2 for "none", 1 when it couldn't sync
         if (pacman && code == 1 && gS.pkgs.empty() && !fake()) {
             gS.state = State::Failed;
@@ -391,15 +448,18 @@ void check(bool refresh) {
     if (detect() == Pm::None || busy()) return;
     gS.error.clear();
     gS.state = State::Checking;
-    // pacman: checkupdates syncs by itself; apt: the lists are refreshed as root first
-    bool aptRefresh = refresh && (fake() ? strcmp(fake(), "pacman") != 0 : gS.pm == Pm::Apt);
-    if (!start(aptRefresh ? refreshCmd() : listCmd(refresh), aptRefresh ? Job::Refresh : Job::List)) {
+    // pacman: checkupdates syncs by itself; apt: the user's copy of the lists is fetched first (Check Now, or
+    // lists older than an hour when the pane opens); the fake apt still refreshes as a job of its own
+    bool aptFetch = !fake() && gS.pm == Pm::Apt && (refresh || time(nullptr) - gS.lastCheck > kAptFresh);
+    bool aptRefresh = refresh && fake() && strcmp(fake(), "pacman") != 0;
+    if (!start(aptRefresh ? refreshCmd() : listCmd(refresh || aptFetch), aptRefresh ? Job::Refresh : Job::List)) {
         gS.state = State::Failed;
         gS.error = N_("Couldn't start the package manager.");
         return;
     }
     if (!fake() && gS.pm == Pm::Pacman)
         gP.synced = exists("/usr/bin/checkupdates") || exists("/usr/bin/fakeroot") || refresh;
+    gP.fetched = aptFetch;
 }
 
 void install() {

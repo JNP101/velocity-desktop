@@ -1,5 +1,6 @@
 // System Settings ▸ General ▸ Software Update: the distribution's package manager behind it.
-//   Debian / Ubuntu: apt (list from the cached indexes; refresh and install through pkexec apt-get)
+//   Debian / Ubuntu: apt (list from the user's own copy of the package lists, fetched as the user without a
+//   password; install through pkexec apt-get, which fetches the system's lists first)
 //   Arch: pacman (checkupdates from pacman-contrib, or a copy of the databases synced with fakeroot or
 //   pkexec: the system's own are never synced alone; install through pkexec pacman -Syu)
 // Commands run as child processes; poll() (every tick) reads their output for the list and progress.
