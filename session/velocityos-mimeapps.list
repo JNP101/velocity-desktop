@@ -5,3 +5,7 @@ inode/directory=org.velocityos.files.desktop;
 application/vnd.debian.binary-package=org.velocityos.packages.desktop;
 application/x-deb=org.velocityos.packages.desktop;
 x-scheme-handler/settings=org.velocityos.settings.desktop;
+# files of a kind no app knows: "How do you want to open this?" (velocity-openwith), from Files and from
+# every other app that opens them (xdg-open, a browser's downloads); the person's choice there is theirs
+application/octet-stream=org.velocityos.openwith.desktop;
+application/x-zerosize=org.velocityos.openwith.desktop;

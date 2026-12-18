@@ -1216,3 +1216,9 @@ msgstr "…以及另外 %1 个。"
 
 msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
 msgstr "未做任何更改。请在正在使用它的程序中将其关闭（或退出该程序），然后重试。"
+
+msgid "Choose Another App…"
+msgstr "选择其他应用…"
+
+msgid "The app chooser couldn't be opened."
+msgstr "无法打开应用选择器。"

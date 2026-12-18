@@ -1,0 +1,166 @@
+# Velocity OS: ja (fonts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr "いろはにほへと ちりぬるを わかよたれそ"
+
+msgid "The fonts couldn't be installed."
+msgstr "フォントをインストールできませんでした。"
+
+msgid "Some fonts couldn't be installed."
+msgstr "一部のフォントをインストールできませんでした。"
+
+msgid "%1 font installed"
+msgstr "%1個のフォントをインストールしました"
+
+msgid "%1 fonts installed"
+msgstr "%1個のフォントをインストールしました"
+
+msgid "Already installed"
+msgstr "インストール済み"
+
+msgid "These fonts are installed already."
+msgstr "これらのフォントはすでにインストールされています。"
+
+msgid "All Fonts"
+msgstr "すべてのフォント"
+
+msgid "My Fonts"
+msgstr "マイフォント"
+
+msgid "Chinese, Japanese & Korean"
+msgstr "中国語・日本語・韓国語"
+
+msgid "Emoji & Colour"
+msgstr "絵文字とカラー"
+
+msgid "Opened"
+msgstr "開いているファイル"
+
+msgid "Collections"
+msgstr "コレクション"
+
+msgid "%1 family"
+msgstr "%1ファミリー"
+
+msgid "%1 families"
+msgstr "%1ファミリー"
+
+msgid "Sample"
+msgstr "サンプル"
+
+msgid "Alphabet"
+msgstr "文字一覧"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "No fonts of your own yet. Drop font files here to install them."
+msgstr "自分のフォントはまだありません。フォントファイルをここにドロップするとインストールできます。"
+
+msgid "No Fonts"
+msgstr "フォントなし"
+
+msgid "Fontconfig lists no fonts."
+msgstr "Fontconfig にフォントがありません。"
+
+msgid "No Family Selected"
+msgstr "ファミリーが選択されていません"
+
+msgid "Installed by you"
+msgstr "自分でインストール"
+
+msgid "Installed with the system"
+msgstr "システムに付属"
+
+msgid "Install Font"
+msgstr "フォントをインストール"
+
+msgid "Type text to see it in this font"
+msgstr "テキストを入力するとこのフォントで表示されます"
+
+msgid "Font Name"
+msgstr "フォント名"
+
+msgid "PostScript name"
+msgstr "PostScript名"
+
+msgid "Style"
+msgstr "スタイル"
+
+msgid "Variable"
+msgstr "バリアブル"
+
+msgid "Colour"
+msgstr "カラー"
+
+msgid "Designer"
+msgstr "デザイナー"
+
+msgid "Maker"
+msgstr "メーカー"
+
+msgid "Glyphs"
+msgstr "グリフ数"
+
+msgid "Axes"
+msgstr "軸"
+
+msgid "Copyright"
+msgstr "著作権"
+
+msgid "Licence"
+msgstr "ライセンス"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Install Fonts…"
+msgstr "フォントをインストール…"
+
+msgid "Remove “%1” Family…"
+msgstr "「%1」ファミリーを取り除く…"
+
+msgid "Remove Family…"
+msgstr "ファミリーを取り除く…"
+
+msgid "Copy Family Name"
+msgstr "ファミリー名をコピー"
+
+msgid "Bigger"
+msgstr "大きく"
+
+msgid "Smaller"
+msgstr "小さく"
+
+msgid "Hide Info"
+msgstr "情報を隠す"
+
+msgid "Show Info"
+msgstr "情報を表示"
+
+msgid "Install Fonts"
+msgstr "フォントをインストール"
+
+msgid "Install xdg-desktop-portal-gtk, or drop font files on the window to install them."
+msgstr "xdg-desktop-portal-gtk をインストールするか、フォントファイルをウインドウにドロップしてインストールしてください。"
+
+msgid "“%1” can't be removed."
+msgstr "「%1」は取り除けません。"
+
+msgid "Its file goes to the Trash. Apps that use it show another font instead."
+msgstr "ファイルはゴミ箱に入ります。このフォントを使っているアプリはほかのフォントで表示します。"
+
+msgid "Its %1 files go to the Trash. Apps that use it show another font instead."
+msgstr "%1個のファイルはゴミ箱に入ります。このフォントを使っているアプリはほかのフォントで表示します。"
+
+msgid "It isn't a font file Velocity OS can read."
+msgstr "Velocity OS で読み込めるフォントファイルではありません。"
+
+msgid "Fonts that came with the system can't be removed here."
+msgstr "システムに付属のフォントはここでは取り除けません。"
+
+msgid "The file couldn't be moved to the Trash."
+msgstr "ファイルをゴミ箱に入れられませんでした。"

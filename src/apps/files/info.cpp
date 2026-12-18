@@ -6,6 +6,7 @@
 // (+ Change All… sets the default app for the type), Preview, Sharing & Permissions.
 #include "common.h"
 #include "ops.h"
+#include "sphere/appindex.h"
 #include "sphere/sysinfo.h"
 
 #include <gdk-pixbuf/gdk-pixbuf.h>
@@ -208,6 +209,9 @@ void Info::click(const std::string& part, bool) {
         if (part.rfind("opt:", 0) == 0) {
             opener_ = std::stoi(part.substr(4));
             note_.clear();
+        } else if (part == "other") {   // any app: the app chooser (it can make its choice the default too)
+            std::string p = path_;
+            withToken([p](std::string token) { sphere::apps::chooseApp({p}, token, false); });
         }
         redraw();
         return;
@@ -482,7 +486,7 @@ void Info::build(ui::Node& root, bool focused) {
     // ---- Open with: the pop-up menu
     if (popup_) {
         root.add(L.box().absolute(0, 0).size(W.w, W.h).hit("dismiss"));
-        float h = openers_.size() * 22.f + 12;
+        float h = (openers_.size() + 1) * 22.f + 12 + 9;
         ui::Node& menu = L.box().absolute(16, std::max(30.f, W.h * 0.3f)).size(W.w - 32, h).column().pad(6);
         menu.onPaint([&R](const Rect& f) {
             popoverGlass(R, f, kMenuR);
@@ -501,6 +505,15 @@ void Info::build(ui::Node& root, bool focused) {
                            hot ? Color::white() : kInk).shrink(1));
             menu.add(it);
         }
+        menu.add(L.box().h(9).onPaint([&R](const Rect& f) { R.rect({f.x + 8, f.cy(), f.w - 16, 1}, 0, kLine); }));
+        bool hot = hover() == "other";
+        ui::Node& other = L.box().row().h(22).align(YGAlignCenter).hit("other");
+        other.onPaint([&R, hot](const Rect& f) {
+            if (hot) R.rect(f, kMenuHiR, kMenuAccent);
+        });
+        other.add(L.box().w(24));
+        other.add(L.label(tr("Other…"), Regular, 13, hot ? Color::white() : kInk).shrink(1));
+        menu.add(other);
         root.add(menu);
     }
 }

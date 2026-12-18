@@ -439,13 +439,182 @@ std::string findIcon(const std::string& name) {
     return res->find(name);
 }
 
-bool openUri(const std::string& uri, const std::string& token) {
+// ---------------------------------------------------------- the app chooser
+std::string contentTypeOf(const std::string& path) {
+    std::string out = "application/octet-stream";
+    GFile* f = g_file_new_for_path(path.c_str());
+    if (GFileInfo* i = g_file_query_info(f, G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE, G_FILE_QUERY_INFO_NONE, nullptr,
+                                         nullptr)) {
+        if (const char* ct = g_file_info_get_content_type(i)) out = ct;
+        g_object_unref(i);
+    }
+    g_object_unref(f);
+    return out;
+}
+
+namespace {
+
+// The mimeapps.list files in the order the XDG MIME Applications spec reads them (desktop-specific ones
+// first in each directory), then the older defaults.list.
+std::vector<std::string> mimeappsFiles() {
+    std::vector<std::string> desktops;
+    if (const char* d = getenv("XDG_CURRENT_DESKTOP")) {
+        std::string s = d;
+        for (size_t a = 0; a <= s.size();) {
+            size_t b = s.find(':', a);
+            if (b == std::string::npos) b = s.size();
+            if (b > a) desktops.push_back(lower(s.substr(a, b - a)));
+            a = b + 1;
+        }
+    }
+    auto split = [](const char* v, const char* def) {
+        std::vector<std::string> out;
+        std::string s = v && *v ? v : def;
+        for (size_t a = 0; a <= s.size();) {
+            size_t b = s.find(':', a);
+            if (b == std::string::npos) b = s.size();
+            if (b > a) out.push_back(s.substr(a, b - a));
+            a = b + 1;
+        }
+        return out;
+    };
+    std::string home = sysinfo::homeDir();
+    const char* ch = getenv("XDG_CONFIG_HOME");
+    const char* dh = getenv("XDG_DATA_HOME");
+    std::vector<std::string> dirs{ch && *ch ? ch : home + "/.config"};
+    for (auto& d : split(getenv("XDG_CONFIG_DIRS"), "/etc/xdg")) dirs.push_back(d);
+    dirs.push_back((dh && *dh ? std::string(dh) : home + "/.local/share") + "/applications");
+    for (auto& d : split(getenv("XDG_DATA_DIRS"), "/usr/local/share:/usr/share")) dirs.push_back(d + "/applications");
+    std::vector<std::string> files;
+    for (auto& d : dirs) {
+        for (auto& de : desktops) files.push_back(d + "/" + de + "-mimeapps.list");
+        files.push_back(d + "/mimeapps.list");
+    }
+    for (auto& d : dirs)
+        if (d.size() > 13 && d.compare(d.size() - 13, 13, "/applications") == 0) files.push_back(d + "/defaults.list");
+    return files;
+}
+
+// every [Default Applications] line of those files: type -> the desktop ids it names
+std::vector<std::pair<std::string, std::vector<std::string>>> defaultLines() {
+    std::vector<std::pair<std::string, std::vector<std::string>>> out;
+    for (auto& path : mimeappsFiles()) {
+        std::ifstream in(path);
+        std::string line;
+        bool inDefaults = false;
+        while (std::getline(in, line)) {
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            if (line.empty() || line[0] == '#') continue;
+            if (line[0] == '[') {
+                inDefaults = line == "[Default Applications]";
+                continue;
+            }
+            size_t eq = line.find('=');
+            if (!inDefaults || eq == std::string::npos) continue;
+            std::vector<std::string> ids;
+            std::string v = line.substr(eq + 1);
+            for (size_t a = 0; a < v.size();) {
+                size_t b = v.find(';', a);
+                if (b == std::string::npos) b = v.size();
+                if (b > a) ids.push_back(v.substr(a, b - a));
+                a = b + 1;
+            }
+            out.push_back({line.substr(0, eq), ids});
+        }
+    }
+    return out;
+}
+
+bool installed(const std::string& id) {
+    GDesktopAppInfo* a = g_desktop_app_info_new(id.c_str());
+    if (!a) return false;
+    g_object_unref(a);
+    return true;
+}
+
+} // namespace
+
+bool defaultChosen(const std::string& type) {
+    for (auto& [key, ids] : defaultLines()) {
+        // every type is a kind of application/octet-stream, where only the chooser is named: not a choice
+        if (key == "application/octet-stream" && type != key) continue;
+        if (key != type && !g_content_type_is_a(type.c_str(), key.c_str())) continue;
+        for (auto& id : ids)
+            if (id != kChooserId && installed(id)) return true;
+    }
+    return false;
+}
+
+bool shouldAsk(const std::string& path) {
+    std::string type = contentTypeOf(path);
+    if (type == "inode/directory" || g_str_has_prefix(type.c_str(), "inode/")) return false;
+    int apps = 0;
+    GList* all = g_app_info_get_all_for_type(type.c_str());
+    for (GList* l = all; l; l = l->next) {
+        GAppInfo* a = G_APP_INFO(l->data);
+        const char* id = g_app_info_get_id(a);
+        if (id && strcmp(id, kChooserId) != 0 && g_app_info_should_show(a)) apps++;
+    }
+    g_list_free_full(all, g_object_unref);
+    if (apps == 0) return true;                   // nothing opens it: choose one
+    return apps > 1 && !defaultChosen(type);      // several, and none chosen
+}
+
+bool chooseApp(const std::vector<std::string>& paths, const std::string& token, bool always) {
+    std::vector<std::string> args;
+    if (always) args.push_back("--always");
+    args.push_back("--");
+    for (auto& p : paths) args.push_back(p);
+    return sphere::launch("openwith", args, token);
+}
+
+std::string openFile(const std::string& path, const std::string& token) {
+    if (shouldAsk(path) && chooseApp({path}, token, true)) return "";
+    std::string type = contentTypeOf(path);
+    GAppInfo* app = g_app_info_get_default_for_type(type.c_str(), FALSE);
+    if (!app) return tr("There is no application set to open this kind of document.");
     GAppLaunchContext* ctx = g_app_launch_context_new();
     if (!token.empty()) {
         g_app_launch_context_setenv(ctx, "XDG_ACTIVATION_TOKEN", token.c_str());
         g_app_launch_context_setenv(ctx, "DESKTOP_STARTUP_ID", token.c_str());
     }
-    gboolean ok = g_app_info_launch_default_for_uri(uri.c_str(), ctx, nullptr);
+    GFile* f = g_file_new_for_path(path.c_str());
+    GList* list = g_list_append(nullptr, f);
+    GError* e = nullptr;
+    bool ok = g_app_info_launch(app, list, ctx, &e);
+    std::string err = ok ? "" : e ? e->message : tr("The application couldn't be opened.");
+    if (e) g_error_free(e);
+    g_list_free(list);
+    g_object_unref(f);
+    g_object_unref(ctx);
+    g_object_unref(app);
+    return err;
+}
+
+bool openUri(const std::string& uri, const std::string& token) {
+    if (g_str_has_prefix(uri.c_str(), "file://") || (!uri.empty() && uri[0] == '/')) {
+        std::string path = uri;
+        if (uri[0] != '/') {
+            gchar* p = g_filename_from_uri(uri.c_str(), nullptr, nullptr);
+            path = p ? p : "";
+            g_free(p);
+        }
+        struct stat st;
+        if (!path.empty() && stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode) && shouldAsk(path))
+            return chooseApp({path}, token, true);
+    }
+    GAppLaunchContext* ctx = g_app_launch_context_new();
+    if (!token.empty()) {
+        g_app_launch_context_setenv(ctx, "XDG_ACTIVATION_TOKEN", token.c_str());
+        g_app_launch_context_setenv(ctx, "DESKTOP_STARTUP_ID", token.c_str());
+    }
+    std::string u = uri;
+    if (!u.empty() && u[0] == '/') {   // a path: as a file:// URI
+        gchar* fu = g_filename_to_uri(u.c_str(), nullptr, nullptr);
+        u = fu ? fu : u;
+        g_free(fu);
+    }
+    gboolean ok = g_app_info_launch_default_for_uri(u.c_str(), ctx, nullptr);
     g_object_unref(ctx);
     return ok;
 }

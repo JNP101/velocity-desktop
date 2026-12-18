@@ -156,6 +156,10 @@ sphere_program(velocity-about src/apps/about/main.cpp)   # About This Computer
 sphere_program(velocity-systeminfo src/apps/systeminfo/main.cpp src/apps/systeminfo/report.cpp)
 sphere_program(velocity-hosts src/apps/hosts/main.cpp src/apps/hosts/hostsfile.cpp)
 sphere_program(velocity-packages src/apps/packages/main.cpp)
+sphere_program(velocity-openwith src/apps/openwith/main.cpp)   # the app chooser ("How do you want to open this?")
+sphere_program(velocity-fonts src/apps/fonts/main.cpp src/apps/fonts/fontlist.cpp src/apps/fonts/raster.cpp)
+sphere_program(velocity-media src/apps/media/main.cpp src/apps/files/media.cpp)   # Media Player (Quick Look's player)
+target_link_libraries(velocity-media PRIVATE PkgConfig::PULSE_SIMPLE)
 sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to computers close by, and its service
 sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
 sphere_program(velocity-installer src/apps/installer/main.cpp src/apps/installer/common.cpp)   # Install Velocity OS (live medium)
@@ -255,6 +259,7 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 endif()
 install(TARGETS velocity-shell velocity-files velocity-terminal velocity-settings velocity-activity velocity-preview velocity-calculator
                 velocity-camera velocity-forcequit velocity-about velocity-systeminfo velocity-hosts velocity-packages velocity-displays velocity-screenshot velocity-diskutil
+                velocity-openwith velocity-fonts velocity-media
                 velocity-installer velocity-setup velocity-greeter velocity-nearby RUNTIME DESTINATION bin)
 install(PROGRAMS session/velocityos-session session/velocityos-shell-start session/velocityos-shell-loop
                  session/velocityos-askpass session/velocityos-greeter session/velocity-browser scripts/uninstall.sh

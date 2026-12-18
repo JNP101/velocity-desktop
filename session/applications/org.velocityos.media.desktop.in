@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Media Player
+Name[th]=เครื่องเล่นมีเดีย
+Comment=Play music and movies
+Comment[th]=เล่นเพลงและภาพยนตร์
+Exec=@PREFIX@/bin/velocity-media %F
+Icon=@PREFIX@/share/velocityos/appicons/file video.png
+Categories=AudioVideo;Audio;Video;Player;
+MimeType=audio/mpeg;audio/mp3;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/wav;audio/x-wav;audio/mp4;audio/x-m4a;audio/aac;audio/x-aiff;audio/x-ms-wma;audio/x-matroska;video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/x-ms-wmv;video/mp2t;video/3gpp;video/x-flv;
+Keywords=music;movies;video;audio;player;playlist;
+StartupNotify=true

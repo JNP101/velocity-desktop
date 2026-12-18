@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Fonts
+Name[th]=ฟอนต์
+Comment=See the fonts on this computer, and install new ones
+Comment[th]=ดูฟอนต์ในเครื่องนี้ และติดตั้งฟอนต์ใหม่
+Exec=@PREFIX@/bin/velocity-fonts %f
+Icon=@PREFIX@/share/velocityos/appicons/file font.png
+Categories=Utility;
+MimeType=font/ttf;font/otf;font/collection;font/woff;font/woff2;application/x-font-ttf;application/x-font-otf;application/vnd.ms-opentype;application/x-font-type1;application/x-font-pcf;application/x-font-bdf;
+Keywords=fonts;typefaces;font viewer;install font;
+StartupNotify=true

@@ -1,0 +1,59 @@
+# Velocity OS: vi (openwith). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose an App"
+msgstr "Chọn ứng dụng"
+
+msgid "Always use this app to open .%1 files"
+msgstr "Luôn dùng ứng dụng này để mở tệp .%1"
+
+msgid "Always use this app to open “%1” files"
+msgstr "Luôn dùng ứng dụng này để mở tệp “%1”"
+
+msgid "How do you want to open “%1”?"
+msgstr "Bạn muốn mở “%1” bằng ứng dụng nào?"
+
+msgid "How do you want to open this file?"
+msgstr "Bạn muốn mở tệp này bằng ứng dụng nào?"
+
+msgid "How do you want to open these %1 files?"
+msgstr "Bạn muốn mở %1 tệp này bằng ứng dụng nào?"
+
+msgid "No app says it opens this kind of file. Choose one to try."
+msgstr "Không có ứng dụng nào cho biết có thể mở loại tệp này. Hãy chọn một ứng dụng để thử."
+
+msgid "Search Apps"
+msgstr "Tìm ứng dụng"
+
+msgid "More Apps"
+msgstr "Ứng dụng khác"
+
+msgid "Current default"
+msgstr "Mặc định hiện tại"
+
+msgid "No Apps"
+msgstr "Không có ứng dụng"
+
+msgctxt "verb"
+msgid "Open"
+msgstr "Mở"
+
+msgid "Look for Another App…"
+msgstr "Tìm ứng dụng khác…"
+
+msgid "“%1” couldn't open the file."
+msgstr "“%1” không thể mở tệp."
+
+msgid "“%1” isn't an app."
+msgstr "“%1” không phải là ứng dụng."
+
+msgid "Choose a program, or an app's .desktop file."
+msgstr "Hãy chọn một chương trình hoặc tệp .desktop của ứng dụng."
+
+msgid "The app couldn't be used."
+msgstr "Không thể dùng ứng dụng này."
+
+msgid "Install xdg-desktop-portal-gtk to choose another app."
+msgstr "Hãy cài xdg-desktop-portal-gtk để chọn ứng dụng khác."

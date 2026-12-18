@@ -33,6 +33,9 @@ bool coverArt(const std::string& path, const std::string& png);
 // "1:05", "12:40", "1:02:03"
 std::string clock(double seconds);
 
+// what the sound server shows the sound as (its application and stream): Quick Look's by default
+void setSoundName(const char* app, const char* stream);
+
 class Player {
 public:
     // maxW / maxH: the largest frame worth decoding (the window's size in pixels)
@@ -50,6 +53,9 @@ public:
     const Info& info() const { return info_; }
     bool ended() const;
     bool silent() const { return noSound_; }   // no sound out (no PulseAudio server)
+    // how loud, 0..1 (the samples scaled before they go out; the system's volume still applies on top)
+    void setVolume(float v) { volume_ = v < 0 ? 0 : v > 1 ? 1 : v; }
+    float volume() const { return volume_; }
     // The frame to show now; true when `px` (w x h RGBA, rows top first) was replaced by a newer one.
     bool frame(std::vector<unsigned char>& px, int& w, int& h);
     // something changed that the window should draw (a frame came, the clock started)
@@ -69,6 +75,7 @@ private:
     double fps_ = 30;
     std::atomic<bool> playing_{false};
     std::atomic<bool> noSound_{false};
+    std::atomic<float> volume_{1};
     std::shared_ptr<Run> run_;
     void* pulse_ = nullptr;    // pa_simple*, kept between runs (made on the sound thread)
     std::mutex pulseM_;

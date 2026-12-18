@@ -113,6 +113,14 @@ void Files::action(int id) {
         }
         return;
     }
+    if (id == ActOpenWithOther) {   // the app chooser
+        auto s = selectedPaths();
+        if (!s.empty())
+            withToken([this, s](std::string token) {
+                if (!apps::chooseApp(s, token, false)) alert(tr("The app chooser couldn't be opened."), "");
+            });
+        return;
+    }
     switch (id) {
     case ActNewWindow: openApp("files", isApps() ? "applications" : isComputer() ? "computer" : cwd_); break;
     case ActNewTerminal: openApp("terminal"); break;

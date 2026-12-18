@@ -38,6 +38,9 @@ const std::vector<AppDesc>& knownApps() {
         {"setup", N_("Setup Assistant"), 8, "Setup Assistant"},     // a new account's first login
         {"packages", N_("Package Installer"), 14, "file package"},   // opens .deb files: not in Launchpad
         {"nearby", N_("Nearby"), 8, "Nearby"},   // files to computers close by (src/apps/nearby)
+        {"fonts", N_("Fonts"), 14, "file font"},              // the installed fonts (src/apps/fonts)
+        {"media", N_("Media Player"), 4, "file video"},       // music and movies (src/apps/media)
+        {"openwith", N_("Choose an App"), 14, ""},            // "How do you want to open this?": not in Launchpad
     };
     return apps;
 }

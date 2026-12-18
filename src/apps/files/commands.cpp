@@ -315,10 +315,17 @@ void Files::openEntry(int i) {
     }
     bool picture = e.type.rfind("image/", 0) == 0 && e.type != "image/svg+xml";
     bool deb = e.type == "application/vnd.debian.binary-package" || e.type == "application/x-deb";
-    withToken([this, path, picture, deb](std::string token) {
-        // pictures open in Preview (Open With still offers the others), .deb packages in Package Installer
-        if (picture && haveSphereApp("preview") && launch("preview", {path}, token)) return;
+    bool desktopEntry = path.size() > 8 && path.compare(path.size() - 8, 8, ".desktop") == 0;
+    std::string type = e.type;
+    withToken([this, path, picture, deb, desktopEntry, type](std::string token) {
+        // pictures open in Preview (Open With still offers the others) unless another app was chosen for
+        // them, .deb packages in Package Installer
+        if (picture && haveSphereApp("preview") && !apps::defaultChosen(type) && launch("preview", {path}, token))
+            return;
         if (deb && haveSphereApp("packages") && launch("packages", {path}, token)) return;
+        // a kind of file nothing opens, or several apps could and none was chosen: ask which (and whether
+        // always), as the first time a kind of file is opened
+        if (!desktopEntry && apps::shouldAsk(path) && apps::chooseApp({path}, token, true)) return;
         std::string err = files::open(path, token);
         if (!err.empty()) alert(trf("The document “%1” couldn't be opened.", files::baseName(path)), err);
     });
@@ -646,17 +653,18 @@ void Files::contextMenu(int item, float x, float y) {
         openers_.clear();
         if (n == 1 && !e.dir && e.app < 0 && !isTrash()) {
             openers_ = files::openers(e.path);
-            if (!openers_.empty()) {
-                it.push_back({tr("Open With"), 0, false, false, true});
-                const auto& all = apps::all();
-                for (size_t k = 0; k < openers_.size(); k++) {
-                    it.push_back({openers_[k].isDefault ? trf("%1 (default)", openers_[k].name) : openers_[k].name,
-                                  ActOpenWith + (int)k});
-                    for (size_t a = 0; a < all.size(); a++)   // its icon
-                        if (all[a].id == openers_[k].id) it.back().app = (int)a;
-                    if (it.back().app < 0) sym("app");
-                }
+            it.push_back({tr("Open With"), 0, false, false, true});
+            const auto& all = apps::all();
+            for (size_t k = 0; k < openers_.size(); k++) {
+                it.push_back({openers_[k].isDefault ? trf("%1 (default)", openers_[k].name) : openers_[k].name,
+                              ActOpenWith + (int)k});
+                for (size_t a = 0; a < all.size(); a++)   // its icon
+                    if (all[a].id == openers_[k].id) it.back().app = (int)a;
+                if (it.back().app < 0) sym("app");
             }
+            // the app chooser: any app, and whether it opens this kind of file from now on
+            it.push_back({tr("Choose Another App…"), ActOpenWithOther});
+            sym("ellipsis.circle");
         }
         // a terminal in the folder (a file: the folder it is in)
         bool termHere = !isTrash() && e.app < 0 && !isNet() && !notMounted(e) && e.type != "x-sphere/network" &&

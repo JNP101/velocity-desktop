@@ -1,0 +1,49 @@
+# Velocity OS: vi (media). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Media Player"
+msgstr "Trình phát đa phương tiện"
+
+msgid "FFmpeg isn't installed. Install the ffmpeg package to play music and movies."
+msgstr "Chưa cài FFmpeg. Hãy cài gói ffmpeg để phát nhạc và phim."
+
+msgid "“%1” can't be played."
+msgstr "Không thể phát “%1”."
+
+msgid "No file chooser: install xdg-desktop-portal-gtk, or drop files on the window."
+msgstr "Không có trình chọn tệp: hãy cài xdg-desktop-portal-gtk, hoặc thả tệp vào cửa sổ."
+
+msgid "Drop music or movies here, or open them."
+msgstr "Thả nhạc hoặc phim vào đây, hoặc mở chúng."
+
+msgid "Clear Playlist"
+msgstr "Xóa danh sách phát"
+
+msgid "Playback"
+msgstr "Phát lại"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Skip Back 10 Seconds"
+msgstr "Lùi 10 giây"
+
+msgid "Skip Forward 10 Seconds"
+msgstr "Tới 10 giây"
+
+msgid "Louder"
+msgstr "To hơn"
+
+msgid "Quieter"
+msgstr "Nhỏ hơn"
+
+msgid "Hide Playlist"
+msgstr "Ẩn danh sách phát"
+
+msgid "Show Playlist"
+msgstr "Hiện danh sách phát"

@@ -256,3 +256,6 @@ msgstr "使用中のアカウントは削除できません。"
 
 msgid "You can't turn off the account you are using."
 msgstr "使用中のアカウントは無効にできません。"
+
+msgid "There is no application set to open this kind of document."
+msgstr "この種類の書類を開くアプリが設定されていません。"

@@ -1,0 +1,59 @@
+# Velocity OS: th (openwith). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose an App"
+msgstr "เลือกแอป"
+
+msgid "Always use this app to open .%1 files"
+msgstr "ใช้แอปนี้เปิดไฟล์ .%1 ทุกครั้ง"
+
+msgid "Always use this app to open “%1” files"
+msgstr "ใช้แอปนี้เปิดไฟล์ “%1” ทุกครั้ง"
+
+msgid "How do you want to open “%1”?"
+msgstr "จะเปิด “%1” ด้วยแอปไหน"
+
+msgid "How do you want to open this file?"
+msgstr "จะเปิดไฟล์นี้ด้วยแอปไหน"
+
+msgid "How do you want to open these %1 files?"
+msgstr "จะเปิดไฟล์ %1 ไฟล์นี้ด้วยแอปไหน"
+
+msgid "No app says it opens this kind of file. Choose one to try."
+msgstr "ยังไม่มีแอปที่บอกว่าเปิดไฟล์ประเภทนี้ได้ ลองเลือกสักแอป"
+
+msgid "Search Apps"
+msgstr "ค้นหาแอป"
+
+msgid "More Apps"
+msgstr "แอปอื่น ๆ"
+
+msgid "Current default"
+msgstr "ค่าเริ่มต้นตอนนี้"
+
+msgid "No Apps"
+msgstr "ไม่มีแอป"
+
+msgctxt "verb"
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Look for Another App…"
+msgstr "หาแอปอื่น…"
+
+msgid "“%1” couldn't open the file."
+msgstr "“%1” เปิดไฟล์ไม่ได้"
+
+msgid "“%1” isn't an app."
+msgstr "“%1” ไม่ใช่แอป"
+
+msgid "Choose a program, or an app's .desktop file."
+msgstr "เลือกโปรแกรม หรือไฟล์ .desktop ของแอป"
+
+msgid "The app couldn't be used."
+msgstr "ใช้แอปนี้ไม่ได้"
+
+msgid "Install xdg-desktop-portal-gtk to choose another app."
+msgstr "ติดตั้ง xdg-desktop-portal-gtk เพื่อเลือกแอปอื่น"

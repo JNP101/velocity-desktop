@@ -95,8 +95,15 @@ bool readAll(int fd, unsigned char* p, size_t n, const std::atomic<bool>& stop) 
 }
 
 const int kRate = 48000;
+const char* gSoundApp = "Files";
+const char* gSoundStream = "Quick Look";
 
 } // namespace
+
+void setSoundName(const char* app, const char* stream) {
+    gSoundApp = app;
+    gSoundStream = stream;
+}
 
 Info probe(const std::string& path) {
     Info in;
@@ -342,7 +349,7 @@ void Player::audioLoop(std::shared_ptr<Run> r) {
             at.minreq = (uint32_t)-1;
             at.fragsize = (uint32_t)-1;
             int err = 0;
-            pulse_ = pa_simple_new(nullptr, "Files", PA_STREAM_PLAYBACK, nullptr, "Quick Look", &ss, nullptr, &at,
+            pulse_ = pa_simple_new(nullptr, gSoundApp, PA_STREAM_PLAYBACK, nullptr, gSoundStream, &ss, nullptr, &at,
                                    &err);
             if (!pulse_) {
                 fprintf(stderr, "[quicklook] no sound: %s\n", pa_strerror(err));
@@ -375,6 +382,11 @@ void Player::audioLoop(std::shared_ptr<Run> r) {
         if (first) {
             first = false;
             markReady();
+        }
+        if (float v = volume_; v < 0.999f) {   // quieter: each sample scaled (a curve, as ears hear it)
+            float g = v * v;
+            int16_t* smp = reinterpret_cast<int16_t*>(b.data());
+            for (ssize_t i = 0; i < k / 2; i++) smp[i] = (int16_t)std::lround(smp[i] * g);
         }
         if (pa_simple_write(pa, b.data(), (size_t)k, nullptr) < 0) break;
     }

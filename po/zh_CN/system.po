@@ -256,3 +256,6 @@ msgstr "无法删除你正在使用的账户。"
 
 msgid "You can't turn off the account you are using."
 msgstr "无法停用你正在使用的账户。"
+
+msgid "There is no application set to open this kind of document."
+msgstr "未设置打开此类文稿的应用。"

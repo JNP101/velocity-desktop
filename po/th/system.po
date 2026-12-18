@@ -256,3 +256,6 @@ msgstr "ลบบัญชีที่กำลังใช้อยู่ไม
 
 msgid "You can't turn off the account you are using."
 msgstr "ปิดใช้บัญชีที่กำลังใช้อยู่ไม่ได้"
+
+msgid "There is no application set to open this kind of document."
+msgstr "ยังไม่ได้ตั้งแอปสำหรับเปิดเอกสารประเภทนี้"

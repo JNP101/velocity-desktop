@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Choose an App
+Name[th]=เลือกแอป
+Comment=Choose the app that opens a file
+Comment[th]=เลือกแอปที่ใช้เปิดไฟล์
+Exec=@PREFIX@/bin/velocity-openwith --always -- %F
+Icon=@PREFIX@/share/velocityos/appicons/file.png
+Categories=System;
+MimeType=application/octet-stream;application/x-zerosize;
+NoDisplay=true
+StartupNotify=true

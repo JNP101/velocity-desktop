@@ -1,0 +1,59 @@
+# Velocity OS: zh_CN (openwith). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose an App"
+msgstr "选择应用"
+
+msgid "Always use this app to open .%1 files"
+msgstr "始终使用此应用打开 .%1 文件"
+
+msgid "Always use this app to open “%1” files"
+msgstr "始终使用此应用打开“%1”文件"
+
+msgid "How do you want to open “%1”?"
+msgstr "要用什么打开“%1”？"
+
+msgid "How do you want to open this file?"
+msgstr "要用什么打开此文件？"
+
+msgid "How do you want to open these %1 files?"
+msgstr "要用什么打开这 %1 个文件？"
+
+msgid "No app says it opens this kind of file. Choose one to try."
+msgstr "没有应用表示可以打开这类文件。请选择一个试试。"
+
+msgid "Search Apps"
+msgstr "搜索应用"
+
+msgid "More Apps"
+msgstr "更多应用"
+
+msgid "Current default"
+msgstr "当前默认"
+
+msgid "No Apps"
+msgstr "没有应用"
+
+msgctxt "verb"
+msgid "Open"
+msgstr "打开"
+
+msgid "Look for Another App…"
+msgstr "查找其他应用…"
+
+msgid "“%1” couldn't open the file."
+msgstr "“%1”无法打开此文件。"
+
+msgid "“%1” isn't an app."
+msgstr "“%1”不是应用。"
+
+msgid "Choose a program, or an app's .desktop file."
+msgstr "请选择一个程序，或应用的 .desktop 文件。"
+
+msgid "The app couldn't be used."
+msgstr "无法使用此应用。"
+
+msgid "Install xdg-desktop-portal-gtk to choose another app."
+msgstr "请安装 xdg-desktop-portal-gtk 以选择其他应用。"

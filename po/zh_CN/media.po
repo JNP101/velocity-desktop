@@ -1,0 +1,49 @@
+# Velocity OS: zh_CN (media). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Media Player"
+msgstr "媒体播放器"
+
+msgid "FFmpeg isn't installed. Install the ffmpeg package to play music and movies."
+msgstr "未安装 FFmpeg。请安装 ffmpeg 软件包以播放音乐和影片。"
+
+msgid "“%1” can't be played."
+msgstr "无法播放“%1”。"
+
+msgid "No file chooser: install xdg-desktop-portal-gtk, or drop files on the window."
+msgstr "没有文件选择器：请安装 xdg-desktop-portal-gtk，或将文件拖到窗口中。"
+
+msgid "Drop music or movies here, or open them."
+msgstr "将音乐或影片拖到这里，或打开它们。"
+
+msgid "Clear Playlist"
+msgstr "清除播放列表"
+
+msgid "Playback"
+msgstr "播放"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Skip Back 10 Seconds"
+msgstr "后退 10 秒"
+
+msgid "Skip Forward 10 Seconds"
+msgstr "前进 10 秒"
+
+msgid "Louder"
+msgstr "调高音量"
+
+msgid "Quieter"
+msgstr "调低音量"
+
+msgid "Hide Playlist"
+msgstr "隐藏播放列表"
+
+msgid "Show Playlist"
+msgstr "显示播放列表"

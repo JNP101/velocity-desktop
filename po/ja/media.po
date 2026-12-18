@@ -1,0 +1,49 @@
+# Velocity OS: ja (media). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Media Player"
+msgstr "メディアプレーヤー"
+
+msgid "FFmpeg isn't installed. Install the ffmpeg package to play music and movies."
+msgstr "FFmpeg がインストールされていません。音楽やムービーを再生するには ffmpeg パッケージをインストールしてください。"
+
+msgid "“%1” can't be played."
+msgstr "「%1」を再生できません。"
+
+msgid "No file chooser: install xdg-desktop-portal-gtk, or drop files on the window."
+msgstr "ファイル選択画面がありません。xdg-desktop-portal-gtk をインストールするか、ファイルをウインドウにドロップしてください。"
+
+msgid "Drop music or movies here, or open them."
+msgstr "音楽やムービーをここにドロップするか、開いてください。"
+
+msgid "Clear Playlist"
+msgstr "プレイリストを消去"
+
+msgid "Playback"
+msgstr "再生"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Skip Back 10 Seconds"
+msgstr "10秒戻る"
+
+msgid "Skip Forward 10 Seconds"
+msgstr "10秒進む"
+
+msgid "Louder"
+msgstr "音量を上げる"
+
+msgid "Quieter"
+msgstr "音量を下げる"
+
+msgid "Hide Playlist"
+msgstr "プレイリストを隠す"
+
+msgid "Show Playlist"
+msgstr "プレイリストを表示"

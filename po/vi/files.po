@@ -1216,3 +1216,9 @@ msgstr "…và %1 mục khác."
 
 msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
 msgstr "Chưa có gì bị thay đổi. Hãy đóng nó trong chương trình đang dùng (hoặc thoát chương trình đó), rồi thử lại."
+
+msgid "Choose Another App…"
+msgstr "Chọn ứng dụng khác…"
+
+msgid "The app chooser couldn't be opened."
+msgstr "Không thể mở trình chọn ứng dụng."

@@ -1,0 +1,166 @@
+# Velocity OS: zh_CN (fonts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr "敏捷的棕色狐狸跳过了懒狗"
+
+msgid "The fonts couldn't be installed."
+msgstr "无法安装字体。"
+
+msgid "Some fonts couldn't be installed."
+msgstr "部分字体无法安装。"
+
+msgid "%1 font installed"
+msgstr "已安装 %1 个字体"
+
+msgid "%1 fonts installed"
+msgstr "已安装 %1 个字体"
+
+msgid "Already installed"
+msgstr "已安装"
+
+msgid "These fonts are installed already."
+msgstr "这些字体已安装。"
+
+msgid "All Fonts"
+msgstr "所有字体"
+
+msgid "My Fonts"
+msgstr "我的字体"
+
+msgid "Chinese, Japanese & Korean"
+msgstr "中文、日文和韩文"
+
+msgid "Emoji & Colour"
+msgstr "表情符号与彩色"
+
+msgid "Opened"
+msgstr "已打开"
+
+msgid "Collections"
+msgstr "集合"
+
+msgid "%1 family"
+msgstr "%1 个字体系列"
+
+msgid "%1 families"
+msgstr "%1 个字体系列"
+
+msgid "Sample"
+msgstr "示例"
+
+msgid "Alphabet"
+msgstr "字母表"
+
+msgid "Custom"
+msgstr "自定"
+
+msgid "No fonts of your own yet. Drop font files here to install them."
+msgstr "还没有你自己的字体。将字体文件拖到这里即可安装。"
+
+msgid "No Fonts"
+msgstr "没有字体"
+
+msgid "Fontconfig lists no fonts."
+msgstr "Fontconfig 未列出任何字体。"
+
+msgid "No Family Selected"
+msgstr "未选择字体系列"
+
+msgid "Installed by you"
+msgstr "由你安装"
+
+msgid "Installed with the system"
+msgstr "随系统安装"
+
+msgid "Install Font"
+msgstr "安装字体"
+
+msgid "Type text to see it in this font"
+msgstr "输入文字，以此字体查看"
+
+msgid "Font Name"
+msgstr "字体名称"
+
+msgid "PostScript name"
+msgstr "PostScript 名称"
+
+msgid "Style"
+msgstr "样式"
+
+msgid "Variable"
+msgstr "可变"
+
+msgid "Colour"
+msgstr "彩色"
+
+msgid "Designer"
+msgstr "设计者"
+
+msgid "Maker"
+msgstr "制造商"
+
+msgid "Glyphs"
+msgstr "字形数"
+
+msgid "Axes"
+msgstr "轴"
+
+msgid "Copyright"
+msgstr "版权"
+
+msgid "Licence"
+msgstr "许可证"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Install Fonts…"
+msgstr "安装字体…"
+
+msgid "Remove “%1” Family…"
+msgstr "移除“%1”字体系列…"
+
+msgid "Remove Family…"
+msgstr "移除字体系列…"
+
+msgid "Copy Family Name"
+msgstr "拷贝字体系列名称"
+
+msgid "Bigger"
+msgstr "放大"
+
+msgid "Smaller"
+msgstr "缩小"
+
+msgid "Hide Info"
+msgstr "隐藏信息"
+
+msgid "Show Info"
+msgstr "显示信息"
+
+msgid "Install Fonts"
+msgstr "安装字体"
+
+msgid "Install xdg-desktop-portal-gtk, or drop font files on the window to install them."
+msgstr "请安装 xdg-desktop-portal-gtk，或将字体文件拖到窗口中进行安装。"
+
+msgid "“%1” can't be removed."
+msgstr "无法移除“%1”。"
+
+msgid "Its file goes to the Trash. Apps that use it show another font instead."
+msgstr "它的文件将移到废纸篓。使用它的应用会改为显示其他字体。"
+
+msgid "Its %1 files go to the Trash. Apps that use it show another font instead."
+msgstr "它的 %1 个文件将移到废纸篓。使用它的应用会改为显示其他字体。"
+
+msgid "It isn't a font file Velocity OS can read."
+msgstr "这不是 Velocity OS 可读取的字体文件。"
+
+msgid "Fonts that came with the system can't be removed here."
+msgstr "无法在此移除系统自带的字体。"
+
+msgid "The file couldn't be moved to the Trash."
+msgstr "无法将文件移到废纸篓。"

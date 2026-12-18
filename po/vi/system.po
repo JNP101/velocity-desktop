@@ -256,3 +256,6 @@ msgstr "Bạn không thể xóa tài khoản đang sử dụng."
 
 msgid "You can't turn off the account you are using."
 msgstr "Bạn không thể tắt tài khoản đang sử dụng."
+
+msgid "There is no application set to open this kind of document."
+msgstr "Chưa đặt ứng dụng để mở loại tài liệu này."

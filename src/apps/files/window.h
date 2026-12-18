@@ -225,6 +225,7 @@ enum Act {
     ActSearchHome, ActUndo, ActRedo, ActInvertSelection, ActSidebar,
     ActClashStop, ActClashSkip, ActClashKeepBoth, ActClashReplace,
     ActMakeAlias, ActShowOriginal, ActDeleteAlias, ActCompress, ActExpand, ActShareNearby,
+    ActOpenWithOther,    // Open With ▸ Choose Another App… (velocity-openwith)
     ActQuestion = 120,   // + a server's question's choice
     ActFilter = 150,     // + index into the panel's filters
     ActOpenWith = 200,   // + index into openers_

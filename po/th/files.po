@@ -1216,3 +1216,9 @@ msgstr "…และอีก %1 รายการ"
 
 msgid "Nothing was changed. Close it in the program that is using it (or quit the program), then try again."
 msgstr "ยังไม่มีอะไรเปลี่ยนแปลง ปิดไฟล์ในโปรแกรมที่ใช้อยู่ (หรือปิดโปรแกรมนั้น) แล้วลองอีกครั้ง"
+
+msgid "Choose Another App…"
+msgstr "เลือกแอปอื่น…"
+
+msgid "The app chooser couldn't be opened."
+msgstr "เปิดหน้าต่างเลือกแอปไม่ได้"

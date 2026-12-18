@@ -1,0 +1,49 @@
+# Velocity OS: th (media). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Media Player"
+msgstr "เครื่องเล่นมีเดีย"
+
+msgid "FFmpeg isn't installed. Install the ffmpeg package to play music and movies."
+msgstr "ยังไม่ได้ติดตั้ง FFmpeg ติดตั้งแพ็กเกจ ffmpeg เพื่อเล่นเพลงและภาพยนตร์"
+
+msgid "“%1” can't be played."
+msgstr "เล่น “%1” ไม่ได้"
+
+msgid "No file chooser: install xdg-desktop-portal-gtk, or drop files on the window."
+msgstr "ไม่มีหน้าต่างเลือกไฟล์: ติดตั้ง xdg-desktop-portal-gtk หรือลากไฟล์มาวางบนหน้าต่าง"
+
+msgid "Drop music or movies here, or open them."
+msgstr "ลากเพลงหรือภาพยนตร์มาวางที่นี่ หรือเปิดไฟล์"
+
+msgid "Clear Playlist"
+msgstr "ล้างเพลย์ลิสต์"
+
+msgid "Playback"
+msgstr "การเล่น"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Skip Back 10 Seconds"
+msgstr "ย้อนกลับ 10 วินาที"
+
+msgid "Skip Forward 10 Seconds"
+msgstr "ข้ามไป 10 วินาที"
+
+msgid "Louder"
+msgstr "เสียงดังขึ้น"
+
+msgid "Quieter"
+msgstr "เสียงเบาลง"
+
+msgid "Hide Playlist"
+msgstr "ซ่อนเพลย์ลิสต์"
+
+msgid "Show Playlist"
+msgstr "แสดงเพลย์ลิสต์"

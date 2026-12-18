@@ -739,6 +739,9 @@ static const std::vector<DefaultKind>& defaultKinds() {
         {N_("Videos"), "film", cPurple,
          {"video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo", "video/mpeg",
           "video/ogg"}},
+        {N_("Fonts"), "textformat.size", cGray,
+         {"font/ttf", "font/otf", "font/collection", "font/woff", "font/woff2", "application/x-font-ttf",
+          "application/x-font-otf"}},
     };
     return k;
 }

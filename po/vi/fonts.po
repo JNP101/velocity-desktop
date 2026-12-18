@@ -1,0 +1,166 @@
+# Velocity OS: vi (fonts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr "Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau"
+
+msgid "The fonts couldn't be installed."
+msgstr "Không thể cài đặt phông chữ."
+
+msgid "Some fonts couldn't be installed."
+msgstr "Không thể cài đặt một số phông chữ."
+
+msgid "%1 font installed"
+msgstr "Đã cài đặt %1 phông chữ"
+
+msgid "%1 fonts installed"
+msgstr "Đã cài đặt %1 phông chữ"
+
+msgid "Already installed"
+msgstr "Đã cài đặt"
+
+msgid "These fonts are installed already."
+msgstr "Các phông chữ này đã được cài đặt."
+
+msgid "All Fonts"
+msgstr "Tất cả phông chữ"
+
+msgid "My Fonts"
+msgstr "Phông chữ của tôi"
+
+msgid "Chinese, Japanese & Korean"
+msgstr "Trung, Nhật & Hàn"
+
+msgid "Emoji & Colour"
+msgstr "Biểu tượng cảm xúc & màu"
+
+msgid "Opened"
+msgstr "Đang mở"
+
+msgid "Collections"
+msgstr "Bộ sưu tập"
+
+msgid "%1 family"
+msgstr "%1 họ phông"
+
+msgid "%1 families"
+msgstr "%1 họ phông"
+
+msgid "Sample"
+msgstr "Mẫu"
+
+msgid "Alphabet"
+msgstr "Bảng chữ cái"
+
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+msgid "No fonts of your own yet. Drop font files here to install them."
+msgstr "Bạn chưa có phông chữ riêng. Thả tệp phông chữ vào đây để cài đặt."
+
+msgid "No Fonts"
+msgstr "Không có phông chữ"
+
+msgid "Fontconfig lists no fonts."
+msgstr "Fontconfig không liệt kê phông chữ nào."
+
+msgid "No Family Selected"
+msgstr "Chưa chọn họ phông"
+
+msgid "Installed by you"
+msgstr "Do bạn cài đặt"
+
+msgid "Installed with the system"
+msgstr "Cài sẵn cùng hệ thống"
+
+msgid "Install Font"
+msgstr "Cài đặt phông chữ"
+
+msgid "Type text to see it in this font"
+msgstr "Nhập văn bản để xem bằng phông chữ này"
+
+msgid "Font Name"
+msgstr "Tên phông chữ"
+
+msgid "PostScript name"
+msgstr "Tên PostScript"
+
+msgid "Style"
+msgstr "Kiểu"
+
+msgid "Variable"
+msgstr "Biến thiên"
+
+msgid "Colour"
+msgstr "Màu"
+
+msgid "Designer"
+msgstr "Nhà thiết kế"
+
+msgid "Maker"
+msgstr "Nhà sản xuất"
+
+msgid "Glyphs"
+msgstr "Số glyph"
+
+msgid "Axes"
+msgstr "Trục"
+
+msgid "Copyright"
+msgstr "Bản quyền"
+
+msgid "Licence"
+msgstr "Giấy phép"
+
+msgid "Info"
+msgstr "Thông tin"
+
+msgid "Install Fonts…"
+msgstr "Cài đặt phông chữ…"
+
+msgid "Remove “%1” Family…"
+msgstr "Gỡ bỏ họ “%1”…"
+
+msgid "Remove Family…"
+msgstr "Gỡ bỏ họ phông…"
+
+msgid "Copy Family Name"
+msgstr "Sao chép tên họ phông"
+
+msgid "Bigger"
+msgstr "Lớn hơn"
+
+msgid "Smaller"
+msgstr "Nhỏ hơn"
+
+msgid "Hide Info"
+msgstr "Ẩn thông tin"
+
+msgid "Show Info"
+msgstr "Hiện thông tin"
+
+msgid "Install Fonts"
+msgstr "Cài đặt phông chữ"
+
+msgid "Install xdg-desktop-portal-gtk, or drop font files on the window to install them."
+msgstr "Hãy cài xdg-desktop-portal-gtk, hoặc thả tệp phông chữ vào cửa sổ để cài đặt."
+
+msgid "“%1” can't be removed."
+msgstr "Không thể gỡ bỏ “%1”."
+
+msgid "Its file goes to the Trash. Apps that use it show another font instead."
+msgstr "Tệp của nó sẽ được chuyển vào Thùng rác. Các ứng dụng dùng phông này sẽ hiển thị phông khác."
+
+msgid "Its %1 files go to the Trash. Apps that use it show another font instead."
+msgstr "%1 tệp của nó sẽ được chuyển vào Thùng rác. Các ứng dụng dùng phông này sẽ hiển thị phông khác."
+
+msgid "It isn't a font file Velocity OS can read."
+msgstr "Đây không phải là tệp phông chữ mà Velocity OS đọc được."
+
+msgid "Fonts that came with the system can't be removed here."
+msgstr "Không thể gỡ bỏ phông chữ đi kèm hệ thống tại đây."
+
+msgid "The file couldn't be moved to the Trash."
+msgstr "Không thể chuyển tệp vào Thùng rác."

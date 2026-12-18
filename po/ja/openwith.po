@@ -1,0 +1,59 @@
+# Velocity OS: ja (openwith). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Choose an App"
+msgstr "アプリを選択"
+
+msgid "Always use this app to open .%1 files"
+msgstr ".%1ファイルを常にこのアプリで開く"
+
+msgid "Always use this app to open “%1” files"
+msgstr "「%1」ファイルを常にこのアプリで開く"
+
+msgid "How do you want to open “%1”?"
+msgstr "「%1」をどのアプリで開きますか？"
+
+msgid "How do you want to open this file?"
+msgstr "このファイルをどのアプリで開きますか？"
+
+msgid "How do you want to open these %1 files?"
+msgstr "これら%1個のファイルをどのアプリで開きますか？"
+
+msgid "No app says it opens this kind of file. Choose one to try."
+msgstr "この種類のファイルを開けるアプリはありません。試すアプリを選んでください。"
+
+msgid "Search Apps"
+msgstr "アプリを検索"
+
+msgid "More Apps"
+msgstr "ほかのアプリ"
+
+msgid "Current default"
+msgstr "現在のデフォルト"
+
+msgid "No Apps"
+msgstr "アプリなし"
+
+msgctxt "verb"
+msgid "Open"
+msgstr "開く"
+
+msgid "Look for Another App…"
+msgstr "ほかのアプリを探す…"
+
+msgid "“%1” couldn't open the file."
+msgstr "「%1」でファイルを開けませんでした。"
+
+msgid "“%1” isn't an app."
+msgstr "「%1」はアプリではありません。"
+
+msgid "Choose a program, or an app's .desktop file."
+msgstr "プログラムか、アプリの .desktop ファイルを選んでください。"
+
+msgid "The app couldn't be used."
+msgstr "このアプリは使用できませんでした。"
+
+msgid "Install xdg-desktop-portal-gtk to choose another app."
+msgstr "ほかのアプリを選ぶには xdg-desktop-portal-gtk をインストールしてください。"

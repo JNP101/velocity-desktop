@@ -1,0 +1,166 @@
+# Velocity OS: th (fonts). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน"
+
+msgid "The fonts couldn't be installed."
+msgstr "ติดตั้งฟอนต์ไม่ได้"
+
+msgid "Some fonts couldn't be installed."
+msgstr "ติดตั้งฟอนต์บางตัวไม่ได้"
+
+msgid "%1 font installed"
+msgstr "ติดตั้งฟอนต์แล้ว %1 ตัว"
+
+msgid "%1 fonts installed"
+msgstr "ติดตั้งฟอนต์แล้ว %1 ตัว"
+
+msgid "Already installed"
+msgstr "ติดตั้งไว้แล้ว"
+
+msgid "These fonts are installed already."
+msgstr "ฟอนต์เหล่านี้ติดตั้งไว้แล้ว"
+
+msgid "All Fonts"
+msgstr "ฟอนต์ทั้งหมด"
+
+msgid "My Fonts"
+msgstr "ฟอนต์ของฉัน"
+
+msgid "Chinese, Japanese & Korean"
+msgstr "จีน ญี่ปุ่น และเกาหลี"
+
+msgid "Emoji & Colour"
+msgstr "อีโมจิและฟอนต์สี"
+
+msgid "Opened"
+msgstr "ที่เปิดอยู่"
+
+msgid "Collections"
+msgstr "คอลเลกชัน"
+
+msgid "%1 family"
+msgstr "%1 ตระกูล"
+
+msgid "%1 families"
+msgstr "%1 ตระกูล"
+
+msgid "Sample"
+msgstr "ตัวอย่าง"
+
+msgid "Alphabet"
+msgstr "ตัวอักษร"
+
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgid "No fonts of your own yet. Drop font files here to install them."
+msgstr "ยังไม่มีฟอนต์ของคุณเอง ลากไฟล์ฟอนต์มาวางที่นี่เพื่อติดตั้ง"
+
+msgid "No Fonts"
+msgstr "ไม่มีฟอนต์"
+
+msgid "Fontconfig lists no fonts."
+msgstr "Fontconfig ไม่พบฟอนต์เลย"
+
+msgid "No Family Selected"
+msgstr "ยังไม่ได้เลือกตระกูลฟอนต์"
+
+msgid "Installed by you"
+msgstr "คุณติดตั้งเอง"
+
+msgid "Installed with the system"
+msgstr "มากับระบบ"
+
+msgid "Install Font"
+msgstr "ติดตั้งฟอนต์"
+
+msgid "Type text to see it in this font"
+msgstr "พิมพ์ข้อความเพื่อดูในฟอนต์นี้"
+
+msgid "Font Name"
+msgstr "ชื่อฟอนต์"
+
+msgid "PostScript name"
+msgstr "ชื่อ PostScript"
+
+msgid "Style"
+msgstr "สไตล์"
+
+msgid "Variable"
+msgstr "แบบปรับได้"
+
+msgid "Colour"
+msgstr "สี"
+
+msgid "Designer"
+msgstr "ผู้ออกแบบ"
+
+msgid "Maker"
+msgstr "ผู้ผลิต"
+
+msgid "Glyphs"
+msgstr "จำนวนกลิฟ"
+
+msgid "Axes"
+msgstr "แกน"
+
+msgid "Copyright"
+msgstr "ลิขสิทธิ์"
+
+msgid "Licence"
+msgstr "สัญญาอนุญาต"
+
+msgid "Info"
+msgstr "ข้อมูล"
+
+msgid "Install Fonts…"
+msgstr "ติดตั้งฟอนต์…"
+
+msgid "Remove “%1” Family…"
+msgstr "ลบตระกูล “%1”…"
+
+msgid "Remove Family…"
+msgstr "ลบตระกูลฟอนต์…"
+
+msgid "Copy Family Name"
+msgstr "คัดลอกชื่อตระกูล"
+
+msgid "Bigger"
+msgstr "ใหญ่ขึ้น"
+
+msgid "Smaller"
+msgstr "เล็กลง"
+
+msgid "Hide Info"
+msgstr "ซ่อนข้อมูล"
+
+msgid "Show Info"
+msgstr "แสดงข้อมูล"
+
+msgid "Install Fonts"
+msgstr "ติดตั้งฟอนต์"
+
+msgid "Install xdg-desktop-portal-gtk, or drop font files on the window to install them."
+msgstr "ติดตั้ง xdg-desktop-portal-gtk หรือลากไฟล์ฟอนต์มาวางบนหน้าต่างเพื่อติดตั้ง"
+
+msgid "“%1” can't be removed."
+msgstr "ลบ “%1” ไม่ได้"
+
+msgid "Its file goes to the Trash. Apps that use it show another font instead."
+msgstr "ไฟล์ของฟอนต์จะย้ายไปที่ถังขยะ แอปที่ใช้ฟอนต์นี้จะแสดงฟอนต์อื่นแทน"
+
+msgid "Its %1 files go to the Trash. Apps that use it show another font instead."
+msgstr "ไฟล์ %1 ไฟล์ของฟอนต์จะย้ายไปที่ถังขยะ แอปที่ใช้ฟอนต์นี้จะแสดงฟอนต์อื่นแทน"
+
+msgid "It isn't a font file Velocity OS can read."
+msgstr "ไม่ใช่ไฟล์ฟอนต์ที่ Velocity OS อ่านได้"
+
+msgid "Fonts that came with the system can't be removed here."
+msgstr "ฟอนต์ที่มากับระบบลบจากที่นี่ไม่ได้"
+
+msgid "The file couldn't be moved to the Trash."
+msgstr "ย้ายไฟล์ไปที่ถังขยะไม่ได้"
