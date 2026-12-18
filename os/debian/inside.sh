@@ -2,6 +2,7 @@
 # os/debian/build.sh's steps that run inside the Debian build environment (as its root):
 #   inside.sh wlroots          wlroots 0.19's .deb (release tarball, checked) into /work/repo
 #   inside.sh desktop VERSION  velocity-shell-desktop's .deb from /src (the checkout's files) into /work/repo
+#   inside.sh kernel           Linux from kernel.org (os/debian/kernel) as a .deb into /work/repo
 #   inside.sh iso NAME         the live ISO from /work/rootfs into /work/out/NAME
 set -eu
 export DEBIAN_FRONTEND=noninteractive
@@ -65,6 +66,50 @@ CL
     rm -f /work/repo/velocity-shell-desktop_*.deb
     mv /work/build/velocity-shell-desktop_*.deb /work/repo/
     rm -f /work/build/velocity-shell-desktop-dbgsym_* /work/build/*.buildinfo /work/build/*.changes
+    index
+    ;;
+kernel)
+    # Linux as kernel.org releases it, set up as Debian's own kernel is (its config, for the same hardware) with
+    # Velocity OS's changes on top (os/debian/kernel/velocity.config). Version and checksum: os/debian/kernel/release
+    . /src/os/debian/kernel/release
+    MAJOR="${V%%.*}"
+    URL="https://cdn.kernel.org/pub/linux/kernel/v$MAJOR.x"
+    T=/work/dl/linux-$V.tar.xz
+    apt-get install -y -q --no-install-recommends bc bison flex libssl-dev libelf-dev libdw-dev dwarves cpio kmod \
+        rsync python3 xz-utils zstd >/dev/null
+    if [ ! -f "$T" ]; then
+        say "downloading Linux $V"
+        curl -fL --progress-bar -o "$T.part" "$URL/linux-$V.tar.xz"
+        mv "$T.part" "$T"
+    fi
+    echo "$SHA  $T" | sha256sum -c --quiet
+    # (kernel.org signs the tar itself: checked against the stable maintainers' keys, from kernel.org's WKD)
+    curl -fsSL -o "$T.sign" "$URL/linux-$V.tar.sign"
+    G="$(mktemp -d)"
+    GNUPGHOME="$G" gpg -q --auto-key-locate clear,wkd --locate-keys gregkh@kernel.org sashal@kernel.org >/dev/null 2>&1 || true
+    xz -dc "$T" | GNUPGHOME="$G" gpg -q --status-fd 1 --verify "$T.sign" - 2>/dev/null |
+        grep -Eq "VALIDSIG ($KEYS)" || { echo "bad signature: $T" >&2; exit 1; }
+    rm -rf "$G"
+    D=/work/build/linux-$V
+    rm -rf "$D" /work/build/linux-image-* /work/build/linux-headers-* /work/build/linux-libc-dev_* /work/build/linux-upstream*
+    tar -xf "$T" -C /work/build
+    cd "$D"
+    # Debian's config for this suite (from its kernel package), then ours over it; what is new since takes its default
+    rm -rf /work/build/debian-kernel && mkdir /work/build/debian-kernel
+    DEB="$(apt-cache depends linux-image-amd64 | sed -n 's/^ *Depends: \(linux-image-[0-9].*\)$/\1/p' | head -1)"
+    (cd /work/build/debian-kernel && apt-get download -q "$DEB" >/dev/null && dpkg-deb -x ./*.deb root)
+    cp /work/build/debian-kernel/root/boot/config-* .config
+    scripts/kconfig/merge_config.sh -m .config /src/os/debian/kernel/velocity.config >/dev/null
+    make olddefconfig >/dev/null
+    for o in FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER DEBUG_INFO_NONE HYPERV; do
+        grep -q "^CONFIG_$o=y" .config || { echo "kernel config: CONFIG_$o didn't stay on" >&2; exit 1; }
+    done
+    say "building Linux $V ($(nproc) jobs)"
+    make -j"$J" bindeb-pkg KDEB_PKGVERSION="$V-1velocity" KDEB_SOURCENAME=linux-velocity >/work/build/linux.log 2>&1 ||
+        { tail -40 /work/build/linux.log >&2; exit 1; }
+    rm -f /work/repo/linux-image-*.deb
+    mv /work/build/linux-image-[0-9]*_"$V-1velocity"_amd64.deb /work/repo/
+    rm -rf "$D" /work/build/debian-kernel /work/build/linux-headers-* /work/build/linux-libc-dev_* /work/build/linux-image-*-dbg_*
     index
     ;;
 iso)

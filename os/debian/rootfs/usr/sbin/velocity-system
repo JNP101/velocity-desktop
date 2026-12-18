@@ -6,7 +6,9 @@
 #                                          makes) into the other slot and its kernel beside it; it is tried at
 #                                          the next start (FILE.sha256 / URL.sha256 is checked when there is one)
 #   velocity-system switch                 the other slot's System at the next start (back to the one before)
-#   velocity-system mark-good              (velocity-boot-good.service) the running System starts from now on
+#   velocity-system mark-good              (velocity-boot-good.service) the running System starts from now on,
+#                                          and quietly (a start that never got here is followed by a debug one)
+#   velocity-system debug on|off           every start in debug mode (the text console, no splash) or quiet
 #   velocity-system install-boot ESP SLOT ROOT
 #                                          (velocityos-install) the boot loader, menu and ROOT's kernel on ESP
 #   --machine: progress as  STEP <percent> <what>, PROGRESS <percent>, LOG <text>, ERROR <message>, DONE
@@ -56,6 +58,7 @@ envlist() {
 }
 envget() { envlist | sed -n "s/^$1=//p"; }
 envset() { grub-editenv "$ESP/velocity/grubenv" set "$@"; publish; }
+envunset() { grub-editenv "$ESP/velocity/grubenv" unset "$@"; publish; }
 publish() { grub-editenv "$ESP/velocity/grubenv" list > /run/velocity/grubenv.new && mv /run/velocity/grubenv.new /run/velocity/grubenv; chmod 644 /run/velocity/grubenv; }
 
 # ---------------------------------------------------------------- the boot loader (also for velocityos-install)
@@ -105,6 +108,7 @@ status() {
         echo "data_size=$(echo "$d" | awk '{print $1}')"
         echo "data_free=$(echo "$d" | awk '{print $2}')"
         [ -f /run/velocity/encrypted ] && echo "encrypted=1" || echo "encrypted=0"
+        echo "debug=$([ "$(envget velocity_debug)" = 1 ] && echo 1 || echo 0)"
     else
         echo "Running:   System $(echo "$s" | tr ab AB), $(cat /usr/lib/velocityos/version 2>/dev/null)"
         local ov; ov="$(envget "ver_$o")"
@@ -112,6 +116,7 @@ status() {
         local n; n="$(envget next_slot)"
         [ -n "$n" ] && echo "Next start: System $(echo "$n" | tr ab AB) (once)"
         echo "Data:      $(df -h --output=used,size /data | tail -1 | awk '{print $1 " of " $2 " used"}')$([ -f /run/velocity/encrypted ] && echo ", encrypted")"
+        [ "$(envget velocity_debug)" = 1 ] && echo "Starts:    in debug mode (velocity-system debug off: quiet again)"
     fi
     esp_umount
 }
@@ -120,6 +125,8 @@ mark_good() {
     installed || exit 0
     esp_mount
     [ "$(envget slot)" = "$(slot)" ] || envset slot="$(slot)"
+    # this start went well: the next one is quiet again (GRUB starts in debug mode after one that didn't)
+    [ -z "$(envget velocity_starting)" ] || envunset velocity_starting
     publish
     esp_umount
 }
@@ -132,6 +139,18 @@ switch() {
     [ -f "$ESP/velocity/$o/vmlinuz" ] || die "the other slot has no kernel"
     envset next_slot="$o"
     say "Velocity OS $(envget "ver_$o") starts at the next restart (once; it stays if it starts well)"
+    esp_umount
+}
+
+# every start in debug mode (the kernel's and the services' messages on the screen, no splash), or quiet
+debug_mode() {
+    need_root; need_installed
+    esp_mount
+    case "${1:-}" in
+    on) envset velocity_debug=1; say "Velocity OS starts in debug mode from the next restart" ;;
+    off) envunset velocity_debug; say "Velocity OS starts quietly from the next restart" ;;
+    *) die "debug needs on or off" ;;
+    esac
     esp_umount
 }
 
@@ -198,8 +217,9 @@ status) status ;;
 update) shift; update "$@" ;;
 switch) switch ;;
 mark-good) mark_good ;;
+debug) shift; debug_mode "$@" ;;
 install-boot) need_root; install_boot "$2" "$3" "$4" ;;
-*) sed -n '2,18p' "$0"; exit 2 ;;
+*) sed -n '2,17p' "$0"; exit 2 ;;
 esac
 [ "$MACHINE" = 1 ] && [ "${1:-}" != status ] && echo DONE
 exit 0

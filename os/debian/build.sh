@@ -6,9 +6,10 @@
 # trees in a user namespace (--mode=unshare; as root it uses root mode) and everything Debian-specific
 # (apt, dpkg-buildpackage, mksquashfs, grub-mkrescue) runs inside a Debian build environment.
 #
-#   os/debian/build.sh            # all of it: bootstrap, package, rootfs, iso
+#   os/debian/build.sh            # all of it: bootstrap, package, kernel, rootfs, iso
 #   os/debian/build.sh bootstrap  # the Debian build environment (WORK/env)
 #   os/debian/build.sh package    # the .debs (os/debian/pkg: wlroots0.19, velocity-shell-desktop) into WORK/data/repo
+#   os/debian/build.sh kernel     # Linux from kernel.org (os/debian/kernel) as a .deb into WORK/data/repo
 #   os/debian/build.sh rootfs     # the live system (os/debian/packages.list + os/debian/rootfs) into WORK/data/rootfs
 #   os/debian/build.sh iso        # the ISO and the .system update from the live system, into os/out/
 #   os/debian/build.sh shell      # a shell in the build environment
@@ -149,13 +150,31 @@ package() {
     say "packages: $(cd "$DATA/repo" && echo *.deb)"
 }
 
+# ------------------------------------------------------------------ kernel
+# (once for each release in os/debian/kernel/release: REBUILD=1 builds it again)
+kernel_deb() {
+    local v; v="$(sed -n 's/^V=//p' "$ROOT/os/debian/kernel/release")"
+    ls "$DATA"/repo/linux-image-"$v"-velocity_*.deb 2>/dev/null | head -1
+}
+kernel() {
+    bootstrap
+    if [ -z "${REBUILD:-}" ] && [ -n "$(kernel_deb)" ]; then say "kernel: $(basename "$(kernel_deb)")"; return; fi
+    export_src
+    inenv apt-get update -qq
+    inenv /src/os/debian/inside.sh kernel
+    say "kernel: $(basename "$(kernel_deb)")"
+}
+
 # ------------------------------------------------------------------ rootfs
 rootfs() {
     bootstrap
     ls "$DATA"/repo/velocity-shell-desktop_*.deb >/dev/null 2>&1 || package
+    [ -n "$(kernel_deb)" ] || kernel
     export_src   # (the overlay and the setup script as they are now)
-    local pkgs
-    pkgs="$(sed 's/#.*//' "$ROOT/os/debian/packages.list" | xargs | tr ' ' ',')"
+    local pkgs kpkg
+    # (linux-image-velocity in the list: the kernel step's package, by its name)
+    kpkg="$(basename "$(kernel_deb)")"; kpkg="${kpkg%%_*}"
+    pkgs="$(sed 's/#.*//' "$ROOT/os/debian/packages.list" | sed "s/^linux-image-velocity\$/$kpkg/" | xargs | tr ' ' ',')"
     # what this System is (velocity-system and the boot menu show it): the release and the build
     local ver
     ver="$(sed -n 's/^VERSION_ID=//p' "$ROOT/os/debian/rootfs/etc/os-release") ($(date +%Y.%m.%d).r$(git -C "$ROOT" rev-list --count HEAD))"
@@ -198,10 +217,11 @@ iso() {
 case "${1:-all}" in
 bootstrap) bootstrap ;;
 package) package ;;
+kernel) kernel ;;
 rootfs) rootfs ;;
 iso) iso ;;
-all) package; rootfs; iso ;;
+all) package; kernel; rootfs; iso ;;
 shell) bootstrap; inenv /bin/bash -l ;;
 clean) tools; remove "$ENV" "$DATA"; rm -rf "$SRC" "$WORK/tools"; say "cleaned $WORK" ;;
-*) die "unknown step: $1 (bootstrap, package, rootfs, iso, all, shell, clean)" ;;
+*) die "unknown step: $1 (bootstrap, package, kernel, rootfs, iso, all, shell, clean)" ;;
 esac

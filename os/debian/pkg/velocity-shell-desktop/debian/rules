@@ -28,6 +28,10 @@ override_dh_auto_install:
 	test -f $(DEST)/usr/share/plymouth/themes/velocityos/throbber-0001.png
 	install -Dm644 os/plymouth/greetd-plymouth.conf \
 		$(DEST)/usr/lib/systemd/system/greetd.service.d/velocityos-plymouth.conf
+	install -Dm644 os/plymouth/plymouth-quit-handoff.conf \
+		$(DEST)/usr/lib/systemd/system/plymouth-quit.service.d/velocityos-handoff.conf
+	install -Dm644 os/plymouth/plymouth-quit-wait-handoff.conf \
+		$(DEST)/usr/lib/systemd/system/plymouth-quit-wait.service.d/velocityos-handoff.conf
 
 override_dh_strip:
 	dh_strip --no-automatic-dbgsym

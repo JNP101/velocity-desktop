@@ -104,7 +104,11 @@ systemctl enable velocity-boot-good.service
 
 # the boot splash in the initramfs
 plymouth-set-default-theme velocityos
-update-initramfs -u -k all
+# our own kernel can land before initramfs-tools' hook does, so a missing initramfs is made, not updated
+for k in /boot/vmlinuz-*; do
+    v="${k#/boot/vmlinuz-}"
+    if [ -e "/boot/initrd.img-$v" ]; then update-initramfs -u -k "$v"; else update-initramfs -c -k "$v"; fi
+done
 
 # a machine id of its own for every boot (and every installed system)
 : > /etc/machine-id

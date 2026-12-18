@@ -86,8 +86,12 @@ mountroot() {
 	case "$type" in
 	ext4)
 		modprobe -q ext4
-		# (a check after an unclean shutdown; 4: errors left, still mountable)
-		[ -x /sbin/e2fsck ] && { /sbin/e2fsck -p "$datadev" >/dev/null 2>&1; [ $? -lt 4 ] || log_warning_msg "Velocity OS: Data has errors e2fsck couldn't fix"; }
+		# (a check after an unclean shutdown; 4: errors left, still mountable. What it says shows in debug mode)
+		if [ -x /sbin/e2fsck ]; then
+			if [ -n "$(velocity_arg velocity.debug)" ]; then /sbin/e2fsck -p "$datadev"
+			else /sbin/e2fsck -p "$datadev" >/dev/null 2>&1; fi
+			[ $? -lt 4 ] || log_warning_msg "Velocity OS: Data has errors e2fsck couldn't fix"
+		fi
 		mount -t ext4 -o noatime "$datadev" "${rootmnt}/data" ;;
 	btrfs)
 		modprobe -q btrfs

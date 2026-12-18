@@ -1,0 +1,10 @@
+// Restarting or shutting down without logind's wall message ("Broadcast message from ...: The system will
+// power off now!"), which it writes to every terminal with a login - the desktop's VT too, whose text comes
+// back on the screen for a moment between the desktop and the shutdown splash. Turning it off
+// (SetWallMessage; velocity-shell, velocity-greeter's systemctl --no-wall) wants an administrator's password
+// by default, and those ask without a prompt to answer it (refused, the message goes out): allowed here
+// for whoever is at the computer, as shutting down itself is.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.login1.set-wall-message" && subject.local && subject.active)
+        return polkit.Result.YES;
+});

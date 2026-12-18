@@ -4,7 +4,8 @@
 # from os/debian/pkg, built by os/debian/build.sh.
 
 # ---- the system
-linux-image-amd64
+# Linux from kernel.org, set up as Debian's (os/debian/kernel; build.sh puts the package's own name here)
+linux-image-velocity
 systemd-sysv
 systemd-timesyncd
 sudo

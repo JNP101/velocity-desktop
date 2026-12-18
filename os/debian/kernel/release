@@ -1,0 +1,6 @@
+# The Linux release Velocity OS's Debian edition builds (os/debian/inside.sh kernel), from kernel.org:
+# its version, the tarball's SHA-256 (kernel.org's sha256sums.asc), and the keys its signature may be from
+# (the stable maintainers: Greg Kroah-Hartman, Sasha Levin)
+V=7.3.9
+SHA=0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae
+KEYS="647F28654894E3BD457199BE38DBBDC86092693E|E27E5D8A3403A2EF66873BBCDEA66FF797772CDC"
