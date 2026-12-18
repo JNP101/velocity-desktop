@@ -557,6 +557,7 @@ Surface* Display::create(const SurfaceConfig& cfg) {
             xdg_toplevel_set_fullscreen(s->toplevel_, nullptr);
         } else {
             if (cfg.minW > 0 || cfg.minH > 0) xdg_toplevel_set_min_size(s->toplevel_, cfg.minW, cfg.minH);
+            if (cfg.fullscreen) xdg_toplevel_set_fullscreen(s->toplevel_, nullptr);
             s->width_ = (int)std::lround(cfg.width + cfg.marginL + cfg.marginR);
             s->height_ = (int)std::lround(cfg.height + cfg.marginT + cfg.marginB);
             s->applyGeometry();

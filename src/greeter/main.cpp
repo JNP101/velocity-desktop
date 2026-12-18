@@ -11,7 +11,8 @@
 //   wallpaper = /path/picture.jpg                    (default: the desktop's default picture, Resonance Glass)
 //   language  = en | th                              (default: the locale)
 //   hide-users = name, name                          accounts not to list
-//   sleep = systemctl suspend / restart = systemctl reboot / shutdown = systemctl poweroff
+//   sleep = systemctl suspend / restart = systemctl --no-wall reboot / shutdown = systemctl --no-wall poweroff
+//   (--no-wall: no "The system will power off now!" on the terminals, the login screen's VT among them)
 // velocity-greeter --lock: the lock screen. It locks the session (ext-session-lock-v1: velocity-compositor
 // covers every screen and gives only this the keyboard and the pointer), shows the same clock with the
 // person who is logged in, and unlocks once PAM says the password is theirs (pam.h). The desktop's own
@@ -36,6 +37,7 @@
 #include <xkbcommon/xkbcommon-keysyms.h>
 #include <algorithm>
 #include <chrono>
+#include <cerrno>
 #include <cmath>
 #include <csignal>
 #include <cstdio>
@@ -80,7 +82,8 @@ std::string exeDir() {
 
 struct Config {
     std::string session, wallpaper, language;
-    std::string sleep = "systemctl suspend", restart = "systemctl reboot", shutdown = "systemctl poweroff";
+    std::string sleep = "systemctl suspend", restart = "systemctl --no-wall reboot",
+                shutdown = "systemctl --no-wall poweroff";
     std::set<std::string> hidden;
 };
 
@@ -208,6 +211,13 @@ private:
     bool lastCaps_ = false;
     std::chrono::steady_clock::time_point t0_ = std::chrono::steady_clock::now();
     float introAt_ = 0;          // when the first frame was drawn
+    // straight out of the boot splash (Plymouth still up): the compositor's picture of the splash fades
+    // into this, so no fade from black of its own
+    bool fromSplash_ = [] {
+        std::ifstream f("/run/plymouth/pid");
+        long pid = 0;
+        return (f >> pid) && pid > 1 && (kill((pid_t)pid, 0) == 0 || errno == EPERM);
+    }();
 
     float now() const {
         return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0_).count() / motion::slow();
@@ -454,7 +464,7 @@ void Greeter::render(Screen& s) {
     float in = motion::outCubic(since / 0.8f);
     float widgets = motion::ease((since - 0.15f) / 0.6f);
     float rise = (1 - widgets) * 14;
-    float black = 1 - in;
+    float black = fromSplash_ ? 0 : 1 - in;
     float leaveE = 0;
     if (phase_ == Phase::Leaving) {
         float lt = t - leaveT0_;

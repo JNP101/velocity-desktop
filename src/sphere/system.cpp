@@ -413,6 +413,18 @@ bool nameHasOwner(GDBusConnection* c, const char* name) {
 
 bool hasSessionManager() { return nameHasOwner(sesbus(), "org.gnome.SessionManager"); }
 
+// Restart and Shut Down without logind's wall message ("Broadcast message from ...: The system will power
+// off now!"): logind writes it to every terminal with a login on it, the session's VT too, which comes
+// back on the screen for a moment once velocity-compositor has gone, before the shutdown splash. (What
+// systemctl --no-wall does; asked for every time, as systemctl turns it back on.) logind wants an
+// administrator's password for it by default: Velocity OS allows it (50-velocityos-wall.rules); elsewhere it
+// is refused without asking - no password prompt to shut down - and the message goes out as before.
+static void noWallThen(std::function<void()> then) {
+    callAsync(sysbus(), "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager",
+              "SetWallMessage", g_variant_new("(sb)", "", FALSE),
+              [then](bool, const std::string&, GVariant*) { then(); }, 10000, false);
+}
+
 void sessionAction(SessionAction a, Done done) {
     auto cb = [done](bool ok, const std::string& err, GVariant*) { if (done) done(ok, err); };
     const char* L1 = "org.freedesktop.login1";
@@ -429,11 +441,15 @@ void sessionAction(SessionAction a, Done done) {
         break;
     case SessionAction::Restart:
         if (gsm) callAsync(sesbus(), GSM, "/org/gnome/SessionManager", GSM, "Reboot", nullptr, cb);
-        else callAsync(sysbus(), L1, MGR, "org.freedesktop.login1.Manager", "Reboot", g_variant_new("(b)", TRUE), cb);
+        else noWallThen([=] {
+            callAsync(sysbus(), L1, MGR, "org.freedesktop.login1.Manager", "Reboot", g_variant_new("(b)", TRUE), cb);
+        });
         break;
     case SessionAction::ShutDown:
         if (gsm) callAsync(sesbus(), GSM, "/org/gnome/SessionManager", GSM, "Shutdown", nullptr, cb);
-        else callAsync(sysbus(), L1, MGR, "org.freedesktop.login1.Manager", "PowerOff", g_variant_new("(b)", TRUE), cb);
+        else noWallThen([=] {
+            callAsync(sysbus(), L1, MGR, "org.freedesktop.login1.Manager", "PowerOff", g_variant_new("(b)", TRUE), cb);
+        });
         break;
     case SessionAction::LogOut:
         if (gsm) callAsync(sesbus(), GSM, "/org/gnome/SessionManager", GSM, "Logout", g_variant_new("(u)", 0u), cb);

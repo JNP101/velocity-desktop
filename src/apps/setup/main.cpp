@@ -3,7 +3,8 @@
 // Accessibility, Data & Privacy, Keyboard, Time Zone, Choose Your Look, and Welcome to Velocity OS.
 // Each choice applies at once (the same settings System Settings changes); nothing here needs the network.
 // velocityos-shell-loop opens it at login while ~/.config/velocityos/setup-pending is there (the installer and
-// /etc/skel put it in new homes); finishing removes it, quitting early leaves it for the next login.
+// /etc/skel put it in new homes), before the desktop, which starts when it ends; finishing removes it,
+// quitting early leaves it for the next login.
 //   velocity-setup [window] [page=N]   (in a window; starting at page N, for tests)
 // Tests: VELOCITY_FAKE_SETUP=1 doesn't change the machine's time zone (everything else is the account's:
 // use GSETTINGS_BACKEND=memory and a scratch XDG_CONFIG_HOME).
@@ -53,14 +54,14 @@ public:
 
 protected:
     bool toolbarWindow() const override { return false; }
+    // full screen from its first frame, before the desktop (velocityos-shell-loop starts the shell after it)
+    bool startsFullscreen(const std::vector<std::string>& args) const override {
+        return std::find(args.begin(), args.end(), "window") == args.end();
+    }
 
     void started(const std::vector<std::string>& args) override {
-        bool window = false;
-        for (auto& a : args) {
-            if (a == "window") window = true;
-            else if (a.rfind("page=", 0) == 0) page_ = std::clamp(atoi(a.c_str() + 5), 0, PCount - 1);
-        }
-        wantFull_ = !window;
+        for (auto& a : args)
+            if (a.rfind("page=", 0) == 0) page_ = std::clamp(atoi(a.c_str() + 5), 0, PCount - 1);
         setTitle(tr("Setup Assistant"));
         lang_ = i18n::lang();
         region_ = kbd::region();
@@ -76,11 +77,6 @@ protected:
     }
     void languageChanged() override { setTitle(tr("Setup Assistant")); }
     void tick() override {
-        // full screen once the window is up (asked before it is mapped, the compositor ignores it)
-        if (wantFull_ && now() - t0_ > 0.15f) {
-            wantFull_ = false;
-            setFullscreen(true);
-        }
         if (page_ == PHello || page_ == PTime || page_ == PWelcome) redraw();
         sys::pump();
         if (now() - statusAt_ > 5) {   // the status bar: network, battery, the clock
@@ -100,7 +96,6 @@ protected:
 
 private:
     int page_ = PHello;
-    bool wantFull_ = false;
     float statusAt_ = -10;
     i18n::Lang lang_ = i18n::Lang::En;
     std::string region_, zone_, zone0_;

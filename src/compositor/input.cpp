@@ -96,6 +96,7 @@ static View* borderAt(Server* s, double lx, double ly, Tagged* hit, uint32_t* ed
 void Server::setCursor(const char* name) {
     if (cursorName == name) return;
     cursorName = name;
+    if (bootHandoff) return;   // hidden over the boot splash (bootHandoffDone puts it up)
     wlr_cursor_set_xcursor(cursor, xcursor, name);
     cursorImageSet(name, nullptr, 0, 0);
 }
@@ -677,7 +678,8 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED)
             for (int i = 0; i < n; i++) {
                 if (syms[i] >= XKB_KEY_XF86Switch_VT_1 && syms[i] <= XKB_KEY_XF86Switch_VT_12) {
-                    if (s->session) wlr_session_change_vt(s->session, syms[i] - XKB_KEY_XF86Switch_VT_1 + 1);
+                    if (s->session && s->vtSwitch)
+                        wlr_session_change_vt(s->session, syms[i] - XKB_KEY_XF86Switch_VT_1 + 1);
                     return;
                 }
                 // volume, brightness, play... (the XF86 media range)
@@ -695,9 +697,9 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         for (int i = 0; i < n; i++) {
             xkb_keysym_t sym = syms[i];
             if (sym == XKB_KEY_Super_L || sym == XKB_KEY_Super_R) superKey = true;
-            // switching VTs always works
+            // switching VTs always works (where there are VTs to see: vtSwitch); the keys never reach apps
             if (sym >= XKB_KEY_XF86Switch_VT_1 && sym <= XKB_KEY_XF86Switch_VT_12) {
-                if (s->session) wlr_session_change_vt(s->session, sym - XKB_KEY_XF86Switch_VT_1 + 1);
+                if (s->session && s->vtSwitch) wlr_session_change_vt(s->session, sym - XKB_KEY_XF86Switch_VT_1 + 1);
                 return;
             }
         }
@@ -918,6 +920,7 @@ void Server::setupInput() {
     reqCursor.on(&seat->events.request_set_cursor, [this](void* d) {
         auto* ev = static_cast<wlr_seat_pointer_request_set_cursor_event*>(d);
         if (mode != CursorMode::Passthrough) return;
+        if (bootHandoff) return;
         if (seat->pointer_state.focused_client == ev->seat_client) {
             wlr_cursor_set_surface(cursor, ev->surface, ev->hotspot_x, ev->hotspot_y);
             cursorName = "(client)";

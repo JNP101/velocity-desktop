@@ -83,6 +83,13 @@ struct Output {
     // then fading away (output.cpp tickScreenCovers)
     wlr_scene_rect* cover = nullptr;
     double coverAt = 0, coverFade = -1;      // when it came; when the fade starts (-1: still waiting)
+    // started out of the boot splash: the splash's own picture (black, the logo where Plymouth drew it)
+    // over everything until the wallpaper or the login screen is up, then fading away (output.cpp)
+    wlr_scene_tree* boot = nullptr;
+    wlr_scene_rect* bootBg = nullptr;
+    wlr_scene_buffer* bootLogo = nullptr;
+    double bootFade = -1;
+    void bootCover();                        // makes it (once), or puts it where the screen is now
     Hook frame, requestState, destroy, soDestroy;
     bool active() const;                     // enabled and in the layout
     bool configure(bool enable);             // on (displays.conf's mode, scale, rotation) or off; not placed
@@ -202,8 +209,8 @@ struct View : Tagged {
     void moveTo(int nx, int ny);             // frame top-left
     void setContent(const wlr_box& b);       // ask for this content box (layout coordinates)
     void setActivated(bool on);
-    void setMaximized(bool on);
-    void setFullscreen(bool on);
+    void setMaximized(bool on, bool animate = true);
+    void setFullscreen(bool on, bool animate = true);
     void setMinimized(bool on);
     void close();
     void updateForeign();
@@ -247,6 +254,8 @@ struct Server {
     wl_event_loop* loop;
     wlr_backend* backend;
     wlr_session* session = nullptr;
+    // Ctrl+Alt+F1-F12 switch VTs; not when the text console is kept off the screen (main.cpp)
+    bool vtSwitch = true;
     wlr_renderer* renderer = nullptr;
     wlr_allocator* allocator;
     wlr_compositor* compositor;
@@ -256,7 +265,7 @@ struct Server {
     // stacking, bottom to top
     // (lScreenIn: screens that came on, fading in from black under the windows)
     wlr_scene_tree *lBackground, *lBottom, *lScreenIn, *lViews, *lAnim, *lOverview, *lTop, *lFull, *lFullBar, *lOverlay,
-        *lPopups, *lUnmanaged, *lDrag;
+        *lPopups, *lUnmanaged, *lDrag, *lBoot;
     std::list<Output*> outputs;
     std::list<View*> views;                  // front = top
     std::list<LayerSurf*> layers;
@@ -507,6 +516,11 @@ struct Server {
     Output* outputNear(Output* from, int dir);   // dir 0 left, 1 right, 2 up, 3 down, 4 next (cycles)
     void moveToOutput(View* v, Output* to);
     void tickScreenCovers();                 // each frame: screens that came on fade in from black
+    // Plymouth was still up when the compositor started (it lets go of the display for us, its picture
+    // stays): the screens start as it left them and the pointer stays hidden until the desktop is there
+    bool bootHandoff = false;
+    double bootSince = 0;
+    void bootHandoffDone();
     void windowsHomeSoon();                  // once the layout has settled: windows back onto their screens
     wl_event_source* homeIdle = nullptr;
     std::map<std::string, DisplayPrefs> displayPrefs;

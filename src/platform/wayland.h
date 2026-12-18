@@ -65,6 +65,8 @@ struct SurfaceConfig {
     int minW = 0, minH = 0;
     // Toplevel: transparent margins around the window for its shadow.
     float marginL = 0, marginT = 0, marginR = 0, marginB = 0;
+    // Toplevel: full screen from its first frame (asked before the first commit; it can leave full screen)
+    bool fullscreen = false;
     // Layer
     Layer layer = Layer::Top;
     uint32_t anchor = 0;

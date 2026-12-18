@@ -73,7 +73,7 @@ void View::setActivated(bool on) {
     deco.update();
 }
 
-void View::setMaximized(bool on) {
+void View::setMaximized(bool on, bool animate) {
     Output* o = lastOutput ? lastOutput : s->outputAt(x + 10, y + 10);
     if (!o) return;
     wlr_box before = frameBox();
@@ -92,10 +92,10 @@ void View::setMaximized(bool on) {
         setContent({u.x, u.y + titleH(), u.width, u.height - titleH()});
     } else if (restore.width > 0) setContent(restore);
     if (ftl) wlr_foreign_toplevel_handle_v1_set_maximized(ftl, on);
-    if (was != on) s->animZoom(this, before, {x, y, requested.width, requested.height + titleH()});
+    if (was != on && animate) s->animZoom(this, before, {x, y, requested.width, requested.height + titleH()});
 }
 
-void View::setFullscreen(bool on) {
+void View::setFullscreen(bool on, bool animate) {
     Output* o = lastOutput ? lastOutput : s->outputAt(x + 10, y + 10);
     if (!o) return;
     if (on && !fullscreen && !maximized) restore = contentBox();
@@ -113,7 +113,7 @@ void View::setFullscreen(bool on) {
     sync();
     if (ftl) wlr_foreign_toplevel_handle_v1_set_fullscreen(ftl, on);
     if (!on) s->fullBarForget(this);
-    if (was != on) s->animFullscreen(this, before, {x, y, requested.width, requested.height + titleH()}, on);
+    if (was != on && animate) s->animFullscreen(this, before, {x, y, requested.width, requested.height + titleH()}, on);
 }
 
 void View::setMinimized(bool on) {
@@ -191,6 +191,7 @@ void View::place() {
 void View::onMap() {
     s->pointerRefocusSoon();
     mapped = true;
+    bool first = !placed;
     if (!placed) {
         place();
         placed = true;
@@ -235,6 +236,18 @@ void View::onMap() {
         fActivate.off(); fClose.off(); fMin.off(); fMax.off(); fFull.off(); fRect.off(); fDestroy.off();
         ftl = nullptr;
     });
+    // asked for full screen or zoomed before its first frame (configureUnmapped gave it that size): it
+    // opens that way, with the usual opening, not as a window that appears and then zooms. Taken out of
+    // full screen later, it goes to a window of a usual size in the middle (it never had another).
+    if (first && xdg && !fullscreen && !maximized && (xdg->requested.fullscreen || xdg->requested.maximized)) {
+        if (xdg->requested.fullscreen) setFullscreen(true, false);
+        else setMaximized(true, false);
+        if (Output* o = lastOutput) {
+            wlr_box u = o->usable;
+            int w = std::max(1, u.width * 2 / 3), h = std::max(1, u.height * 2 / 3);
+            restore = {u.x + (u.width - w) / 2, u.y + (u.height - h) / 3 + titleH(), w, h};
+        }
+    }
     s->focusView(this);
     s->overviewMapped(this);
     s->animOpen(this);
@@ -575,6 +588,22 @@ static void decoModeFromKde(View* v) {
     setSsd(v, v->kdeDeco->mode == WLR_SERVER_DECORATION_MANAGER_MODE_SERVER);
 }
 
+// before the first frame: the state the window asked for (full screen, zoomed: set before its first commit,
+// as Setup Assistant and games do) and the size that goes with it, so its first frame already is that size
+// and onMap only has to put it in place. Nothing asked: it picks its own size.
+static void configureUnmapped(View* v) {
+    Output* o = v->s->primaryOutput();
+    const auto& rq = v->xdg->requested;
+    bool full = o && rq.fullscreen, max = o && !full && rq.maximized;
+    wlr_xdg_toplevel_set_fullscreen(v->xdg, full);
+    wlr_xdg_toplevel_set_maximized(v->xdg, max);
+    wlr_xdg_toplevel_set_tiled(v->xdg, max ? WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT
+                                           : WLR_EDGE_NONE);
+    if (full) wlr_xdg_toplevel_set_size(v->xdg, o->full.width, o->full.height);
+    else if (max) wlr_xdg_toplevel_set_size(v->xdg, o->usable.width, o->usable.height - v->titleH());
+    else wlr_xdg_toplevel_set_size(v->xdg, 0, 0);
+}
+
 static void newXdgToplevel(Server* s, wlr_xdg_toplevel* t) {
     View* v = newView(s);
     v->xdg = t;
@@ -587,8 +616,7 @@ static void newXdgToplevel(Server* s, wlr_xdg_toplevel* t) {
     v->commit.on(&surf->events.commit, [v](void*) {
         if (v->xdg->base->initial_commit) {
             decoModeFromClient(v);
-            // full screen / zoomed before the first frame: ask for that size straight away
-            wlr_xdg_toplevel_set_size(v->xdg, 0, 0);
+            configureUnmapped(v);
             wlr_xdg_toplevel_set_wm_capabilities(v->xdg, WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MAXIMIZE |
                                                              WLR_XDG_TOPLEVEL_WM_CAPABILITIES_FULLSCREEN |
                                                              WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MINIMIZE);
@@ -623,13 +651,19 @@ static void newXdgToplevel(Server* s, wlr_xdg_toplevel* t) {
     v->reqMax.on(&t->events.request_maximize, [v](void*) {
         if (v->xdg->base->initialized) {
             if (v->mapped) v->setMaximized(v->xdg->requested.maximized);
-            else wlr_xdg_surface_schedule_configure(v->xdg->base);
+            else {
+                configureUnmapped(v);
+                wlr_xdg_surface_schedule_configure(v->xdg->base);
+            }
         }
     });
     v->reqFull.on(&t->events.request_fullscreen, [v](void*) {
         if (v->xdg->base->initialized) {
             if (v->mapped) v->setFullscreen(v->xdg->requested.fullscreen);
-            else wlr_xdg_surface_schedule_configure(v->xdg->base);
+            else {
+                configureUnmapped(v);
+                wlr_xdg_surface_schedule_configure(v->xdg->base);
+            }
         }
     });
     v->reqMin.on(&t->events.request_minimize, [v](void*) { v->setMinimized(true); });

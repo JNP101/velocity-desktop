@@ -10,15 +10,22 @@
 // layer surfaces that asked for that very screen are closed (the shell drops them).
 //
 // Motion: a screen that comes on while another is up fades in from black once the shell's wallpaper is
-// on it, under the windows. Windows moved off a screen that went away grow in where they land, and
+// on it, under the windows. Started out of the boot splash, every screen starts as the splash left it
+// (black, its logo in the same place) and that fades away once the wallpaper or the login screen is up. Windows moved off a screen that went away grow in where they land, and
 // remember it: when it comes back they glide back onto it (as does a window sent to another screen).
 #include "server.h"
 #include "../sphere/motion.h"
+#include <cairo.h>
+#include <cerrno>
 #include <chrono>
+#include <cmath>
+#include <csignal>
 #include <fstream>
 #include <sstream>
 
 namespace sc {
+
+wlr_buffer* cairoBuffer(cairo_surface_t* surf);   // deco.cpp
 
 static bool isBuiltin(const char* name) {
     return name && (!strncmp(name, "eDP", 3) || !strncmp(name, "LVDS", 4) || !strncmp(name, "DSI", 3));
@@ -204,7 +211,8 @@ void Output::place(bool hasPos, int x, int y) {
     // another screen is up (not the first one at startup): this one fades in
     bool others = false;
     for (Output* x : s->outputs) others |= x != this && x->active();
-    if (others && !cover && !sphere::motion::reduceMotion()) {
+    if (s->bootHandoff) bootCover();
+    else if (others && !cover && !sphere::motion::reduceMotion()) {
         wlr_box b{};
         wlr_output_layout_get_box(s->layout, out, &b);
         const float black[4] = {0, 0, 0, 1};
@@ -231,6 +239,8 @@ Output::~Output() {
     mirrorCursor = nullptr;
     if (cover) wlr_scene_node_destroy(&cover->node);
     cover = nullptr;
+    if (boot) wlr_scene_node_destroy(&boot->node);
+    boot = nullptr;
     if (so) {
         soDestroy.off();
         so = nullptr;   // wlroots destroys it with the output
@@ -375,6 +385,8 @@ static void shiftView(View* v, int dx, int dy) {
 }
 
 void Server::outputsChanged() {
+    for (Output* o : outputs)
+        if (o->boot && o->active()) o->bootCover();   // (moved, or a new mode or scale: the logo stays put)
     // 1. a screen that moved in the layout takes its windows along
     for (Output* o : outputs) {
         wlr_box now{};
@@ -470,12 +482,123 @@ void Server::windowsHomeSoon() {
     }, this);
 }
 
+// ---------------------------------------------------------------- out of the boot splash
+// Plymouth's theme (os/plymouth/velocityos): the logo and where its two-step module puts it
+namespace {
+const char* kTheme = "/usr/share/plymouth/themes/velocityos";
+struct BootLogo {
+    cairo_surface_t* img = nullptr;
+    double ax = .5, ay = .42;   // WatermarkHorizontalAlignment / WatermarkVerticalAlignment
+};
+const BootLogo& splashLogo() {
+    static BootLogo l = [] {
+        BootLogo b;
+        cairo_surface_t* s = cairo_image_surface_create_from_png((std::string(kTheme) + "/watermark.png").c_str());
+        if (cairo_surface_status(s) == CAIRO_STATUS_SUCCESS) b.img = s;
+        else cairo_surface_destroy(s);
+        std::ifstream f(std::string(kTheme) + "/velocityos.plymouth");
+        for (std::string line; std::getline(f, line);) {
+            auto eq = line.find('=');
+            if (eq == std::string::npos) continue;
+            std::string k = line.substr(0, eq), v = line.substr(eq + 1);
+            if (k == "WatermarkHorizontalAlignment") b.ax = atof(v.c_str());
+            else if (k == "WatermarkVerticalAlignment") b.ay = atof(v.c_str());
+        }
+        return b;
+    }();
+    return l;
+}
+// Plymouth's own guess at a screen's scale (ply-utils.c): 2 for a tall enough screen past 192 dpi
+int plymouthScale(int w, int h, int wmm, int hmm) {
+    if (h < 1200 || wmm <= 0 || hmm <= 0) return 1;
+    if ((wmm == 160 && hmm == 90) || (wmm == 160 && hmm == 100) || (wmm == 16 && hmm == 9) || (wmm == 16 && hmm == 10))
+        return 1;   // an aspect ratio, not a size
+    return w / (wmm / 25.4) > 192 && h / (hmm / 25.4) > 192 ? 2 : 1;
+}
+bool plymouthUp() {
+    std::ifstream f("/run/plymouth/pid");
+    long pid = 0;
+    if (!(f >> pid) || pid <= 1) return false;
+    return kill((pid_t)pid, 0) == 0 || errno == EPERM;
+}
+}  // namespace
+
+void Output::bootCover() {
+    if (!boot) {
+        boot = wlr_scene_tree_create(s->lBoot);
+        const float black[4] = {0, 0, 0, 1};
+        bootBg = wlr_scene_rect_create(boot, 1, 1, black);
+        if (cairo_surface_t* img = splashLogo().img)
+            bootLogo = wlr_scene_buffer_create(boot, cairoBuffer(cairo_surface_reference(img)));
+        bootFade = -1;
+        wlr_scene_node_raise_to_top(&s->lBoot->node);
+    }
+    wlr_box b{};
+    wlr_output_layout_get_box(s->layout, out, &b);
+    wlr_scene_node_set_position(&boot->node, b.x, b.y);
+    wlr_scene_rect_set_size(bootBg, std::max(b.width, 1), std::max(b.height, 1));
+    if (!bootLogo) return;
+    // where Plymouth drew it, in its pixels (x = alignment * (width - logo width), at its scale), then ours
+    const BootLogo& l = splashLogo();
+    int pw = 0, ph = 0;
+    wlr_output_transformed_resolution(out, &pw, &ph);
+    int ps = plymouthScale(pw, ph, out->phys_width, out->phys_height);
+    int lw = cairo_image_surface_get_width(l.img), lh = cairo_image_surface_get_height(l.img);
+    double x = std::floor(l.ax * (pw / ps - lw)) * ps, y = std::floor(l.ay * (ph / ps - lh)) * ps;
+    float k = out->scale > 0 ? out->scale : 1;
+    wlr_scene_buffer_set_dest_size(bootLogo, (int)std::lround(lw * ps / k), (int)std::lround(lh * ps / k));
+    wlr_scene_node_set_position(&bootLogo->node, (int)std::lround(x / k), (int)std::lround(y / k));
+}
+
+// the desktop (or the login screen) is up everywhere: the pointer comes back
+void Server::bootHandoffDone() {
+    if (!bootHandoff) return;
+    bootHandoff = false;
+    wlr_cursor_set_xcursor(cursor, xcursor, cursorName.empty() || cursorName == "(client)" ? "default" : cursorName.c_str());
+    if (cursorName == "(client)") cursorName = "default";
+}
+
 // A screen that came on: black over its desktop until the shell's wallpaper is on it (or it has
-// waited long enough), then fading away under the windows.
+// waited long enough), then fading away under the windows. Out of the boot splash, the splash's
+// picture over everything instead, until the wallpaper or the login screen is up.
 void Server::tickScreenCovers() {
     namespace mo = sphere::motion;
     constexpr double kMaxWait = 1.2, kSettle = 0.12, kFade = 0.45;
+    constexpr double kBootWait = 8, kBootFade = 0.5;
     double now = mo::now();
+    bool booting = false;
+    for (Output* o : outputs) {
+        if (!o->boot) continue;
+        if (!o->active()) {
+            wlr_scene_node_destroy(&o->boot->node);
+            o->boot = nullptr;
+            continue;
+        }
+        if (o->bootFade < 0) {
+            bool up = now - bootSince > kBootWait;
+            for (LayerSurf* l : layers)
+                up |= l->mapped && l->ls->output == o->out &&
+                    (l->ls->current.layer == ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND ||
+                     l->ls->current.layer == ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY);   // (the login screen)
+            // or a full-screen window on it: Setup Assistant, which comes before the shell
+            for (View* v : views) up |= v->mapped && v->fullscreen && v->lastOutput == o;
+            if (up) o->bootFade = now + kSettle;
+        }
+        float a = 1;
+        if (o->bootFade >= 0 && now > o->bootFade)
+            a = 1 - mo::easeOut(mo::clamp01((float)((now - o->bootFade) / (mo::reduceMotion() ? 0.01 : kBootFade))));
+        if (a <= 0) {
+            wlr_scene_node_destroy(&o->boot->node);
+            o->boot = nullptr;
+            continue;
+        }
+        booting = true;   // (the pointer comes back once it is gone)
+        const float black[4] = {0, 0, 0, a};
+        wlr_scene_rect_set_color(o->bootBg, black);
+        if (o->bootLogo) wlr_scene_buffer_set_opacity(o->bootLogo, a);
+        wlr_output_schedule_frame(o->out);
+    }
+    if (bootHandoff && !booting && now - bootSince > 0.5) bootHandoffDone();
     for (Output* o : outputs) {
         if (!o->cover) continue;
         if (!o->active()) {
@@ -584,6 +707,13 @@ static bool applyConfig(Server* s, wlr_output_configuration_v1* cfg, bool test) 
 }
 
 void Server::setupOutputs() {
+    // straight out of the boot splash (velocityos: plymouth-quit-handoff.conf): start as it left the screens
+    // (VELOCITY_BOOT_COVER=1 / 0: as if it was / wasn't, for tests)
+    const char* force = getenv("VELOCITY_BOOT_COVER");
+    // (not for the session after the login screen, even when Plymouth hasn't quit yet: the greeter was over it)
+    const char* login = getenv("VELOCITY_LOGIN_INTRO");
+    bootHandoff = force ? *force == '1' : plymouthUp() && !(login && *login == '1');
+    bootSince = sphere::motion::now();
     loadDisplayPrefs();
     loadScreenMode();
     loadLineup();

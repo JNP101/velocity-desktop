@@ -119,7 +119,7 @@ Page SystemSettings::systemUpdate() {
         if (!s.next.empty() && s.next != s.slot) {
             Row r = button(tr("Restart to start the new version"), tr("Restart…"), [this] {
                 confirm(tr("Restart now?"), tr("Save your work first: apps that are open close."), tr("Restart"),
-                        [] { (void)system("systemctl reboot >/dev/null 2>&1 &"); });
+                        [] { sys::sessionAction(sys::SessionAction::Restart, nullptr); });
             });
             sys.rows.push_back(r);
         }

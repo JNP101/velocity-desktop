@@ -95,15 +95,15 @@ inline void asyncDone(GObject* src, GAsyncResult* res, gpointer data) {
 }
 inline void callAsync(GDBusConnection* c, const char* dest, const char* path, const char* iface, const char* method,
                       GVariant* args, std::function<void(bool, const std::string&, GVariant*)> done,
-                          int timeoutMs = 60000) {
+                          int timeoutMs = 60000, bool interactive = true) {
     if (!c) {
         if (args) g_variant_unref(g_variant_ref_sink(args));
         if (done) done(false, "no bus", nullptr);
         return;
     }
-    // interactive: let polkit ask the user (hostname, time zone...)
+    // interactive: let polkit ask the user (hostname, time zone...); not: allowed as it is, or refused
     g_dbus_connection_call(c, dest, path, iface, method, args, nullptr,
-                           G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION,
+                           interactive ? G_DBUS_CALL_FLAGS_ALLOW_INTERACTIVE_AUTHORIZATION : G_DBUS_CALL_FLAGS_NONE,
                            timeoutMs, nullptr, asyncDone, new AsyncCall{std::move(done)});
 }
 

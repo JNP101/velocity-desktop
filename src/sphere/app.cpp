@@ -255,6 +255,7 @@ int App::run(int argc, char** argv) {
     }
     cfg.minW = minW_;
     cfg.minH = minH_;
+    cfg.fullscreen = startsFullscreen(args);
     // room for the shadow: blur 50 px, 22 px down
     cfg.marginL = cfg.marginR = 50;
     cfg.marginT = 30;

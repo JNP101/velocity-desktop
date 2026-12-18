@@ -83,6 +83,17 @@ int main(int argc, char** argv) {
                 "[compositor] no backend (run it on a TTY, inside a Wayland/X11 desktop, or WLR_BACKENDS=headless)\n");
         return 1;
     }
+    // Velocity OS's quiet start keeps the text console off every screen (fbcon=map:9, os/debian's grub.cfg):
+    // another VT would be a black screen with nothing on it, so there is nowhere to switch to. Debug mode
+    // (and any other system) leaves the console on and VT switching as it is.
+    if (FILE* f = fopen("/proc/cmdline", "r")) {
+        char cmd[4096];
+        size_t len = fread(cmd, 1, sizeof cmd - 1, f);
+        fclose(f);
+        cmd[len] = 0;
+        for (char* t = strtok(cmd, " \t\n"); t; t = strtok(nullptr, " \t\n"))
+            if (!strcmp(t, "fbcon=map:9")) s->vtSwitch = false;
+    }
     // lite graphics asked for: wlroots' GLES2 renderer on EGL, which every GPU with a driver has
     // (not Vulkan, which some can't run well, nor pixman on the CPU unless EGL is missing)
     if (const char* g = getenv("VELOCITY_GRAPHICS"); g && !strcmp(g, "lite") && !getenv("WLR_RENDERER")) {
@@ -128,7 +139,7 @@ int main(int argc, char** argv) {
     wlr_xdg_output_manager_v1_create(s->dpy, s->layout);
     for (auto** t : {&s->lBackground, &s->lBottom, &s->lScreenIn, &s->lViews, &s->lAnim, &s->lOverview, &s->lTop,
                      &s->lFull, &s->lFullBar, &s->lOverlay, &s->lPopups,
-                     &s->lUnmanaged, &s->lDrag})
+                     &s->lUnmanaged, &s->lDrag, &s->lBoot})
         *t = wlr_scene_tree_create(&s->scene->tree);
 
     s->setupOutputs();

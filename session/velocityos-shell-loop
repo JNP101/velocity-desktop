@@ -9,7 +9,14 @@ fails=0
 if [ -z "${VELOCITYOS_ENV_DONE:-}" ]; then
   conf="${XDG_CONFIG_HOME:-$HOME/.config}/velocityos"
   if [ -e "$conf/setup-pending" ] && [ -x "$HERE/velocity-setup" ]; then
-    (sleep 2; exec "$HERE/velocity-setup") &
+    # Setup Assistant first, on its own and full screen from its first frame: no menu bar, Dock, login
+    # items or Nearby offers before it or over it (they come after it, with what was chosen in it: the
+    # language, the look). The desktop then comes in as after the login screen: the wallpaper from
+    # black, the menu bar down, the Dock up. Finished or quit early (setup-pending stays for the next
+    # login), the session goes on all the same.
+    "$HERE/velocity-setup"
+    echo "[velocityos-shell-loop] Setup Assistant ended ($?)"
+    export VELOCITY_LOGIN_INTRO=1
   elif [ -d /run/archiso/bootmnt ] && [ -x "$HERE/velocity-installer" ]; then
     (sleep 3; exec "$HERE/velocity-installer") &
   fi

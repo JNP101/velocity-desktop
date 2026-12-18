@@ -1545,7 +1545,7 @@ void Installer::click(const std::string& hit, bool dbl) {
         if (!fakeMode()) {
             pid_t p = fork();
             if (p == 0) {
-                execlp("systemctl", "systemctl", "reboot", (char*)nullptr);
+                execlp("systemctl", "systemctl", "--no-wall", "reboot", (char*)nullptr);
                 _exit(127);
             }
         }

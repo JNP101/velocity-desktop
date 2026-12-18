@@ -97,6 +97,8 @@ protected:
     // false: a window of one size (no resize edges; the zoom button greyed, Zoom and Full Screen off)
     virtual bool resizable() const { return true; }
     virtual void started(const std::vector<std::string>& args) {}
+    // full screen from the first frame (the arguments as started() gets them; it can leave full screen)
+    virtual bool startsFullscreen(const std::vector<std::string>& args) const { return false; }
     virtual void click(const std::string& hit, bool dbl) {}
     virtual void drag(float x, float y) {}         // pointer motion with the button held
     virtual void release() {}
