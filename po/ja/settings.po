@@ -4024,8 +4024,8 @@ msgstr "復旧を選択できませんでした"
 msgid "The other version couldn't be chosen"
 msgstr "もう一方のバージョンを選択できませんでした"
 
-msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
-msgstr "Velocity OSの再インストール、以前のバージョンへの切り替え、パスワードのリセット、このコンピュータの消去ができます。コンピュータの起動時にEscキーを押してからRキーを押しても開けます。"
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Holding Ctrl and R as the computer starts opens it too."
+msgstr "Velocity OSの再インストール、以前のバージョンへの切り替え、パスワードのリセット、このコンピュータの消去ができます。コンピュータの起動時にCtrlキーとRキーを押したままにしても開けます。"
 
 msgid "Restart into Recovery"
 msgstr "再起動して復旧を開く"

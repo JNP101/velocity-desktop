@@ -34,8 +34,8 @@ firmware-sof-signed
 intel-microcode
 amd64-microcode
 
-# ---- the live medium (an installed System has them too: they do nothing without boot=live)
-live-boot
+# ---- the live medium: the live user (the USB stick's live system is put together by Velocity OS's own
+# initramfs, velocity.live; an installed System has these too: they do nothing without it)
 live-config
 live-config-systemd
 user-setup
@@ -111,6 +111,3 @@ gdisk
 pciutils
 usbutils
 efibootmgr
-grub-common
-grub2-common
-grub-efi-amd64-bin

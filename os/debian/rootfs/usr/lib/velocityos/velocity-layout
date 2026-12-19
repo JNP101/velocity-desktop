@@ -1,0 +1,87 @@
+#!/bin/bash
+# velocity-layout: Velocity OS's disk layout, a Chromebook's (GPT, partitions found by their names):
+#
+#   #   name        installed   USB stick   what
+#   1   STATE       the rest    64 MiB      installed: Data (/data: home folders, /etc and /var's changes; ext4
+#                                           or Btrfs, LUKS2 when encrypted). USB: what the live system changes
+#                                           (ext4), grown to the end of the stick at its first start
+#   2   KERN-A      192 MiB     its size    System A's kernel and initramfs (velocity-kernimg), read raw by
+#   3   ROOT-A      6 GiB       its size    Velocity Boot      System A: a squashfs, nothing else
+#   4   KERN-B      192 MiB     1 MiB       System B's kernel  (USB: kept empty)
+#   5   ROOT-B      6 GiB       2 MiB       System B: the next one, written by an update (USB: kept empty)
+#   6   KERN-C      192 MiB     its size    Recovery's kernel and initramfs
+#   7   ROOT-C      4 GiB       its size    installed: Recovery (ext4: recovery.squashfs, and the System as it
+#                                           was installed, system/velocity.system). USB: recovery.squashfs
+#   8   OEM         16 MiB      16 MiB      ext4, for a maker's own settings (empty)
+#   9   reserved    1 sector
+#   10  reserved    1 sector
+#   11  RWFW        8 MiB       8 MiB       firmware (empty)
+#   12  EFI-SYSTEM  64 MiB      64 MiB      FAT32: Velocity Boot (\EFI\BOOT\BOOTX64.EFI, \EFI\velocityos) and
+#                                           its settings (\velocity\grubenv)
+#
+# On the disk, EFI-SYSTEM comes first (from 1 MiB) and STATE last, so it can grow; the rest in between.
+#
+#   velocity-layout DISK installed                          the installed computer's disk (erased)
+#   velocity-layout FILE usb KERN-A KERN-C ROOT-A ROOT-C    the USB stick's image, made at the size it needs
+#                                                           (each size in MiB)
+# Prints NUMBER NAME FIRST-SECTOR SECTORS for each partition (the sectors of the disk: 512 bytes for a FILE).
+set -euo pipefail
+export LC_ALL=C
+die() { echo "velocity-layout: $*" >&2; exit 1; }
+KERN_TYPE=645879E2-CB52-49CF-8947-B6F5F12E0384   # a Velocity OS kernel partition (velocity-kernimg)
+
+[ $# -ge 2 ] || { sed -n 22,25p "$0" >&2; exit 2; }
+target="$1" mode="$2"
+case "$mode" in
+installed)
+    [ -b "$target" ] || die "$target is not a block device"
+    KA=192 KB=192 KC=192 RA=6144 RB=6144 RC=4096 STATE=0 ;;
+usb)
+    [ $# = 6 ] || die "usb needs the sizes of KERN-A, KERN-C, ROOT-A and ROOT-C (MiB)"
+    KA="$3" KB=1 KC="$4" RA="$5" RB=2 RC="$6" STATE=64 ;;
+*) die "installed or usb" ;;
+esac
+ss=512
+[ -b "$target" ] && ss="$(blockdev --getss "$target")"
+M=$((1048576 / ss))   # sectors in a MiB
+
+# (number, name, type, MiB; 0: one sector, in a MiB of its own)
+layout=(
+    "12 EFI-SYSTEM ef00 64"
+    "11 RWFW 8301 8"
+    "6 KERN-C $KERN_TYPE $KC"
+    "2 KERN-A $KERN_TYPE $KA"
+    "4 KERN-B $KERN_TYPE $KB"
+    "8 OEM 8300 16"
+    "9 reserved 8301 0"
+    "10 reserved 8301 0"
+    "7 ROOT-C 8300 $RC"
+    "5 ROOT-B 8300 $RB"
+    "3 ROOT-A 8300 $RA"
+)
+args=() out=()
+pos=$M
+for e in "${layout[@]}"; do
+    read -r n name type mib <<< "$e"
+    if [ "$mib" = 0 ]; then len=1; else len=$((mib * M)); fi
+    args+=(-n "$n:$pos:$((pos + len - 1))" -t "$n:$type" -c "$n:$name")
+    out+=("$n $name $pos $len")
+    if [ "$mib" = 0 ]; then pos=$((pos + M)); else pos=$((pos + len)); fi
+done
+if [ "$mode" = usb ]; then
+    len=$((STATE * M))
+    args+=(-n "1:$pos:$((pos + len - 1))")
+    out+=("1 STATE $pos $len")
+    rm -f "$target"
+    truncate -s $(( (pos + len + M) * ss )) "$target"   # (and a MiB for the GPT's copy at the end)
+else
+    size="$(blockdev --getsz "$target")"   # (512-byte sectors)
+    [ $((size * 512 / ss)) -ge $((pos + 1024 * M)) ] || die "$target is too small"
+    len=$((size * 512 / ss - 34 - pos))
+    args+=(-n "1:$pos:0")
+    out+=("1 STATE $pos $len")
+fi
+args+=(-t 1:8300 -c 1:STATE)
+sgdisk -Z "$target" >/dev/null 2>&1 || true
+sgdisk -o "${args[@]}" "$target" >/dev/null
+printf '%s\n' "${out[@]}"

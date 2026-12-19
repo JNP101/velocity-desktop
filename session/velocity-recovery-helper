@@ -18,9 +18,9 @@
 #                          Progress as reinstall's
 #   release                everything Recovery mounted put away (Data locked again)
 #
-# The installed disk: the one Recovery started from (its velocity-recovery partition, mounted by the
-# initramfs at /run/velocity/recovery), else the first disk with Velocity OS's partitions. Its layout:
-# os/debian/rootfs/usr/local/bin/velocityos-install.
+# The installed disk: the one Recovery started from (its ROOT-C partition, mounted by the initramfs at
+# /run/velocity/recovery), else the first disk with Velocity OS's partitions. Its layout:
+# os/debian/rootfs/usr/lib/velocityos/velocity-layout.
 set -Eeuo pipefail
 export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 W=/run/velocity-recovery
@@ -40,20 +40,24 @@ find_disk() {
     d="$(findmnt -no SOURCE "$MEDIUM" 2>/dev/null | head -1)"
     if [ -n "$d" ]; then
         d="$(lsblk -no PKNAME "$d" 2>/dev/null | head -1)"
-        if [ -n "$d" ] && [ -n "$(part_on "$d" velocity-data)" ]; then echo "$d"; return; fi
+        if [ -n "$d" ] && [ -n "$(part_on "$d" STATE)$(part_on "$d" velocity-data)" ]; then echo "$d"; return; fi
     fi
     for d in $(lsblk -dno NAME -e 7,11); do
+        # (not a USB stick's live system: it has STATE too, but no Recovery of its own, ROOT-C an ext4)
+        [ "$(lsblk -no FSTYPE "$(part_on "$d" ROOT-C)" 2>/dev/null)" = ext4 ] && [ -n "$(part_on "$d" STATE)" ] &&
+            [ -n "$(part_on "$d" EFI-SYSTEM)" ] && { echo "$d"; return; }
         if [ -n "$(part_on "$d" velocity-data)" ] && [ -n "$(part_on "$d" velocity-efi)" ]; then echo "$d"; return; fi
     done
 }
+# (velocity-layout's names, else a computer's installed before it)
 DISK="$(find_disk || true)"
 if [ -n "$DISK" ]; then
-    PEFI="$(part_on "$DISK" velocity-efi)"
-    PDATA="$(part_on "$DISK" velocity-data)"
+    PEFI="$(part_on "$DISK" EFI-SYSTEM)"; [ -n "$PEFI" ] || PEFI="$(part_on "$DISK" velocity-efi)"
+    PDATA="$(part_on "$DISK" STATE)"; [ -n "$PDATA" ] || PDATA="$(part_on "$DISK" velocity-data)"
 fi
 need_disk() { [ -n "$DISK" ] && [ -b "${PEFI:-}" ] && [ -b "${PDATA:-}" ] || die "Velocity OS isn't installed on this computer"; }
 
-# the EFI system partition (the boot menu's settings: grubenv)
+# the EFI system partition (Velocity Boot's settings: grubenv, src/boot/main.c)
 esp_mount() {
     need_disk
     mountpoint -q "$ESP" && return 0
@@ -61,12 +65,20 @@ esp_mount() {
     mount -t vfat -o umask=0077 "$PEFI" "$ESP" || die "the EFI system partition can't be mounted"
 }
 GRUBENV() { echo "$ESP/velocity/grubenv"; }
-envget() { grub-editenv "$(GRUBENV)" list 2>/dev/null | sed -n "s/^$1=//p"; }
-envset() { grub-editenv "$(GRUBENV)" set "$@"; }
-envunset() { grub-editenv "$(GRUBENV)" unset "$@"; }
+BOOTENV=/usr/lib/velocityos/velocity-bootenv
+envget() { "$BOOTENV" "$(GRUBENV)" list 2>/dev/null | sed -n "s/^$1=//p"; }
+envset() { "$BOOTENV" "$(GRUBENV)" set "$@"; }
+envunset() { "$BOOTENV" "$(GRUBENV)" unset "$@"; }
 slot_of() { local s; s="$(envget slot)"; [ "$s" = b ] && echo b || echo a; }
 other_of() { [ "$1" = a ] && echo b || echo a; }
 partuuid_dev() { echo "/dev/disk/by-partuuid/$(echo "$1" | tr 'A-F' 'a-f')"; }
+# a slot's kernel: its KERN partition (velocity-layout, velocity-kernimg), else a file on the ESP
+KERNIMG=/usr/lib/velocityos/velocity-kernimg
+kern_dev() { case "$1" in a) part_on "$DISK" KERN-A ;; b) part_on "$DISK" KERN-B ;; esac; }
+has_kernel() {
+    local d; d="$(kern_dev "$1")"
+    if [ -n "$d" ]; then "$KERNIMG" check "$d" >/dev/null; else [ -f "$ESP/velocity/$1/vmlinuz" ]; fi
+}
 
 # the copy of Velocity OS to reinstall: the Recovery partition's (/system), else the installation medium's own
 copy_file() {
@@ -192,7 +204,7 @@ reinstall() {
     unmount_root   # (the System that starts was mounted from that partition)
     log "Velocity OS $ver into System $(echo "$s" | tr ab AB) ($dev)"
     envset "ver_$s="
-    rm -f "$ESP/velocity/$s/vmlinuz"
+    if [ -n "$(kern_dev "$s")" ]; then "$KERNIMG" clear "$(kern_dev "$s")"; else rm -f "$ESP/velocity/$s/vmlinuz"; fi
     step 5 "Writing Velocity OS"
     dd if="$file" of="$dev" bs=4M conv=fsync status=progress 2>&1 | tr '\r' '\n' |
         awk -v s="$size" '/bytes/ {p = int(5 + 80 * $1 / s); if (p != last) {print "PROGRESS " p; last = p; fflush()}}' ||
@@ -203,7 +215,7 @@ reinstall() {
     tmp="$(mktemp -d)"
     mount -t squashfs -o ro "$dev" "$tmp"
     local rc=0
-    # (the new System's own velocity-system: its boot menu and kernel, as it puts them)
+    # (the new System's own velocity-system: its boot loader and kernel, as it puts them)
     bash "$tmp/usr/sbin/velocity-system" install-boot "$ESP" "$s" "$tmp" 2>&1 | sed 's/^/LOG /' || rc=$?
     umount "$tmp"; rmdir "$tmp"
     [ "$rc" = 0 ] || die "the boot loader couldn't be installed"
@@ -218,7 +230,7 @@ previous() {
     esp_mount
     local s o
     s="$(slot_of)"; o="$(other_of "$s")"
-    [ -n "$(envget "ver_$o")" ] && [ -f "$ESP/velocity/$o/vmlinuz" ] || die "there's no other version of Velocity OS"
+    [ -n "$(envget "ver_$o")" ] && has_kernel "$o" || die "there's no other version of Velocity OS"
     envset slot="$o"
     envunset next_slot velocity_starting velocity_failed
     sync
@@ -228,7 +240,7 @@ startup() {
     esp_mount
     local s="${1:-}" d="${2:-0}"
     case "$s" in a|b) ;; *) die "startup needs a or b" ;; esac
-    [ -n "$(envget "ver_$s")" ] && [ -f "$ESP/velocity/$s/vmlinuz" ] || die "System $(echo "$s" | tr ab AB) is empty"
+    [ -n "$(envget "ver_$s")" ] && has_kernel "$s" || die "System $(echo "$s" | tr ab AB) is empty"
     envset slot="$s"
     if [ "$d" = 1 ]; then envset velocity_debug=1; else envunset velocity_debug; fi
     envunset next_slot velocity_starting velocity_failed

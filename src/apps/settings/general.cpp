@@ -234,7 +234,7 @@ Page SystemSettings::systemUpdate() {
     if (s.read && s.recovery) {
         Group rc{tr("Recovery"),
                  tr("Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. "
-                    "Pressing Esc as the computer starts, then R, opens it too.")};
+                    "Holding Ctrl and R as the computer starts opens it too.")};
         Row r = button(tr("Restart into Recovery"), tr("Restart…"), [this] {
             confirm(tr("Restart into Recovery?"), tr("Save your work first: apps that are open close."), tr("Restart"),
                     [this] {

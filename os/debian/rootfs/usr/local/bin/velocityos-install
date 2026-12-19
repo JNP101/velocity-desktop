@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# velocityos-install (Debian edition): installs Velocity OS from the live medium onto a whole disk.
+# velocityos-install (Debian edition): installs Velocity OS from the USB stick's live system onto a whole disk.
 #
 #   sudo velocityos-install                         asks its questions in the terminal
 #   sudo velocityos-install --machine --config -    for the Install Velocity OS app (velocity-installer): the
@@ -11,20 +11,21 @@
 #                                                 is formatted again (DISK, FS, ENCRYPT aren't asked)
 #
 # The same answers and progress lines as the Arch edition's (os/archiso/.../velocityos-install), so the app
-# works with either. The installed system is made like a Chromebook's: the System is the live medium's
-# squashfs itself, written as it is into a partition of its own and never changed (read-only); updates
+# works with either. The installed system is made like a Chromebook's: the System is the USB stick's (its
+# ROOT-A, a squashfs), written as it is into a partition of its own and never changed (read-only); updates
 # (velocity-system update) go into a second slot beside it, tried at the next start, with the one before
 # a restart away. What belongs to this computer is on Data: the home folders, and /etc and /var's changes
 # (accounts, settings, Flatpak apps) as overlays above the System's (the initramfs's scripts/velocity).
 #
-# Disk layout (GPT, UEFI only):
-#   1  velocity-efi       1 GiB   FAT32: GRUB (standalone), its menu, a kernel for each slot, grubenv
-#   2  velocity-system-a  6 GiB   the System (squashfs)
-#   3  velocity-system-b  6 GiB   the next System (empty until the first update)
-#   4  velocity-recovery  4 GiB   ext4: Velocity OS Recovery (os/debian/recovery: a system of its own, started
-#                                 with Ctrl held, from the boot menu, or after two starts that failed) and a
-#                                 copy of the System as it was installed, to reinstall it from
-#   5  velocity-data      the rest: ext4 or Btrfs, in LUKS2 when encrypted (the passphrase asked at start)
+# Disk layout (GPT, UEFI only): a Chromebook's, /usr/lib/velocityos/velocity-layout says it whole
+#   EFI-SYSTEM   64 MiB    FAT32: Velocity Boot (src/boot) and its settings (grubenv)
+#   KERN-A, ROOT-A         the System: its kernel and initramfs (velocity-kernimg), its squashfs (6 GiB)
+#   KERN-B, ROOT-B         the next System (empty until the first update)
+#   KERN-C, ROOT-C         Velocity OS Recovery (os/debian/recovery: a system of its own, started with Ctrl+R,
+#                          from the Startup Manager, or after two starts that failed): its kernel, and an ext4
+#                          (4 GiB) with its system and a copy of the System as installed, to reinstall it from
+#   OEM, RWFW, reserved    empty
+#   STATE        the rest: Data, ext4 or Btrfs, in LUKS2 when encrypted (the passphrase asked at start)
 #
 # The answers (--config):
 #   DISK=nvme0n1          the whole disk to erase
@@ -85,9 +86,22 @@ if [ "$DRY" = 0 ] && [ "$(id -u)" != 0 ]; then
     [ "$MACHINE" = 1 ] && die "needs root"
     exec sudo "$0" "$@"
 fi
-SQUASH=/run/live/medium/live/filesystem.squashfs
-RECOVERY=/run/live/medium/recovery   # Recovery: vmlinuz, initrd.img, recovery.squashfs (os/debian/build.sh)
-[ "$DRY" = 1 ] || [ -n "$SETUP_ONLY" ] || [ -f "$SQUASH" ] || die "run this from the Velocity OS live medium"
+LAYOUT=/usr/lib/velocityos/velocity-layout KERNIMG=/usr/lib/velocityos/velocity-kernimg
+# the USB stick the live system started from (velocity.live: the initramfs's scripts/velocity), and what is
+# copied from it (velocity-layout, os/debian/build.sh img): ROOT-A (the System), KERN-C and ROOT-C (Recovery:
+# its kernel, its squashfs)
+live_disk() {
+    [ -f /run/velocity/live ] || return 0
+    local p; p="$(readlink -f "/dev/disk/by-partuuid/$(sed 's/^PARTUUID=//' /run/velocity/system | tr 'A-F' 'a-f')")"
+    lsblk -no PKNAME "$p" 2>/dev/null | head -1
+}
+LIVE="$(live_disk)"
+src_part() { [ -n "$LIVE" ] && lsblk -lnpo PATH,PARTLABEL "/dev/$LIVE" | awk -v l="$1" '$2 == l {print $1; exit}'; }
+SROOT="$(src_part ROOT-A || true)" SKERNC="$(src_part KERN-C || true)" SROOTC="$(src_part ROOT-C || true)"
+[ "$DRY" = 1 ] || [ -n "$SETUP_ONLY" ] || [ -b "$SROOT" ] || die "run this from the Velocity OS USB stick"
+# a squashfs's size, from its superblock (bytes_used, padded to 4 KiB as mksquashfs does): the partition
+# holding it is bigger
+squash_size() { local n; n="$(od -An -t u8 -j 40 -N 8 "$1" | tr -d ' ')"; echo $(( (n + 4095) / 4096 * 4096 )); }
 
 T=/mnt/velocityos
 [ -n "$SETUP_ONLY" ] && T="$SETUP_ONLY"
@@ -115,15 +129,12 @@ read_config() {   # KEY=value lines; nothing is evaluated
     done
 }
 
-live_disk() { findmnt -no SOURCE /run/live/medium 2>/dev/null | sed 's|/dev/||; s|[0-9]*$||; s|p$||' || true; }
-
 check_disk() {
     DISK="${DISK#/dev/}"
     [ -n "$DISK" ] || die "no disk chosen"
     [ "$DRY" = 1 ] && return 0
     [ -b "/dev/$DISK" ] && [ "$(lsblk -dno TYPE "/dev/$DISK")" = disk ] || die "/dev/$DISK is not a disk"
-    local live; live="$(live_disk)"
-    [ -n "$live" ] && [ "$DISK" = "$live" ] && die "/dev/$DISK is the disk Velocity OS is running from"
+    [ -n "$LIVE" ] && [ "$DISK" = "$LIVE" ] && die "/dev/$DISK is the disk Velocity OS is running from"
     local size; size=$(lsblk -bdno SIZE "/dev/$DISK")
     [ "$size" -ge $((24 * 1000 * 1000 * 1000)) ] || die "/dev/$DISK is smaller than 24 GB"
 }
@@ -198,7 +209,7 @@ EOF
     check_answers
     say "Ready"
     echo "  disk:      /dev/$DISK ($(lsblk -dno SIZE,MODEL "/dev/$DISK" | xargs)) - ERASED"
-    echo "  boot:      UEFI (GRUB)"
+    echo "  boot:      UEFI (Velocity Boot)"
     echo "  storage:   $FS$([ "$ENCRYPT" = 1 ] && echo ", encrypted")"
     echo "  computer:  $HOST    account: $USERN ($FULL)    time zone: $TZONE    language: $LANGUAGE"
     local CONFIRM; ask CONFIRM "Type the disk's name ($DISK) to erase it and install"
@@ -223,19 +234,19 @@ dd_progress() {   # size from to
 
 install_system() {
     trap cleanup EXIT
-    local size; size="$(stat -c %s "$SQUASH")"
+    local size; size="$(squash_size "$SROOT")"
     [ "$size" -le $((6 * 1024 * 1024 * 1024)) ] || die "the System is bigger than its 6 GiB slot"
     step 1 "Preparing the disk"
     swapoff -a 2>/dev/null || true
     cleanup
     logged wipefs -af "/dev/$DISK"
-    printf 'label: gpt\nsize=1GiB, type=uefi, name=velocity-efi\nsize=6GiB, type=linux, name=velocity-system-a\nsize=6GiB, type=linux, name=velocity-system-b\nsize=4GiB, type=linux, name=velocity-recovery\ntype=linux, name=velocity-data\n' |
-        logged sfdisk -q "/dev/$DISK"
+    logged "$LAYOUT" "/dev/$DISK" installed
     udevadm settle
-    part() { lsblk -lnpo NAME "/dev/$DISK" | sed -n "$(($1 + 1))p"; }
-    local PEFI PA PB PREC PDATA DATADEV
-    PEFI="$(part 1)"; PA="$(part 2)"; PB="$(part 3)"; PREC="$(part 4)"; PDATA="$(part 5)"
-    [ -b "$PDATA" ] || die "the new partitions didn't appear"
+    part() { lsblk -lnpo PATH,PARTLABEL "/dev/$DISK" | awk -v l="$1" '$2 == l {print $1; exit}'; }
+    local PEFI PA PB PKC PREC POEM PDATA DATADEV
+    PEFI="$(part EFI-SYSTEM)"; PA="$(part ROOT-A)"; PB="$(part ROOT-B)"; PKC="$(part KERN-C)"
+    PREC="$(part ROOT-C)"; POEM="$(part OEM)"; PDATA="$(part STATE)"
+    [ -b "$PDATA" ] && [ -b "$PEFI" ] || die "the new partitions didn't appear"
     logged wipefs -aq "$PB"
     DATADEV="$PDATA"
     if [ "$ENCRYPT" = 1 ]; then
@@ -247,31 +258,34 @@ install_system() {
     step 4 "Formatting"
     logged mkfs.fat -F 32 -n VELOCITY "$PEFI"
     logged mkfs.ext4 -qF -L VelocityRecovery "$PREC"
+    logged mkfs.ext4 -qF -L OEM "$POEM"
     if [ "$FS" = btrfs ]; then logged mkfs.btrfs -f -L VelocityData "$DATADEV"
     else logged mkfs.ext4 -qF -L VelocityData "$DATADEV"; fi
 
     step 5 "Copying the system"
     if [ "$MACHINE" = 1 ]; then
-        dd if="$SQUASH" of="$PA" bs=4M conv=fsync status=progress 2>&1 | dd_progress "$size" 5 60
+        dd if="$SROOT" of="$PA" bs=4M count="$size" iflag=count_bytes conv=fsync status=progress 2>&1 | dd_progress "$size" 5 60
         [ "${PIPESTATUS[0]}" = 0 ] || die "writing the System failed"
     else
-        dd if="$SQUASH" of="$PA" bs=4M conv=fsync status=progress
+        dd if="$SROOT" of="$PA" bs=4M count="$size" iflag=count_bytes conv=fsync status=progress
     fi
-    cmp -n "$size" "$SQUASH" "$PA" >/dev/null || die "the System on the disk differs from the medium's: a bad disk or medium?"
+    cmp -n "$size" "$SROOT" "$PA" >/dev/null || die "the System on the disk differs from the USB stick's: a bad disk or stick?"
     progress 60
 
     # Recovery: its system, and the System as it is installed now (Reinstall Velocity OS's copy)
     step 61 "Copying Recovery"
-    local R=/mnt/velocityos-recovery
+    local R=/mnt/velocityos-recovery have_rec=0
     mkdir -p "$R"
     mount -t ext4 "$PREC" "$R"
-    if [ -f "$RECOVERY/recovery.squashfs" ]; then
-        logged cp "$RECOVERY/recovery.squashfs" "$R/recovery.squashfs"
+    if [ -b "$SROOTC" ] && [ -b "$SKERNC" ] && "$KERNIMG" check "$SKERNC" >/dev/null &&
+        [ "$(head -c 4 "$SROOTC")" = hsqs ]; then
+        logged dd if="$SROOTC" of="$R/recovery.squashfs" bs=4M count="$(squash_size "$SROOTC")" iflag=count_bytes status=none
+        have_rec=1
     else
-        say "this medium has no Recovery: the copy of Velocity OS is kept without it"
+        say "this USB stick has no Recovery: the copy of Velocity OS is kept without it"
     fi
     mkdir -p "$R/system"
-    logged cp "$SQUASH" "$R/system/velocity.system"
+    logged dd if="$SROOT" of="$R/system/velocity.system" bs=4M count="$size" iflag=count_bytes status=none
     progress 65
     echo "$LANGUAGE" > "$R/language"
     echo "$KEYBOARD" > "$R/keyboard"
@@ -297,17 +311,22 @@ install_system() {
     mount -t vfat -o umask=0077 "$PEFI" "$E"
     logged /usr/sbin/velocity-system install-boot "$E" a "$T"
     local ver; ver="$(cat "$T/usr/lib/velocityos/version")"
-    logged grub-editenv "$E/velocity/grubenv" set slot=a "ver_a=$ver" \
+    logged /usr/lib/velocityos/velocity-bootenv "$E/velocity/grubenv" set slot=a "ver_a=$ver" \
         "sys_a=$(blkid -s PARTUUID -o value "$PA")" "sys_b=$(blkid -s PARTUUID -o value "$PB")" \
         "data=$(blkid -s PARTUUID -o value "$PDATA")" "lang=$LANGUAGE"
-    # Recovery's kernel and initramfs beside the Systems' (the boot menu starts it with velocity.recovery=)
-    if [ -f "$RECOVERY/recovery.squashfs" ] && [ -f "$RECOVERY/vmlinuz" ] && [ -f "$RECOVERY/initrd.img" ]; then
-        mkdir -p "$E/velocity/recovery"
-        logged cp "$RECOVERY/vmlinuz" "$RECOVERY/initrd.img" "$E/velocity/recovery/"
-        logged grub-editenv "$E/velocity/grubenv" set "recovery=$(blkid -s PARTUUID -o value "$PREC")"
+    # Recovery's kernel and initramfs, the stick's KERN-C as it is (Velocity Boot starts it with
+    # velocity.recovery=): its header last, so it isn't startable half-copied
+    if [ "$have_rec" = 1 ]; then
+        local used; used="$("$KERNIMG" used "$SKERNC")"
+        logged "$KERNIMG" clear "$PKC"
+        logged dd if="$SKERNC" of="$PKC" bs=4M skip=4096 seek=4096 count=$((used - 4096)) \
+            iflag=skip_bytes,count_bytes oflag=seek_bytes conv=notrunc,fsync status=none
+        logged dd if="$SKERNC" of="$PKC" bs=4096 count=1 conv=notrunc,fsync status=none
+        "$KERNIMG" check "$PKC" >/dev/null || die "Recovery's kernel couldn't be copied"
+        logged /usr/lib/velocityos/velocity-bootenv "$E/velocity/grubenv" set "recovery=$(blkid -s PARTUUID -o value "$PREC")"
     fi
     # the firmware's own boot entry (some only start what they have an entry for)
-    efibootmgr -q --create --disk "/dev/$DISK" --part 1 --label "Velocity OS" --loader '\EFI\velocityos\grubx64.efi' 2>/dev/null ||
+    efibootmgr -q --create --disk "/dev/$DISK" --part "$(cat "/sys/class/block/$(basename "$PEFI")/partition")" --label "Velocity OS" --loader '\EFI\velocityos\velocityboot.efi' 2>/dev/null ||
         say "no boot entry in the firmware (it starts \EFI\BOOT\BOOTX64.EFI)"
     umount "$E"
     progress 70
@@ -327,7 +346,7 @@ install_system() {
 # zone, language, keyboard, login screen and account (also Recovery's Erase Velocity OS: --setup-only)
 setup_target() {
     step 71 "Setting up the system"
-    # the live medium's own settings go (the System keeps its packages: they do nothing without boot=live)
+    # the live system's own settings go (the System keeps its packages: they do nothing without velocity.live)
     rm -rf "$T/etc/live" "$T/etc/polkit-1/rules.d/49-velocityos-live.rules" "$T/etc/sudoers.d/live"
     echo "$HOST" > "$T/etc/hostname"
     printf '127.0.0.1\tlocalhost\n::1\t\tlocalhost\n127.0.1.1\t%s\n' "$HOST" > "$T/etc/hosts"
@@ -383,12 +402,12 @@ EOT
 # ---------------------------------------------------------------- --dry-run: the same steps, nothing done
 pretend() {
     local i
-    step 1 "Preparing the disk"; echo "LOG \$ sfdisk /dev/$DISK: velocity-efi, velocity-system-a, velocity-system-b, velocity-recovery, velocity-data"; sleep 0.6
-    [ "$ENCRYPT" = 1 ] && { step 3 "Encrypting the disk"; echo "LOG \$ cryptsetup luksFormat --type luks2 /dev/${DISK}5"; sleep 0.6; }
-    step 4 "Formatting"; echo "LOG \$ mkfs.fat /dev/${DISK}1; mkfs.ext4 /dev/${DISK}4; mkfs.$FS /dev/${DISK}5"; sleep 0.4
-    step 5 "Copying the system"; echo "LOG \$ dd if=/run/live/medium/live/filesystem.squashfs of=/dev/${DISK}2"
+    step 1 "Preparing the disk"; echo "LOG \$ velocity-layout /dev/$DISK installed: STATE, KERN-A, ROOT-A, KERN-B, ROOT-B, KERN-C, ROOT-C, OEM, RWFW, EFI-SYSTEM"; sleep 0.6
+    [ "$ENCRYPT" = 1 ] && { step 3 "Encrypting the disk"; echo "LOG \$ cryptsetup luksFormat --type luks2 /dev/${DISK}1"; sleep 0.6; }
+    step 4 "Formatting"; echo "LOG \$ mkfs.fat /dev/${DISK}12; mkfs.ext4 /dev/${DISK}7; mkfs.$FS /dev/${DISK}1"; sleep 0.4
+    step 5 "Copying the system"; echo "LOG \$ dd if=ROOT-A (the USB stick's) of=/dev/${DISK}3"
     for ((i = 1; i <= 50; i++)); do echo "PROGRESS $(( 5 + 55 * i / 50 ))"; sleep 0.05; done
-    step 61 "Copying Recovery"; echo "LOG \$ cp recovery.squashfs filesystem.squashfs /dev/${DISK}4"; sleep 0.6
+    step 61 "Copying Recovery"; echo "LOG \$ dd ROOT-C, ROOT-A (the USB stick's) into /dev/${DISK}7"; sleep 0.6
     step 67 "Installing the boot loader"; echo "LOG \$ velocity-system install-boot"; sleep 0.6
     step 71 "Setting up the system"; echo "LOG \$ useradd -m -c '$FULL' $USERN; timezone $TZONE; keyboard $KEYBOARD"; sleep 0.8
     step 98 "Finishing"; sleep 0.3

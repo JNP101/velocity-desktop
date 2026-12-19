@@ -1,0 +1,14 @@
+# The USB stick's live system: its STATE partition (what the live system changes, velocity-layout) is made as
+# big as the stick allows, once (the image has it small, so it is quick to write)
+[Unit]
+Description=Velocity OS: STATE to the end of the USB stick
+ConditionPathExists=/run/velocity/live
+ConditionPathExists=!/run/velocity/state/live/.grown
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/velocityos/velocity-state-grow
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+#!/bin/bash
+# velocity-state-grow (velocity-state-grow.service): the USB stick's STATE partition (partition 1, the last on
+# the stick: velocity-layout) to the end of the stick, and its ext4 with it, while it is in use. The image's
+# GPT ends where the image did: its copy at the end is moved to the stick's end first.
+set -euo pipefail
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+S=/run/velocity/state
+mountpoint -q "$S" || exit 0   # (STATE couldn't be used: memory)
+dev="$(readlink -f "$(findmnt -no SOURCE "$S")")"
+disk="/dev/$(lsblk -no PKNAME "$dev" | head -1)"
+num="$(cat "/sys/class/block/$(basename "$dev")/partition")"
+[ "$num" = 1 ] || { echo "STATE is partition $num, not 1: left as it is"; exit 0; }
+sgdisk -e "$disk" >/dev/null   # (the GPT's copy to the end of the stick)
+start="$(sgdisk -i 1 "$disk" | sed -n 's/^First sector: \([0-9]*\).*/\1/p')"
+sgdisk -d 1 -n "1:$start:0" -t 1:8300 -c 1:STATE -u "1:$(blkid -s PARTUUID -o value "$dev")" "$disk" >/dev/null
+partx -u -n 1 "$disk"
+# (udev took the partition's links away when its table changed: back before resize2fs looks for them)
+udevadm trigger --action=change --settle "$dev"
+resize2fs "$(findmnt -no SOURCE "$S")"   # (as the mount table has it: resize2fs then grows it mounted)
+: > "$S/live/.grown"
+echo "STATE: $(lsblk -no SIZE "$dev" | xargs)"

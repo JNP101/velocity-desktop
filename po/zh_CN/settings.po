@@ -4024,8 +4024,8 @@ msgstr "无法选择恢复"
 msgid "The other version couldn't be chosen"
 msgstr "无法选择另一个版本"
 
-msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
-msgstr "重新安装 Velocity OS、返回之前的版本、重设密码或抹掉这台电脑。电脑启动时按 Esc，然后按 R，也可以打开它。"
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Holding Ctrl and R as the computer starts opens it too."
+msgstr "重新安装 Velocity OS、返回之前的版本、重设密码或抹掉这台电脑。电脑启动时按住 Ctrl 和 R 也可以打开它。"
 
 msgid "Restart into Recovery"
 msgstr "重新启动进入恢复"

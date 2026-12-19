@@ -1,0 +1,77 @@
+#!/bin/bash
+# velocity-bootenv FILE create|list|set KEY=VALUE...|unset KEY...
+#
+# Velocity Boot's settings (src/boot/main.c says what they are): /velocity/grubenv on the EFI system
+# partition, in GRUB's environment block format, as grub-editenv kept it before Velocity Boot replaced GRUB
+# (so it still has that name, and a System from before starts with what it says too). 1024 bytes exactly:
+# "# GRUB Environment Block" on the first line, then KEY=VALUE lines (a backslash before a backslash), then
+# '#' to fill the rest. Velocity Boot changes it in place, so it is never longer or shorter.
+#   create   an empty one (over what is there)
+#   list     KEY=VALUE, one a line
+set -euo pipefail
+export LC_ALL=C
+die() { echo "velocity-bootenv: $*" >&2; exit 1; }
+[ $# -ge 2 ] || { echo "usage: velocity-bootenv FILE create|list|set KEY=VALUE...|unset KEY..." >&2; exit 2; }
+f="$1" cmd="$2"
+shift 2
+SIZE=1024
+HEADER="# GRUB Environment Block"
+
+keys=() vals=()   # (values as stored: escaped)
+load() {
+    [ -f "$f" ] || die "$f isn't there (velocity-bootenv $f create)"
+    local line
+    while IFS= read -r line || [ -n "$line" ]; do
+        case "$line" in
+        '#'* | '') continue ;;
+        *=*) keys+=("${line%%=*}") vals+=("${line#*=}") ;;
+        esac
+    done < <(head -c "$SIZE" "$f" | tr -d '\0')
+}
+save() {
+    local s="$HEADER"$'\n' i
+    for i in "${!keys[@]}"; do s+="${keys[$i]}=${vals[$i]}"$'\n'; done
+    [ "${#s}" -le "$SIZE" ] || die "too much for $SIZE bytes"
+    local pad
+    pad="$(printf '%*s' $((SIZE - ${#s})) '' | tr ' ' '#')"
+    printf '%s%s' "$s" "$pad" > "$f.new"
+    sync "$f.new" 2>/dev/null || true
+    mv -f "$f.new" "$f"
+}
+index_of() {
+    local i
+    for i in "${!keys[@]}"; do [ "${keys[$i]}" = "$1" ] && { echo "$i"; return; }; done
+    echo -1
+}
+valid_key() { [[ "$1" =~ ^[A-Za-z0-9_]+$ ]] || die "not a name: $1"; }
+
+case "$cmd" in
+create)
+    save ;;
+list)
+    load
+    for i in "${!keys[@]}"; do printf '%s=%s\n' "${keys[$i]}" "$(printf '%s' "${vals[$i]}" | sed 's/\\\(.\)/\1/g')"; done ;;
+set)
+    load
+    for kv in "$@"; do
+        [[ "$kv" == *=* ]] || die "not KEY=VALUE: $kv"
+        k="${kv%%=*}" v="${kv#*=}"
+        valid_key "$k"
+        [[ "$v" != *$'\n'* ]] || die "a value of more than one line: $k"
+        v="${v//\\/\\\\}"
+        i="$(index_of "$k")"
+        if [ "$i" -ge 0 ]; then vals[$i]="$v"; else keys+=("$k") vals+=("$v"); fi
+    done
+    save ;;
+unset)
+    load
+    for k in "$@"; do
+        i="$(index_of "$k")"
+        [ "$i" -ge 0 ] || continue
+        unset 'keys[i]' 'vals[i]'
+        keys=("${keys[@]}") vals=("${vals[@]}")
+    done
+    save ;;
+*)
+    die "unknown command: $cmd (create, list, set, unset)" ;;
+esac

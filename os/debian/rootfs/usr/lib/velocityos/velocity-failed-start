@@ -1,7 +1,7 @@
 #!/bin/sh
 # Emergency or rescue mode in a quiet start of an installed Velocity OS (emergency.service.d,
 # rescue.service.d): restart. Its shell would be on the text console, which isn't on the screen
-# (fbcon=map:9); GRUB starts the next time in debug mode, which shows it (/usr/lib/velocityos/boot/grub.cfg).
+# (fbcon=map:9); Velocity Boot starts the next time in debug mode, which shows it (src/boot/main.c).
 quiet=0
 for a in $(cat /proc/cmdline); do
     [ "$a" = fbcon=map:9 ] && quiet=1

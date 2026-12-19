@@ -486,21 +486,45 @@ live desktop through installing to the first login.
 
 ### Debian edition
 
-`os/debian/` builds the same desktop as a live and install ISO based on **Debian 13 (trixie)**. Debian 13
+`os/debian/` builds the same desktop as a live and install USB stick image based on **Debian 13 (trixie)**. Debian 13
 ships wlroots 0.18, so wlroots 0.19 is packaged alongside it, as on Arch. The build needs no root:
 `mmdebstrap` makes the Debian trees in a user namespace. It needs a Debian or Ubuntu host with a
 subordinate id range (`/etc/subuid`) and about 15 GB in `/var/tmp`.
 
 ```bash
-os/debian/build.sh          # build environment, .debs, live system and ISO -> os/out/velocityos-debian-<date>-amd64.iso
+os/debian/build.sh          # build environment, .debs, live system and image -> os/out/velocityOS-Linux_<date>.r<build>-amd64.img
 os/debian/build.sh package  # rebuild only the .debs (wlroots0.19, velocity-shell-desktop)
 os/debian/build.sh rootfs   # rebuild only the live system (os/debian/packages.list, os/debian/rootfs)
+os/debian/build.sh boot     # rebuild only Velocity Boot, the boot loader (src/boot; rootfs builds it too)
 os/debian/build.sh recovery # rebuild only Velocity OS Recovery (os/debian/recovery)
-os/debian/build.sh iso      # rebuild only the ISO
+os/debian/build.sh img      # rebuild only the image (and the .system update beside it)
 ```
 
-**Velocity OS Recovery** is a separate small Debian system. The installer puts it on its own partition
-(`velocity-recovery`, 4 GiB), together with a copy of the System as it was installed. Its window looks
+The `.img` is a whole disk: write it to a USB stick (`sudo dd if=velocityOS-Linux_….img of=/dev/sdX bs=4M
+conv=fsync`, balenaEtcher, Rufus in DD mode, or GNOME Disks ▸ Restore Disk Image) and start the computer from
+the stick. `<build>` is the number of commits.
+
+The stick and an installed disk have the same layout, a Chromebook's: GPT partitions found by name
+(`velocity-layout` in `os/debian/rootfs/usr/lib/velocityos`).
+
+| # | Name | Installed | USB stick | What it holds |
+|---|---|---|---|---|
+| 1 | STATE | the rest | 64 MiB, grown at first start | Installed: Data (home folders, `/etc` and `/var`'s changes; LUKS2 when encrypted). Stick: what the live system changes |
+| 2 | KERN-A | 192 MiB | its size | System A's kernel and initramfs, read raw by Velocity Boot |
+| 3 | ROOT-A | 6 GiB | its size | System A, a squashfs |
+| 4 | KERN-B | 192 MiB | 1 MiB | System B's kernel (the next version, after an update) |
+| 5 | ROOT-B | 6 GiB | 2 MiB | System B |
+| 6 | KERN-C | 192 MiB | its size | Recovery's kernel and initramfs |
+| 7 | ROOT-C | 4 GiB | its size | Recovery (installed: also a copy of the System, to reinstall it from) |
+| 8 | OEM | 16 MiB | 16 MiB | empty, for a maker's own settings |
+| 9, 10 | reserved | 1 sector | 1 sector | |
+| 11 | RWFW | 8 MiB | 8 MiB | empty (firmware) |
+| 12 | EFI-SYSTEM | 64 MiB | 64 MiB | FAT32: Velocity Boot and its settings |
+
+The installer copies the stick's ROOT-A, KERN-C and ROOT-C as they are, so it works offline.
+
+**Velocity OS Recovery** is a separate small Debian system. The installer puts it on its own partitions
+(KERN-C and ROOT-C), together with a copy of the System as it was installed. Its window looks
 like macOS Recovery. From there you can:
 
 - reinstall Velocity OS from that copy, keeping files, accounts and settings;
@@ -510,16 +534,35 @@ like macOS Recovery. From there you can:
 - choose the startup System or debug mode;
 - erase everything and set Velocity OS up again with a new account.
 
-To start it, press **Esc** as the computer starts and then **R** (the boot menu's Recovery entry). Holding
-**Ctrl** at power-on also works, on firmware that tells GRUB a modifier key is down. You can
-also use System Settings ▸ General ▸ Software Update ▸ Restart into Recovery (or
+To start it, hold **Ctrl+R** as the computer starts (Super+R works too), or pick Recovery in the Startup
+Manager. You can also use System Settings ▸ General ▸ Software Update ▸ Restart into Recovery (or
 `sudo velocity-system recovery`). It also starts by itself after two starts in a row that failed. Installing
 now needs a disk of at least 24 GB. `VELOCITY_FAKE_RECOVERY=1 build/velocity-recovery` shows the window
 with made-up data and changes nothing.
 
+**Velocity Boot** (`src/boot`) is the installed computer's boot loader, in place of GRUB. It is an EFI
+program written in C with gnu-efi. It starts Velocity OS the way a Mac starts macOS: no menu and no wait,
+and the computer's logo stays on the screen until the boot splash. Keys held as the computer starts change
+that:
+
+- **Option (Alt)** or **Esc**: the Startup Manager. It shows each System and Recovery over the blurred
+  desktop picture. Pick one with the arrow keys and Return; Ctrl+Return also makes it the default.
+- **Ctrl+R** (or Super+R): Recovery.
+- **Ctrl+V** (or Super+V): this start in debug mode (verbose): the kernel's and the services' messages
+  instead of the splash.
+- **Shift**: this start with safe graphics (`nomodeset`).
+
+Its settings stay in `/velocity/grubenv` on the EFI system partition, in GRUB's format, so a System from
+before Velocity Boot can still be started. `velocity-bootenv` reads and changes them in place of
+`grub-editenv`. The pictures and words it shows are drawn ahead of time by `tools/boot/bake.py`. The USB
+stick starts with Velocity Boot too, and the same keys (Ctrl+R excepted). There it starts the live system.
+Velocity Boot reads the GPT of the disk it started from and loads the kernel from a KERN partition, giving
+Linux the initramfs through `LINUX_EFI_INITRD_MEDIA_GUID`. A computer installed before this layout keeps
+its kernels as files on the EFI system partition, and those still start.
+
 Its installer takes the same answers as the Arch edition's, so the Install Velocity OS app drives either.
-It copies the live system to the disk, so it works offline. It installs GRUB. The Debian edition is
-**UEFI only**: the ISO starts only on UEFI computers, and the installer refuses a computer started in BIOS
+The Debian edition is
+**UEFI only**: the USB stick starts only on UEFI computers, and the installer refuses a computer started in BIOS
 mode. The Arch edition still supports BIOS.
 
 Its kernel is Linux from kernel.org (`os/debian/kernel`), with Velocity OS's own **panic screen**. It shows

@@ -11,13 +11,14 @@
 #   velocity-system debug on|off           every start in debug mode (the text console, no splash) or quiet
 #   velocity-system recovery               the next start is Velocity OS Recovery's (once): Restart into Recovery
 #   velocity-system install-boot ESP SLOT ROOT
-#                                          (velocityos-install) the boot loader, menu and ROOT's kernel on ESP
+#                                          (velocityos-install) the boot loader and ROOT's kernel on ESP
 #   --machine: progress as  STEP <percent> <what>, PROGRESS <percent>, LOG <text>, ERROR <message>, DONE
 #
-# The layout (velocityos-install makes it): GPT, PARTLABELs velocity-efi (the EFI system partition: GRUB, the
-# menu, both kernels, grubenv), velocity-system-a and velocity-system-b (a squashfs each, nothing else),
-# velocity-recovery (Recovery, os/debian/recovery, and a copy of the System as installed), velocity-data
-# (/data: home folders, /etc and /var's changes). The menu: /usr/lib/velocityos/boot/grub.cfg.
+# The layout (velocityos-install makes it with velocity-layout, which says what each is): a Chromebook's, GPT
+# partitions by name: EFI-SYSTEM (Velocity Boot, src/boot, and its settings in grubenv), KERN-A and ROOT-A,
+# KERN-B and ROOT-B (each System's kernel, velocity-kernimg, and its squashfs), KERN-C and ROOT-C (Recovery),
+# STATE (/data: home folders, /etc and /var's changes). A computer installed before it has velocity-efi (the
+# kernels there as files), velocity-system-a and -b, velocity-recovery and velocity-data: it still works.
 set -Eeuo pipefail
 export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 MACHINE=0
@@ -31,7 +32,9 @@ step() { if [ "$MACHINE" = 1 ]; then echo "STEP $1 $2"; else echo "==> $2"; fi; 
 progress() { [ "$MACHINE" = 1 ] && echo "PROGRESS $1" || true; }
 need_root() { [ "$(id -u)" = 0 ] || die "needs root (pkexec or sudo)"; }
 
-BOOTFILES=/usr/lib/velocityos/boot
+BOOTFILES=/usr/lib/velocityos/boot   # velocityboot.efi (src/boot)
+BOOTENV=/usr/lib/velocityos/velocity-bootenv
+KERNIMG=/usr/lib/velocityos/velocity-kernimg
 
 # ---------------------------------------------------------------- the running system
 installed() { [ -f /run/velocity/slot ]; }
@@ -47,32 +50,54 @@ esp_mount() {
     local sys disk part
     sys="$(readlink -f "$(partuuid_dev "$(cat /run/velocity/system)")")"
     disk="/dev/$(lsblk -no PKNAME "$sys" | head -1)"
-    part="$(lsblk -lnpo PATH,PARTLABEL "$disk" | awk '$2 == "velocity-efi" {print $1; exit}')"
-    [ -n "$part" ] || die "no EFI system partition (velocity-efi) on $disk"
+    part="$(lsblk -lnpo PATH,PARTLABEL "$disk" | awk '$2 == "EFI-SYSTEM" || $2 == "velocity-efi" {print $1; exit}')"
+    [ -n "$part" ] || die "no EFI system partition (EFI-SYSTEM) on $disk"
     mkdir -p "$ESP"
     mount -t vfat -o umask=0077 "$part" "$ESP"
 }
 esp_umount() { mountpoint -q "$ESP" && umount "$ESP" || true; }
 # grubenv: on the ESP when it is mounted; else the copy in /run (publish), which anyone can read
 envlist() {
-    if mountpoint -q "$ESP"; then grub-editenv "$ESP/velocity/grubenv" list
+    if mountpoint -q "$ESP"; then "$BOOTENV" "$ESP/velocity/grubenv" list
     else cat /run/velocity/grubenv 2>/dev/null; fi
 }
 envget() { envlist | sed -n "s/^$1=//p"; }
-envset() { grub-editenv "$ESP/velocity/grubenv" set "$@"; publish; }
-envunset() { grub-editenv "$ESP/velocity/grubenv" unset "$@"; publish; }
-publish() { grub-editenv "$ESP/velocity/grubenv" list > /run/velocity/grubenv.new && mv /run/velocity/grubenv.new /run/velocity/grubenv; chmod 644 /run/velocity/grubenv; }
+envset() { "$BOOTENV" "$ESP/velocity/grubenv" set "$@"; publish; }
+envunset() { "$BOOTENV" "$ESP/velocity/grubenv" unset "$@"; publish; }
+publish() { "$BOOTENV" "$ESP/velocity/grubenv" list > /run/velocity/grubenv.new && mv /run/velocity/grubenv.new /run/velocity/grubenv; chmod 644 /run/velocity/grubenv; }
 
 # ---------------------------------------------------------------- the boot loader (also for velocityos-install)
+# a slot's kernel (a, b; recovery): its KERN partition on the disk of the EFI system partition mounted at ESP
+# (velocity-layout), else (installed before it) files on that partition, /velocity/SLOT
+kern_dev() {   # ESP SLOT
+    local name src disk
+    case "$2" in a) name=KERN-A ;; b) name=KERN-B ;; *) name=KERN-C ;; esac
+    src="$(findmnt -no SOURCE "$1")" || return 0
+    disk="$(lsblk -no PKNAME "$src" | head -1)"
+    lsblk -lnpo PATH,PARTLABEL "/dev/$disk" | awk -v l="$name" '$2 == l {print $1; exit}'
+}
+has_kernel() {   # ESP SLOT
+    local d; d="$(kern_dev "$1" "$2")"
+    if [ -n "$d" ]; then "$KERNIMG" check "$d" >/dev/null; else [ -f "$1/velocity/$2/vmlinuz" ]; fi
+}
+drop_kernel() {   # ESP SLOT: nothing starts from that slot (while it is written)
+    local d; d="$(kern_dev "$1" "$2")"
+    if [ -n "$d" ]; then "$KERNIMG" clear "$d"; else rm -f "$1/velocity/$2/vmlinuz"; fi
+}
 # ESP mounted at $1; slot $2; $3 the System's root (its /boot has the kernel and initramfs)
 put_kernel() {
-    local esp="$1" s="$2" root="$3" k v
+    local esp="$1" s="$2" root="$3" k v d
     k="$(ls "$root"/boot/vmlinuz-* 2>/dev/null | sort -V | tail -1)"
     [ -n "$k" ] || die "no kernel in $root/boot"
     v="${k##*/vmlinuz-}"
     [ -f "$root/boot/initrd.img-$v" ] || die "no initramfs for $v in $root/boot"
+    d="$(kern_dev "$esp" "$s")"
+    if [ -n "$d" ]; then
+        "$KERNIMG" write "$d" "$k" "$root/boot/initrd.img-$v" "$v" || die "the kernel couldn't be written to $d"
+        return 0
+    fi
     mkdir -p "$esp/velocity/$s"
-    # (new names first, then into place: a half-copied kernel never has the name GRUB starts)
+    # (new names first, then into place: a half-copied kernel never has the name Velocity Boot starts)
     cp "$k" "$esp/velocity/$s/vmlinuz.new"
     cp "$root/boot/initrd.img-$v" "$esp/velocity/$s/initrd.img.new"
     sync
@@ -80,16 +105,25 @@ put_kernel() {
     mv "$esp/velocity/$s/initrd.img.new" "$esp/velocity/$s/initrd.img"
     echo "$v" > "$esp/velocity/$s/kernel"
 }
+# Velocity Boot (src/boot) from ROOT's $BOOTFILES: where the firmware's boot entry points, and where firmware
+# looks without one (some forget theirs). GRUB's files from before it go; a firmware entry made for GRUB
+# then starts Velocity Boot too.
+put_loader() {
+    local esp="$1" root="$2" f="$2$BOOTFILES/velocityboot.efi"
+    [ -f "$f" ] || die "no boot loader in $root$BOOTFILES"
+    mkdir -p "$esp/EFI/BOOT" "$esp/EFI/velocityos" "$esp/velocity"
+    cp "$f" "$esp/EFI/velocityos/velocityboot.efi.new"
+    cp "$f" "$esp/EFI/BOOT/BOOTX64.EFI.new"
+    sync
+    mv "$esp/EFI/velocityos/velocityboot.efi.new" "$esp/EFI/velocityos/velocityboot.efi"
+    mv "$esp/EFI/BOOT/BOOTX64.EFI.new" "$esp/EFI/BOOT/BOOTX64.EFI"
+    if [ -f "$esp/EFI/velocityos/grubx64.efi" ]; then cp "$f" "$esp/EFI/velocityos/grubx64.efi"; fi
+    rm -f "$esp/velocity/grub.cfg" "$esp/velocity/unicode.pf2"
+}
 install_boot() {
     local esp="$1" s="$2" root="$3"
-    [ -f "$root$BOOTFILES/BOOTX64.EFI" ] || die "no boot loader in $root$BOOTFILES"
-    mkdir -p "$esp/EFI/BOOT" "$esp/EFI/velocityos" "$esp/velocity"
-    cp "$root$BOOTFILES/BOOTX64.EFI" "$esp/EFI/velocityos/grubx64.efi"
-    # (also where firmware looks without a boot entry: some forget theirs)
-    cp "$root$BOOTFILES/BOOTX64.EFI" "$esp/EFI/BOOT/BOOTX64.EFI"
-    cp "$root$BOOTFILES/grub.cfg" "$esp/velocity/grub.cfg"
-    [ -f "$root/usr/share/grub/unicode.pf2" ] && cp "$root/usr/share/grub/unicode.pf2" "$esp/velocity/"
-    [ -f "$esp/velocity/grubenv" ] || grub-editenv "$esp/velocity/grubenv" create
+    put_loader "$esp" "$root"
+    [ -f "$esp/velocity/grubenv" ] || "$BOOTENV" "$esp/velocity/grubenv" create
     put_kernel "$esp" "$s" "$root"
 }
 
@@ -128,7 +162,7 @@ mark_good() {
     installed || exit 0
     esp_mount
     [ "$(envget slot)" = "$(slot)" ] || envset slot="$(slot)"
-    # this start went well: the next one is quiet again (GRUB starts in debug mode after one that didn't)
+    # this start went well: the next one is quiet again (Velocity Boot starts in debug mode after one that didn't)
     [ -z "$(envget velocity_starting)" ] || envunset velocity_starting
     [ -z "$(envget velocity_failed)" ] || envunset velocity_failed
     # Recovery speaks the system's language (System Settings › Language changes the login screen's)
@@ -146,7 +180,7 @@ switch() {
     esp_mount
     local o; o="$(other)"
     [ -n "$(envget "ver_$o")" ] || die "the other slot has no System"
-    [ -f "$ESP/velocity/$o/vmlinuz" ] || die "the other slot has no kernel"
+    has_kernel "$ESP" "$o" || die "the other slot has no kernel"
     envset next_slot="$o"
     say "Velocity OS $(envget "ver_$o") starts at the next restart (once; it stays if it starts well)"
     esp_umount
@@ -168,7 +202,7 @@ debug_mode() {
 recovery() {
     need_root; need_installed
     esp_mount
-    [ -n "$(envget recovery)" ] && [ -f "$ESP/velocity/recovery/vmlinuz" ] || die "this computer has no Recovery (installed before it was there)"
+    [ -n "$(envget recovery)" ] && has_kernel "$ESP" recovery || die "this computer has no Recovery (installed before it was there)"
     envset next_boot=recovery
     sync
     say "Velocity OS Recovery starts at the next restart"
@@ -198,7 +232,7 @@ update() {
     unsquashfs -s "$file" >/dev/null 2>&1 || die "not a Velocity OS System (squashfs) file"
     unsquashfs -q -n -d "$tmp/root" "$file" usr/lib/velocityos boot >/dev/null 2>&1 || true
     [ -f "$tmp/root/usr/lib/velocityos/version" ] || die "not a Velocity OS System file"
-    [ -f "$tmp/root$BOOTFILES/BOOTX64.EFI" ] || die "this System has no Velocity OS boot loader"
+    [ -f "$tmp/root$BOOTFILES/velocityboot.efi" ] || die "this System has no Velocity OS boot loader"
     local ver; ver="$(cat "$tmp/root/usr/lib/velocityos/version")"
 
     esp_mount
@@ -210,7 +244,7 @@ update() {
     [ "$size" -le "$psize" ] || die "the new System ($size bytes) is bigger than its slot ($psize)"
     # the slot isn't startable while it is written
     envset "ver_$o="
-    rm -f "$ESP/velocity/$o/vmlinuz"
+    drop_kernel "$ESP" "$o"
     say "Velocity OS $ver into System $(echo "$o" | tr ab AB)"
     step 25 "Writing the new version"
     if [ "$MACHINE" = 1 ]; then
@@ -223,10 +257,8 @@ update() {
     cmp -n "$size" "$file" "$dev" >/dev/null || die "what was written differs from the file: the slot is left empty"
     step 92 "Putting its kernel in place"
     put_kernel "$ESP" "$o" "$tmp/root"
-    # (the boot loader and menu of the newest System: both still start either)
-    cp "$tmp/root$BOOTFILES/BOOTX64.EFI" "$ESP/EFI/velocityos/grubx64.efi"
-    cp "$tmp/root$BOOTFILES/BOOTX64.EFI" "$ESP/EFI/BOOT/BOOTX64.EFI"
-    cp "$tmp/root$BOOTFILES/grub.cfg" "$ESP/velocity/grub.cfg"
+    # (the newest System's boot loader: it still starts either)
+    put_loader "$ESP" "$tmp/root"
     envset "ver_$o=$ver" next_slot="$o"
     sync
     progress 100

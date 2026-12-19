@@ -83,7 +83,7 @@ int main(int argc, char** argv) {
                 "[compositor] no backend (run it on a TTY, inside a Wayland/X11 desktop, or WLR_BACKENDS=headless)\n");
         return 1;
     }
-    // Velocity OS's quiet start keeps the text console off every screen (fbcon=map:9, os/debian's grub.cfg):
+    // Velocity OS's quiet start keeps the text console off every screen (fbcon=map:9, Velocity Boot's, src/boot):
     // another VT would be a black screen with nothing on it, so there is nowhere to switch to. Debug mode
     // (and any other system) leaves the console on and VT switching as it is.
     if (FILE* f = fopen("/proc/cmdline", "r")) {

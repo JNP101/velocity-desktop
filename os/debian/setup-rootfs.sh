@@ -72,37 +72,11 @@ curl -fsSLo /etc/flatpak/remotes.d/flathub.flatpakrepo https://dl.flathub.org/re
 # ---- the System as installed (velocityos-install, velocity-system): read-only, /data mounted on it by the
 # initramfs (scripts/velocity), the EFI system partition at /boot/efi when velocity-system needs it
 install -d /data /boot/efi
-# the boot loader the installed computer starts: GRUB for UEFI, standalone (its modules inside), which
-# finds the menu beside itself on the EFI system partition (/velocity/grub.cfg)
-cat > /tmp/early.cfg <<'GRUB'
-# (the modules stay in the memdisk: $prefix is left there, the menu's folder is $velocity)
-insmod part_gpt
-insmod fat
-insmod regexp
-insmod search_fs_file
-insmod test
-insmod configfile
-# (GRUB's test doesn't stop at the first answer of -o: an empty $dev is never looked into)
-if [ -n "$cmdpath" ]; then
-    regexp --set=1:dev '^\(([^)]+)\)' "$cmdpath"
-fi
-if [ -n "$dev" ]; then
-    if [ ! -f "($dev)/velocity/grub.cfg" ]; then set dev=; fi
-fi
-if [ -z "$dev" ]; then
-    search --no-floppy --set=dev --file /velocity/grub.cfg
-fi
-set root=$dev
-set velocity=($dev)/velocity
-export velocity
-# (source, not configfile: the menu is the top one, which Esc doesn't leave for GRUB's command line; a key
-# pressed more than once as the computer starts lands on the menu still)
-source $velocity/grub.cfg
-GRUB
-grub-mkstandalone -O x86_64-efi -o /usr/lib/velocityos/boot/BOOTX64.EFI --locales= --themes= --fonts= \
-    "boot/grub/grub.cfg=/tmp/early.cfg"
-rm -f /tmp/early.cfg
+# (the boot loader the installed computer starts, Velocity Boot: src/boot, which build.sh puts in as
+# /usr/lib/velocityos/boot/velocityboot.efi; velocity-system install-boot copies it to the EFI system partition)
 systemctl enable velocity-boot-good.service
+# (the USB stick's live system: its STATE partition grown to the end of the stick, once)
+systemctl enable velocity-state-grow.service
 # the kernel's panic screen in the system's language too (os/debian/kernel/panic)
 systemctl enable velocity-panic-language.service
 

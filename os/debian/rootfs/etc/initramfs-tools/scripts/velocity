@@ -15,6 +15,10 @@
 # Velocity OS Recovery (velocity.recovery=, os/debian/recovery) starts here too: its partition (ext4) read-only
 # at /run/velocity/recovery, its system (recovery.squashfs there) below a tmpfs at ${rootmnt}. Nothing of
 # the installed system is mounted: Recovery's app does it when asked (velocity-recovery-helper).
+#
+# The USB stick's live system (velocity.live, os/debian/build.sh img) too: its System (velocity.system=, the
+# stick's ROOT-A) read-only below what it changes, which is kept in its STATE partition (velocity.data=: ext4,
+# /live there), so it is still there at the next start; in memory when STATE can't be used.
 
 velocity_arg() {
 	local x
@@ -86,6 +90,36 @@ velocity_recovery() {
 	return 0
 }
 
+velocity_live() {
+	local sys="$1" state="$2" sysdev statedev S=/run/velocity/state L=/run/velocity/live-system rc
+	modprobe -q squashfs
+	modprobe -q overlay
+	modprobe -q ext4
+	wait_for_udev 10
+	sysdev="$(velocity_dev "$sys")"
+	velocity_wait "$sysdev" || panic "Velocity OS: the System ($sys) isn't there"
+	mkdir -p "$L" "$S"
+	mount -t squashfs -o ro "$sysdev" "$L" || panic "Velocity OS: the System ($sysdev) can't be read"
+	statedev="$(velocity_dev "$state")"
+	rc=1
+	if velocity_wait "$statedev"; then
+		if [ -n "$(velocity_arg velocity.debug)" ]; then /sbin/e2fsck -p "$statedev"
+		else /sbin/e2fsck -p "$statedev" >/dev/null 2>&1; fi
+		[ $? -lt 4 ] && mount -t ext4 -o noatime "$statedev" "$S" && rc=0
+	fi
+	if [ $rc != 0 ]; then
+		log_warning_msg "Velocity OS: STATE ($state) can't be used: what changes is kept in memory"
+		mount -t tmpfs -o mode=755 tmpfs "$S"
+	fi
+	mkdir -p "$S/live/upper" "$S/live/work"
+	mount -t overlay -o "lowerdir=$L,upperdir=$S/live/upper,workdir=$S/live/work" velocity-live "${rootmnt}" ||
+		panic "Velocity OS: the live system can't be put together"
+	echo "$sys" > /run/velocity/system
+	echo "$state" > /run/velocity/state-partition
+	: > /run/velocity/live
+	return 0
+}
+
 mountroot() {
 	local slot sys data sysdev datadev type d rec
 	rec="$(velocity_arg velocity.recovery)"
@@ -97,6 +131,10 @@ mountroot() {
 	sys="$(velocity_arg velocity.system)"
 	data="$(velocity_arg velocity.data)"
 	[ -n "$sys" ] && [ -n "$data" ] || panic "Velocity OS: velocity.system= and velocity.data= are needed on the kernel's command line"
+	if [ -n "$(velocity_arg velocity.live)" ]; then
+		velocity_live "$sys" "$data"
+		return $?
+	fi
 	modprobe -q squashfs
 	modprobe -q overlay
 	wait_for_udev 10

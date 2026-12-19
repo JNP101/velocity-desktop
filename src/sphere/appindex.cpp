@@ -303,7 +303,7 @@ void rescan() {
                              "ติดตั้ง Velocity OS",
                              "ติดตั้ง"}}) {
         if (std::string(o.appId) == "installer" && !std::filesystem::exists("/run/archiso/bootmnt") &&
-            !std::filesystem::exists("/run/live/medium/live/filesystem.squashfs") &&   // (the Debian edition's)
+            !std::filesystem::exists("/run/velocity/live") &&   // (the Debian edition's USB stick)
             !getenv("VELOCITY_FAKE_INSTALL"))
             continue;
         App a;

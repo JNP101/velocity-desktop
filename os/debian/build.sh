@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# Builds Velocity OS's Debian edition: a live / install ISO on Debian 13 (trixie) with the Velocity OS
-# desktop, and the System image beside it (.system, with its .sha256): the live medium's squashfs, which an
+# Builds Velocity OS's Debian edition: a USB stick's image (.img: the live system, which installs Velocity OS,
+# and Recovery) on Debian 13 (trixie) with the Velocity OS desktop, and the System image beside it (.system,
+# with its .sha256): the live medium's squashfs, which an
 # installed computer runs read-only from a slot of its own and takes as an update (velocity-system update;
 # velocityos-install says how the disk is laid out). The Arch-based edition is os/build.sh; this one needs no root: mmdebstrap builds the Debian
 # trees in a user namespace (--mode=unshare; as root it uses root mode) and everything Debian-specific
-# (apt, dpkg-buildpackage, mksquashfs, grub-mkrescue) runs inside a Debian build environment.
+# (apt, dpkg-buildpackage, mksquashfs, mkfs.fat) runs inside a Debian build environment.
 #
-#   os/debian/build.sh            # all of it: bootstrap, package, kernel, rootfs, recovery, iso
+#   os/debian/build.sh            # all of it: bootstrap, package, kernel, rootfs (and boot), recovery, img
 #   os/debian/build.sh bootstrap  # the Debian build environment (WORK/env)
 #   os/debian/build.sh package    # the .debs (os/debian/pkg: wlroots0.19, velocity-shell-desktop) into WORK/data/repo
 #   os/debian/build.sh kernel     # Linux from kernel.org (os/debian/kernel) as a .deb into WORK/data/repo
+#   os/debian/build.sh boot       # Velocity Boot, the boot loader (src/boot), into WORK/data/boot (rootfs
+#                                 # builds it too, and puts it in the System)
 #   os/debian/build.sh rootfs     # the live system (os/debian/packages.list + os/debian/rootfs) into WORK/data/rootfs
-#   os/debian/build.sh recovery   # Velocity OS Recovery (os/debian/recovery) into WORK/data/recovery: the ISO's
-#                                 # /recovery, which velocityos-install puts on a partition of its own
-#   os/debian/build.sh iso        # the ISO and the .system update from the live system, into os/out/
+#   os/debian/build.sh recovery   # Velocity OS Recovery (os/debian/recovery) into WORK/data/recovery: the USB
+#                                 # stick's /recovery, which velocityos-install puts on a partition of its own
+#   os/debian/build.sh img        # the USB stick's image and the .system update from the live system, into
+#                                 # os/out/: velocityOS-Linux_DATE.rBUILD-amd64.img (BUILD: the commits so far)
 #   os/debian/build.sh shell      # a shell in the build environment
 #   os/debian/build.sh clean      # delete WORK (the downloads too)
 #
@@ -132,7 +136,7 @@ bootstrap() {
         say "making the Debian $SUITE build environment"
         mapfile -t M < <(mirrors)
         "$MM" --mode="$MODE" --variant=apt --keyring="$KEYRING" --components="${COMPONENTS// /,}" \
-            --include=build-essential,dpkg-dev,debhelper,fakeroot,git,curl,ca-certificates,gnupg,dirmngr,apt-utils,cmake,ninja-build,meson,pkgconf,squashfs-tools,xorriso,mtools,grub-common,grub-efi-amd64-bin \
+            --include=build-essential,dpkg-dev,debhelper,fakeroot,git,curl,ca-certificates,gnupg,dirmngr,apt-utils,cmake,ninja-build,meson,pkgconf,squashfs-tools,mtools,dosfstools,gdisk \
             "$SUITE" "$ENV" "${M[@]}"
     fi
 }
@@ -150,6 +154,15 @@ package() {
     n="$(git -C "$ROOT" rev-list --count HEAD)"; h="$(git -C "$ROOT" rev-parse --short HEAD)"
     inenv /src/os/debian/inside.sh desktop "0.1.0+r$n.g$h"
     say "packages: $(cd "$DATA/repo" && echo *.deb)"
+}
+
+# ------------------------------------------------------------------ boot
+# Velocity Boot (src/boot): the installed computer's boot loader, an EFI program, into WORK/data/boot
+boot() {
+    bootstrap
+    export_src
+    inenv /src/os/debian/inside.sh boot
+    say "boot loader: $DATA/boot/velocityboot.efi"
 }
 
 # ------------------------------------------------------------------ kernel
@@ -172,6 +185,7 @@ rootfs() {
     bootstrap
     ls "$DATA"/repo/velocity-shell-desktop_*.deb >/dev/null 2>&1 || package
     [ -n "$(kernel_deb)" ] || kernel
+    boot   # (Velocity Boot as the checkout has it now: a few seconds)
     export_src   # (the overlay and the setup script as they are now)
     local pkgs kpkg
     # (linux-image-velocity in the list: the kernel step's package, by its name)
@@ -190,7 +204,8 @@ rootfs() {
         --aptopt='APT::Install-Recommends "false"' \
         --include="$pkgs" \
         --customize-hook="sync-in $SRC/os/debian/rootfs /" \
-        --customize-hook='mkdir -p "$1/etc/velocityos" "$1/usr/lib/velocityos"' \
+        --customize-hook='mkdir -p "$1/etc/velocityos" "$1/usr/lib/velocityos/boot"' \
+        --customize-hook="cp $DATA/boot/velocityboot.efi \"\$1/usr/lib/velocityos/boot/\"" \
         --customize-hook="echo '$ver' > \"\$1/usr/lib/velocityos/version\"" \
         --customize-hook="copy-in $SRC/session/greetd/greeter.conf /etc/velocityos" \
         --customize-hook="copy-in $SRC/os/debian/setup-rootfs.sh /tmp" \
@@ -205,7 +220,7 @@ rootfs() {
 # (os/debian/recovery/packages.list); the System's initramfs scripts (velocity.recovery=), boot splash,
 # quiet start and velocity-system come from os/debian/rootfs
 RECOVERY_SHARED="etc/initramfs-tools etc/os-release etc/plymouth/plymouthd.conf usr/sbin/velocity-system
-usr/lib/velocityos/velocity-failed-start usr/lib/systemd/system/emergency.service.d
+usr/lib/velocityos/velocity-bootenv usr/lib/velocityos/velocity-kernimg usr/lib/velocityos/velocity-failed-start usr/lib/systemd/system/emergency.service.d
 usr/lib/systemd/system/getty@.service.d usr/lib/systemd/system/rescue.service.d"
 recovery() {
     bootstrap
@@ -239,19 +254,27 @@ recovery() {
         "$SUITE" "$DATA/recovery" "${M[@]}" "deb [trusted=yes] copy://$DATA/repo ./"
 }
 
-# ------------------------------------------------------------------ iso
-iso() {
+# ------------------------------------------------------------------ img
+# The USB stick's image: write it to a USB stick whole (dd, balenaEtcher, Rufus in DD mode, GNOME Disks'
+# Restore Disk Image) and start the computer from it: Velocity Boot starts the live system, which installs
+# Velocity OS (UEFI only). Its partitions are an installed computer's (velocity-layout): the live system in
+# KERN-A and ROOT-A, Recovery in KERN-C and ROOT-C, what the live system changes in STATE
+img() {
     bootstrap
     [ -x "$DATA/rootfs/usr/bin/apt-get" ] || rootfs
     [ -x "$DATA/recovery/usr/bin/apt-get" ] || recovery
-    [ -f "$SRC/os/debian/inside.sh" ] || export_src
-    local name; name="velocityos-debian-$(date +%Y.%m.%d)-amd64.iso"
-    inenv /src/os/debian/inside.sh iso "$name"
+    boot   # (as the checkout has it now: a few seconds)
+    local stamp ver name
+    stamp="$(date +%Y.%m.%d).r$(git -C "$ROOT" rev-list --count HEAD)"
+    ver="$(sed -n 's/^VERSION_ID=//p' "$ROOT/os/debian/rootfs/etc/os-release") ($stamp)"
+    name="velocityOS-Linux_$stamp-amd64.img"
+    inenv /src/os/debian/inside.sh img "$name" "$ver"
     mkdir -p "$OUT"
-    cp "$DATA/out/$name" "$OUT/$name"
+    cp --sparse=always "$DATA/out/$name" "$OUT/$name"
+    asroot rm -f "$DATA/out/$name"
     # the System by itself: what velocity-system update writes into an installed computer's other slot
-    local sys="${name%.iso}.system"
-    cp "$DATA/iso-tree/live/filesystem.squashfs" "$OUT/$sys"
+    local sys="${name%.img}.system"
+    cp "$DATA/img/root-a.squashfs" "$OUT/$sys"
     (cd "$OUT" && sha256sum "$sys" > "$sys.sha256")
     say "done: $OUT/$name and $OUT/$sys"
 }
@@ -260,11 +283,12 @@ case "${1:-all}" in
 bootstrap) bootstrap ;;
 package) package ;;
 kernel) kernel ;;
+boot) boot ;;
 rootfs) rootfs ;;
-iso) iso ;;
+img) img ;;
 recovery) recovery ;;
-all) package; kernel; rootfs; recovery; iso ;;
+all) package; kernel; rootfs; recovery; img ;;
 shell) bootstrap; inenv /bin/bash -l ;;
 clean) tools; remove "$ENV" "$DATA"; rm -rf "$SRC" "$WORK/tools"; say "cleaned $WORK" ;;
-*) die "unknown step: $1 (bootstrap, package, kernel, rootfs, recovery, iso, all, shell, clean)" ;;
+*) die "unknown step: $1 (bootstrap, package, kernel, boot, rootfs, recovery, img, all, shell, clean)" ;;
 esac

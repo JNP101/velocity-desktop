@@ -4024,8 +4024,8 @@ msgstr "Không thể chọn Khôi phục"
 msgid "The other version couldn't be chosen"
 msgstr "Không thể chọn phiên bản kia"
 
-msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
-msgstr "Cài đặt lại Velocity OS, quay về phiên bản trước, đặt lại mật khẩu hoặc xóa máy tính này. Nhấn Esc khi máy tính khởi động, rồi nhấn R, cũng mở được Khôi phục."
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Holding Ctrl and R as the computer starts opens it too."
+msgstr "Cài đặt lại Velocity OS, quay về phiên bản trước, đặt lại mật khẩu hoặc xóa máy tính này. Giữ Ctrl và R khi máy tính khởi động cũng mở được Khôi phục."
 
 msgid "Restart into Recovery"
 msgstr "Khởi động lại vào Khôi phục"

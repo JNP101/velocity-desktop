@@ -4024,8 +4024,8 @@ msgstr "ไม่สามารถเลือกการกู้คืนไ
 msgid "The other version couldn't be chosen"
 msgstr "ไม่สามารถเลือกเวอร์ชันอื่นได้"
 
-msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
-msgstr "ติดตั้ง Velocity OS ใหม่ ย้อนกลับไปเวอร์ชันก่อนหน้า รีเซ็ตรหัสผ่าน หรือลบข้อมูลทั้งหมดในคอมพิวเตอร์เครื่องนี้ กด Esc ขณะเปิดเครื่อง แล้วกด R ก็เข้าได้เช่นกัน"
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Holding Ctrl and R as the computer starts opens it too."
+msgstr "ติดตั้ง Velocity OS ใหม่ ย้อนกลับไปเวอร์ชันก่อนหน้า รีเซ็ตรหัสผ่าน หรือลบข้อมูลทั้งหมดในคอมพิวเตอร์เครื่องนี้ กด Ctrl และ R ค้างไว้ขณะเปิดเครื่องก็เข้าได้เช่นกัน"
 
 msgid "Restart into Recovery"
 msgstr "รีสตาร์ตเข้าสู่การกู้คืน"

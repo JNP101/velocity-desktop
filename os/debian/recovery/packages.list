@@ -52,7 +52,4 @@ gdisk
 parted
 squashfs-tools
 arch-install-scripts
-grub-common
-grub2-common
-grub-efi-amd64-bin
 efibootmgr

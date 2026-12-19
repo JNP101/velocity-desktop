@@ -3,7 +3,10 @@
 #   inside.sh wlroots          wlroots 0.19's .deb (release tarball, checked) into /work/repo
 #   inside.sh desktop VERSION  velocity-shell-desktop's .deb from /src (the checkout's files) into /work/repo
 #   inside.sh kernel           Linux from kernel.org (os/debian/kernel) as a .deb into /work/repo
-#   inside.sh iso NAME         the live ISO from /work/rootfs into /work/out/NAME
+#   inside.sh img NAME VER     the USB stick's image (the live system, the installer, Recovery: in the
+#                              partitions velocity-layout says) from /work/rootfs and /work/recovery
+#                              into /work/out/NAME
+#   inside.sh boot             Velocity Boot, the boot loader (src/boot), into /work/boot
 set -eu
 export DEBIAN_FRONTEND=noninteractive
 J="$(nproc)"
@@ -13,6 +16,11 @@ mkdir -p /work/dl /work/build /work/repo /work/out
 index() { (cd /work/repo && apt-ftparchive packages . > Packages); }
 
 case "$1" in
+boot)
+    apt-get install -y -q --no-install-recommends gnu-efi >/dev/null
+    rm -rf /work/boot
+    make -s -C /src/src/boot O=/work/boot
+    ;;
 wlroots)
     V=0.19.3
     SHA=5d02693175e5afd9af5f10e3e4976d6e9249dc39a90eb17d23fa5f54b125ccc5
@@ -117,39 +125,56 @@ kernel)
     rm -rf "$D" /work/build/debian-kernel /work/build/linux-headers-* /work/build/linux-libc-dev_* /work/build/linux-image-*-dbg_*
     index
     ;;
-iso)
-    NAME="$2"
-    R=/work/rootfs
-    T=/work/iso-tree
-    rm -rf "$T"
-    mkdir -p "$T/live" "$T/boot/grub"
-    K="$(ls "$R"/boot/vmlinuz-* | sort -V | tail -1)"
-    KV="${K##*/vmlinuz-}"
-    install -m 644 "$K" "$T/live/vmlinuz"
-    install -m 644 "$R/boot/initrd.img-$KV" "$T/live/initrd.img"
-    say "squashing the live system"
-    mksquashfs "$R" "$T/live/filesystem.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
+img)
+    NAME="$2" VER="$3"
+    command -v mkfs.fat >/dev/null && command -v sgdisk >/dev/null && command -v mcopy >/dev/null &&
+        command -v mke2fs >/dev/null ||
+        apt-get install -y -q --no-install-recommends dosfstools gdisk mtools e2fsprogs >/dev/null
+    [ -f /work/boot/velocityboot.efi ] || { echo "inside.sh: no /work/boot/velocityboot.efi (build.sh boot)" >&2; exit 1; }
+    R=/work/rootfs RC=/work/recovery T=/work/img L=/src/os/debian/rootfs/usr/lib/velocityos
+    rm -rf "$T" /work/img-tree /work/iso-tree
+    mkdir -p "$T"
+    # the stick's partitions, each made as a file first (velocity-layout says what they are), then put in place
+    say "squashing the live system (ROOT-A)"
+    mksquashfs "$R" "$T/root-a.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
         -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
-    du -sx --block-size=1 "$R" | cut -f1 > "$T/live/filesystem.size"
-    # Velocity OS Recovery (build.sh recovery): its kernel, initramfs and system, which velocityos-install puts
-    # on the installed computer (its EFI system partition and its own partition)
-    RC=/work/recovery
-    mkdir -p "$T/recovery"
-    K="$(ls "$RC"/boot/vmlinuz-* | sort -V | tail -1)"
-    KV="${K##*/vmlinuz-}"
-    install -m 644 "$K" "$T/recovery/vmlinuz"
-    install -m 644 "$RC/boot/initrd.img-$KV" "$T/recovery/initrd.img"
-    say "squashing Velocity OS Recovery"
-    mksquashfs "$RC" "$T/recovery/recovery.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
+    say "squashing Velocity OS Recovery (ROOT-C)"
+    mksquashfs "$RC" "$T/root-c.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
         -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*' 'boot/*'
-    install -m 644 /src/os/debian/grub.cfg "$T/boot/grub/grub.cfg"
-    say "making the ISO (UEFI only)"
-    # grub-mkrescue makes a medium for every GRUB platform installed: without grub-pc-bin, UEFI alone
-    # (an environment bootstrapped before the edition went UEFI-only still has it)
-    if dpkg -s grub-pc-bin >/dev/null 2>&1; then apt-get purge -y -q grub-pc-bin >/dev/null; fi
-    rm -f "/work/out/$NAME"
-    grub-mkrescue -o "/work/out/$NAME" "$T" -- -volid VELOCITYOS_DEB
-    chmod 644 "/work/out/$NAME"
+    # KERN-A, KERN-C: each one's kernel and initramfs (velocity-kernimg)
+    for x in a:"$R" c:"$RC"; do
+        K="$(ls "${x#*:}"/boot/vmlinuz-* | sort -V | tail -1)"
+        KV="${K##*/vmlinuz-}"
+        bash "$L/velocity-kernimg" write "$T/kern-${x%%:*}.img" "$K" "${x#*:}/boot/initrd.img-$KV" "$KV"
+    done
+    # EFI-SYSTEM: Velocity Boot, which starts the live system (live=1 in its settings: src/boot/main.c)
+    export MTOOLS_SKIP_CHECK=1
+    mkfs.fat -F 32 -s 1 -S 512 -n VELOCITY -C "$T/efi.img" $((64 * 1024)) >/dev/null
+    bash "$L/velocity-bootenv" "$T/grubenv" create
+    bash "$L/velocity-bootenv" "$T/grubenv" set live=1 "ver=$VER"
+    mmd -i "$T/efi.img" ::/EFI ::/EFI/BOOT ::/velocity
+    mcopy -i "$T/efi.img" /work/boot/velocityboot.efi ::/EFI/BOOT/BOOTX64.EFI
+    mcopy -i "$T/efi.img" "$T/grubenv" ::/velocity/grubenv
+    # STATE (what the live system changes: grown to the end of the stick at its first start), OEM
+    mke2fs -q -F -t ext4 -b 4096 -L STATE "$T/state.img" 64M   # (4 KiB blocks: it grows to the whole stick)
+    mke2fs -q -F -t ext4 -L OEM "$T/oem.img" 16M
+    say "making the USB stick's image"
+    mib() { echo $(( ($(stat -c %s "$1") + 1048575) / 1048576 )); }
+    D="/work/out/$NAME"
+    bash "$L/velocity-layout" "$D" usb "$(mib "$T/kern-a.img")" "$(mib "$T/kern-c.img")" \
+        "$(mib "$T/root-a.squashfs")" "$(mib "$T/root-c.squashfs")" > "$T/layout"
+    while read -r n name start len; do
+        case "$name" in
+        EFI-SYSTEM) f=efi.img ;; KERN-A) f=kern-a.img ;; KERN-C) f=kern-c.img ;; ROOT-A) f=root-a.squashfs ;;
+        ROOT-C) f=root-c.squashfs ;; OEM) f=oem.img ;; STATE) f=state.img ;; *) continue ;;
+        esac
+        [ "$(stat -c %s "$T/$f")" -le $((len * 512)) ] || { echo "inside.sh: $f doesn't fit in $name" >&2; exit 1; }
+        dd if="$T/$f" of="$D" bs=1M seek=$((start * 512)) oflag=seek_bytes conv=notrunc,sparse status=none
+    done < "$T/layout"
+    sgdisk -v "$D" | tail -1
+    sgdisk -p "$D" | sed -n '/^Number/,$p'
+    rm -f "$T"/kern-*.img "$T"/efi.img "$T"/state.img "$T"/oem.img "$T"/root-c.squashfs
+    chmod 644 "$D"
     ;;
 *) echo "inside.sh: unknown step $1" >&2; exit 2 ;;
 esac

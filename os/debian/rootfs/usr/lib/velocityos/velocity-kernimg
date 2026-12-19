@@ -1,0 +1,80 @@
+#!/bin/bash
+# velocity-kernimg: what a KERN partition holds (KERN-A and KERN-B: a System's kernel and initramfs; KERN-C:
+# Recovery's), which Velocity Boot reads raw and starts (src/boot/disk.c). velocity-layout says where they are.
+#
+#   velocity-kernimg write DEV|FILE VMLINUZ INITRD [VERSION]   (a FILE is made or changed in place)
+#   velocity-kernimg check DEV|FILE     0 when something can be started from it; prints its kernel's version
+#   velocity-kernimg clear DEV|FILE     nothing can be started from it any more (its header zeroed)
+#   velocity-kernimg used DEV|FILE      how many bytes it uses (to copy it whole)
+#
+# The format, little-endian: a 4096-byte header, then the kernel, then the initramfs, each from a 4096-byte
+# boundary.
+#   0   16  "VELOCITY-KERNEL" and a NUL         16  8  the format: 1
+#   24  8   the kernel's offset                 32  8  its size
+#   40  8   the initramfs's offset              48  8  its size
+#   56  64  the kernel's version (text, NULs after it)
+# The header is zeroed first and written last, after the rest is written and checked: one that is only half
+# written never looks startable.
+set -euo pipefail
+export LC_ALL=C
+die() { echo "velocity-kernimg: $*" >&2; exit 1; }
+MAGIC="VELOCITY-KERNEL"
+HDR=4096
+
+u64() { od -An -t u8 -j "$2" -N 8 "$1" 2>/dev/null | tr -d ' \n'; }
+le64() {   # the number as 8 bytes, little-endian
+    local n="$1" i s=""
+    for i in 0 1 2 3 4 5 6 7; do s+="$(printf '\\%03o' $(( (n >> (8 * i)) & 255 )))"; done
+    printf "$s"
+}
+capacity() { if [ -b "$1" ]; then blockdev --getsize64 "$1"; else stat -c %s "$1" 2>/dev/null || echo 0; fi; }
+
+valid() {   # sets KO KS IO IS
+    local d="$1" cap
+    [ -r "$d" ] || return 1
+    [ "$(head -c 15 "$d" 2>/dev/null | tr -d '\0')" = "$MAGIC" ] || return 1
+    [ "$(u64 "$d" 16)" = 1 ] || return 1
+    KO="$(u64 "$d" 24)" KS="$(u64 "$d" 32)" IO="$(u64 "$d" 40)" IS="$(u64 "$d" 48)"
+    cap="$(capacity "$d")"
+    [ "$KS" -gt 0 ] && [ "$IS" -gt 0 ] && [ $((KO + KS)) -le "$cap" ] && [ $((IO + IS)) -le "$cap" ]
+}
+
+[ $# -ge 2 ] || { sed -n 5,9p "$0" >&2; exit 2; }
+cmd="$1" dev="$2"
+case "$cmd" in
+write)
+    k="${3:?the kernel}" i="${4:?the initramfs}" ver="${5:-}"
+    [ -f "$k" ] && [ -f "$i" ] || die "no such kernel or initramfs"
+    ks="$(stat -c %s "$k")" is="$(stat -c %s "$i")"
+    ko=$HDR
+    io=$(( (ko + ks + 4095) / 4096 * 4096 ))
+    total=$((io + is))
+    if [ -b "$dev" ]; then
+        [ "$total" -le "$(blockdev --getsize64 "$dev")" ] || die "$total bytes don't fit in $dev"
+    fi
+    dd if=/dev/zero of="$dev" bs=$HDR count=1 conv=notrunc,fsync status=none
+    dd if="$k" of="$dev" bs=1M seek=$ko oflag=seek_bytes conv=notrunc,fsync status=none
+    dd if="$i" of="$dev" bs=1M seek=$io oflag=seek_bytes conv=notrunc,fsync status=none
+    cmp -s -n "$ks" -i "0:$ko" "$k" "$dev" && cmp -s -n "$is" -i "0:$io" "$i" "$dev" ||
+        die "what was written to $dev differs: a bad disk?"
+    {
+        printf '%s\0' "$MAGIC"
+        le64 1; le64 $ko; le64 "$ks"; le64 $io; le64 "$is"
+        printf '%s' "${ver:0:63}"
+    } > "${TMPDIR:-/tmp}/kernimg.$$"
+    truncate -s $HDR "${TMPDIR:-/tmp}/kernimg.$$"
+    dd if="${TMPDIR:-/tmp}/kernimg.$$" of="$dev" bs=$HDR count=1 conv=notrunc,fsync status=none
+    rm -f "${TMPDIR:-/tmp}/kernimg.$$"
+    valid "$dev" || die "$dev: the header didn't read back"
+    ;;
+check)
+    valid "$dev" || exit 1
+    dd if="$dev" bs=1 skip=56 count=64 status=none | tr -d '\0'; echo ;;
+clear)
+    [ -e "$dev" ] || die "no such device: $dev"
+    dd if=/dev/zero of="$dev" bs=$HDR count=1 conv=notrunc,fsync status=none ;;
+used)
+    valid "$dev" || die "$dev: nothing to start in it"
+    echo $((IO + IS)) ;;
+*) die "unknown command: $cmd (write, check, clear, used)" ;;
+esac

@@ -61,11 +61,10 @@ const char* const kStepTitles[SCount] = {N_("Welcome to Velocity OS"),     N_("K
     N_("Copying the system"), N_("Setting up the boot splash"), N_("Copying Recovery")};
 
 bool fakeMode() { return getenv("VELOCITY_FAKE_INSTALL") != nullptr; }
-// the Debian edition (os/debian): Debian's live-boot medium, apt, GRUB
+// the Debian edition (os/debian): its USB stick's live system (velocity.live: /run/velocity/live), Velocity Boot
 bool debianEdition() { return fs::exists("/etc/debian_version"); }
 bool liveMedium() {
-    return fs::exists("/run/archiso/bootmnt") || fs::exists("/opt/velocityos-repo") ||
-           fs::exists("/run/live/medium/live/filesystem.squashfs");
+    return fs::exists("/run/archiso/bootmnt") || fs::exists("/opt/velocityos-repo") || fs::exists("/run/velocity/live");
 }
 bool uefi() {
     if (const char* f = getenv("VELOCITYOS_FAKE_UEFI")) return *f == '1';
@@ -177,7 +176,10 @@ std::vector<Disk> listDisks() {
                        {"KINGSTON (FAT32, 15.5 GB)"}});
         return out;
     }
-    std::string live = capture("findmnt -no SOURCE /run/archiso/bootmnt 2>/dev/null || findmnt -no SOURCE /run/live/medium 2>/dev/null");
+    // (the Debian edition's: the stick's ROOT-A, where the System is read from)
+    std::string live = capture("findmnt -no SOURCE /run/archiso/bootmnt 2>/dev/null || "
+                               "{ [ -f /run/velocity/live ] && readlink -f /dev/disk/by-partuuid/$(sed 's/^PARTUUID=//' "
+                               "/run/velocity/system | tr A-F a-f); } 2>/dev/null");
     live = live.substr(0, live.find('\n'));
     std::istringstream ss(capture("lsblk -dnbP -e 7,11 -o NAME,SIZE,TYPE,RM,TRAN,MODEL 2>/dev/null"));
     std::string line;
