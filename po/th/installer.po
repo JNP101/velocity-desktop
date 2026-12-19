@@ -168,8 +168,8 @@ msgstr "ทุกอย่างในดิสก์ที่คุณเลื
 msgid "Velocity OS is running from this disk"
 msgstr "Velocity OS กำลังทำงานจากดิสก์นี้"
 
-msgid "Too small: Velocity OS needs at least 20 GB"
-msgstr "เล็กเกินไป Velocity OS ต้องการอย่างน้อย 20 GB"
+msgid "Too small: Velocity OS needs at least 24 GB"
+msgstr "เล็กเกินไป Velocity OS ต้องการอย่างน้อย 24 GB"
 
 msgid "File system:"
 msgstr "ระบบไฟล์:"
@@ -357,3 +357,6 @@ msgstr "เฉพาะเดสก์ท็อปและแอปของร
 
 msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
 msgstr "คอมพิวเตอร์เครื่องนี้เริ่มระบบในโหมด BIOS (legacy) Velocity OS ติดตั้งได้เฉพาะเครื่องที่เริ่มระบบด้วย UEFI เปิด UEFI ในหน้าตั้งค่าเฟิร์มแวร์ แล้วเริ่มเครื่องจากดิสก์นี้อีกครั้ง"
+
+msgid "Copying Recovery"
+msgstr "กำลังคัดลอกระบบกู้คืน"

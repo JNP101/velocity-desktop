@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Velocity OS Recovery's session (os/debian/recovery: greetd starts it as root, no login): velocity-compositor
+# with the shell in its recovery mode (a menu bar, no Dock) and the Recovery window (velocity-recovery),
+# which comes back if it is closed. The language: velocity.lang= on the kernel's command line (the boot
+# menu has the installed system's, from its grubenv), else the one it was installed in (the partition's
+# language file, velocityos-install).
+#
+# Logs: /run/velocity-recovery/session.log
+set -u
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PREFIX="$(dirname "$HERE")"
+mkdir -p /run/velocity-recovery
+exec >> /run/velocity-recovery/session.log 2>&1
+echo "[velocityos-recovery-session] $(date)"
+
+export XDG_CURRENT_DESKTOP=VelocityOS XDG_SESSION_DESKTOP=velocityos XDG_SESSION_TYPE=wayland
+export DESKTOP_SESSION=velocityos-recovery
+export VELOCITY_RECOVERY=1
+export VELOCITY_NO_DISKS=1          # (no "connect this disk?" for the partitions Recovery itself mounts)
+export VELOCITY_NO_XWAYLAND=1
+export XDG_DATA_DIRS="$PREFIX/share:/usr/local/share:/usr/share"
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+
+# the language: the installed system's (velocity.lang=), else English
+lang=""
+for a in $(cat /proc/cmdline); do case "$a" in velocity.lang=*) lang="${a#velocity.lang=}" ;; esac; done
+[ -z "$lang" ] && [ -f /run/velocity/recovery/language ] && lang="$(cat /run/velocity/recovery/language)"
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/velocityos"
+mkdir -p "$conf"
+case "$lang" in
+  th) export LANG=th_TH.UTF-8 LANGUAGE=th:en ;;
+  vi) export LANG=vi_VN.UTF-8 LANGUAGE=vi:en ;;
+  zh_CN) export LANG=zh_CN.UTF-8 LANGUAGE=zh_CN:en ;;
+  ja) export LANG=ja_JP.UTF-8 LANGUAGE=ja:en ;;
+  *) lang=en; export LANG=en_US.UTF-8 LANGUAGE=en_US:en ;;
+esac
+grep -qs '^language' "$conf/settings.conf" || echo "language = $lang" >> "$conf/settings.conf"
+echo "[velocityos-recovery-session] language: $lang"
+
+RUN="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/velocityos"
+mkdir -p "$RUN/compositor"
+send="$HERE/velocity-shell --send"
+cat > "$RUN/compositor/keys" <<KEYS
+A-Tab switcher
+A-S-Tab switcher-back
+A-F4 close
+W-w close
+W-q close
+W-m minimize
+W-Up maximize
+W-Down unmaximize
+W-Left snap-left
+W-Right snap-right
+W-f fullscreen
+W-t exec $HERE/velocity-terminal
+Print screenshot screen
+W-S-3 screenshot screen
+W-S-4 screenshot area
+KEYS
+export XKB_DEFAULT_LAYOUT=us
+
+run() {
+  started=$SECONDS
+  # shellcheck disable=SC2086
+  "$HERE/velocity-compositor" --keys "$RUN/compositor/keys" ${VELOCITYOS_COMPOSITOR_ARGS:-} \
+    -s "\"$HERE/velocity-displays\" apply; exec \"$HERE/velocityos-recovery-start\""
+  status=$?
+  if [ "$status" = 0 ] || [ $((SECONDS - started)) -ge 15 ]; then exit "$status"; fi
+  echo "[velocityos-recovery-session] velocity-compositor failed at start (status $status)"
+}
+run
+VELOCITY_GRAPHICS=lite run
+VELOCITY_GRAPHICS=lite WLR_RENDERER=pixman run
+exit "$status"

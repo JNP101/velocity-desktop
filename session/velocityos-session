@@ -304,6 +304,9 @@ W-S-Down display-down
 C-W-S-Right display-next
 W-p screen-mode
 C-W-l lineup
+C-W-t tiling
+W-S-f tile-float
+W-Return tile-main
 W-f fullscreen
 C-W-f fullscreen
 Super_L release exec $send launchpad

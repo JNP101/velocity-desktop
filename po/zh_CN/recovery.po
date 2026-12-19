@@ -1,0 +1,280 @@
+# Velocity OS: zh_CN (recovery). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Startup Disk…"
+msgstr "启动磁盘…"
+
+msgid "Startup Disk"
+msgstr "启动磁盘"
+
+msgid "Velocity OS Recovery"
+msgstr "Velocity OS 恢复"
+
+msgid "Something went wrong."
+msgstr "出了点问题。"
+
+msgid "Reinstall Velocity OS"
+msgstr "重新安装 Velocity OS"
+
+msgid "Go Back to the Previous Version"
+msgstr "返回之前的版本"
+
+msgid "Erase Velocity OS"
+msgstr "抹掉 Velocity OS"
+
+msgid "Checking the copy of Velocity OS"
+msgstr "正在检查 Velocity OS 副本"
+
+msgid "Writing Velocity OS"
+msgstr "正在写入 Velocity OS"
+
+msgid "Checking what was written"
+msgstr "正在检查写入的内容"
+
+msgid "Reading this computer's settings"
+msgstr "正在读取这台电脑的设置"
+
+msgid "Erasing Velocity OS"
+msgstr "正在抹掉 Velocity OS"
+
+msgid "Velocity OS isn't installed on this computer"
+msgstr "这台电脑上没有安装 Velocity OS"
+
+msgid "the EFI system partition can't be mounted"
+msgstr "无法装载 EFI 系统分区"
+
+msgid "Data is locked"
+msgstr "数据已锁定"
+
+msgid "Data can't be mounted (Disk Utility's First Aid may repair it)"
+msgstr "无法装载数据（磁盘工具的“急救”可能可以修复）"
+
+msgid "the System that starts isn't there"
+msgstr "找不到用于启动的系统"
+
+msgid "the System can't be read: reinstall Velocity OS"
+msgstr "无法读取系统：请重新安装 Velocity OS"
+
+msgid "there's no copy of Velocity OS here to reinstall"
+msgstr "这里没有可用于重新安装的 Velocity OS 副本"
+
+msgid "not a Velocity OS System file"
+msgstr "不是 Velocity OS 系统文件"
+
+msgid "the System's partition isn't there"
+msgstr "找不到系统分区"
+
+msgid "this Velocity OS is bigger than its partition"
+msgstr "此 Velocity OS 比其分区大"
+
+msgid "writing Velocity OS failed"
+msgstr "写入 Velocity OS 失败"
+
+msgid "what was written differs from the copy: a bad disk?"
+msgstr "写入的内容与副本不同：磁盘损坏？"
+
+msgid "the boot loader couldn't be installed"
+msgstr "无法安装引导加载程序"
+
+msgid "there's no other version of Velocity OS"
+msgstr "没有其他版本的 Velocity OS"
+
+msgid "the password couldn't be changed"
+msgstr "无法更改密码"
+
+msgid "Data is in use"
+msgstr "数据正在使用中"
+
+msgid "the disk couldn't be encrypted"
+msgstr "无法加密磁盘"
+
+msgid "Data couldn't be formatted"
+msgstr "无法格式化数据"
+
+msgid "Velocity OS couldn't be set up again"
+msgstr "无法重新设置 Velocity OS"
+
+msgid "wrong passphrase"
+msgstr "密码短语错误"
+
+msgid "Recovery's helper couldn't be started."
+msgstr "无法启动恢复的辅助程序。"
+
+msgid "Recovery's helper stopped."
+msgstr "恢复的辅助程序已停止。"
+
+msgid "The accounts couldn't be read"
+msgstr "无法读取账户"
+
+msgid "Velocity OS's data couldn't be opened"
+msgstr "无法打开 Velocity OS 的数据"
+
+msgid "Velocity OS isn't installed on this computer. Disk Utility and Terminal can still be used."
+msgstr "这台电脑上没有安装 Velocity OS。仍然可以使用磁盘工具和终端。"
+
+msgid "Velocity OS couldn't start. Logs shows what went wrong; going back to the previous version or reinstalling Velocity OS keeps your files."
+msgstr "Velocity OS 无法启动。“日志”会显示出了什么问题；返回之前的版本或重新安装 Velocity OS 都会保留你的文件。"
+
+msgid "Recovery"
+msgstr "恢复"
+
+msgid "Choose what to do, then click Continue."
+msgstr "选择要执行的操作，然后点按“继续”。"
+
+msgid "There's no copy of Velocity OS here to reinstall."
+msgstr "这里没有可用于重新安装的 Velocity OS 副本。"
+
+msgid "Write a fresh copy of Velocity OS %1. Your files, accounts and settings stay."
+msgstr "写入全新的 Velocity OS %1 副本。你的文件、账户和设置都会保留。"
+
+msgid "There's no other version of Velocity OS on this computer."
+msgstr "这台电脑上没有其他版本的 Velocity OS。"
+
+msgid "Start Velocity OS %1, the version before the last update."
+msgstr "启动 Velocity OS %1，即上次更新之前的版本。"
+
+msgid "Repair a disk, or erase it."
+msgstr "修复或抹掉磁盘。"
+
+msgid "Type commands, as the administrator."
+msgstr "以管理员身份输入命令。"
+
+msgid "Read what Velocity OS said when it last started."
+msgstr "查看 Velocity OS 上次启动时记录的内容。"
+
+msgid "Choose a new password for an account."
+msgstr "为账户设置新密码。"
+
+msgid "Choose the version that starts, or start in debug mode."
+msgstr "选择要启动的版本，或以调试模式启动。"
+
+msgid "Delete every account, file and setting, and set Velocity OS up again."
+msgstr "删除所有账户、文件和设置，然后重新设置 Velocity OS。"
+
+msgid "On “%1” (%2)"
+msgstr "位于“%1”（%2）"
+
+msgid "Velocity OS %1 is written to this computer's System. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 将被写入这台电脑的系统。你的文件、账户、设置和应用都会保持原样。"
+
+msgid "Velocity OS %1 is written over Velocity OS %2, the version that starts now. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 将覆盖当前用于启动的版本 Velocity OS %2。你的文件、账户、设置和应用都会保持原样。"
+
+msgid "This takes a few minutes. Keep the computer plugged in."
+msgstr "这需要几分钟。请让电脑保持接通电源。"
+
+msgid "Don't turn the computer off."
+msgstr "请勿关闭电脑。"
+
+msgid "Choose the version of Velocity OS this computer starts."
+msgstr "选择这台电脑启动时使用的 Velocity OS 版本。"
+
+msgid "System %1"
+msgstr "系统 %1"
+
+msgid "Starts now"
+msgstr "当前启动"
+
+msgid "Start in debug mode"
+msgstr "以调试模式启动"
+
+msgid "Every start shows what the kernel and the services say, with no splash, until this is turned off."
+msgstr "每次启动都会显示内核和服务的信息，不显示启动画面，直到关闭此选项。"
+
+msgid "Unlock Velocity OS's Data"
+msgstr "解锁 Velocity OS 的数据"
+
+msgid "Velocity OS's files are encrypted. Enter the passphrase chosen when it was installed."
+msgstr "Velocity OS 的文件已加密。请输入安装时设置的密码短语。"
+
+msgid "Choose the account, then its new password. Its files stay as they are."
+msgstr "选择账户，然后设置新密码。该账户的文件会保持原样。"
+
+msgid "Velocity OS has no accounts."
+msgstr "Velocity OS 没有账户。"
+
+msgid "New password:"
+msgstr "新密码："
+
+msgid "Verify:"
+msgstr "验证："
+
+msgid "Go back to Velocity OS %1?"
+msgstr "要返回 Velocity OS %1 吗？"
+
+msgid "It starts from now on. The version that starts now stays on the disk: Startup Disk can choose it again."
+msgstr "从现在起将启动该版本。当前版本仍保留在磁盘上，可以在“启动磁盘”中重新选择。"
+
+msgid "Erase Velocity OS?"
+msgstr "要抹掉 Velocity OS 吗？"
+
+msgid "Every account, file, app and setting on this computer is deleted, then Velocity OS is set up again. This can't be undone."
+msgstr "这台电脑上的所有账户、文件、应用和设置都会被删除，然后重新设置 Velocity OS。此操作无法撤销。"
+
+msgid "The account name can have lowercase letters, digits, - and _."
+msgstr "账户名称只能包含小写字母、数字、- 和 _。"
+
+msgid "Velocity OS starts again with one account: choose it. The language, keyboard and time zone stay."
+msgstr "Velocity OS 将以一个账户重新开始：请在此设置该账户。语言、键盘和时区保持不变。"
+
+msgid "Full name:"
+msgstr "全名："
+
+msgid "Account name:"
+msgstr "账户名称："
+
+msgid "Encryption passphrase:"
+msgstr "加密密码短语："
+
+msgid "Your files were encrypted: the erased disk is encrypted again, with a new passphrase."
+msgstr "你的文件之前已加密：抹掉后的磁盘会用新的密码短语重新加密。"
+
+msgid "Optional"
+msgstr "可选"
+
+msgid "Velocity OS %1 starts from now on"
+msgstr "从现在起将启动 Velocity OS %1"
+
+msgid "The version couldn't be changed"
+msgstr "无法更改版本"
+
+msgid "Restart the computer to use it."
+msgstr "重新启动电脑即可使用。"
+
+msgid "Reinstalling Velocity OS"
+msgstr "正在重新安装 Velocity OS"
+
+msgid "Velocity OS is reinstalled"
+msgstr "已重新安装 Velocity OS"
+
+msgid "Velocity OS couldn't be reinstalled"
+msgstr "无法重新安装 Velocity OS"
+
+msgid "Velocity OS %1 starts when the computer restarts. Your files and accounts are there as before."
+msgstr "电脑重新启动后将启动 Velocity OS %1。你的文件和账户都和以前一样。"
+
+msgid "The startup disk couldn't be changed"
+msgstr "无法更改启动磁盘"
+
+msgid "That passphrase isn't right."
+msgstr "密码短语不正确。"
+
+msgid "The password is changed"
+msgstr "密码已更改"
+
+msgid "The password couldn't be changed"
+msgstr "无法更改密码"
+
+msgid "“%1” logs in with the new password from now on."
+msgstr "从现在起，“%1”将使用新密码登录。"
+
+msgid "Velocity OS is erased"
+msgstr "已抹掉 Velocity OS"
+
+msgid "Velocity OS couldn't be erased"
+msgstr "无法抹掉 Velocity OS"
+
+msgid "Restart the computer, then log in as “%1”: the Setup Assistant opens."
+msgstr "重新启动电脑，然后以“%1”登录：设置助理将会打开。"

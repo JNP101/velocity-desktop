@@ -94,6 +94,9 @@ protected:
     // (Quick Look: a close button alone) draws its own.
     virtual void trafficLights(ui::Node& root, bool focused);
     virtual float titleBarH() const { return 38; }
+    // where a window's title starts: on the left, just after the traffic lights (as macOS 26 has it), not
+    // centred in the bar
+    float titleX() const;
     // false: a window of one size (no resize edges; the zoom button greyed, Zoom and Full Screen off)
     virtual bool resizable() const { return true; }
     virtual void started(const std::vector<std::string>& args) {}
@@ -231,8 +234,10 @@ protected:
     // (true if it took the key); changed() runs after the text changed (a paste: once the clipboard's text
     // has come). `t` must outlive that (an app member). secure: a password (nothing is copied out of it).
     bool textKey(TextEdit& t, const platform::InputEvent& e, std::function<void()> changed = {}, bool secure = false);
-    // the right-click menu for the field `t` at (x, y) (window coordinates): Cut, Copy, Paste, Delete, Select All
-    void textMenu(TextEdit& t, float x, float y, std::function<void()> changed = {}, bool secure = false);
+    // the right-click menu for the field `t` at (x, y) (window coordinates): Cut, Copy, Paste, Delete, Select All.
+    // multiline: a text of many lines (Notepad), where Paste keeps the line breaks
+    void textMenu(TextEdit& t, float x, float y, std::function<void()> changed = {}, bool secure = false,
+                  bool multiline = false);
     bool textMenuOpen() const { return tm_.open; }
     void closeTextMenu() { tm_.open = false; }
     // draws the field `t` in `f`: the box, the focus ring, the selection and the caret (blinking from t0)
@@ -290,7 +295,7 @@ private:
     std::string dialogProblem() const;                 // the text dialog's: why OK waits ("" = it can go)
     void dialogBlink();
     struct {
-        bool open = false, secure = false;
+        bool open = false, secure = false, multiline = false;
         float x = 0, y = 0;
         TextEdit* t = nullptr;
         std::function<void()> changed;

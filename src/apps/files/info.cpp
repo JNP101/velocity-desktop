@@ -297,9 +297,10 @@ void Info::build(ui::Node& root, bool focused) {
     const Rect W = window();
     root.column().onPaint([&R](const Rect& f) { R.rect(f, 14, isDark() ? Color::rgb(38, 38, 40) : kRaised); });
     // title bar
-    ui::Node& bar = L.box().h(28).padEdge(YGEdgeLeft, 76).padEdge(YGEdgeRight, 12).center().hit("title");
-    bar.add(L.label(ts().ellipsize(Semibold, 12.5f, title(), W.w - 100), Semibold, 12.5f,
-                    focused ? kInk : fg(0.45f), 1).grow());
+    // (the title after the traffic lights)
+    ui::Node& bar = L.box().h(28).padEdge(YGEdgeLeft, titleX()).padEdge(YGEdgeRight, 12).center().hit("title");
+    bar.add(L.label(ts().ellipsize(Semibold, 12.5f, title(), W.w - titleX() - 12), Semibold, 12.5f,
+                    focused ? kInk : fg(0.45f)).grow());
     root.add(bar);
 
     ui::Node& area = L.box().grow().shrink(1).clip().hit("body");

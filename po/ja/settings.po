@@ -3990,3 +3990,45 @@ msgstr "メモリ圧縮をオフにしています…"
 msgid "Installing zram-generator…"
 msgstr "zram-generator をインストール中…"
 
+# Experimental Features (General)
+msgid "Experimental Features"
+msgstr "試験的な機能"
+
+msgid "Features still being made. They may change or go away, and may not always work as they should."
+msgstr "開発中の機能です。変更や削除されることがあり、正しく動かない場合もあります。"
+
+msgid "Tiling Window Manager"
+msgstr "タイル型ウインドウマネージャ"
+
+msgid "Full system: every window on every screen and desktop, side by side"
+msgstr "システム全体：すべてのディスプレイとデスクトップのウインドウを並べて配置"
+
+msgid "Needs the Velocity OS window manager (velocity-compositor)."
+msgstr "Velocity OS のウインドウマネージャ (velocity-compositor) が必要です。"
+
+msgid "Turn Tiling On or Off"
+msgstr "タイル表示のオン/オフ"
+
+msgid "Float or Tile a Window"
+msgstr "ウインドウをフローティング/タイルに切り替え"
+
+msgid "Make It the Main Window"
+msgstr "メインウインドウにする"
+
+msgid "Swap With the Window Beside It"
+msgstr "隣のウインドウと入れ替え"
+
+msgid "Recovery couldn't be chosen"
+msgstr "復旧を選択できませんでした"
+
+msgid "The other version couldn't be chosen"
+msgstr "もう一方のバージョンを選択できませんでした"
+
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
+msgstr "Velocity OSの再インストール、以前のバージョンへの切り替え、パスワードのリセット、このコンピュータの消去ができます。コンピュータの起動時にEscキーを押してからRキーを押しても開けます。"
+
+msgid "Restart into Recovery"
+msgstr "再起動して復旧を開く"
+
+msgid "Restart into Recovery?"
+msgstr "再起動して復旧を開きますか?"

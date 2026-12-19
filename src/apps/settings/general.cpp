@@ -1,7 +1,44 @@
 // System Settings: General (About, Software Update, Download Server, Storage, Login Items, Default Apps, Sharing)
 #include "settings.h"
 
+#include <fcntl.h>
+#include <fstream>
+#include <unistd.h>
+
 namespace settings {
+
+// ------------------------------------------------------- Experimental Features
+// velocity-compositor's control fifo, as velocity-shell writes it (Control Center's Lineup); "" without one
+static std::string compositorCtl() {
+    const char* rt = getenv("XDG_RUNTIME_DIR");
+    const char* wd = getenv("WAYLAND_DISPLAY");
+    if (!rt || !*rt || !wd || !*wd || wd[0] == '/') return "";
+    std::string p = std::string(rt) + "/velocity-compositor-" + wd + ".ctl";
+    return access(p.c_str(), W_OK) == 0 ? p : "";
+}
+static bool sendCompositor(const std::string& line) {
+    std::string p = compositorCtl();
+    if (p.empty()) return false;
+    int fd = open(p.c_str(), O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return false;
+    std::string l = line + "\n";
+    bool ok = write(fd, l.data(), l.size()) == (ssize_t)l.size();
+    close(fd);
+    return ok;
+}
+// Tiling as the compositor keeps it (~/.config/velocityos/tiling); just switched: as asked, for the moment
+// the compositor takes to write it
+static int gTilingWant = -1;
+static time_t gTilingAt = 0;
+static bool tilingIsOn() {
+    if (gTilingWant >= 0 && time(nullptr) - gTilingAt < 3) return gTilingWant == 1;
+    const char* x = getenv("XDG_CONFIG_HOME");
+    std::string base = x && *x ? x : std::string(getenv("HOME") ? getenv("HOME") : "") + "/.config";
+    std::ifstream f(base + "/velocityos/tiling");
+    std::string w;
+    f >> w;
+    return w == "on";
+}
 
 // ------------------------------------------------------------- General
 Page SystemSettings::generalPage() {
@@ -51,7 +88,30 @@ Page SystemSettings::generalPage() {
     adv.rows.push_back(withIcon(link(tr("Hosts File"), [this] {
         withToken([](std::string token) { launch("hosts", {}, token); });
     }), "network", cBlue));
-    p.groups = {a, b, c, adv};
+    // features still being made: they may change, or not stay
+    Group exp{tr("Experimental Features"),
+              tr("Features still being made. They may change or go away, and may not always work as they should.")};
+    {
+        bool can = !compositorCtl().empty();
+        Row t = toggle(tr("Tiling Window Manager"), tilingIsOn(), [this](bool v) {
+            if (sendCompositor(v ? "tiling on" : "tiling off")) {
+                gTilingWant = v ? 1 : 0;
+                gTilingAt = time(nullptr);
+            }
+            redraw();
+        }, can ? tr("Full system: every window on every screen and desktop, side by side")
+               : tr("Needs the Velocity OS window manager (velocity-compositor)."));
+        t.enabled = can;
+        exp.rows.push_back(withIcon(t, "rectangle.split.3x1", cPurple));
+        // its keys (also while it is off: Ctrl+Super+T turns it on)
+        if (can) {
+            exp.rows.push_back(value(tr("Turn Tiling On or Off"), "Ctrl+Super+T"));
+            exp.rows.push_back(value(tr("Float or Tile a Window"), "Super+Shift+F"));
+            exp.rows.push_back(value(tr("Make It the Main Window"), "Super+Return"));
+            exp.rows.push_back(value(tr("Swap With the Window Beside It"), "Super+← / →"));
+        }
+    }
+    p.groups = {a, b, c, adv, exp};
     return p;
 }
 
@@ -101,7 +161,8 @@ Page SystemSettings::systemUpdate() {
         p.groups.push_back(b);
     } else if (!s.error.empty()) {
         Group e;
-        Row r = value(tr("The update couldn't be installed"), "");
+        Row r = value(s.op == "recovery" ? tr("Recovery couldn't be chosen") : s.op == "switch"
+                          ? tr("The other version couldn't be chosen") : tr("The update couldn't be installed"), "");
         r.detail = tr(s.error.c_str());
         e.rows.push_back(withIcon(r, "exclamationmark.triangle.fill", cOrange));
         p.groups.push_back(e);
@@ -167,6 +228,24 @@ Page SystemSettings::systemUpdate() {
         d.rows.push_back(value(tr("Used"), trf("%1 of %2", used, size)));
         d.rows.push_back(value(tr("Encrypted"), s.encrypted ? tr("Yes") : tr("No")));
         p.groups.push_back(d);
+    }
+
+    // Velocity OS Recovery (os/debian/recovery): its own system, beside this one
+    if (s.read && s.recovery) {
+        Group rc{tr("Recovery"),
+                 tr("Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. "
+                    "Pressing Esc as the computer starts, then R, opens it too.")};
+        Row r = button(tr("Restart into Recovery"), tr("Restart…"), [this] {
+            confirm(tr("Restart into Recovery?"), tr("Save your work first: apps that are open close."), tr("Restart"),
+                    [this] {
+                        sysimage::restartIntoRecovery(
+                            [] { sys::sessionAction(sys::SessionAction::Restart, nullptr); });
+                        redraw();
+                    });
+        });
+        r.enabled = !s.busy;
+        rc.rows.push_back(withIcon(r, "stethoscope", cGray));
+        p.groups.push_back(rc);
     }
     return p;
 }

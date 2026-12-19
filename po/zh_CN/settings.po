@@ -3990,3 +3990,45 @@ msgstr "正在关闭内存压缩…"
 msgid "Installing zram-generator…"
 msgstr "正在安装 zram-generator…"
 
+# Experimental Features (General)
+msgid "Experimental Features"
+msgstr "实验性功能"
+
+msgid "Features still being made. They may change or go away, and may not always work as they should."
+msgstr "仍在开发中的功能。它们可能会更改或移除，也不一定总能正常工作。"
+
+msgid "Tiling Window Manager"
+msgstr "平铺式窗口管理器"
+
+msgid "Full system: every window on every screen and desktop, side by side"
+msgstr "全系统：所有显示器和桌面上的每个窗口并排排列"
+
+msgid "Needs the Velocity OS window manager (velocity-compositor)."
+msgstr "需要 Velocity OS 窗口管理器 (velocity-compositor)。"
+
+msgid "Turn Tiling On or Off"
+msgstr "打开或关闭平铺"
+
+msgid "Float or Tile a Window"
+msgstr "浮动或平铺窗口"
+
+msgid "Make It the Main Window"
+msgstr "设为主窗口"
+
+msgid "Swap With the Window Beside It"
+msgstr "与旁边的窗口交换"
+
+msgid "Recovery couldn't be chosen"
+msgstr "无法选择恢复"
+
+msgid "The other version couldn't be chosen"
+msgstr "无法选择另一个版本"
+
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
+msgstr "重新安装 Velocity OS、返回之前的版本、重设密码或抹掉这台电脑。电脑启动时按 Esc，然后按 R，也可以打开它。"
+
+msgid "Restart into Recovery"
+msgstr "重新启动进入恢复"
+
+msgid "Restart into Recovery?"
+msgstr "要重新启动进入恢复吗？"

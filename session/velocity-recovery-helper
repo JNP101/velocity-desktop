@@ -1,0 +1,316 @@
+#!/usr/bin/env bash
+# velocity-recovery-helper: what Velocity OS Recovery (velocity-recovery, os/debian/recovery) does to the
+# Velocity OS installed on this computer. As root (Recovery's session is root's).
+#
+#   status                 KEY=value lines: the disk, its Systems, Data, the copy of Velocity OS to reinstall
+#   unlock                 Data's passphrase on stdin (an encrypted Data)
+#   mount                  Data and the System put together at /run/velocity-recovery/root, as when it
+#                          starts (/etc and /var with this computer's changes); prints journal=DIR
+#   users                  the accounts: NAME<TAB>FULL NAME lines (after mount)
+#   password USER          the account's new password on stdin (after mount)
+#   reinstall [FILE]       the copy of Velocity OS (or FILE, a .system) written over the System that starts;
+#                          Data (files, accounts, settings) stays. Progress: STEP / PROGRESS / LOG / ERROR / DONE
+#   previous               the other System starts from now on (the version before an update)
+#   startup a|b 0|1        the System that starts, and debug mode (1: every start shows its messages)
+#   erase                  Data formatted again (its file system; encrypted again when it was, with the new
+#                          passphrase), then set up with a new account: KEY=value lines on stdin (FULL, USERN,
+#                          PASS, HOST, CRYPTPASS), the rest (language, keyboard, time zone) as it was.
+#                          Progress as reinstall's
+#   release                everything Recovery mounted put away (Data locked again)
+#
+# The installed disk: the one Recovery started from (its velocity-recovery partition, mounted by the
+# initramfs at /run/velocity/recovery), else the first disk with Velocity OS's partitions. Its layout:
+# os/debian/rootfs/usr/local/bin/velocityos-install.
+set -Eeuo pipefail
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+W=/run/velocity-recovery
+ESP="$W/efi" DATA="$W/data" ROOT="$W/root" MAP=velocity-recovery-data
+MEDIUM=/run/velocity/recovery
+
+die() { echo "ERROR $*"; exit 1; }
+log() { echo "LOG $*"; }
+step() { echo "STEP $1 $2"; }
+[ "$(id -u)" = 0 ] || die "needs root"
+mkdir -p "$W"
+
+# ---------------------------------------------------------------- the installed disk
+part_on() { lsblk -lnpo PATH,PARTLABEL "/dev/$1" 2>/dev/null | awk -v l="$2" '$2 == l {print $1; exit}'; }
+find_disk() {
+    local d
+    d="$(findmnt -no SOURCE "$MEDIUM" 2>/dev/null | head -1)"
+    if [ -n "$d" ]; then
+        d="$(lsblk -no PKNAME "$d" 2>/dev/null | head -1)"
+        if [ -n "$d" ] && [ -n "$(part_on "$d" velocity-data)" ]; then echo "$d"; return; fi
+    fi
+    for d in $(lsblk -dno NAME -e 7,11); do
+        if [ -n "$(part_on "$d" velocity-data)" ] && [ -n "$(part_on "$d" velocity-efi)" ]; then echo "$d"; return; fi
+    done
+}
+DISK="$(find_disk || true)"
+if [ -n "$DISK" ]; then
+    PEFI="$(part_on "$DISK" velocity-efi)"
+    PDATA="$(part_on "$DISK" velocity-data)"
+fi
+need_disk() { [ -n "$DISK" ] && [ -b "${PEFI:-}" ] && [ -b "${PDATA:-}" ] || die "Velocity OS isn't installed on this computer"; }
+
+# the EFI system partition (the boot menu's settings: grubenv)
+esp_mount() {
+    need_disk
+    mountpoint -q "$ESP" && return 0
+    mkdir -p "$ESP"
+    mount -t vfat -o umask=0077 "$PEFI" "$ESP" || die "the EFI system partition can't be mounted"
+}
+GRUBENV() { echo "$ESP/velocity/grubenv"; }
+envget() { grub-editenv "$(GRUBENV)" list 2>/dev/null | sed -n "s/^$1=//p"; }
+envset() { grub-editenv "$(GRUBENV)" set "$@"; }
+envunset() { grub-editenv "$(GRUBENV)" unset "$@"; }
+slot_of() { local s; s="$(envget slot)"; [ "$s" = b ] && echo b || echo a; }
+other_of() { [ "$1" = a ] && echo b || echo a; }
+partuuid_dev() { echo "/dev/disk/by-partuuid/$(echo "$1" | tr 'A-F' 'a-f')"; }
+
+# the copy of Velocity OS to reinstall: the Recovery partition's (/system), else the installation medium's own
+copy_file() {
+    [ -f "$MEDIUM/system/velocity.system" ] && echo "$MEDIUM/system/velocity.system"
+    return 0
+}
+version_of() { unsquashfs -cat "$1" usr/lib/velocityos/version 2>/dev/null | head -1; }
+
+# Data: its device (opened when encrypted), its file system
+data_encrypted() { [ "$(blkid -o value -s TYPE "$PDATA" 2>/dev/null)" = crypto_LUKS ]; }
+data_dev() { if data_encrypted; then echo "/dev/mapper/$MAP"; else echo "$PDATA"; fi; }
+data_unlocked() { ! data_encrypted || [ -b "/dev/mapper/$MAP" ]; }
+
+unmount_root() {
+    if mountpoint -q "$ROOT"; then umount -R "$ROOT" || umount -Rl "$ROOT"; fi
+    return 0
+}
+release() {
+    unmount_root
+    if mountpoint -q "$DATA"; then umount "$DATA" || umount -l "$DATA"; fi
+    [ -b "/dev/mapper/$MAP" ] && cryptsetup close "$MAP" 2>/dev/null || true
+    if mountpoint -q "$ESP"; then umount "$ESP" || true; fi
+    return 0
+}
+
+# ---------------------------------------------------------------- commands
+status() {
+    local reason="" a copy
+    for a in $(cat /proc/cmdline); do case "$a" in velocity.why=*) reason="${a#velocity.why=}" ;; esac; done
+    echo "reason=$reason"
+    copy="$(copy_file)"
+    if [ -n "$copy" ]; then echo "copy=$(version_of "$copy")"; else echo "copy="; fi
+    if [ -z "$DISK" ]; then echo "found=0"; return; fi
+    echo "found=1"
+    echo "disk=$DISK"
+    echo "model=$(lsblk -dno MODEL "/dev/$DISK" | xargs)"
+    echo "size=$(lsblk -bdno SIZE "/dev/$DISK")"
+    esp_mount
+    local s; s="$(slot_of)"
+    echo "slot=$s"
+    echo "ver_a=$(envget ver_a)"
+    echo "ver_b=$(envget ver_b)"
+    echo "debug=$([ "$(envget velocity_debug)" = 1 ] && echo 1 || echo 0)"
+    if data_encrypted; then echo "encrypted=1"; else echo "encrypted=0"; fi
+    if data_unlocked; then echo "unlocked=1"; else echo "unlocked=0"; fi
+    if mountpoint -q "$ROOT"; then echo "mounted=1"; else echo "mounted=0"; fi
+}
+
+unlock() {
+    need_disk
+    data_encrypted || return 0
+    [ -b "/dev/mapper/$MAP" ] && return 0
+    cryptsetup open --key-file=- "$PDATA" "$MAP" >/dev/null 2>&1 || die "wrong passphrase"
+}
+
+mount_all() {
+    esp_mount
+    data_unlocked || die "Data is locked"
+    if ! mountpoint -q "$ROOT"; then
+        local dev type sys
+        dev="$(data_dev)"
+        type="$(blkid -o value -s TYPE "$dev")"
+        mkdir -p "$DATA" "$ROOT"
+        if ! mountpoint -q "$DATA"; then
+            case "$type" in
+            ext4) mount -t ext4 -o noatime "$dev" "$DATA" ;;
+            btrfs) mount -t btrfs -o noatime,compress=zstd "$dev" "$DATA" ;;
+            *) die "Data is neither ext4 nor Btrfs ($type)" ;;
+            esac || die "Data can't be mounted (Disk Utility's First Aid may repair it)"
+        fi
+        sys="$(partuuid_dev "$(envget "sys_$(slot_of)")")"
+        [ -b "$sys" ] || die "the System that starts isn't there"
+        mount -t squashfs -o ro "$sys" "$ROOT" || die "the System can't be read: reinstall Velocity OS"
+        local d
+        for d in home root system/etc/upper system/etc/work system/var/upper system/var/work; do mkdir -p "$DATA/$d"; done
+        mount -t overlay -o "lowerdir=$ROOT/etc,upperdir=$DATA/system/etc/upper,workdir=$DATA/system/etc/work" \
+            velocity-etc "$ROOT/etc"
+        mount -t overlay -o "lowerdir=$ROOT/var,upperdir=$DATA/system/var/upper,workdir=$DATA/system/var/work" \
+            velocity-var "$ROOT/var"
+        mount --bind "$DATA/home" "$ROOT/home"
+        mount --bind "$DATA/root" "$ROOT/root"
+    fi
+    [ -n "${QUIET:-}" ] && return 0
+    echo "root=$ROOT"
+    echo "journal=$ROOT/var/log/journal"
+}
+
+users() {
+    mountpoint -q "$ROOT" || die "not mounted"
+    awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /nologin|false/ {split($5, g, ","); print $1 "\t" g[1]}' "$ROOT/etc/passwd"
+}
+
+password() {
+    local u="${1:-}" p
+    mountpoint -q "$ROOT" || die "not mounted"
+    [[ "$u" =~ ^[a-z_][a-z0-9_-]*$ ]] && awk -F: -v u="$u" '$1 == u {f = 1} END {exit !f}' "$ROOT/etc/passwd" ||
+        die "no such account: $u"
+    IFS= read -r p || true
+    [ -n "$p" ] || die "no password"
+    mount --bind /dev "$ROOT/dev"
+    mount -t proc proc "$ROOT/proc"
+    local rc=0
+    printf '%s:%s\n' "$u" "$p" | chroot "$ROOT" chpasswd >/dev/null 2>&1 || rc=$?
+    umount "$ROOT/proc" "$ROOT/dev"
+    [ "$rc" = 0 ] || die "the password couldn't be changed"
+    # (a password that has to be changed at the next login, as the account's own isn't known: no)
+    sync
+}
+
+reinstall() {
+    local file="${1:-$(copy_file)}" s dev size psize ver tmp
+    [ -n "$file" ] && [ -f "$file" ] || die "there's no copy of Velocity OS here to reinstall"
+    esp_mount
+    step 1 "Checking the copy of Velocity OS"
+    unsquashfs -s "$file" >/dev/null 2>&1 || die "not a Velocity OS System file"
+    ver="$(version_of "$file")"
+    [ -n "$ver" ] || die "not a Velocity OS System file"
+    s="$(slot_of)"
+    dev="$(partuuid_dev "$(envget "sys_$s")")"
+    [ -b "$dev" ] || die "the System's partition isn't there"
+    size="$(stat -c %s "$file")"; psize="$(blockdev --getsize64 "$dev")"
+    [ "$size" -le "$psize" ] || die "this Velocity OS is bigger than its partition"
+    unmount_root   # (the System that starts was mounted from that partition)
+    log "Velocity OS $ver into System $(echo "$s" | tr ab AB) ($dev)"
+    envset "ver_$s="
+    rm -f "$ESP/velocity/$s/vmlinuz"
+    step 5 "Writing Velocity OS"
+    dd if="$file" of="$dev" bs=4M conv=fsync status=progress 2>&1 | tr '\r' '\n' |
+        awk -v s="$size" '/bytes/ {p = int(5 + 80 * $1 / s); if (p != last) {print "PROGRESS " p; last = p; fflush()}}' ||
+        die "writing Velocity OS failed"
+    step 86 "Checking what was written"
+    cmp -n "$size" "$file" "$dev" >/dev/null || die "what was written differs from the copy: a bad disk?"
+    step 92 "Installing the boot loader"
+    tmp="$(mktemp -d)"
+    mount -t squashfs -o ro "$dev" "$tmp"
+    local rc=0
+    # (the new System's own velocity-system: its boot menu and kernel, as it puts them)
+    bash "$tmp/usr/sbin/velocity-system" install-boot "$ESP" "$s" "$tmp" 2>&1 | sed 's/^/LOG /' || rc=$?
+    umount "$tmp"; rmdir "$tmp"
+    [ "$rc" = 0 ] || die "the boot loader couldn't be installed"
+    envset slot="$s" "ver_$s=$ver"
+    envunset next_slot velocity_starting velocity_failed
+    sync
+    echo "PROGRESS 100"
+    log "Velocity OS $ver is installed: it starts at the next restart"
+}
+
+previous() {
+    esp_mount
+    local s o
+    s="$(slot_of)"; o="$(other_of "$s")"
+    [ -n "$(envget "ver_$o")" ] && [ -f "$ESP/velocity/$o/vmlinuz" ] || die "there's no other version of Velocity OS"
+    envset slot="$o"
+    envunset next_slot velocity_starting velocity_failed
+    sync
+}
+
+startup() {
+    esp_mount
+    local s="${1:-}" d="${2:-0}"
+    case "$s" in a|b) ;; *) die "startup needs a or b" ;; esac
+    [ -n "$(envget "ver_$s")" ] && [ -f "$ESP/velocity/$s/vmlinuz" ] || die "System $(echo "$s" | tr ab AB) is empty"
+    envset slot="$s"
+    if [ "$d" = 1 ]; then envset velocity_debug=1; else envunset velocity_debug; fi
+    envunset next_slot velocity_starting velocity_failed
+    sync
+}
+
+# Erase Velocity OS: Data as new, then the installed system set up again with the account given (its own
+# velocityos-install --setup-only: the System's, so it matches it)
+erase() {
+    local line k v FULL="" USERN="" PASS="" HOST="" CRYPTPASS="" type dev enc=0 lang kb tz
+    while IFS= read -r line || [ -n "$line" ]; do
+        k="${line%%=*}"; v="${line#*=}"
+        case "$k" in FULL|USERN|PASS|HOST|CRYPTPASS) printf -v "$k" '%s' "$v" ;; esac
+    done
+    [ -n "$USERN" ] && [ -n "$PASS" ] || die "no account"
+    esp_mount
+    step 1 "Reading this computer's settings"
+    # what stays: the language, keyboard and time zone (from the installed system, else Recovery's own)
+    lang=en kb=us tz=UTC
+    if data_unlocked && (mount_all) >/dev/null 2>&1; then
+        case "$(sed -n 's/^LANG=//p' "$ROOT/etc/default/locale" 2>/dev/null)" in
+        th_*) lang=th ;; vi_*) lang=vi ;; zh_CN*) lang=zh_CN ;; ja_*) lang=ja ;; esac
+        kb="$(. "$ROOT/etc/default/keyboard" 2>/dev/null; l="${XKBLAYOUT:-us}"; echo "${l// /}")"
+        tz="$(cat "$ROOT/etc/timezone" 2>/dev/null || echo UTC)"
+        [ -n "$HOST" ] || HOST="$(cat "$ROOT/etc/hostname" 2>/dev/null)"
+    else
+        [ -f "$MEDIUM/language" ] && lang="$(cat "$MEDIUM/language")"
+        [ -f "$MEDIUM/keyboard" ] && kb="$(cat "$MEDIUM/keyboard")"
+    fi
+    [ -n "$HOST" ] || HOST=velocityos
+    # (the variant isn't kept: XKBVARIANT pairs with XKBLAYOUT; layouts alone are enough to type)
+    [[ "$kb" =~ ^[a-z0-9_,-]+$ ]] || kb=us
+    [ -f "/usr/share/zoneinfo/$tz" ] || tz=UTC
+    unmount_root
+    if mountpoint -q "$DATA"; then type="$(findmnt -no FSTYPE "$DATA")"; umount "$DATA" || die "Data is in use"; fi
+    data_encrypted && enc=1
+    if [ -z "${type:-}" ]; then
+        if [ "$enc" = 1 ] && [ -b "/dev/mapper/$MAP" ]; then type="$(blkid -o value -s TYPE "/dev/mapper/$MAP" || true)"
+        elif [ "$enc" = 0 ]; then type="$(blkid -o value -s TYPE "$PDATA" || true)"; fi
+    fi
+    case "${type:-}" in btrfs) ;; *) type=ext4 ;; esac
+    step 10 "Erasing Velocity OS"
+    [ -b "/dev/mapper/$MAP" ] && cryptsetup close "$MAP"
+    wipefs -aq "$PDATA" >/dev/null
+    dev="$PDATA"
+    if [ "$enc" = 1 ]; then
+        [ -n "$CRYPTPASS" ] || die "no passphrase for the encryption"
+        step 20 "Encrypting the disk"
+        printf '%s' "$CRYPTPASS" | cryptsetup luksFormat --type luks2 -q --key-file=- "$PDATA" 2>&1 | sed 's/^/LOG /' ||
+            die "the disk couldn't be encrypted"
+        printf '%s' "$CRYPTPASS" | cryptsetup open --key-file=- "$PDATA" "$MAP" || die "the disk couldn't be unlocked"
+        dev="/dev/mapper/$MAP"
+    fi
+    step 40 "Formatting"
+    if [ "$type" = btrfs ]; then mkfs.btrfs -f -L VelocityData "$dev" 2>&1 | sed 's/^/LOG /' || die "Data couldn't be formatted"
+    else mkfs.ext4 -qF -L VelocityData "$dev" 2>&1 | sed 's/^/LOG /' || die "Data couldn't be formatted"; fi
+    udevadm settle 2>/dev/null || true
+    QUIET=1 mount_all
+    chmod 755 "$DATA" "$DATA/home"; chmod 700 "$DATA/root" "$DATA/system"
+    # the grubenv's data= is the partition's PARTUUID: it stays
+    envunset next_slot velocity_starting velocity_failed velocity_debug
+    step 60 "Setting up the system"
+    printf 'HOST=%s\nFULL=%s\nUSERN=%s\nPASS=%s\nTZONE=%s\nLANGUAGE=%s\nKEYBOARD=%s\n' \
+        "$HOST" "$FULL" "$USERN" "$PASS" "$tz" "$lang" "$kb" |
+        bash "$ROOT/usr/local/bin/velocityos-install" --machine --setup-only "$ROOT" --config - |
+        sed -u '/^DONE$/d; /^PROGRESS /d; s/^STEP [0-9]* /LOG ==> /' || die "Velocity OS couldn't be set up again"
+    envset lang="$lang"
+    sync
+    release
+    echo "PROGRESS 100"
+}
+
+case "${1:-}" in
+status) status ;;
+unlock) unlock ;;
+mount) mount_all ;;
+users) users ;;
+password) password "${2:-}" ;;
+reinstall) reinstall "${2:-}"; echo DONE ;;
+erase) erase; echo DONE ;;
+previous) previous ;;
+startup) startup "${2:-}" "${3:-}" ;;
+release) release ;;
+*) sed -n '2,22p' "$0"; exit 2 ;;
+esac

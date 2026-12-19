@@ -489,6 +489,7 @@ void Server::setLineup(int want) {
     if (!lu) lu = new Lineup();
     bool on = want < 0 ? !lu->on : want > 0;
     if (on == lu->on) return;
+    if (on && tilingOn()) setTiling(0);   // one way of arranging the windows at a time
     lu->on = on;
     std::ofstream(confFile()) << (on ? "on\n" : "off\n");
     if (on) {

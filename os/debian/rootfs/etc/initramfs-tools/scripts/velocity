@@ -11,6 +11,10 @@
 # Package databases (/var/lib/dpkg, /var/lib/apt) always come from the System: changes there are dropped at
 # every start, so they never hide a new System's.
 # /run/velocity/ tells the running system what it started from (velocity-system reads it).
+#
+# Velocity OS Recovery (velocity.recovery=, os/debian/recovery) starts here too: its partition (ext4) read-only
+# at /run/velocity/recovery, its system (recovery.squashfs there) below a tmpfs at ${rootmnt}. Nothing of
+# the installed system is mounted: Recovery's app does it when asked (velocity-recovery-helper).
 
 velocity_arg() {
 	local x
@@ -58,8 +62,37 @@ velocity_unlock() {   # the Data partition is LUKS: its passphrase (the boot spl
 	return 1
 }
 
+velocity_recovery() {
+	local rec="$1" dev loop R=/run/velocity/recovery
+	modprobe -q squashfs
+	modprobe -q overlay
+	modprobe -q ext4
+	modprobe -q loop
+	wait_for_udev 10
+	dev="$(velocity_dev "$rec")"
+	velocity_wait "$dev" || panic "Velocity OS Recovery: its partition ($rec) isn't there"
+	mkdir -p "$R" /run/velocity/recovery-system /run/velocity/recovery-rw
+	mount -t ext4 -o ro "$dev" "$R" || panic "Velocity OS Recovery: its partition ($dev) can't be mounted"
+	[ -f "$R/recovery.squashfs" ] || panic "Velocity OS Recovery isn't on its partition ($dev)"
+	# (the next free loop device, then the file on it: busybox's losetup and util-linux's both do it so)
+	loop="$(losetup -f)" && [ -n "$loop" ] && losetup -r "$loop" "$R/recovery.squashfs" ||
+		panic "Velocity OS Recovery: no loop device"
+	mount -t squashfs -o ro "$loop" /run/velocity/recovery-system || panic "Velocity OS Recovery can't be read"
+	mount -t tmpfs -o mode=755 tmpfs /run/velocity/recovery-rw
+	mkdir -p /run/velocity/recovery-rw/upper /run/velocity/recovery-rw/work
+	mount -t overlay -o "lowerdir=/run/velocity/recovery-system,upperdir=/run/velocity/recovery-rw/upper,workdir=/run/velocity/recovery-rw/work" \
+		velocity-recovery "${rootmnt}" || panic "Velocity OS Recovery: its root can't be put together"
+	echo "$rec" > /run/velocity/recovery-partition
+	return 0
+}
+
 mountroot() {
-	local slot sys data sysdev datadev type d
+	local slot sys data sysdev datadev type d rec
+	rec="$(velocity_arg velocity.recovery)"
+	if [ -n "$rec" ]; then
+		velocity_recovery "$rec"
+		return $?
+	fi
 	slot="$(velocity_arg velocity.slot)"
 	sys="$(velocity_arg velocity.system)"
 	data="$(velocity_arg velocity.data)"

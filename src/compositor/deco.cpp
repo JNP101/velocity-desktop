@@ -388,10 +388,10 @@ static void drawBar(Deco* d, int w, float scale) {
     wlr_scene_buffer_set_dest_size(d->bar, w, kTitleH);
 }
 
-// the title: centred, moved right of the lights when the bar is narrow, cut short with …
+// the title: on the left, just after the lights (as macOS 26 has it), cut short with …
 static void drawTitle(cairo_t* cr, const std::string& title, double w, uint32_t color) {
-    const double lightsEnd = kLight0 + 2 * kLightPitch + kLightD / 2 + 10;
-    double room = w - lightsEnd - 10;
+    const double lightsEnd = kLight0 + 2 * kLightPitch + kLightD / 2 + 12;
+    double room = w - lightsEnd - 12;
     if (room > 16 && !title.empty()) {
         PangoLayout* lay = pango_cairo_create_layout(cr);
         static PangoFontDescription* font = [] {
@@ -406,10 +406,9 @@ static void drawTitle(cairo_t* cr, const std::string& title, double w, uint32_t 
         pango_layout_set_ellipsize(lay, PANGO_ELLIPSIZE_END);
         pango_layout_set_width(lay, (int)(room * PANGO_SCALE));
         pango_layout_set_single_paragraph_mode(lay, true);
-        int tw, th;
-        pango_layout_get_pixel_size(lay, &tw, &th);
-        double tx = std::max((w - tw) / 2.0, lightsEnd);
-        cairo_move_to(cr, tx, (kTitleH - th) / 2.0);
+        int th;
+        pango_layout_get_pixel_size(lay, nullptr, &th);
+        cairo_move_to(cr, lightsEnd, (kTitleH - th) / 2.0);
         rgb(cr, color);
         pango_cairo_show_layout(cr, lay);
         g_object_unref(lay);

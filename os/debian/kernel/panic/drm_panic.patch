@@ -1,0 +1,51 @@
+Velocity OS's panic screen in drm_panic: drm.panic_screen=velocity (drm_panic_velocity.c, which
+os/debian/inside.sh kernel copies in beside drm_panic.c with its pictures, drm_panic_velocity_art.h).
+Its place among the screens comes before the QR code's, which a kernel without Rust doesn't have.
+
+--- a/drivers/gpu/drm/drm_panic.c
++++ b/drivers/gpu/drm/drm_panic.c
+@@ -821,9 +821,13 @@
+ static void drm_panic_qr_exit(void) {};
+ #endif
+ 
++/* Velocity OS's own screen: drm_panic_velocity.c */
++#include "drm_panic_velocity.c"
++
+ enum drm_panic_type {
+ 	DRM_PANIC_TYPE_KMSG,
+ 	DRM_PANIC_TYPE_USER,
++	DRM_PANIC_TYPE_VELOCITY,
+ 	DRM_PANIC_TYPE_QR,
+ };
+ 
+@@ -832,6 +836,7 @@
+ static const char *drm_panic_type_map[] = {
+ 	[DRM_PANIC_TYPE_KMSG] = "kmsg",
+ 	[DRM_PANIC_TYPE_USER] = "user",
++	[DRM_PANIC_TYPE_VELOCITY] = "velocity",
+ #if IS_ENABLED(CONFIG_DRM_PANIC_SCREEN_QR_CODE)
+ 	[DRM_PANIC_TYPE_QR] = "qr_code",
+ #endif
+@@ -865,9 +870,9 @@
+ module_param_cb(panic_screen, &drm_panic_ops, NULL, 0644);
+ MODULE_PARM_DESC(panic_screen,
+ #if IS_ENABLED(CONFIG_DRM_PANIC_SCREEN_QR_CODE)
+-		 "Choose what will be displayed by drm_panic, 'user', 'kmsg' or 'qr_code' [default="
++		 "Choose what will be displayed by drm_panic, 'user', 'velocity', 'kmsg' or 'qr_code' [default="
+ #else
+-		 "Choose what will be displayed by drm_panic, 'user' or 'kmsg' [default="
++		 "Choose what will be displayed by drm_panic, 'user', 'velocity' or 'kmsg' [default="
+ #endif
+ 		 CONFIG_DRM_PANIC_SCREEN "]");
+ 
+@@ -892,6 +897,10 @@
+ 		draw_panic_screen_kmsg(sb);
+ 		break;
+ 
++	case DRM_PANIC_TYPE_VELOCITY:
++		draw_panic_screen_velocity(sb);
++		break;
++
+ #if IS_ENABLED(CONFIG_DRM_PANIC_SCREEN_QR_CODE)
+ 	case DRM_PANIC_TYPE_QR:
+ 		draw_panic_screen_qr_code(sb);

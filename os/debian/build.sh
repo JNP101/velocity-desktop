@@ -6,11 +6,13 @@
 # trees in a user namespace (--mode=unshare; as root it uses root mode) and everything Debian-specific
 # (apt, dpkg-buildpackage, mksquashfs, grub-mkrescue) runs inside a Debian build environment.
 #
-#   os/debian/build.sh            # all of it: bootstrap, package, kernel, rootfs, iso
+#   os/debian/build.sh            # all of it: bootstrap, package, kernel, rootfs, recovery, iso
 #   os/debian/build.sh bootstrap  # the Debian build environment (WORK/env)
 #   os/debian/build.sh package    # the .debs (os/debian/pkg: wlroots0.19, velocity-shell-desktop) into WORK/data/repo
 #   os/debian/build.sh kernel     # Linux from kernel.org (os/debian/kernel) as a .deb into WORK/data/repo
 #   os/debian/build.sh rootfs     # the live system (os/debian/packages.list + os/debian/rootfs) into WORK/data/rootfs
+#   os/debian/build.sh recovery   # Velocity OS Recovery (os/debian/recovery) into WORK/data/recovery: the ISO's
+#                                 # /recovery, which velocityos-install puts on a partition of its own
 #   os/debian/build.sh iso        # the ISO and the .system update from the live system, into os/out/
 #   os/debian/build.sh shell      # a shell in the build environment
 #   os/debian/build.sh clean      # delete WORK (the downloads too)
@@ -198,10 +200,50 @@ rootfs() {
         "$SUITE" "$DATA/rootfs" "${M[@]}" "deb [trusted=yes] copy://$DATA/repo ./"
 }
 
+# ------------------------------------------------------------------ recovery
+# Velocity OS Recovery: Debian too, with the same kernel and desktop package, and only what Recovery needs
+# (os/debian/recovery/packages.list); the System's initramfs scripts (velocity.recovery=), boot splash,
+# quiet start and velocity-system come from os/debian/rootfs
+RECOVERY_SHARED="etc/initramfs-tools etc/os-release etc/plymouth/plymouthd.conf usr/sbin/velocity-system
+usr/lib/velocityos/velocity-failed-start usr/lib/systemd/system/emergency.service.d
+usr/lib/systemd/system/getty@.service.d usr/lib/systemd/system/rescue.service.d"
+recovery() {
+    bootstrap
+    ls "$DATA"/repo/velocity-shell-desktop_*.deb >/dev/null 2>&1 || package
+    [ -n "$(kernel_deb)" ] || kernel
+    export_src
+    local pkgs kpkg ver f hooks=()
+    kpkg="$(basename "$(kernel_deb)")"; kpkg="${kpkg%%_*}"
+    pkgs="$(sed 's/#.*//' "$ROOT/os/debian/recovery/packages.list" | sed "s/^linux-image-velocity\$/$kpkg/" | xargs | tr ' ' ',')"
+    ver="$(sed -n 's/^VERSION_ID=//p' "$ROOT/os/debian/rootfs/etc/os-release") ($(date +%Y.%m.%d).r$(git -C "$ROOT" rev-list --count HEAD))"
+    for f in $RECOVERY_SHARED; do
+        hooks+=(--customize-hook="mkdir -p \"\$1/$(dirname "$f")\"")
+        if [ -d "$SRC/os/debian/rootfs/$f" ]; then hooks+=(--customize-hook="mkdir -p \"\$1/$f\"" --customize-hook="sync-in $SRC/os/debian/rootfs/$f /$f")
+        else hooks+=(--customize-hook="copy-in $SRC/os/debian/rootfs/$f /$(dirname "$f")"); fi
+    done
+    remove "$DATA/recovery"
+    asroot mkdir "$DATA/recovery"
+    say "making Velocity OS Recovery"
+    mapfile -t M < <(mirrors)
+    "$MM" --mode="$MODE" --variant=important --keyring="$KEYRING" --components="${COMPONENTS// /,}" \
+        --aptopt='APT::Install-Recommends "false"' \
+        --include="$pkgs" \
+        "${hooks[@]}" \
+        --customize-hook="sync-in $SRC/os/debian/recovery/rootfs /" \
+        --customize-hook='mkdir -p "$1/usr/lib/velocityos"' \
+        --customize-hook="echo '$ver' > \"\$1/usr/lib/velocityos/version\"" \
+        --customize-hook="copy-in $SRC/os/debian/recovery/setup-recovery.sh /tmp" \
+        --customize-hook='chroot "$1" sh -c "find / -xdev \( -uid 1000 -o -gid 1000 \) ! -type l -exec chmod go-w {} + ; find / -xdev \( -uid 1000 -o -gid 1000 \) -exec chown -h root:root {} +"' \
+        --customize-hook='chroot "$1" /bin/sh /tmp/setup-recovery.sh' \
+        --customize-hook='rm -f "$1/tmp/setup-recovery.sh" "$1/etc/apt/sources.list"' \
+        "$SUITE" "$DATA/recovery" "${M[@]}" "deb [trusted=yes] copy://$DATA/repo ./"
+}
+
 # ------------------------------------------------------------------ iso
 iso() {
     bootstrap
     [ -x "$DATA/rootfs/usr/bin/apt-get" ] || rootfs
+    [ -x "$DATA/recovery/usr/bin/apt-get" ] || recovery
     [ -f "$SRC/os/debian/inside.sh" ] || export_src
     local name; name="velocityos-debian-$(date +%Y.%m.%d)-amd64.iso"
     inenv /src/os/debian/inside.sh iso "$name"
@@ -220,8 +262,9 @@ package) package ;;
 kernel) kernel ;;
 rootfs) rootfs ;;
 iso) iso ;;
-all) package; kernel; rootfs; iso ;;
+recovery) recovery ;;
+all) package; kernel; rootfs; recovery; iso ;;
 shell) bootstrap; inenv /bin/bash -l ;;
 clean) tools; remove "$ENV" "$DATA"; rm -rf "$SRC" "$WORK/tools"; say "cleaned $WORK" ;;
-*) die "unknown step: $1 (bootstrap, package, kernel, rootfs, iso, all, shell, clean)" ;;
+*) die "unknown step: $1 (bootstrap, package, kernel, rootfs, recovery, iso, all, shell, clean)" ;;
 esac

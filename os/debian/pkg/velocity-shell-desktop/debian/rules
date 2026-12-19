@@ -18,14 +18,15 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	scripts/install.sh --no-build --no-assets --dest $(DEST) --prefix /opt/velocityos
-	# the boot splash: the logo plus the spinner theme's images (copies: Plymouth's initramfs hook takes
-	# the theme's directory whole)
+	# the boot splash: the logo plus the spinner theme's prompt images, not its spinner (copies: Plymouth's
+	# initramfs hook takes the theme's directory whole)
 	install -d $(DEST)/usr/share/plymouth/themes/velocityos
 	install -m644 os/plymouth/velocityos/velocityos.plymouth os/plymouth/velocityos/watermark.png \
 		$(DEST)/usr/share/plymouth/themes/velocityos/
 	find /usr/share/plymouth/themes/spinner -maxdepth 1 -name '*.png' ! -name watermark.png \
+		! -name 'throbber-*' ! -name 'animation-*' \
 		-exec install -m644 -t $(DEST)/usr/share/plymouth/themes/velocityos {} +
-	test -f $(DEST)/usr/share/plymouth/themes/velocityos/throbber-0001.png
+	test -f $(DEST)/usr/share/plymouth/themes/velocityos/entry.png
 	install -Dm644 os/plymouth/greetd-plymouth.conf \
 		$(DEST)/usr/lib/systemd/system/greetd.service.d/velocityos-plymouth.conf
 	install -Dm644 os/plymouth/plymouth-quit-handoff.conf \

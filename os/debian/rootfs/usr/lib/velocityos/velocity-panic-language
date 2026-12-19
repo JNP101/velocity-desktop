@@ -1,0 +1,19 @@
+#!/bin/sh
+# The kernel's panic screen (drm.panic_screen=velocity, os/debian/kernel/panic) says what happened once more
+# in the system's language (/etc/default/locale: the installer's language) under the English: this tells it
+# which: at start-up (velocity-panic-language.service) and when the display drivers' module (drm) comes
+# later (/usr/lib/udev/rules.d/70-velocityos-panic.rules).
+# A drm.panic_lang= on the kernel's command line wins.
+P=/sys/module/drm/parameters/panic_lang
+[ -w "$P" ] || exit 0
+grep -q 'drm\.panic_lang=' /proc/cmdline 2>/dev/null && exit 0
+LANG=
+[ -r /etc/default/locale ] && . /etc/default/locale
+case "${LANG:-}" in
+    th*) l=th ;;
+    vi*) l=vi ;;
+    zh*) l=zh ;;
+    ja*) l=ja ;;
+    *) l=en ;;
+esac
+echo "$l" > "$P"

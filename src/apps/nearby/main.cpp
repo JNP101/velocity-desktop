@@ -539,8 +539,9 @@ void Nearby::buildSend(ui::Node& root, bool focused) {
     ui::Node& bar = L.box().absolute(0, 0).size(W.w, 52).hit("title");
     bar.onPaint([this, focused](const Rect& f) {
         std::string t = tr("Nearby");
-        float tw = ts().measure(Semibold, 14, t);
-        ts().draw(r(), Semibold, 14, f.cx() - tw / 2, f.y + 17, t, fg(focused ? 0.88f : 0.45f));
+        float x = titleX();
+        ts().draw(r(), Semibold, 14, f.x + x, f.y + 17, ts().ellipsize(Semibold, 14, t, f.w - x - 16),
+                  fg(focused ? 0.88f : 0.45f));
     });
     root.add(bar);
 

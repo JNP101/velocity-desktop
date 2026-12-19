@@ -384,6 +384,10 @@ bool isPicture(const std::string& path);   // by extension: jpg jpeg png webp bm
 // chosen local paths (empty when cancelled); false if there is no portal. mimeTypes: e.g. {"image/*"}.
 bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTypes, const std::string& folder,
                bool multiple, std::function<void(std::vector<std::string>)> done);
+// FileChooser.SaveFile: where to save, `name` suggested, in `folder` to begin with. `done` runs from pump() with
+// the chosen path ("" when cancelled); the chooser has asked about replacing a file there already.
+bool saveFile(const std::string& title, const std::string& name, const std::string& folder,
+              std::function<void(std::string)> done);
 
 // ------------------------------------------------------------ GSettings
 // Missing schemas/keys read as `def` and ignore writes (not every desktop

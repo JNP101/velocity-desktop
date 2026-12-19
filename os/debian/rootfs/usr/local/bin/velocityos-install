@@ -5,6 +5,10 @@
 #   sudo velocityos-install --machine --config -    for the Install Velocity OS app (velocity-installer): the
 #                                                 answers as KEY=value lines on stdin, progress on stdout
 #   velocityos-install --machine --dry-run --config FILE   checks the answers and pretends (nothing changes)
+#   velocityos-install --machine --setup-only DIR --config -   only "Setting up the system", on an installed
+#                                                 system put together at DIR (the System, Data, /etc and
+#                                                 /var's overlays): Recovery's Erase Velocity OS, after Data
+#                                                 is formatted again (DISK, FS, ENCRYPT aren't asked)
 #
 # The same answers and progress lines as the Arch edition's (os/archiso/.../velocityos-install), so the app
 # works with either. The installed system is made like a Chromebook's: the System is the live medium's
@@ -17,7 +21,10 @@
 #   1  velocity-efi       1 GiB   FAT32: GRUB (standalone), its menu, a kernel for each slot, grubenv
 #   2  velocity-system-a  6 GiB   the System (squashfs)
 #   3  velocity-system-b  6 GiB   the next System (empty until the first update)
-#   4  velocity-data      the rest: ext4 or Btrfs, in LUKS2 when encrypted (the passphrase asked at start)
+#   4  velocity-recovery  4 GiB   ext4: Velocity OS Recovery (os/debian/recovery: a system of its own, started
+#                                 with Ctrl held, from the boot menu, or after two starts that failed) and a
+#                                 copy of the System as it was installed, to reinstall it from
+#   5  velocity-data      the rest: ext4 or Btrfs, in LUKS2 when encrypted (the passphrase asked at start)
 #
 # The answers (--config):
 #   DISK=nvme0n1          the whole disk to erase
@@ -32,13 +39,14 @@
 #   ERROR <message>   DONE
 set -Eeuo pipefail
 
-MACHINE=0; DRY=0; CONFIG=""
+MACHINE=0; DRY=0; CONFIG=""; SETUP_ONLY=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --machine) MACHINE=1 ;;
         --dry-run) DRY=1 ;;
         --config) CONFIG="${2:?--config needs a file or -}"; shift ;;
-        -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
+        --setup-only) SETUP_ONLY="${2:?--setup-only needs a directory}"; shift ;;
+        -h|--help) sed -n '2,34p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -78,9 +86,11 @@ if [ "$DRY" = 0 ] && [ "$(id -u)" != 0 ]; then
     exec sudo "$0" "$@"
 fi
 SQUASH=/run/live/medium/live/filesystem.squashfs
-[ "$DRY" = 1 ] || [ -f "$SQUASH" ] || die "run this from the Velocity OS live medium"
+RECOVERY=/run/live/medium/recovery   # Recovery: vmlinuz, initrd.img, recovery.squashfs (os/debian/build.sh)
+[ "$DRY" = 1 ] || [ -n "$SETUP_ONLY" ] || [ -f "$SQUASH" ] || die "run this from the Velocity OS live medium"
 
 T=/mnt/velocityos
+[ -n "$SETUP_ONLY" ] && T="$SETUP_ONLY"
 UEFI=0; [ -d /sys/firmware/efi/efivars ] && UEFI=1
 [ -n "${VELOCITYOS_FAKE_UEFI:-}" ] && UEFI="$VELOCITYOS_FAKE_UEFI"   # tests (--dry-run)
 
@@ -115,21 +125,22 @@ check_disk() {
     local live; live="$(live_disk)"
     [ -n "$live" ] && [ "$DISK" = "$live" ] && die "/dev/$DISK is the disk Velocity OS is running from"
     local size; size=$(lsblk -bdno SIZE "/dev/$DISK")
-    [ "$size" -ge $((20 * 1024 * 1024 * 1024)) ] || die "/dev/$DISK is smaller than 20 GB"
+    [ "$size" -ge $((24 * 1000 * 1000 * 1000)) ] || die "/dev/$DISK is smaller than 24 GB"
 }
 
 check_answers() {
-    check_disk
+    [ -n "$SETUP_ONLY" ] || check_disk
     [[ "$HOST" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$ ]] || die "the computer's name can have letters, digits and -"
     [[ "$USERN" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] && [ "$USERN" != root ] || die "the account name can have lowercase letters, digits, - and _"
     [ -n "$PASS" ] || die "no password"
     case "$FULL" in *:*|*$'\n'*) die "the name can't have a colon" ;; esac
-    [ -n "$TZONE" ] && [ -f "/usr/share/zoneinfo/$TZONE" ] || die "no such time zone: $TZONE"
+    [ -n "$TZONE" ] && { [ -f "/usr/share/zoneinfo/$TZONE" ] || [ -f "$T/usr/share/zoneinfo/$TZONE" ]; } ||
+        die "no such time zone: $TZONE"
     case "$LANGUAGE" in en|th|vi|zh_CN|ja) ;; *) die "language: en, th, vi, zh_CN or ja" ;; esac
     [[ "$KEYBOARD" =~ ^[a-z0-9_+,-]+$ ]] || die "keyboard: xkb layouts, like us,th"
     case "$FS" in ext4|btrfs) ;; *) die "file system: ext4 or btrfs" ;; esac
     case "$SOFTWARE" in default|minimal|extended) ;; *) die "software: default, minimal or extended" ;; esac
-    [ "$UEFI" = 1 ] || die "Velocity OS needs a computer that starts with UEFI (BIOS isn't supported)"
+    [ "$UEFI" = 1 ] || [ -n "$SETUP_ONLY" ] || die "Velocity OS needs a computer that starts with UEFI (BIOS isn't supported)"
     if [ "$ENCRYPT" = 1 ]; then
         [ -n "$CRYPTPASS" ] || die "no passphrase for the encryption"
     fi
@@ -200,6 +211,7 @@ cleanup() {
     [ "$DRY" = 1 ] && return 0
     umount -R "$T" 2>/dev/null || true
     umount "$E" 2>/dev/null || true
+    umount /mnt/velocityos-recovery 2>/dev/null || true
     [ -e /dev/mapper/velocityos-data ] && cryptsetup close velocityos-data 2>/dev/null || true
 }
 inT() { arch-chroot "$T" env DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 "$@"; }
@@ -217,12 +229,12 @@ install_system() {
     swapoff -a 2>/dev/null || true
     cleanup
     logged wipefs -af "/dev/$DISK"
-    printf 'label: gpt\nsize=1GiB, type=uefi, name=velocity-efi\nsize=6GiB, type=linux, name=velocity-system-a\nsize=6GiB, type=linux, name=velocity-system-b\ntype=linux, name=velocity-data\n' |
+    printf 'label: gpt\nsize=1GiB, type=uefi, name=velocity-efi\nsize=6GiB, type=linux, name=velocity-system-a\nsize=6GiB, type=linux, name=velocity-system-b\nsize=4GiB, type=linux, name=velocity-recovery\ntype=linux, name=velocity-data\n' |
         logged sfdisk -q "/dev/$DISK"
     udevadm settle
     part() { lsblk -lnpo NAME "/dev/$DISK" | sed -n "$(($1 + 1))p"; }
-    local PEFI PA PB PDATA DATADEV
-    PEFI="$(part 1)"; PA="$(part 2)"; PB="$(part 3)"; PDATA="$(part 4)"
+    local PEFI PA PB PREC PDATA DATADEV
+    PEFI="$(part 1)"; PA="$(part 2)"; PB="$(part 3)"; PREC="$(part 4)"; PDATA="$(part 5)"
     [ -b "$PDATA" ] || die "the new partitions didn't appear"
     logged wipefs -aq "$PB"
     DATADEV="$PDATA"
@@ -234,6 +246,7 @@ install_system() {
     fi
     step 4 "Formatting"
     logged mkfs.fat -F 32 -n VELOCITY "$PEFI"
+    logged mkfs.ext4 -qF -L VelocityRecovery "$PREC"
     if [ "$FS" = btrfs ]; then logged mkfs.btrfs -f -L VelocityData "$DATADEV"
     else logged mkfs.ext4 -qF -L VelocityData "$DATADEV"; fi
 
@@ -245,6 +258,25 @@ install_system() {
         dd if="$SQUASH" of="$PA" bs=4M conv=fsync status=progress
     fi
     cmp -n "$size" "$SQUASH" "$PA" >/dev/null || die "the System on the disk differs from the medium's: a bad disk or medium?"
+    progress 60
+
+    # Recovery: its system, and the System as it is installed now (Reinstall Velocity OS's copy)
+    step 61 "Copying Recovery"
+    local R=/mnt/velocityos-recovery
+    mkdir -p "$R"
+    mount -t ext4 "$PREC" "$R"
+    if [ -f "$RECOVERY/recovery.squashfs" ]; then
+        logged cp "$RECOVERY/recovery.squashfs" "$R/recovery.squashfs"
+    else
+        say "this medium has no Recovery: the copy of Velocity OS is kept without it"
+    fi
+    mkdir -p "$R/system"
+    logged cp "$SQUASH" "$R/system/velocity.system"
+    progress 65
+    echo "$LANGUAGE" > "$R/language"
+    echo "$KEYBOARD" > "$R/keyboard"
+    sync
+    umount "$R"
     progress 66
 
     # the installed system as it will start: the System, Data on /data, /etc and /var's overlays
@@ -267,13 +299,33 @@ install_system() {
     local ver; ver="$(cat "$T/usr/lib/velocityos/version")"
     logged grub-editenv "$E/velocity/grubenv" set slot=a "ver_a=$ver" \
         "sys_a=$(blkid -s PARTUUID -o value "$PA")" "sys_b=$(blkid -s PARTUUID -o value "$PB")" \
-        "data=$(blkid -s PARTUUID -o value "$PDATA")"
+        "data=$(blkid -s PARTUUID -o value "$PDATA")" "lang=$LANGUAGE"
+    # Recovery's kernel and initramfs beside the Systems' (the boot menu starts it with velocity.recovery=)
+    if [ -f "$RECOVERY/recovery.squashfs" ] && [ -f "$RECOVERY/vmlinuz" ] && [ -f "$RECOVERY/initrd.img" ]; then
+        mkdir -p "$E/velocity/recovery"
+        logged cp "$RECOVERY/vmlinuz" "$RECOVERY/initrd.img" "$E/velocity/recovery/"
+        logged grub-editenv "$E/velocity/grubenv" set "recovery=$(blkid -s PARTUUID -o value "$PREC")"
+    fi
     # the firmware's own boot entry (some only start what they have an entry for)
     efibootmgr -q --create --disk "/dev/$DISK" --part 1 --label "Velocity OS" --loader '\EFI\velocityos\grubx64.efi' 2>/dev/null ||
         say "no boot entry in the firmware (it starts \EFI\BOOT\BOOTX64.EFI)"
     umount "$E"
     progress 70
 
+    setup_target
+    progress 90
+
+    step 98 "Finishing"
+    : > "$T/etc/machine-id"
+    sync
+    cleanup
+    trap - EXIT
+    progress 100
+}
+
+# "Setting up the system": the installed system at $T (as it will start) gets this computer's name, time
+# zone, language, keyboard, login screen and account (also Recovery's Erase Velocity OS: --setup-only)
+setup_target() {
     step 71 "Setting up the system"
     # the live medium's own settings go (the System keeps its packages: they do nothing without boot=live)
     rm -rf "$T/etc/live" "$T/etc/polkit-1/rules.d/49-velocityos-live.rules" "$T/etc/sudoers.d/live"
@@ -326,24 +378,17 @@ EOT
     if [ "$SOFTWARE" = extended ] || [ "$DRIVERS" = 1 ] || [ "$CODECS" = 1 ]; then
         say "the System can't take extra packages: apps come from Flatpak (Flathub), and drivers and codecs with the System"
     fi
-    progress 90
-
-    step 98 "Finishing"
-    : > "$T/etc/machine-id"
-    sync
-    cleanup
-    trap - EXIT
-    progress 100
 }
 
 # ---------------------------------------------------------------- --dry-run: the same steps, nothing done
 pretend() {
     local i
-    step 1 "Preparing the disk"; echo "LOG \$ sfdisk /dev/$DISK: velocity-efi, velocity-system-a, velocity-system-b, velocity-data"; sleep 0.6
-    [ "$ENCRYPT" = 1 ] && { step 3 "Encrypting the disk"; echo "LOG \$ cryptsetup luksFormat --type luks2 /dev/${DISK}4"; sleep 0.6; }
-    step 4 "Formatting"; echo "LOG \$ mkfs.fat /dev/${DISK}1; mkfs.$FS /dev/${DISK}4"; sleep 0.4
+    step 1 "Preparing the disk"; echo "LOG \$ sfdisk /dev/$DISK: velocity-efi, velocity-system-a, velocity-system-b, velocity-recovery, velocity-data"; sleep 0.6
+    [ "$ENCRYPT" = 1 ] && { step 3 "Encrypting the disk"; echo "LOG \$ cryptsetup luksFormat --type luks2 /dev/${DISK}5"; sleep 0.6; }
+    step 4 "Formatting"; echo "LOG \$ mkfs.fat /dev/${DISK}1; mkfs.ext4 /dev/${DISK}4; mkfs.$FS /dev/${DISK}5"; sleep 0.4
     step 5 "Copying the system"; echo "LOG \$ dd if=/run/live/medium/live/filesystem.squashfs of=/dev/${DISK}2"
-    for ((i = 1; i <= 50; i++)); do echo "PROGRESS $(( 5 + 60 * i / 50 ))"; sleep 0.05; done
+    for ((i = 1; i <= 50; i++)); do echo "PROGRESS $(( 5 + 55 * i / 50 ))"; sleep 0.05; done
+    step 61 "Copying Recovery"; echo "LOG \$ cp recovery.squashfs filesystem.squashfs /dev/${DISK}4"; sleep 0.6
     step 67 "Installing the boot loader"; echo "LOG \$ velocity-system install-boot"; sleep 0.6
     step 71 "Setting up the system"; echo "LOG \$ useradd -m -c '$FULL' $USERN; timezone $TZONE; keyboard $KEYBOARD"; sleep 0.8
     step 98 "Finishing"; sleep 0.3
@@ -358,5 +403,12 @@ elif [ "$MACHINE" = 1 ]; then
 else
     interview
 fi
-if [ "$DRY" = 1 ]; then pretend; else install_system; fi
+if [ "$DRY" = 1 ]; then pretend
+elif [ -n "$SETUP_ONLY" ]; then
+    [ -d "$T/etc" ] && [ -d "$T/home" ] || die "$T isn't an installed Velocity OS"
+    setup_target
+    : > "$T/etc/machine-id"
+    sync
+    progress 100
+else install_system; fi
 if [ "$MACHINE" = 1 ]; then echo DONE; else say "Done. Remove the installation medium and restart: sudo reboot"; fi

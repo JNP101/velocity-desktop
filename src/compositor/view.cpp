@@ -92,6 +92,7 @@ void View::setMaximized(bool on, bool animate) {
         setContent({u.x, u.y + titleH(), u.width, u.height - titleH()});
     } else if (restore.width > 0) setContent(restore);
     if (ftl) wlr_foreign_toplevel_handle_v1_set_maximized(ftl, on);
+    if (was != on) s->tilingSoon();   // zoomed: out of the tiles; back: into one
     if (was != on && animate) s->animZoom(this, before, {x, y, requested.width, requested.height + titleH()});
 }
 
@@ -113,6 +114,7 @@ void View::setFullscreen(bool on, bool animate) {
     sync();
     if (ftl) wlr_foreign_toplevel_handle_v1_set_fullscreen(ftl, on);
     if (!on) s->fullBarForget(this);
+    if (was != on) s->tilingSoon();
     if (was != on && animate) s->animFullscreen(this, before, {x, y, requested.width, requested.height + titleH()}, on);
 }
 
@@ -126,6 +128,7 @@ void View::setMinimized(bool on) {
     wlr_scene_node_set_enabled(&tree->node, !on && mapped && onSpace());
     if (!on) s->animMinimize(this, false);
     if (ftl) wlr_foreign_toplevel_handle_v1_set_minimized(ftl, on);
+    s->tilingSoon();
     if (on && s->focused == this) {
         setActivated(false);
         s->focused = nullptr;
@@ -248,6 +251,7 @@ void View::onMap() {
             restore = {u.x + (u.width - w) / 2, u.y + (u.height - h) / 3 + titleH(), w, h};
         }
     }
+    if (first) s->tilingPlace(this);   // (into its tile before it is shown)
     s->focusView(this);
     s->overviewMapped(this);
     s->animOpen(this);
@@ -263,6 +267,7 @@ void View::onUnmap() {
     s->animClose(this);   // a snapshot before the tree goes
     s->captureUnmapped(this);
     s->lineupForget(this);
+    s->tilingForget(this);
     mapped = false;
     wlr_scene_node_set_enabled(&tree->node, false);
     if (s->grabView == this) {
@@ -599,9 +604,13 @@ static void configureUnmapped(View* v) {
     wlr_xdg_toplevel_set_maximized(v->xdg, max);
     wlr_xdg_toplevel_set_tiled(v->xdg, max ? WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT
                                            : WLR_EDGE_NONE);
+    wlr_box tile{};
     if (full) wlr_xdg_toplevel_set_size(v->xdg, o->full.width, o->full.height);
     else if (max) wlr_xdg_toplevel_set_size(v->xdg, o->usable.width, o->usable.height - v->titleH());
-    else wlr_xdg_toplevel_set_size(v->xdg, 0, 0);
+    else if (v->s->tilingPlan(v, &tile)) {   // tiling: the size of the tile it will get
+        wlr_xdg_toplevel_set_tiled(v->xdg, WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT);
+        wlr_xdg_toplevel_set_size(v->xdg, tile.width, tile.height - v->titleH());
+    } else wlr_xdg_toplevel_set_size(v->xdg, 0, 0);
 }
 
 static void newXdgToplevel(Server* s, wlr_xdg_toplevel* t) {

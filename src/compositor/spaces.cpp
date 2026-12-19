@@ -230,6 +230,7 @@ void Server::showSpace() {
     }
     pointerRefocusSoon();
     lineupSoon();   // (another desktop: its own app in front)
+    tilingSoon();   // (and its own tiles)
 }
 
 // ================================================================== the capsule

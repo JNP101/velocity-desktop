@@ -293,8 +293,10 @@ void pickResponse(GDBusConnection* c, const gchar*, const gchar*, const gchar*, 
 }
 } // namespace
 
-bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTypes, const std::string& folder,
-               bool multiple, std::function<void(std::vector<std::string>)> done) {
+// FileChooser.OpenFile / SaveFile: the request (its options from `fill`), the answer from pump()
+static bool fileChooser(const char* method, const std::string& title,
+                        const std::function<void(GVariantBuilder&)>& fill,
+                        std::function<void(std::vector<std::string>)> done) {
     GDBusConnection* c = sesbus();
     if (!c) return false;
     // the Response signal comes on a path made from our bus name and a token: subscribe first
@@ -313,21 +315,10 @@ bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTyp
     g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
     g_variant_builder_add(&opts, "{sv}", "handle_token", g_variant_new_string(token.c_str()));
     g_variant_builder_add(&opts, "{sv}", "modal", g_variant_new_boolean(TRUE));
-    g_variant_builder_add(&opts, "{sv}", "multiple", g_variant_new_boolean(multiple));
-    if (!mimeTypes.empty()) {
-        GVariantBuilder pats;
-        g_variant_builder_init(&pats, G_VARIANT_TYPE("a(us)"));
-        for (auto& m : mimeTypes) g_variant_builder_add(&pats, "(us)", 1u, m.c_str());
-        GVariantBuilder filters;
-        g_variant_builder_init(&filters, G_VARIANT_TYPE("a(sa(us))"));
-        g_variant_builder_add(&filters, "(s@a(us))", "Pictures", g_variant_builder_end(&pats));
-        g_variant_builder_add(&opts, "{sv}", "filters", g_variant_builder_end(&filters));
-    }
-    if (!folder.empty())
-        g_variant_builder_add(&opts, "{sv}", "current_folder", g_variant_new_bytestring(folder.c_str()));
+    fill(opts);
     GError* e = nullptr;
     GVariant* r = g_dbus_connection_call_sync(c, "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
-                                              "org.freedesktop.portal.FileChooser", "OpenFile",
+                                              "org.freedesktop.portal.FileChooser", method,
                                               g_variant_new("(ss@a{sv})", "", title.c_str(),
                                                             g_variant_builder_end(&opts)),
                                               G_VARIANT_TYPE("(o)"), G_DBUS_CALL_FLAGS_NONE, 10000, nullptr, &e);
@@ -340,6 +331,35 @@ bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTyp
     }
     g_variant_unref(r);
     return true;
+}
+
+bool pickFiles(const std::string& title, const std::vector<std::string>& mimeTypes, const std::string& folder,
+               bool multiple, std::function<void(std::vector<std::string>)> done) {
+    return fileChooser("OpenFile", title, [&](GVariantBuilder& opts) {
+        g_variant_builder_add(&opts, "{sv}", "multiple", g_variant_new_boolean(multiple));
+        if (!mimeTypes.empty()) {
+            GVariantBuilder pats;
+            g_variant_builder_init(&pats, G_VARIANT_TYPE("a(us)"));
+            for (auto& m : mimeTypes) g_variant_builder_add(&pats, "(us)", 1u, m.c_str());
+            GVariantBuilder filters;
+            g_variant_builder_init(&filters, G_VARIANT_TYPE("a(sa(us))"));
+            g_variant_builder_add(&filters, "(s@a(us))", "Pictures", g_variant_builder_end(&pats));
+            g_variant_builder_add(&opts, "{sv}", "filters", g_variant_builder_end(&filters));
+        }
+        if (!folder.empty())
+            g_variant_builder_add(&opts, "{sv}", "current_folder", g_variant_new_bytestring(folder.c_str()));
+    }, std::move(done));
+}
+
+bool saveFile(const std::string& title, const std::string& name, const std::string& folder,
+              std::function<void(std::string)> done) {
+    return fileChooser("SaveFile", title, [&](GVariantBuilder& opts) {
+        if (!name.empty()) g_variant_builder_add(&opts, "{sv}", "current_name", g_variant_new_string(name.c_str()));
+        if (!folder.empty())
+            g_variant_builder_add(&opts, "{sv}", "current_folder", g_variant_new_bytestring(folder.c_str()));
+    }, [done = std::move(done)](std::vector<std::string> paths) {
+        if (done) done(paths.empty() ? std::string() : paths.front());
+    });
 }
 
 // ============================================================== refresh

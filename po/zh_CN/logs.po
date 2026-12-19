@@ -1,0 +1,103 @@
+# Velocity OS: zh_CN (logs). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Logs"
+msgstr "日志"
+
+msgid "Emergency"
+msgstr "紧急"
+
+msgid "Alert"
+msgstr "警报"
+
+msgid "Notice"
+msgstr "注意"
+
+msgid "Debug"
+msgstr "调试"
+
+msgid "“%1” couldn't be saved."
+msgstr "无法存储“%1”。"
+
+msgid "Logs %1"
+msgstr "日志 %1"
+
+msgid "Save Messages As"
+msgstr "将消息存储为"
+
+msgid "Where to save the messages shown:"
+msgstr "将显示的消息存储到："
+
+msgid "All Messages"
+msgstr "所有消息"
+
+msgid "Errors and Warnings"
+msgstr "错误和警告"
+
+msgid "System Services"
+msgstr "系统服务"
+
+msgid "Velocity OS"
+msgstr "Velocity OS"
+
+msgid "My Apps"
+msgstr "我的应用"
+
+msgid "Messages"
+msgstr "消息"
+
+msgid "Starts"
+msgstr "启动"
+
+msgid "This Start"
+msgstr "本次启动"
+
+msgid "The Last Start"
+msgstr "最近一次启动"
+
+msgid "The Start Before"
+msgstr "上次启动"
+
+msgid "Reading the journal…"
+msgstr "正在读取日志…"
+
+msgid "%1 message"
+msgstr "%1 条消息"
+
+msgid "%1 messages"
+msgstr "%1 条消息"
+
+msgid "%1 new"
+msgstr "%1 条新消息"
+
+msgid "Process"
+msgstr "进程"
+
+msgid "Message"
+msgstr "消息"
+
+msgid "There's no system journal here (journalctl wasn't found)."
+msgstr "这里没有系统日志（未找到 journalctl）。"
+
+msgid "No messages from the start before: the journal may be kept only until the computer restarts."
+msgstr "没有上次启动的消息：日志可能只保留到电脑重新启动。"
+
+msgid "No messages."
+msgstr "没有消息。"
+
+msgid "PID %1"
+msgstr "PID %1"
+
+msgid "Only your own messages are shown. Members of the “adm” or “systemd-journal” group see the whole system's."
+msgstr "只显示你自己的消息。“adm”或“systemd-journal”组的成员可以看到整个系统的消息。"
+
+msgid "Save Messages As…"
+msgstr "将消息存储为…"
+
+msgid "Live Updates"
+msgstr "实时更新"
+
+msgid "Show Debug Messages"
+msgstr "显示调试消息"

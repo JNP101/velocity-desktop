@@ -1,0 +1,103 @@
+# Velocity OS: ja (logs). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Logs"
+msgstr "ログ"
+
+msgid "Emergency"
+msgstr "緊急"
+
+msgid "Alert"
+msgstr "アラート"
+
+msgid "Notice"
+msgstr "通知"
+
+msgid "Debug"
+msgstr "デバッグ"
+
+msgid "“%1” couldn't be saved."
+msgstr "“%1”を保存できませんでした。"
+
+msgid "Logs %1"
+msgstr "ログ %1"
+
+msgid "Save Messages As"
+msgstr "メッセージを別名で保存"
+
+msgid "Where to save the messages shown:"
+msgstr "表示中のメッセージの保存先："
+
+msgid "All Messages"
+msgstr "すべてのメッセージ"
+
+msgid "Errors and Warnings"
+msgstr "エラーと警告"
+
+msgid "System Services"
+msgstr "システムサービス"
+
+msgid "Velocity OS"
+msgstr "Velocity OS"
+
+msgid "My Apps"
+msgstr "自分のアプリ"
+
+msgid "Messages"
+msgstr "メッセージ"
+
+msgid "Starts"
+msgstr "起動"
+
+msgid "This Start"
+msgstr "今回の起動"
+
+msgid "The Last Start"
+msgstr "前回の起動"
+
+msgid "The Start Before"
+msgstr "前回の起動"
+
+msgid "Reading the journal…"
+msgstr "ジャーナルを読み込み中…"
+
+msgid "%1 message"
+msgstr "%1件のメッセージ"
+
+msgid "%1 messages"
+msgstr "%1件のメッセージ"
+
+msgid "%1 new"
+msgstr "新着 %1件"
+
+msgid "Process"
+msgstr "プロセス"
+
+msgid "Message"
+msgstr "メッセージ"
+
+msgid "There's no system journal here (journalctl wasn't found)."
+msgstr "システムジャーナルがありません（journalctl が見つかりません）。"
+
+msgid "No messages from the start before: the journal may be kept only until the computer restarts."
+msgstr "前回の起動のメッセージはありません。ジャーナルは再起動までしか保存されない場合があります。"
+
+msgid "No messages."
+msgstr "メッセージはありません。"
+
+msgid "PID %1"
+msgstr "PID %1"
+
+msgid "Only your own messages are shown. Members of the “adm” or “systemd-journal” group see the whole system's."
+msgstr "自分のメッセージだけを表示しています。“adm” または “systemd-journal” グループのメンバーはシステム全体のメッセージを見られます。"
+
+msgid "Save Messages As…"
+msgstr "メッセージを別名で保存…"
+
+msgid "Live Updates"
+msgstr "ライブ更新"
+
+msgid "Show Debug Messages"
+msgstr "デバッグメッセージを表示"

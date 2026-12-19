@@ -1,0 +1,103 @@
+# Velocity OS: vi (logs). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Logs"
+msgstr "Nhật ký"
+
+msgid "Emergency"
+msgstr "Khẩn cấp"
+
+msgid "Alert"
+msgstr "Báo động"
+
+msgid "Notice"
+msgstr "Lưu ý"
+
+msgid "Debug"
+msgstr "Gỡ lỗi"
+
+msgid "“%1” couldn't be saved."
+msgstr "Không thể lưu “%1”."
+
+msgid "Logs %1"
+msgstr "Nhật ký %1"
+
+msgid "Save Messages As"
+msgstr "Lưu thông báo thành"
+
+msgid "Where to save the messages shown:"
+msgstr "Lưu các thông báo đang hiện vào đâu:"
+
+msgid "All Messages"
+msgstr "Tất cả thông báo"
+
+msgid "Errors and Warnings"
+msgstr "Lỗi và cảnh báo"
+
+msgid "System Services"
+msgstr "Dịch vụ hệ thống"
+
+msgid "Velocity OS"
+msgstr "Velocity OS"
+
+msgid "My Apps"
+msgstr "Ứng dụng của tôi"
+
+msgid "Messages"
+msgstr "Thông báo"
+
+msgid "Starts"
+msgstr "Các lần khởi động"
+
+msgid "This Start"
+msgstr "Lần khởi động này"
+
+msgid "The Last Start"
+msgstr "Lần khởi động gần nhất"
+
+msgid "The Start Before"
+msgstr "Lần khởi động trước"
+
+msgid "Reading the journal…"
+msgstr "Đang đọc nhật ký…"
+
+msgid "%1 message"
+msgstr "%1 thông báo"
+
+msgid "%1 messages"
+msgstr "%1 thông báo"
+
+msgid "%1 new"
+msgstr "%1 mới"
+
+msgid "Process"
+msgstr "Tiến trình"
+
+msgid "Message"
+msgstr "Thông báo"
+
+msgid "There's no system journal here (journalctl wasn't found)."
+msgstr "Không có nhật ký hệ thống ở đây (không tìm thấy journalctl)."
+
+msgid "No messages from the start before: the journal may be kept only until the computer restarts."
+msgstr "Không có thông báo từ lần khởi động trước: nhật ký có thể chỉ được giữ đến khi máy khởi động lại."
+
+msgid "No messages."
+msgstr "Không có thông báo."
+
+msgid "PID %1"
+msgstr "PID %1"
+
+msgid "Only your own messages are shown. Members of the “adm” or “systemd-journal” group see the whole system's."
+msgstr "Chỉ hiện thông báo của riêng bạn. Thành viên nhóm “adm” hoặc “systemd-journal” xem được của toàn hệ thống."
+
+msgid "Save Messages As…"
+msgstr "Lưu thông báo thành…"
+
+msgid "Live Updates"
+msgstr "Cập nhật trực tiếp"
+
+msgid "Show Debug Messages"
+msgstr "Hiện thông báo gỡ lỗi"

@@ -1,0 +1,280 @@
+# Velocity OS: ja (recovery). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Startup Disk…"
+msgstr "起動ディスク…"
+
+msgid "Startup Disk"
+msgstr "起動ディスク"
+
+msgid "Velocity OS Recovery"
+msgstr "Velocity OS 復旧"
+
+msgid "Something went wrong."
+msgstr "問題が起きました。"
+
+msgid "Reinstall Velocity OS"
+msgstr "Velocity OSを再インストール"
+
+msgid "Go Back to the Previous Version"
+msgstr "以前のバージョンに戻す"
+
+msgid "Erase Velocity OS"
+msgstr "Velocity OSを消去"
+
+msgid "Checking the copy of Velocity OS"
+msgstr "Velocity OSのコピーを確認中"
+
+msgid "Writing Velocity OS"
+msgstr "Velocity OSを書き込み中"
+
+msgid "Checking what was written"
+msgstr "書き込んだ内容を確認中"
+
+msgid "Reading this computer's settings"
+msgstr "このコンピュータの設定を読み込み中"
+
+msgid "Erasing Velocity OS"
+msgstr "Velocity OSを消去中"
+
+msgid "Velocity OS isn't installed on this computer"
+msgstr "このコンピュータにはVelocity OSがインストールされていません"
+
+msgid "the EFI system partition can't be mounted"
+msgstr "EFIシステムパーティションをマウントできません"
+
+msgid "Data is locked"
+msgstr "データはロックされています"
+
+msgid "Data can't be mounted (Disk Utility's First Aid may repair it)"
+msgstr "データをマウントできません(ディスクユーティリティのFirst Aidで修復できる場合があります)"
+
+msgid "the System that starts isn't there"
+msgstr "起動するシステムが見つかりません"
+
+msgid "the System can't be read: reinstall Velocity OS"
+msgstr "システムを読み込めません。Velocity OSを再インストールしてください"
+
+msgid "there's no copy of Velocity OS here to reinstall"
+msgstr "再インストールに使うVelocity OSのコピーがありません"
+
+msgid "not a Velocity OS System file"
+msgstr "Velocity OSのシステムファイルではありません"
+
+msgid "the System's partition isn't there"
+msgstr "システムのパーティションが見つかりません"
+
+msgid "this Velocity OS is bigger than its partition"
+msgstr "このVelocity OSはパーティションより大きいです"
+
+msgid "writing Velocity OS failed"
+msgstr "Velocity OSの書き込みに失敗しました"
+
+msgid "what was written differs from the copy: a bad disk?"
+msgstr "書き込んだ内容がコピーと一致しません。ディスクの不良かもしれません"
+
+msgid "the boot loader couldn't be installed"
+msgstr "ブートローダをインストールできませんでした"
+
+msgid "there's no other version of Velocity OS"
+msgstr "ほかのバージョンのVelocity OSはありません"
+
+msgid "the password couldn't be changed"
+msgstr "パスワードを変更できませんでした"
+
+msgid "Data is in use"
+msgstr "データは使用中です"
+
+msgid "the disk couldn't be encrypted"
+msgstr "ディスクを暗号化できませんでした"
+
+msgid "Data couldn't be formatted"
+msgstr "データをフォーマットできませんでした"
+
+msgid "Velocity OS couldn't be set up again"
+msgstr "Velocity OSをもう一度設定できませんでした"
+
+msgid "wrong passphrase"
+msgstr "パスフレーズが違います"
+
+msgid "Recovery's helper couldn't be started."
+msgstr "復旧のヘルパーを起動できませんでした。"
+
+msgid "Recovery's helper stopped."
+msgstr "復旧のヘルパーが停止しました。"
+
+msgid "The accounts couldn't be read"
+msgstr "アカウントを読み込めませんでした"
+
+msgid "Velocity OS's data couldn't be opened"
+msgstr "Velocity OSのデータを開けませんでした"
+
+msgid "Velocity OS isn't installed on this computer. Disk Utility and Terminal can still be used."
+msgstr "このコンピュータにはVelocity OSがインストールされていません。ディスクユーティリティとターミナルは使用できます。"
+
+msgid "Velocity OS couldn't start. Logs shows what went wrong; going back to the previous version or reinstalling Velocity OS keeps your files."
+msgstr "Velocity OSを起動できませんでした。何が起きたかは「ログ」で確認できます。以前のバージョンに戻したり、Velocity OSを再インストールしたりしても、ファイルはそのまま残ります。"
+
+msgid "Recovery"
+msgstr "復旧"
+
+msgid "Choose what to do, then click Continue."
+msgstr "実行する項目を選んで、「続ける」をクリックしてください。"
+
+msgid "There's no copy of Velocity OS here to reinstall."
+msgstr "再インストールに使うVelocity OSのコピーがありません。"
+
+msgid "Write a fresh copy of Velocity OS %1. Your files, accounts and settings stay."
+msgstr "Velocity OS %1の新しいコピーを書き込みます。ファイル、アカウント、設定はそのまま残ります。"
+
+msgid "There's no other version of Velocity OS on this computer."
+msgstr "このコンピュータにはほかのバージョンのVelocity OSがありません。"
+
+msgid "Start Velocity OS %1, the version before the last update."
+msgstr "前回のアップデートより前のバージョン、Velocity OS %1を起動します。"
+
+msgid "Repair a disk, or erase it."
+msgstr "ディスクを修復または消去します。"
+
+msgid "Type commands, as the administrator."
+msgstr "管理者としてコマンドを入力します。"
+
+msgid "Read what Velocity OS said when it last started."
+msgstr "前回の起動時にVelocity OSが記録した内容を読みます。"
+
+msgid "Choose a new password for an account."
+msgstr "アカウントの新しいパスワードを設定します。"
+
+msgid "Choose the version that starts, or start in debug mode."
+msgstr "起動するバージョンを選ぶか、デバッグモードで起動します。"
+
+msgid "Delete every account, file and setting, and set Velocity OS up again."
+msgstr "すべてのアカウント、ファイル、設定を削除して、Velocity OSをもう一度設定します。"
+
+msgid "On “%1” (%2)"
+msgstr "“%1”(%2)"
+
+msgid "Velocity OS %1 is written to this computer's System. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1をこのコンピュータのシステムに書き込みます。ファイル、アカウント、設定、アプリはそのまま残ります。"
+
+msgid "Velocity OS %1 is written over Velocity OS %2, the version that starts now. Your files, accounts, settings and apps stay as they are."
+msgstr "現在起動に使われているVelocity OS %2に、Velocity OS %1を上書きします。ファイル、アカウント、設定、アプリはそのまま残ります。"
+
+msgid "This takes a few minutes. Keep the computer plugged in."
+msgstr "数分かかります。コンピュータを電源につないだままにしてください。"
+
+msgid "Don't turn the computer off."
+msgstr "コンピュータの電源を切らないでください。"
+
+msgid "Choose the version of Velocity OS this computer starts."
+msgstr "このコンピュータが起動するVelocity OSのバージョンを選んでください。"
+
+msgid "System %1"
+msgstr "システム %1"
+
+msgid "Starts now"
+msgstr "現在の起動"
+
+msgid "Start in debug mode"
+msgstr "デバッグモードで起動"
+
+msgid "Every start shows what the kernel and the services say, with no splash, until this is turned off."
+msgstr "このオプションをオフにするまで、起動のたびにスプラッシュを表示せず、カーネルとサービスのメッセージを表示します。"
+
+msgid "Unlock Velocity OS's Data"
+msgstr "Velocity OSのデータのロックを解除"
+
+msgid "Velocity OS's files are encrypted. Enter the passphrase chosen when it was installed."
+msgstr "Velocity OSのファイルは暗号化されています。インストール時に設定したパスフレーズを入力してください。"
+
+msgid "Choose the account, then its new password. Its files stay as they are."
+msgstr "アカウントを選んでから、新しいパスワードを設定してください。ファイルはそのまま残ります。"
+
+msgid "Velocity OS has no accounts."
+msgstr "Velocity OSにはアカウントがありません。"
+
+msgid "New password:"
+msgstr "新しいパスワード:"
+
+msgid "Verify:"
+msgstr "確認:"
+
+msgid "Go back to Velocity OS %1?"
+msgstr "Velocity OS %1に戻しますか?"
+
+msgid "It starts from now on. The version that starts now stays on the disk: Startup Disk can choose it again."
+msgstr "今後はそのバージョンで起動します。現在のバージョンはディスクに残るので、「起動ディスク」でもう一度選べます。"
+
+msgid "Erase Velocity OS?"
+msgstr "Velocity OSを消去しますか?"
+
+msgid "Every account, file, app and setting on this computer is deleted, then Velocity OS is set up again. This can't be undone."
+msgstr "このコンピュータのすべてのアカウント、ファイル、アプリ、設定が削除され、Velocity OSがもう一度設定されます。この操作は取り消せません。"
+
+msgid "The account name can have lowercase letters, digits, - and _."
+msgstr "アカウント名には英小文字、数字、-、_ だけが使えます。"
+
+msgid "Velocity OS starts again with one account: choose it. The language, keyboard and time zone stay."
+msgstr "Velocity OSはアカウントを1つだけ持つ状態から始まります。そのアカウントをここで設定してください。言語、キーボード、時間帯はそのままです。"
+
+msgid "Full name:"
+msgstr "フルネーム:"
+
+msgid "Account name:"
+msgstr "アカウント名:"
+
+msgid "Encryption passphrase:"
+msgstr "暗号化パスフレーズ:"
+
+msgid "Your files were encrypted: the erased disk is encrypted again, with a new passphrase."
+msgstr "ファイルは暗号化されていました。消去したディスクは新しいパスフレーズでもう一度暗号化されます。"
+
+msgid "Optional"
+msgstr "省略可"
+
+msgid "Velocity OS %1 starts from now on"
+msgstr "今後はVelocity OS %1で起動します"
+
+msgid "The version couldn't be changed"
+msgstr "バージョンを変更できませんでした"
+
+msgid "Restart the computer to use it."
+msgstr "コンピュータを再起動すると使えます。"
+
+msgid "Reinstalling Velocity OS"
+msgstr "Velocity OSを再インストール中"
+
+msgid "Velocity OS is reinstalled"
+msgstr "Velocity OSを再インストールしました"
+
+msgid "Velocity OS couldn't be reinstalled"
+msgstr "Velocity OSを再インストールできませんでした"
+
+msgid "Velocity OS %1 starts when the computer restarts. Your files and accounts are there as before."
+msgstr "コンピュータを再起動するとVelocity OS %1が起動します。ファイルとアカウントは以前のままです。"
+
+msgid "The startup disk couldn't be changed"
+msgstr "起動ディスクを変更できませんでした"
+
+msgid "That passphrase isn't right."
+msgstr "パスフレーズが違います。"
+
+msgid "The password is changed"
+msgstr "パスワードを変更しました"
+
+msgid "The password couldn't be changed"
+msgstr "パスワードを変更できませんでした"
+
+msgid "“%1” logs in with the new password from now on."
+msgstr "今後“%1”は新しいパスワードでログインします。"
+
+msgid "Velocity OS is erased"
+msgstr "Velocity OSを消去しました"
+
+msgid "Velocity OS couldn't be erased"
+msgstr "Velocity OSを消去できませんでした"
+
+msgid "Restart the computer, then log in as “%1”: the Setup Assistant opens."
+msgstr "コンピュータを再起動して“%1”でログインすると、設定アシスタントが開きます。"

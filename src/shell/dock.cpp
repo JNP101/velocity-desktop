@@ -45,6 +45,7 @@ Color menuInk() { return isDark() ? Color::white(0.92f) : Color::black(0.85f); }
 
 // ================================================================== dock
 void Shell::drawDock() {
+    if (recovery_) return;   // (Recovery has no Dock)
     auto& L = *layout_;
     // a new size: the icons grow or shrink to it over a moment (not while a divider is dragged: that follows the hand)
     {

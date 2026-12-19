@@ -522,9 +522,11 @@ void Player::build(ui::Node& root, bool focused) {
             ui::Node& tt = L.box().absolute(0, 0).size(mainW, 44);
             tt.onPaint([this, &R, t](const Rect& f) {
                 R.rectGradient(f, kWinR, Color::black(0.55f), Color::black(0));
-                std::string s = ts().ellipsize(Medium, 13, t, f.w - 200);
-                float tw = ts().measure(Medium, 13, s);
-                ts().draw(R, Medium, 13, f.cx() - tw / 2, f.y + 12, s, Color::white(0.9f));
+                // after the traffic lights, level with them
+                float x = titleX();
+                std::string s = ts().ellipsize(Medium, 13, t, f.w - x - 16);
+                ts().draw(R, Medium, 13, f.x + x, std::round(f.y + 26 - ts().lineHeight(Medium, 13) / 2), s,
+                          Color::white(0.9f));
             });
             root.add(tt);
         }

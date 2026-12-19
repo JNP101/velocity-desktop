@@ -115,6 +115,13 @@ touched. See [Screenshots](#screenshots-1) under Development.
   and works as a calculator. The search field, mode buttons and results are one fluid glass shape that
   buds and drips as it changes.
 - **Mission Control** (F3 or Ctrl+Up). Every window laid out without overlap, on each screen.
+- **Tiling, for the whole system** (experimental: System Settings ▸ General ▸ Experimental Features, or
+  Ctrl+Super+T). Every window on every screen and desktop gets a tile of the screen, side by side: the main
+  one on the left, the others shared on the right. New windows join, closed ones leave room, and the rest
+  glide to their places. Drag a window onto another to swap them, drag the edge between the main window
+  and the others to share the screen differently, Super+Return makes a window the main one, Super+← / →
+  swap it with the one beside it, Super+Shift+F floats it. Dialogs, windows of one size and windows
+  that can't be as small as their tile stay over the tiles; turned off, every window goes back where it was.
 - **Glass, your way** (System Settings ▸ Appearance). Four looks for every glass surface at once (the
   menu bar, the Dock, menus, sidebars, controls): Clear, Standard, Realistic (a thick lens, colour
   fringes, bright edges) and Frosted, each previewed as a lens over a little scene. Opacity, a tint of
@@ -200,6 +207,8 @@ Each app is its own process, drawn by libsphere's `App` class, and talks to the 
 | **Package Installer** | `velocity-packages` | Opens `.deb` files (from Files, the Dock's Downloads stack, a browser, or dropped on its window) on Debian-based systems: the app's own name and icon from inside the package, its version, description, size and maintainer, whether it (or another version) is installed, and what else apt would install with it (`apt-get -s`, run as you). Install, Upgrade, Reinstall, Downgrade and Remove run `apt-get` through pkexec, with its progress in a bar and its own words under Details if it fails; Open starts the app it installed. A package for another architecture, or one whose dependencies can't be met, says so before anything runs. `VELOCITY_FAKE_APT=1` (or `fail`, `installed`, `older`, `unmet`) for testing: nothing then runs as root |
 | **Fonts** | `velocity-fonts` | Every font fontconfig knows, by family, each family's name drawn in itself. A family's styles in a sample (in Thai, Chinese, Japanese or Korean for fonts made for them), Alphabet for one style's letters and figures, Custom for any text typed, at 9 to 128 pt; Info for what the font says about itself (version, designer, licence, file, a variable font's axes). Collections: All Fonts, My Fonts, Monospaced, Thai, Chinese, Japanese & Korean, Emoji & Colour. Install Fonts…, dropping font files or folders on the window, or opening a font file (Install Font) puts them in `~/.local/share/fonts` and runs `fc-cache`, no administrator needed; your own families can be removed (to the Trash) |
 | **Media Player** | `velocity-media` | Music and movies through FFmpeg, as Quick Look plays them. A movie fills the window, letterboxed, its controls on glass that hide while it plays; music shows its cover art, title, artist and album. Files opened together, dropped on the window or added with Open… make a playlist in a sidebar, played one after another. Space plays and pauses, ← → skip 5 seconds (J L: 10), ↑ ↓ the volume (kept between runs), M mutes, F full screen |
+| **Notepad** | `velocity-notepad` | Plain text files, one per window. UTF-8, or the encoding a file came in (UTF-16, Thai TIS-620, Windows-1252), written back that way with Windows line endings kept; Format changes either. Lines wrap at the window's edge or scroll sideways, in a monospaced font or the system's, bigger or smaller, with line numbers if you like. Find and Replace in a bar under the toolbar, Go to Line, undo back to the file as it opened, the indent kept on a new line, Tab and Shift+Tab on many lines. Opens files given to it, dropped on the window or chosen with Open…; asks before closing with changes not saved, and reads a file again when another program changes it |
+| **Logs** | `velocity-logs` | The system journal (journalctl): this start's messages, live as they come (pause them to read), or the start before. The sidebar narrows them to errors and warnings, the kernel, the system's services, Velocity OS or your own apps, with a count for each; a search over the process, the unit and the message. A selected message shows in full below the list with when, which process and how serious. Copy, and Save Messages As… for those shown. Without the `adm` or `systemd-journal` group you see only your own messages, and it says so |
 | **Choose an App** | `velocity-openwith` | "How do you want to open this?": opening a kind of file no app opens, or one several apps can open before one was chosen for it, asks which (the suggested apps first, every other one under More Apps, a search, Look for Another App… for any program). *Always use this app* makes it the default for that kind of file (the same as System Settings ▸ Default Apps); a file of no known kind gets a kind of its own for its extension. Files' Open With ▸ Choose Another App… and Get Info's Other… open it too, and in the Velocity OS session it is what opens unknown files from every app (xdg-open, a browser's downloads) |
 | **Login screen** | `velocity-greeter` | A greetd greeter: clock, accounts, password, power. It fades into the session. With `--lock` it is the lock screen (`ext-session-lock-v1`, the password checked with PAM) |
 
@@ -438,6 +447,8 @@ and the shell doesn't ask about apps.
 - **Keys.**
   - Super: Launchpad. Alt+Space: Spotlight. F3 or Ctrl+Up: Mission Control.
   - Super+T: Terminal. Super+E: Files.
+  - Ctrl+Super+T: tiling on and off (experimental). While it is on: Super+Return makes a window the main
+    one, Super+← / → swap it with its neighbour, Super+Shift+F floats it.
   - Super+Shift+3 / 4 / 5: screenshots (5: recordings too). Ctrl+Super+Esc: stop recording. Super+V: the
     clipboard's history.
   - Super+Space switches the keyboard layout: a card in the middle of the screen shows every layout,
@@ -484,13 +495,40 @@ subordinate id range (`/etc/subuid`) and about 15 GB in `/var/tmp`.
 os/debian/build.sh          # build environment, .debs, live system and ISO -> os/out/velocityos-debian-<date>-amd64.iso
 os/debian/build.sh package  # rebuild only the .debs (wlroots0.19, velocity-shell-desktop)
 os/debian/build.sh rootfs   # rebuild only the live system (os/debian/packages.list, os/debian/rootfs)
+os/debian/build.sh recovery # rebuild only Velocity OS Recovery (os/debian/recovery)
 os/debian/build.sh iso      # rebuild only the ISO
 ```
+
+**Velocity OS Recovery** is a separate small Debian system. The installer puts it on its own partition
+(`velocity-recovery`, 4 GiB), together with a copy of the System as it was installed. Its window looks
+like macOS Recovery. From there you can:
+
+- reinstall Velocity OS from that copy, keeping files, accounts and settings;
+- go back to the version before the last update;
+- open Disk Utility, Terminal (as root) or the installed system's Logs;
+- reset an account's password;
+- choose the startup System or debug mode;
+- erase everything and set Velocity OS up again with a new account.
+
+To start it, press **Esc** as the computer starts and then **R** (the boot menu's Recovery entry). Holding
+**Ctrl** at power-on also works, on firmware that tells GRUB a modifier key is down. You can
+also use System Settings ▸ General ▸ Software Update ▸ Restart into Recovery (or
+`sudo velocity-system recovery`). It also starts by itself after two starts in a row that failed. Installing
+now needs a disk of at least 24 GB. `VELOCITY_FAKE_RECOVERY=1 build/velocity-recovery` shows the window
+with made-up data and changes nothing.
 
 Its installer takes the same answers as the Arch edition's, so the Install Velocity OS app drives either.
 It copies the live system to the disk, so it works offline. It installs GRUB. The Debian edition is
 **UEFI only**: the ISO starts only on UEFI computers, and the installer refuses a computer started in BIOS
 mode. The Arch edition still supports BIOS.
+
+Its kernel is Linux from kernel.org (`os/debian/kernel`), with Velocity OS's own **panic screen**. It shows
+the Velocity OS logo and what happened, in plain words. The same message follows in the system's language
+(Thai, Vietnamese, Chinese or Japanese). Below that are the kernel's reason, its version, the task and the
+uptime. The computer restarts 10 seconds later. The text is drawn ahead of time in the system's fonts
+(`tools/panic/bake.py`); the kernel only blends it in. `tools/panic/preview.sh OUTDIR` draws the screen with
+the kernel's own code, at several screen sizes, without building a kernel. `drm.panic_screen=kmsg` on the
+kernel's command line shows the kernel log instead.
 
 ## Development
 
@@ -575,7 +613,7 @@ src/shell/        velocity-shell: menu bar, Dock, Control Center, Launchpad, Spo
                   notifications, tray, polkit agent, other apps' menus
 src/compositor/   velocity-compositor (wlroots 0.19): outputs, windows, input, frames, blur, animations
 src/apps/         files, terminal, settings, activity, preview, calculator, camera, diskutil, forcequit,
-                  installer and setup (Velocity OS only)
+                  notepad, logs, media, fonts, ..., installer and setup (Velocity OS only)
 src/greeter/      velocity-greeter, the login screen
 src/tools/        velocity-displays, velocity-screenshot
 shaders/          GLSL ES 3.0, embedded at build time

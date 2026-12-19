@@ -95,12 +95,16 @@ fi
 set root=$dev
 set velocity=($dev)/velocity
 export velocity
-configfile $velocity/grub.cfg
+# (source, not configfile: the menu is the top one, which Esc doesn't leave for GRUB's command line; a key
+# pressed more than once as the computer starts lands on the menu still)
+source $velocity/grub.cfg
 GRUB
 grub-mkstandalone -O x86_64-efi -o /usr/lib/velocityos/boot/BOOTX64.EFI --locales= --themes= --fonts= \
     "boot/grub/grub.cfg=/tmp/early.cfg"
 rm -f /tmp/early.cfg
 systemctl enable velocity-boot-good.service
+# the kernel's panic screen in the system's language too (os/debian/kernel/panic)
+systemctl enable velocity-panic-language.service
 
 # the boot splash in the initramfs
 plymouth-set-default-theme velocityos

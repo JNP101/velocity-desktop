@@ -1,9 +1,12 @@
-# Velocity OS boot splash: the logo on black, the spinner under it; a passphrase prompt (encrypted disk)
-# comes up in the middle. Plymouth's two-step module; the spinner and prompt images are the spinner
-# theme's, copied in by the velocity-shell-desktop package (os/pkg).
+# Velocity OS boot splash: the symbol alone on black (velocity-symbol-tint-white, art/brand/velocity-os: the V at
+# half strength), no name and nothing moving under it; a passphrase prompt (encrypted disk) comes up below it.
+# Plymouth's two-step module. The prompt's images are the spinner theme's, copied in by the velocity-shell-desktop
+# package (os/pkg, os/debian/pkg) without its throbber-* and animation-* frames: with none, two-step shows no
+# spinner and no end animation. velocity-compositor draws this same watermark where Plymouth had it, to take over
+# from it (src/compositor/output.cpp).
 [Plymouth Theme]
 Name=Velocity OS
-Description=The Velocity OS logo with a spinner
+Description=The Velocity OS symbol
 ModuleName=two-step
 
 [two-step]

@@ -1,0 +1,139 @@
+# Velocity OS: zh_CN (notepad). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Notepad"
+msgstr "记事本"
+
+msgid "New"
+msgstr "新建"
+
+msgid "The file to open:"
+msgstr "要打开的文件："
+
+msgid "There's no such file."
+msgstr "没有这个文件。"
+
+msgid "Saved as UTF-8: some characters have no place in %1."
+msgstr "已存储为 UTF-8：%1 无法表示部分字符。"
+
+msgid "The document couldn't be saved."
+msgstr "无法存储文稿。"
+
+msgid "Save As"
+msgstr "存储为"
+
+msgid "Where to save the document:"
+msgstr "将文稿存储到："
+
+msgid "There's no such folder."
+msgstr "没有这个文件夹。"
+
+msgid "%1 replaced"
+msgstr "已替换 %1 处"
+
+msgid "Go to Line"
+msgstr "前往行"
+
+msgid "A line from 1 to %1:"
+msgstr "1 到 %1 之间的行号："
+
+msgid "Type a line number."
+msgstr "请输入行号。"
+
+msgid "There's no such line."
+msgstr "没有这一行。"
+
+msgid "Not found"
+msgstr "未找到"
+
+msgid "%1 match"
+msgstr "%1 处匹配"
+
+msgid "%1 matches"
+msgstr "%1 处匹配"
+
+msgid "Replace With"
+msgstr "替换为"
+
+msgid "Replace All"
+msgstr "全部替换"
+
+msgid "Line %1, Column %2"
+msgstr "第 %1 行，第 %2 列"
+
+msgid "%1 character selected"
+msgstr "已选择 %1 个字符"
+
+msgid "%1 characters selected"
+msgstr "已选择 %1 个字符"
+
+msgid "Changed by another app"
+msgstr "已被其他应用更改"
+
+msgid "Do you want to save the changes to “%1”?"
+msgstr "要存储对“%1”所做的更改吗？"
+
+msgid "Monospaced Font"
+msgstr "等宽字体"
+
+msgid "Windows Line Endings (CRLF)"
+msgstr "Windows 换行符 (CRLF)"
+
+msgid "Find and Replace…"
+msgstr "查找和替换…"
+
+msgid "Find Next"
+msgstr "查找下一个"
+
+msgid "Find Previous"
+msgstr "查找上一个"
+
+msgid "Use Selection for Find"
+msgstr "使用所选内容查找"
+
+msgid "Go to Line…"
+msgstr "前往行…"
+
+msgid "Insert Date and Time"
+msgstr "插入日期和时间"
+
+msgid "Wrap Lines"
+msgstr "自动换行"
+
+msgid "Show Line Numbers"
+msgstr "显示行号"
+
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+msgid "Unicode (UTF-16)"
+msgstr "Unicode (UTF-16)"
+
+msgid "Thai (TIS-620)"
+msgstr "泰文 (TIS-620)"
+
+msgid "Western (Windows-1252)"
+msgstr "西欧 (Windows-1252)"
+
+msgid "“%1” couldn't be opened: %2"
+msgstr "无法打开“%1”：%2"
+
+msgid "“%1” is a folder."
+msgstr "“%1”是文件夹。"
+
+msgid "“%1” is too large to open in Notepad."
+msgstr "“%1”太大，无法在记事本中打开。"
+
+msgid "“%1” isn't a text file."
+msgstr "“%1”不是文本文件。"
+
+msgid "Some characters can't be saved as %1."
+msgstr "部分字符无法以 %1 存储。"
+
+msgid "“%1” couldn't be saved: %2"
+msgstr "无法存储“%1”：%2"
+
+msgid "You don't have permission to save “%1”."
+msgstr "你没有权限存储“%1”。"

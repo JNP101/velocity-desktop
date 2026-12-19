@@ -3990,3 +3990,45 @@ msgstr "Đang tắt nén bộ nhớ…"
 msgid "Installing zram-generator…"
 msgstr "Đang cài đặt zram-generator…"
 
+# Experimental Features (General)
+msgid "Experimental Features"
+msgstr "Tính năng thử nghiệm"
+
+msgid "Features still being made. They may change or go away, and may not always work as they should."
+msgstr "Các tính năng vẫn đang được làm. Chúng có thể thay đổi hoặc bị bỏ đi, và không phải lúc nào cũng chạy đúng."
+
+msgid "Tiling Window Manager"
+msgstr "Quản lý cửa sổ dạng lát (tiling)"
+
+msgid "Full system: every window on every screen and desktop, side by side"
+msgstr "Toàn hệ thống: mọi cửa sổ trên mọi màn hình và màn hình nền, xếp cạnh nhau"
+
+msgid "Needs the Velocity OS window manager (velocity-compositor)."
+msgstr "Cần trình quản lý cửa sổ của Velocity OS (velocity-compositor)."
+
+msgid "Turn Tiling On or Off"
+msgstr "Bật hoặc tắt chế độ lát"
+
+msgid "Float or Tile a Window"
+msgstr "Thả nổi hoặc lát một cửa sổ"
+
+msgid "Make It the Main Window"
+msgstr "Đặt làm cửa sổ chính"
+
+msgid "Swap With the Window Beside It"
+msgstr "Đổi chỗ với cửa sổ bên cạnh"
+
+msgid "Recovery couldn't be chosen"
+msgstr "Không thể chọn Khôi phục"
+
+msgid "The other version couldn't be chosen"
+msgstr "Không thể chọn phiên bản kia"
+
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
+msgstr "Cài đặt lại Velocity OS, quay về phiên bản trước, đặt lại mật khẩu hoặc xóa máy tính này. Nhấn Esc khi máy tính khởi động, rồi nhấn R, cũng mở được Khôi phục."
+
+msgid "Restart into Recovery"
+msgstr "Khởi động lại vào Khôi phục"
+
+msgid "Restart into Recovery?"
+msgstr "Khởi động lại vào Khôi phục?"

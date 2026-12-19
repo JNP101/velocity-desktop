@@ -681,3 +681,6 @@ msgstr "%1 Mb/s"
 
 msgid "Condition"
 msgstr "状况"
+
+msgid "Show Recovery Options"
+msgstr "显示恢复选项"

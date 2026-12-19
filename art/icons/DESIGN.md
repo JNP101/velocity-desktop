@@ -23,6 +23,8 @@ The app loads `-dark` in Dark Mode and `-small` when an icon is drawn at 32 px o
 | `system-monitor` | `Activity Monitor`  | Activity Monitor |
 | `camera`         | `Camera`            | Camera |
 | `calculator`     | `Calculator`        | Calculator |
+| `notepad`        | `Notepad`           | Notepad |
+| `logs`           | `Logs`              | Logs |
 | `nearby`         | `Nearby`            | Nearby (`art/icons/nearby.py`: the camera's tile with a radar on it) |
 | `download`       | `Downloads`         | the Dock's Downloads stack |
 | `trash-empty`    | `trashempty@2x`     | the Dock's Trash |
@@ -38,7 +40,9 @@ The app loads `-dark` in Dark Mode and `-small` when an icon is drawn at 32 px o
 | `drive-ssd`, `drive-hdd`, `drive-m2` | `drive ssd`, `drive hdd`, `drive m2` | disks in This Computer: SSD (and USB drives), hard disk, NVMe |
 | `drive-network`  | `drive network`     | shares connected from a server, in This Computer |
 
-Not used yet: `photos` (no Photos app), `screenshot`, `warning`, `error`.
+Not used yet: `photos` (no Photos app), `screenshot`, `warning`, `error`, and from the set of 18 Dec 2026
+(`preview-new-apps.png`) `text-editor`, `nearby-share`, `clipboard`, `bluetooth`, `crash-reporter`,
+`phone-link`.
 
 `tools/icons/appicons.py --pngs <the set's png/ folder> [Name...]` writes them: the 512 px PNGs copied from
 the set's own renders, the small ones rendered from `-small.svg`. `app-drawer-before-after.png` shows the

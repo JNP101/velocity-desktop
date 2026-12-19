@@ -615,10 +615,10 @@ void QuickLook::build(ui::Node& root, bool focused) {
     }
 
     // ---- the controls, floating over the content
-    float sideW = 48;   // the close button's room (the title stays centred)
+    // the title on the left, after the close button (as macOS 26 puts titles after the traffic lights)
+    float side = 13 + 22 + 12;
     std::string openLabel = cur_.dir ? tr("Open in Files") : opener_.empty() ? "" : trf("Open with %1", opener_);
     float ow = openLabel.empty() ? 0 : ts().measure(Medium, 12, openLabel) + 26;
-    float side = std::max(sideW, openLabel.empty() ? 0.f : ow + 12);
     ui::Node& top = L.box().absolute(0, 0).size(W.w, kTitleH + 6).row().align(YGAlignCenter)
                         .padEdge(YGEdgeLeft, side).padEdge(YGEdgeRight, 8).hit("title");
     bool scrolled = scroll_ > 0;
@@ -638,9 +638,10 @@ void QuickLook::build(ui::Node& root, bool focused) {
         }
         R.captureBackdrop();   // the glass button refracts what is under it
     });
-    std::string title = ts().ellipsize(Semibold, 13, placeName(cur_.path), std::max(60.f, W.w - 2 * side - 16));
+    std::string title = ts().ellipsize(Semibold, 13, placeName(cur_.path),
+                                       std::max(60.f, W.w - side - 8 - (ow > 0 ? ow + 12 : 0) - 8));
     ui::Node& t = L.label(title, Semibold, 13,
-                          overPicture ? Color::white(focused ? 0.95f : 0.55f) : focused ? kInk : kInk2, 1).grow()
+                          overPicture ? Color::white(focused ? 0.95f : 0.55f) : focused ? kInk : kInk2).grow()
         .shrink(1);
     top.add(t);
     if (!openLabel.empty()) {
@@ -662,8 +663,6 @@ void QuickLook::build(ui::Node& root, bool focused) {
         });
         b.add(L.label(openLabel, Medium, 12, clear ? Color::white(0.95f) : kInk));
         top.add(b);
-    } else {
-        top.padEdge(YGEdgeRight, side);
     }
     root.add(top);
 }

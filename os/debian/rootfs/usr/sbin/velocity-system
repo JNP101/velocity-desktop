@@ -9,13 +9,15 @@
 #   velocity-system mark-good              (velocity-boot-good.service) the running System starts from now on,
 #                                          and quietly (a start that never got here is followed by a debug one)
 #   velocity-system debug on|off           every start in debug mode (the text console, no splash) or quiet
+#   velocity-system recovery               the next start is Velocity OS Recovery's (once): Restart into Recovery
 #   velocity-system install-boot ESP SLOT ROOT
 #                                          (velocityos-install) the boot loader, menu and ROOT's kernel on ESP
 #   --machine: progress as  STEP <percent> <what>, PROGRESS <percent>, LOG <text>, ERROR <message>, DONE
 #
 # The layout (velocityos-install makes it): GPT, PARTLABELs velocity-efi (the EFI system partition: GRUB, the
 # menu, both kernels, grubenv), velocity-system-a and velocity-system-b (a squashfs each, nothing else),
-# velocity-data (/data: home folders, /etc and /var's changes). The menu: /usr/lib/velocityos/boot/grub.cfg.
+# velocity-recovery (Recovery, os/debian/recovery, and a copy of the System as installed), velocity-data
+# (/data: home folders, /etc and /var's changes). The menu: /usr/lib/velocityos/boot/grub.cfg.
 set -Eeuo pipefail
 export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 MACHINE=0
@@ -109,6 +111,7 @@ status() {
         echo "data_free=$(echo "$d" | awk '{print $2}')"
         [ -f /run/velocity/encrypted ] && echo "encrypted=1" || echo "encrypted=0"
         echo "debug=$([ "$(envget velocity_debug)" = 1 ] && echo 1 || echo 0)"
+        echo "recovery=$([ -n "$(envget recovery)" ] && echo 1 || echo 0)"
     else
         echo "Running:   System $(echo "$s" | tr ab AB), $(cat /usr/lib/velocityos/version 2>/dev/null)"
         local ov; ov="$(envget "ver_$o")"
@@ -127,6 +130,13 @@ mark_good() {
     [ "$(envget slot)" = "$(slot)" ] || envset slot="$(slot)"
     # this start went well: the next one is quiet again (GRUB starts in debug mode after one that didn't)
     [ -z "$(envget velocity_starting)" ] || envunset velocity_starting
+    [ -z "$(envget velocity_failed)" ] || envunset velocity_failed
+    # Recovery speaks the system's language (System Settings › Language changes the login screen's)
+    local l=""
+    case "$(sed -n 's/^LANG=//p' /etc/default/locale 2>/dev/null)" in
+    th_*) l=th ;; vi_*) l=vi ;; zh_CN*) l=zh_CN ;; ja_*) l=ja ;; *) l=en ;;
+    esac
+    [ "$(envget lang)" = "$l" ] || envset lang="$l"
     publish
     esp_umount
 }
@@ -151,6 +161,17 @@ debug_mode() {
     off) envunset velocity_debug; say "Velocity OS starts quietly from the next restart" ;;
     *) die "debug needs on or off" ;;
     esac
+    esp_umount
+}
+
+# the next start: Recovery (once; the one after it is the System again)
+recovery() {
+    need_root; need_installed
+    esp_mount
+    [ -n "$(envget recovery)" ] && [ -f "$ESP/velocity/recovery/vmlinuz" ] || die "this computer has no Recovery (installed before it was there)"
+    envset next_boot=recovery
+    sync
+    say "Velocity OS Recovery starts at the next restart"
     esp_umount
 }
 
@@ -218,6 +239,7 @@ update) shift; update "$@" ;;
 switch) switch ;;
 mark-good) mark_good ;;
 debug) shift; debug_mode "$@" ;;
+recovery) recovery ;;
 install-boot) need_root; install_boot "$2" "$3" "$4" ;;
 *) sed -n '2,17p' "$0"; exit 2 ;;
 esac

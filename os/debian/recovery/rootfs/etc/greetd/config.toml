@@ -1,0 +1,8 @@
+# Velocity OS Recovery: its session as root, no login (session/velocityos-recovery-session); greetd starts
+# it again if it ends
+[terminal]
+vt = 1
+
+[default_session]
+command = "/opt/velocityos/bin/velocityos-recovery-session"
+user = "root"

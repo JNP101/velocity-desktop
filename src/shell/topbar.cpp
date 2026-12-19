@@ -109,6 +109,10 @@ std::vector<std::string> wrapLines(TextSystem& ts, Font f, float size, const std
 // ================================================================== menus
 std::vector<MenuEntry> Shell::sphereMenu() const {
     auto sep = separator();
+    if (recovery_)
+        return {{tr("Startup Disk…"), "", SStartupDisk}, sep,
+                {tr("Restart…"), "", SRestart}, optionItem({tr("Restart"), "", SRestartNow}),
+                {tr("Shut Down…"), "", SShutDown}, optionItem({tr("Shut Down"), "", SShutDownNow})};
     // made each time the menu is drawn: follows the language
     // ⌥ items (optionItem) take the place of the one before them while ⌥ is held: the whole story instead
     // of the small window, and no question before restarting, shutting down or logging out
@@ -148,6 +152,10 @@ std::vector<MenuEntry> Shell::sphereMenu() const {
 // What the menu bar shows when no app is focused (the desktop "is" Files).
 std::vector<Menu> Shell::desktopMenus() const {
     auto sep = separator();
+    if (recovery_)
+        return {{tr("Recovery"), {{tr("Show Recovery Options"), "", SRecoveryShow}}},
+                {tr("Utilities"), {{tr("Disk Utility"), "", SDiskUtility}, {tr("Terminal"), "", SNewTerminal},
+                                   {tr("Logs"), "", SLogs}, sep, {tr("Startup Disk…"), "", SStartupDisk}}}};
     MenuEntry empty{tr("Empty Trash…"), "⇧⌘⌫", SEmptyTrash};
     empty.disabled = !trashFull_;
     MenuEntry emptyNow = optionItem({tr("Empty Trash"), "⌥⇧⌘⌫", SEmptyTrashNow});   // without asking
@@ -204,6 +212,10 @@ void Shell::shellAction(int action) {
         }
         break;
     case SSettings: startApp("settings"); break;
+    case SRecoveryShow: startApp("recovery"); break;
+    case SStartupDisk: startApp("recovery", "startup"); break;
+    case SDiskUtility: startApp("diskutil"); break;
+    case SLogs: startApp("recovery", "logs"); break;
     case SNewFiles: startApp("files"); break;
     case SNewTerminal: startApp("terminal"); break;
     case SGoHome: startApp("files", home); break;

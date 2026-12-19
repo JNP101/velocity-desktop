@@ -1,0 +1,12 @@
+[Unit]
+Description=Velocity OS: the kernel's panic screen in the system's language
+# drm came in the initramfs, before udev's rule (70-velocityos-panic.rules) was there to see it; the live
+# medium's language is set by live-config
+After=systemd-modules-load.service live-config.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/velocityos/velocity-panic-language
+
+[Install]
+WantedBy=multi-user.target

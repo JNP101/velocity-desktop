@@ -331,6 +331,7 @@ static int mapAxis(int pos, int size, int fromPos, int fromSize, int toPos, int 
 // not fit), zoomed / full-screen again there, its un-zoomed size kept for later.
 void Server::moveToOutput(View* v, Output* to) {
     if (!v || !to || !to->active()) return;
+    tilingSoon();   // (it leaves one screen's tiles for another's)
     Output* was = v->lastOutput;
     if (was == to && was->active()) return;
     endAnims(v, true);
@@ -385,6 +386,7 @@ static void shiftView(View* v, int dx, int dy) {
 }
 
 void Server::outputsChanged() {
+    tilingSoon();   // (screens came or went: each one's tiles again)
     for (Output* o : outputs)
         if (o->boot && o->active()) o->bootCover();   // (moved, or a new mode or scale: the logo stays put)
     // 1. a screen that moved in the layout takes its windows along
@@ -659,6 +661,7 @@ void Server::arrangeLayers(Output* o) {
             if (v->maximized) v->setMaximized(true);
             if (v->fullscreen) v->setFullscreen(true);
         }
+    if (changed) tilingSoon();   // (the Dock grew, a screen's scale changed: the tiles follow the work area)
 }
 
 void Server::arrangeAll() { outputsChanged(); }
@@ -717,6 +720,7 @@ void Server::setupOutputs() {
     loadDisplayPrefs();
     loadScreenMode();
     loadLineup();
+    loadTiling();
     newOutput.on(&backend->events.new_output, [this](void* d) { new Output(this, static_cast<wlr_output*>(d)); });
     layoutChange.on(&layout->events.change, [this](void*) { outputsChanged(); });
 

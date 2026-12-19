@@ -1,0 +1,139 @@
+# Velocity OS: ja (notepad). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Notepad"
+msgstr "メモ帳"
+
+msgid "New"
+msgstr "新規"
+
+msgid "The file to open:"
+msgstr "開くファイル："
+
+msgid "There's no such file."
+msgstr "そのファイルはありません。"
+
+msgid "Saved as UTF-8: some characters have no place in %1."
+msgstr "UTF-8 で保存しました：%1 では表せない文字があります。"
+
+msgid "The document couldn't be saved."
+msgstr "書類を保存できませんでした。"
+
+msgid "Save As"
+msgstr "別名で保存"
+
+msgid "Where to save the document:"
+msgstr "書類の保存先："
+
+msgid "There's no such folder."
+msgstr "そのフォルダはありません。"
+
+msgid "%1 replaced"
+msgstr "%1件を置換しました"
+
+msgid "Go to Line"
+msgstr "行へ移動"
+
+msgid "A line from 1 to %1:"
+msgstr "1〜%1 の行番号："
+
+msgid "Type a line number."
+msgstr "行番号を入力してください。"
+
+msgid "There's no such line."
+msgstr "その行はありません。"
+
+msgid "Not found"
+msgstr "見つかりません"
+
+msgid "%1 match"
+msgstr "%1件一致"
+
+msgid "%1 matches"
+msgstr "%1件一致"
+
+msgid "Replace With"
+msgstr "置換後の文字列"
+
+msgid "Replace All"
+msgstr "すべてを置換"
+
+msgid "Line %1, Column %2"
+msgstr "%1 行、%2 列"
+
+msgid "%1 character selected"
+msgstr "%1 文字を選択"
+
+msgid "%1 characters selected"
+msgstr "%1 文字を選択"
+
+msgid "Changed by another app"
+msgstr "ほかのアプリで変更されました"
+
+msgid "Do you want to save the changes to “%1”?"
+msgstr "“%1”への変更を保存しますか？"
+
+msgid "Monospaced Font"
+msgstr "等幅フォント"
+
+msgid "Windows Line Endings (CRLF)"
+msgstr "Windows の改行 (CRLF)"
+
+msgid "Find and Replace…"
+msgstr "検索と置換…"
+
+msgid "Find Next"
+msgstr "次を検索"
+
+msgid "Find Previous"
+msgstr "前を検索"
+
+msgid "Use Selection for Find"
+msgstr "選択部分を検索に使用"
+
+msgid "Go to Line…"
+msgstr "行へ移動…"
+
+msgid "Insert Date and Time"
+msgstr "日付と時刻を挿入"
+
+msgid "Wrap Lines"
+msgstr "行を折り返す"
+
+msgid "Show Line Numbers"
+msgstr "行番号を表示"
+
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+msgid "Unicode (UTF-16)"
+msgstr "Unicode (UTF-16)"
+
+msgid "Thai (TIS-620)"
+msgstr "タイ語 (TIS-620)"
+
+msgid "Western (Windows-1252)"
+msgstr "欧米 (Windows-1252)"
+
+msgid "“%1” couldn't be opened: %2"
+msgstr "“%1”を開けませんでした：%2"
+
+msgid "“%1” is a folder."
+msgstr "“%1”はフォルダです。"
+
+msgid "“%1” is too large to open in Notepad."
+msgstr "“%1”は大きすぎてメモ帳では開けません。"
+
+msgid "“%1” isn't a text file."
+msgstr "“%1”はテキストファイルではありません。"
+
+msgid "Some characters can't be saved as %1."
+msgstr "一部の文字は %1 で保存できません。"
+
+msgid "“%1” couldn't be saved: %2"
+msgstr "“%1”を保存できませんでした：%2"
+
+msgid "You don't have permission to save “%1”."
+msgstr "“%1”を保存する権限がありません。"

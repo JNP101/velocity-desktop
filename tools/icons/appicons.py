@@ -31,6 +31,8 @@ ICONS = {
     "system-monitor": "Activity Monitor",
     "camera": "Camera",
     "calculator": "Calculator",
+    "notepad": "Notepad",
+    "logs": "Logs",
     "download": "Downloads",
     "trash-empty": "trashempty@2x",
     "trash-full": "trashfull@2x",

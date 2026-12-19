@@ -419,7 +419,7 @@ int Shell::dockHideMode() const {
 }
 
 int Shell::dockExclusive() const {
-    if (dockCanHide()) return 0;   // the Dock floats over windows in Auto & Smart Hide modes
+    if (recovery_ || dockCanHide()) return 0;   // the Dock floats over windows in Auto & Smart Hide modes
     return (int)std::ceil(settings_.num("dock.size") * (1 + 2 * kDockPad + kDockMargin));
 }
 

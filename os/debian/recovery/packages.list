@@ -1,0 +1,58 @@
+# What Velocity OS Recovery has: a small Debian system of its own (os/debian/build.sh recovery), on its own
+# partition of an installed computer (velocityos-install), started from the boot menu, with Ctrl held, or
+# after two starts that failed. Its window: velocity-recovery (src/apps/recovery); its work on the
+# installed system: velocity-recovery-helper (session/).
+# One package per line; # starts a comment.
+
+# ---- the system
+# (the same kernel as Velocity OS's: build.sh puts the package's own name here)
+linux-image-velocity
+initramfs-tools
+# (the initramfs's tools: tr, losetup... as the System's has them)
+busybox
+zstd
+systemd-sysv
+dbus
+dbus-user-session
+locales
+tzdata
+procps
+less
+nano
+bash-completion
+# the screen: the graphics cards' firmware (no Wi-Fi or Bluetooth: Recovery has everything it needs on disk)
+firmware-linux-nonfree
+firmware-misc-nonfree
+
+# ---- the desktop Recovery's window is on (the compositor and shell in recovery mode), started as root
+velocity-shell-desktop
+wlroots0.19
+greetd
+plymouth
+plymouth-themes
+libgl1-mesa-dri
+libegl-mesa0
+upower
+adwaita-icon-theme
+librsvg2-common
+fonts-noto-core
+fonts-noto-cjk
+fonts-thai-tlwg
+
+# ---- Disk Utility, and what Recovery does to the installed system
+udisks2
+cryptsetup
+e2fsprogs
+btrfs-progs
+dosfstools
+exfatprogs
+ntfs-3g
+fdisk
+gdisk
+parted
+squashfs-tools
+arch-install-scripts
+grub-common
+grub2-common
+grub-efi-amd64-bin
+efibootmgr

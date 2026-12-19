@@ -1,0 +1,280 @@
+# Velocity OS: vi (recovery). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Startup Disk…"
+msgstr "Ổ đĩa khởi động…"
+
+msgid "Startup Disk"
+msgstr "Ổ đĩa khởi động"
+
+msgid "Velocity OS Recovery"
+msgstr "Khôi phục Velocity OS"
+
+msgid "Something went wrong."
+msgstr "Đã xảy ra lỗi."
+
+msgid "Reinstall Velocity OS"
+msgstr "Cài đặt lại Velocity OS"
+
+msgid "Go Back to the Previous Version"
+msgstr "Quay về phiên bản trước"
+
+msgid "Erase Velocity OS"
+msgstr "Xóa Velocity OS"
+
+msgid "Checking the copy of Velocity OS"
+msgstr "Đang kiểm tra bản sao Velocity OS"
+
+msgid "Writing Velocity OS"
+msgstr "Đang ghi Velocity OS"
+
+msgid "Checking what was written"
+msgstr "Đang kiểm tra dữ liệu đã ghi"
+
+msgid "Reading this computer's settings"
+msgstr "Đang đọc cài đặt của máy tính này"
+
+msgid "Erasing Velocity OS"
+msgstr "Đang xóa Velocity OS"
+
+msgid "Velocity OS isn't installed on this computer"
+msgstr "Velocity OS chưa được cài đặt trên máy tính này"
+
+msgid "the EFI system partition can't be mounted"
+msgstr "không thể gắn phân vùng hệ thống EFI"
+
+msgid "Data is locked"
+msgstr "Dữ liệu đang bị khóa"
+
+msgid "Data can't be mounted (Disk Utility's First Aid may repair it)"
+msgstr "không thể gắn Dữ liệu (Sơ cứu trong Tiện ích ổ đĩa có thể sửa được)"
+
+msgid "the System that starts isn't there"
+msgstr "không tìm thấy hệ thống dùng để khởi động"
+
+msgid "the System can't be read: reinstall Velocity OS"
+msgstr "không thể đọc hệ thống: hãy cài đặt lại Velocity OS"
+
+msgid "there's no copy of Velocity OS here to reinstall"
+msgstr "không có bản sao Velocity OS nào ở đây để cài đặt lại"
+
+msgid "not a Velocity OS System file"
+msgstr "không phải tệp hệ thống Velocity OS"
+
+msgid "the System's partition isn't there"
+msgstr "không tìm thấy phân vùng của hệ thống"
+
+msgid "this Velocity OS is bigger than its partition"
+msgstr "Velocity OS này lớn hơn phân vùng của nó"
+
+msgid "writing Velocity OS failed"
+msgstr "ghi Velocity OS thất bại"
+
+msgid "what was written differs from the copy: a bad disk?"
+msgstr "dữ liệu đã ghi khác với bản sao: ổ đĩa bị hỏng?"
+
+msgid "the boot loader couldn't be installed"
+msgstr "không thể cài đặt trình nạp khởi động"
+
+msgid "there's no other version of Velocity OS"
+msgstr "không có phiên bản Velocity OS nào khác"
+
+msgid "the password couldn't be changed"
+msgstr "không thể đổi mật khẩu"
+
+msgid "Data is in use"
+msgstr "Dữ liệu đang được sử dụng"
+
+msgid "the disk couldn't be encrypted"
+msgstr "không thể mã hóa ổ đĩa"
+
+msgid "Data couldn't be formatted"
+msgstr "không thể định dạng Dữ liệu"
+
+msgid "Velocity OS couldn't be set up again"
+msgstr "không thể thiết lập lại Velocity OS"
+
+msgid "wrong passphrase"
+msgstr "cụm mật khẩu sai"
+
+msgid "Recovery's helper couldn't be started."
+msgstr "Không thể khởi động trình trợ giúp của Khôi phục."
+
+msgid "Recovery's helper stopped."
+msgstr "Trình trợ giúp của Khôi phục đã dừng."
+
+msgid "The accounts couldn't be read"
+msgstr "Không thể đọc các tài khoản"
+
+msgid "Velocity OS's data couldn't be opened"
+msgstr "Không thể mở dữ liệu của Velocity OS"
+
+msgid "Velocity OS isn't installed on this computer. Disk Utility and Terminal can still be used."
+msgstr "Velocity OS chưa được cài đặt trên máy tính này. Vẫn có thể dùng Tiện ích ổ đĩa và Terminal."
+
+msgid "Velocity OS couldn't start. Logs shows what went wrong; going back to the previous version or reinstalling Velocity OS keeps your files."
+msgstr "Velocity OS không thể khởi động. Nhật ký cho biết lỗi gì đã xảy ra; quay về phiên bản trước hoặc cài đặt lại Velocity OS sẽ giữ nguyên các tệp của bạn."
+
+msgid "Recovery"
+msgstr "Khôi phục"
+
+msgid "Choose what to do, then click Continue."
+msgstr "Chọn việc cần làm, rồi bấm Tiếp tục."
+
+msgid "There's no copy of Velocity OS here to reinstall."
+msgstr "Không có bản sao Velocity OS nào ở đây để cài đặt lại."
+
+msgid "Write a fresh copy of Velocity OS %1. Your files, accounts and settings stay."
+msgstr "Ghi một bản sao mới của Velocity OS %1. Tệp, tài khoản và cài đặt của bạn vẫn giữ nguyên."
+
+msgid "There's no other version of Velocity OS on this computer."
+msgstr "Không có phiên bản Velocity OS nào khác trên máy tính này."
+
+msgid "Start Velocity OS %1, the version before the last update."
+msgstr "Khởi động Velocity OS %1, phiên bản trước lần cập nhật gần nhất."
+
+msgid "Repair a disk, or erase it."
+msgstr "Sửa chữa hoặc xóa một ổ đĩa."
+
+msgid "Type commands, as the administrator."
+msgstr "Gõ lệnh với quyền quản trị viên."
+
+msgid "Read what Velocity OS said when it last started."
+msgstr "Đọc những gì Velocity OS ghi lại ở lần khởi động gần nhất."
+
+msgid "Choose a new password for an account."
+msgstr "Chọn mật khẩu mới cho một tài khoản."
+
+msgid "Choose the version that starts, or start in debug mode."
+msgstr "Chọn phiên bản để khởi động, hoặc khởi động ở chế độ gỡ lỗi."
+
+msgid "Delete every account, file and setting, and set Velocity OS up again."
+msgstr "Xóa mọi tài khoản, tệp và cài đặt, rồi thiết lập lại Velocity OS."
+
+msgid "On “%1” (%2)"
+msgstr "Trên “%1” (%2)"
+
+msgid "Velocity OS %1 is written to this computer's System. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 sẽ được ghi vào hệ thống của máy tính này. Tệp, tài khoản, cài đặt và ứng dụng của bạn vẫn giữ nguyên."
+
+msgid "Velocity OS %1 is written over Velocity OS %2, the version that starts now. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 sẽ được ghi đè lên Velocity OS %2, phiên bản đang dùng để khởi động. Tệp, tài khoản, cài đặt và ứng dụng của bạn vẫn giữ nguyên."
+
+msgid "This takes a few minutes. Keep the computer plugged in."
+msgstr "Việc này mất vài phút. Hãy cắm sạc cho máy tính."
+
+msgid "Don't turn the computer off."
+msgstr "Đừng tắt máy tính."
+
+msgid "Choose the version of Velocity OS this computer starts."
+msgstr "Chọn phiên bản Velocity OS mà máy tính này dùng để khởi động."
+
+msgid "System %1"
+msgstr "Hệ thống %1"
+
+msgid "Starts now"
+msgstr "Đang khởi động từ đây"
+
+msgid "Start in debug mode"
+msgstr "Khởi động ở chế độ gỡ lỗi"
+
+msgid "Every start shows what the kernel and the services say, with no splash, until this is turned off."
+msgstr "Mỗi lần khởi động sẽ hiện thông báo của nhân và các dịch vụ, không có màn hình chào, cho đến khi tắt tùy chọn này."
+
+msgid "Unlock Velocity OS's Data"
+msgstr "Mở khóa Dữ liệu của Velocity OS"
+
+msgid "Velocity OS's files are encrypted. Enter the passphrase chosen when it was installed."
+msgstr "Các tệp của Velocity OS đã được mã hóa. Hãy nhập cụm mật khẩu đã chọn khi cài đặt."
+
+msgid "Choose the account, then its new password. Its files stay as they are."
+msgstr "Chọn tài khoản, rồi đặt mật khẩu mới. Các tệp của tài khoản vẫn giữ nguyên."
+
+msgid "Velocity OS has no accounts."
+msgstr "Velocity OS không có tài khoản nào."
+
+msgid "New password:"
+msgstr "Mật khẩu mới:"
+
+msgid "Verify:"
+msgstr "Xác nhận:"
+
+msgid "Go back to Velocity OS %1?"
+msgstr "Quay về Velocity OS %1?"
+
+msgid "It starts from now on. The version that starts now stays on the disk: Startup Disk can choose it again."
+msgstr "Từ giờ máy sẽ khởi động bằng phiên bản đó. Phiên bản hiện tại vẫn còn trên ổ đĩa: có thể chọn lại trong Ổ đĩa khởi động."
+
+msgid "Erase Velocity OS?"
+msgstr "Xóa Velocity OS?"
+
+msgid "Every account, file, app and setting on this computer is deleted, then Velocity OS is set up again. This can't be undone."
+msgstr "Mọi tài khoản, tệp, ứng dụng và cài đặt trên máy tính này sẽ bị xóa, rồi Velocity OS được thiết lập lại. Không thể hoàn tác."
+
+msgid "The account name can have lowercase letters, digits, - and _."
+msgstr "Tên tài khoản chỉ được có chữ thường, chữ số, - và _."
+
+msgid "Velocity OS starts again with one account: choose it. The language, keyboard and time zone stay."
+msgstr "Velocity OS sẽ khởi động lại với một tài khoản: hãy tạo tài khoản đó. Ngôn ngữ, bàn phím và múi giờ vẫn giữ nguyên."
+
+msgid "Full name:"
+msgstr "Họ và tên:"
+
+msgid "Account name:"
+msgstr "Tên tài khoản:"
+
+msgid "Encryption passphrase:"
+msgstr "Cụm mật khẩu mã hóa:"
+
+msgid "Your files were encrypted: the erased disk is encrypted again, with a new passphrase."
+msgstr "Các tệp của bạn đã được mã hóa: ổ đĩa sau khi xóa sẽ được mã hóa lại bằng cụm mật khẩu mới."
+
+msgid "Optional"
+msgstr "Không bắt buộc"
+
+msgid "Velocity OS %1 starts from now on"
+msgstr "Từ giờ máy sẽ khởi động Velocity OS %1"
+
+msgid "The version couldn't be changed"
+msgstr "Không thể đổi phiên bản"
+
+msgid "Restart the computer to use it."
+msgstr "Hãy khởi động lại máy tính để sử dụng."
+
+msgid "Reinstalling Velocity OS"
+msgstr "Đang cài đặt lại Velocity OS"
+
+msgid "Velocity OS is reinstalled"
+msgstr "Đã cài đặt lại Velocity OS"
+
+msgid "Velocity OS couldn't be reinstalled"
+msgstr "Không thể cài đặt lại Velocity OS"
+
+msgid "Velocity OS %1 starts when the computer restarts. Your files and accounts are there as before."
+msgstr "Velocity OS %1 sẽ khởi động khi máy tính khởi động lại. Tệp và tài khoản của bạn vẫn như trước."
+
+msgid "The startup disk couldn't be changed"
+msgstr "Không thể đổi ổ đĩa khởi động"
+
+msgid "That passphrase isn't right."
+msgstr "Cụm mật khẩu không đúng."
+
+msgid "The password is changed"
+msgstr "Đã đổi mật khẩu"
+
+msgid "The password couldn't be changed"
+msgstr "Không thể đổi mật khẩu"
+
+msgid "“%1” logs in with the new password from now on."
+msgstr "Từ giờ “%1” đăng nhập bằng mật khẩu mới."
+
+msgid "Velocity OS is erased"
+msgstr "Đã xóa Velocity OS"
+
+msgid "Velocity OS couldn't be erased"
+msgstr "Không thể xóa Velocity OS"
+
+msgid "Restart the computer, then log in as “%1”: the Setup Assistant opens."
+msgstr "Hãy khởi động lại máy tính, rồi đăng nhập bằng “%1”: Trợ lý thiết lập sẽ mở ra."

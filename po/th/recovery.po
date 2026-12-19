@@ -1,0 +1,280 @@
+# Velocity OS: th (recovery). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Startup Disk…"
+msgstr "ดิสก์เริ่มต้นระบบ…"
+
+msgid "Startup Disk"
+msgstr "ดิสก์เริ่มต้นระบบ"
+
+msgid "Velocity OS Recovery"
+msgstr "การกู้คืน Velocity OS"
+
+msgid "Something went wrong."
+msgstr "เกิดข้อผิดพลาด"
+
+msgid "Reinstall Velocity OS"
+msgstr "ติดตั้ง Velocity OS ใหม่"
+
+msgid "Go Back to the Previous Version"
+msgstr "ย้อนกลับไปเวอร์ชันก่อนหน้า"
+
+msgid "Erase Velocity OS"
+msgstr "ลบข้อมูล Velocity OS"
+
+msgid "Checking the copy of Velocity OS"
+msgstr "กำลังตรวจสอบสำเนา Velocity OS"
+
+msgid "Writing Velocity OS"
+msgstr "กำลังเขียน Velocity OS"
+
+msgid "Checking what was written"
+msgstr "กำลังตรวจสอบสิ่งที่เขียน"
+
+msgid "Reading this computer's settings"
+msgstr "กำลังอ่านการตั้งค่าของคอมพิวเตอร์เครื่องนี้"
+
+msgid "Erasing Velocity OS"
+msgstr "กำลังลบข้อมูล Velocity OS"
+
+msgid "Velocity OS isn't installed on this computer"
+msgstr "ไม่ได้ติดตั้ง Velocity OS ไว้ในคอมพิวเตอร์เครื่องนี้"
+
+msgid "the EFI system partition can't be mounted"
+msgstr "ไม่สามารถเมานต์พาร์ทิชันระบบ EFI ได้"
+
+msgid "Data is locked"
+msgstr "ข้อมูลถูกล็อกไว้"
+
+msgid "Data can't be mounted (Disk Utility's First Aid may repair it)"
+msgstr "ไม่สามารถเมานต์ข้อมูลได้ (ตรวจซ่อมในตัวจัดการดิสก์อาจซ่อมได้)"
+
+msgid "the System that starts isn't there"
+msgstr "ไม่พบระบบที่ใช้เริ่มเครื่อง"
+
+msgid "the System can't be read: reinstall Velocity OS"
+msgstr "ไม่สามารถอ่านระบบได้ ให้ติดตั้ง Velocity OS ใหม่"
+
+msgid "there's no copy of Velocity OS here to reinstall"
+msgstr "ไม่มีสำเนา Velocity OS สำหรับติดตั้งใหม่"
+
+msgid "not a Velocity OS System file"
+msgstr "ไม่ใช่ไฟล์ระบบของ Velocity OS"
+
+msgid "the System's partition isn't there"
+msgstr "ไม่พบพาร์ทิชันของระบบ"
+
+msgid "this Velocity OS is bigger than its partition"
+msgstr "Velocity OS นี้ใหญ่กว่าพาร์ทิชันของมัน"
+
+msgid "writing Velocity OS failed"
+msgstr "เขียน Velocity OS ไม่สำเร็จ"
+
+msgid "what was written differs from the copy: a bad disk?"
+msgstr "สิ่งที่เขียนไม่ตรงกับสำเนา ดิสก์อาจเสีย"
+
+msgid "the boot loader couldn't be installed"
+msgstr "ไม่สามารถติดตั้งบูตโหลดเดอร์ได้"
+
+msgid "there's no other version of Velocity OS"
+msgstr "ไม่มี Velocity OS เวอร์ชันอื่น"
+
+msgid "the password couldn't be changed"
+msgstr "ไม่สามารถเปลี่ยนรหัสผ่านได้"
+
+msgid "Data is in use"
+msgstr "ข้อมูลกำลังถูกใช้งานอยู่"
+
+msgid "the disk couldn't be encrypted"
+msgstr "ไม่สามารถเข้ารหัสดิสก์ได้"
+
+msgid "Data couldn't be formatted"
+msgstr "ไม่สามารถฟอร์แมตข้อมูลได้"
+
+msgid "Velocity OS couldn't be set up again"
+msgstr "ไม่สามารถตั้งค่า Velocity OS ใหม่ได้"
+
+msgid "wrong passphrase"
+msgstr "วลีรหัสผ่านไม่ถูกต้อง"
+
+msgid "Recovery's helper couldn't be started."
+msgstr "ไม่สามารถเริ่มตัวช่วยของการกู้คืนได้"
+
+msgid "Recovery's helper stopped."
+msgstr "ตัวช่วยของการกู้คืนหยุดทำงาน"
+
+msgid "The accounts couldn't be read"
+msgstr "ไม่สามารถอ่านบัญชีได้"
+
+msgid "Velocity OS's data couldn't be opened"
+msgstr "ไม่สามารถเปิดข้อมูลของ Velocity OS ได้"
+
+msgid "Velocity OS isn't installed on this computer. Disk Utility and Terminal can still be used."
+msgstr "ไม่ได้ติดตั้ง Velocity OS ไว้ในคอมพิวเตอร์เครื่องนี้ ยังใช้ตัวจัดการดิสก์และเทอร์มินัลได้"
+
+msgid "Velocity OS couldn't start. Logs shows what went wrong; going back to the previous version or reinstalling Velocity OS keeps your files."
+msgstr "Velocity OS เริ่มทำงานไม่ได้ บันทึกระบบจะแสดงว่าเกิดอะไรขึ้น การย้อนกลับไปเวอร์ชันก่อนหน้าหรือการติดตั้ง Velocity OS ใหม่จะเก็บไฟล์ของคุณไว้"
+
+msgid "Recovery"
+msgstr "การกู้คืน"
+
+msgid "Choose what to do, then click Continue."
+msgstr "เลือกสิ่งที่ต้องการทำ แล้วคลิก ต่อไป"
+
+msgid "There's no copy of Velocity OS here to reinstall."
+msgstr "ไม่มีสำเนา Velocity OS สำหรับติดตั้งใหม่"
+
+msgid "Write a fresh copy of Velocity OS %1. Your files, accounts and settings stay."
+msgstr "เขียนสำเนาใหม่ของ Velocity OS %1 ไฟล์ บัญชี และการตั้งค่าของคุณยังอยู่ครบ"
+
+msgid "There's no other version of Velocity OS on this computer."
+msgstr "ไม่มี Velocity OS เวอร์ชันอื่นในคอมพิวเตอร์เครื่องนี้"
+
+msgid "Start Velocity OS %1, the version before the last update."
+msgstr "เริ่ม Velocity OS %1 ซึ่งเป็นเวอร์ชันก่อนการอัปเดตครั้งล่าสุด"
+
+msgid "Repair a disk, or erase it."
+msgstr "ซ่อมหรือลบข้อมูลในดิสก์"
+
+msgid "Type commands, as the administrator."
+msgstr "พิมพ์คำสั่งในฐานะผู้ดูแลระบบ"
+
+msgid "Read what Velocity OS said when it last started."
+msgstr "อ่านสิ่งที่ Velocity OS บันทึกไว้ตอนเริ่มทำงานครั้งล่าสุด"
+
+msgid "Choose a new password for an account."
+msgstr "ตั้งรหัสผ่านใหม่ให้บัญชี"
+
+msgid "Choose the version that starts, or start in debug mode."
+msgstr "เลือกเวอร์ชันที่ใช้เริ่มเครื่อง หรือเริ่มในโหมดดีบัก"
+
+msgid "Delete every account, file and setting, and set Velocity OS up again."
+msgstr "ลบทุกบัญชี ไฟล์ และการตั้งค่า แล้วตั้งค่า Velocity OS ใหม่"
+
+msgid "On “%1” (%2)"
+msgstr "บน “%1” (%2)"
+
+msgid "Velocity OS %1 is written to this computer's System. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 จะถูกเขียนลงในระบบของคอมพิวเตอร์เครื่องนี้ ไฟล์ บัญชี การตั้งค่า และแอปของคุณยังอยู่เหมือนเดิม"
+
+msgid "Velocity OS %1 is written over Velocity OS %2, the version that starts now. Your files, accounts, settings and apps stay as they are."
+msgstr "Velocity OS %1 จะถูกเขียนทับ Velocity OS %2 ซึ่งเป็นเวอร์ชันที่ใช้เริ่มเครื่องอยู่ตอนนี้ ไฟล์ บัญชี การตั้งค่า และแอปของคุณยังอยู่เหมือนเดิม"
+
+msgid "This takes a few minutes. Keep the computer plugged in."
+msgstr "ใช้เวลาสักครู่ เสียบปลั๊กคอมพิวเตอร์ไว้ตลอด"
+
+msgid "Don't turn the computer off."
+msgstr "อย่าปิดเครื่องคอมพิวเตอร์"
+
+msgid "Choose the version of Velocity OS this computer starts."
+msgstr "เลือกเวอร์ชันของ Velocity OS ที่คอมพิวเตอร์เครื่องนี้ใช้เริ่มเครื่อง"
+
+msgid "System %1"
+msgstr "ระบบ %1"
+
+msgid "Starts now"
+msgstr "ใช้เริ่มเครื่องอยู่"
+
+msgid "Start in debug mode"
+msgstr "เริ่มในโหมดดีบัก"
+
+msgid "Every start shows what the kernel and the services say, with no splash, until this is turned off."
+msgstr "ทุกครั้งที่เปิดเครื่องจะแสดงข้อความของเคอร์เนลและบริการต่างๆ โดยไม่มีหน้าจอโลโก้ จนกว่าจะปิดตัวเลือกนี้"
+
+msgid "Unlock Velocity OS's Data"
+msgstr "ปลดล็อกข้อมูลของ Velocity OS"
+
+msgid "Velocity OS's files are encrypted. Enter the passphrase chosen when it was installed."
+msgstr "ไฟล์ของ Velocity OS ถูกเข้ารหัสไว้ ป้อนวลีรหัสผ่านที่ตั้งไว้ตอนติดตั้ง"
+
+msgid "Choose the account, then its new password. Its files stay as they are."
+msgstr "เลือกบัญชี แล้วตั้งรหัสผ่านใหม่ ไฟล์ของบัญชียังอยู่เหมือนเดิม"
+
+msgid "Velocity OS has no accounts."
+msgstr "Velocity OS ไม่มีบัญชี"
+
+msgid "New password:"
+msgstr "รหัสผ่านใหม่:"
+
+msgid "Verify:"
+msgstr "ยืนยัน:"
+
+msgid "Go back to Velocity OS %1?"
+msgstr "ย้อนกลับไปใช้ Velocity OS %1 หรือไม่"
+
+msgid "It starts from now on. The version that starts now stays on the disk: Startup Disk can choose it again."
+msgstr "เวอร์ชันนี้จะใช้เริ่มเครื่องนับจากนี้ เวอร์ชันปัจจุบันยังอยู่ในดิสก์ และเลือกกลับมาใช้ได้ที่ดิสก์เริ่มต้นระบบ"
+
+msgid "Erase Velocity OS?"
+msgstr "ลบข้อมูล Velocity OS หรือไม่"
+
+msgid "Every account, file, app and setting on this computer is deleted, then Velocity OS is set up again. This can't be undone."
+msgstr "ทุกบัญชี ไฟล์ แอป และการตั้งค่าในคอมพิวเตอร์เครื่องนี้จะถูกลบ แล้วตั้งค่า Velocity OS ใหม่ ไม่สามารถเลิกทำได้"
+
+msgid "The account name can have lowercase letters, digits, - and _."
+msgstr "ชื่อบัญชีใช้ได้เฉพาะตัวพิมพ์เล็ก ตัวเลข - และ _"
+
+msgid "Velocity OS starts again with one account: choose it. The language, keyboard and time zone stay."
+msgstr "Velocity OS จะเริ่มใหม่โดยมีบัญชีเดียว ตั้งบัญชีนั้นที่นี่ ภาษา แป้นพิมพ์ และเขตเวลายังคงเดิม"
+
+msgid "Full name:"
+msgstr "ชื่อ-นามสกุล:"
+
+msgid "Account name:"
+msgstr "ชื่อบัญชี:"
+
+msgid "Encryption passphrase:"
+msgstr "วลีรหัสผ่านสำหรับเข้ารหัส:"
+
+msgid "Your files were encrypted: the erased disk is encrypted again, with a new passphrase."
+msgstr "ไฟล์ของคุณเคยถูกเข้ารหัสไว้ ดิสก์ที่ลบข้อมูลแล้วจะถูกเข้ารหัสอีกครั้งด้วยวลีรหัสผ่านใหม่"
+
+msgid "Optional"
+msgstr "ไม่บังคับ"
+
+msgid "Velocity OS %1 starts from now on"
+msgstr "Velocity OS %1 จะใช้เริ่มเครื่องนับจากนี้"
+
+msgid "The version couldn't be changed"
+msgstr "ไม่สามารถเปลี่ยนเวอร์ชันได้"
+
+msgid "Restart the computer to use it."
+msgstr "รีสตาร์ตคอมพิวเตอร์เพื่อใช้งาน"
+
+msgid "Reinstalling Velocity OS"
+msgstr "กำลังติดตั้ง Velocity OS ใหม่"
+
+msgid "Velocity OS is reinstalled"
+msgstr "ติดตั้ง Velocity OS ใหม่แล้ว"
+
+msgid "Velocity OS couldn't be reinstalled"
+msgstr "ไม่สามารถติดตั้ง Velocity OS ใหม่ได้"
+
+msgid "Velocity OS %1 starts when the computer restarts. Your files and accounts are there as before."
+msgstr "Velocity OS %1 จะเริ่มทำงานเมื่อรีสตาร์ตคอมพิวเตอร์ ไฟล์และบัญชีของคุณยังอยู่เหมือนเดิม"
+
+msgid "The startup disk couldn't be changed"
+msgstr "ไม่สามารถเปลี่ยนดิสก์เริ่มต้นระบบได้"
+
+msgid "That passphrase isn't right."
+msgstr "วลีรหัสผ่านไม่ถูกต้อง"
+
+msgid "The password is changed"
+msgstr "เปลี่ยนรหัสผ่านแล้ว"
+
+msgid "The password couldn't be changed"
+msgstr "ไม่สามารถเปลี่ยนรหัสผ่านได้"
+
+msgid "“%1” logs in with the new password from now on."
+msgstr "“%1” จะเข้าสู่ระบบด้วยรหัสผ่านใหม่นับจากนี้"
+
+msgid "Velocity OS is erased"
+msgstr "ลบข้อมูล Velocity OS แล้ว"
+
+msgid "Velocity OS couldn't be erased"
+msgstr "ไม่สามารถลบข้อมูล Velocity OS ได้"
+
+msgid "Restart the computer, then log in as “%1”: the Setup Assistant opens."
+msgstr "รีสตาร์ตคอมพิวเตอร์ แล้วเข้าสู่ระบบเป็น “%1” ผู้ช่วยตั้งค่าจะเปิดขึ้น"

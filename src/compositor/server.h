@@ -63,6 +63,7 @@ struct FullBar;
 struct Spaces;
 struct ScreenChooser;
 struct Lineup;
+struct Tiling;
 
 // scene nodes point back at what they belong to (node->data)
 enum class Kind { View, Layer, Deco, Unmanaged };
@@ -477,6 +478,23 @@ struct Server {
     void lineupForget(View* v);
     void lineupScreenGone(Output* o);
     void lineupLine(const char* arg);        // the control fifo's "lineup [on|off|toggle]"
+    // tiling.cpp (experimental): every window on every screen and desktop in a tile, side by side. Kept in
+    // ~/.config/velocityos/tiling; not with Lineup.
+    Tiling* tl = nullptr;
+    void loadTiling();
+    bool tilingOn() const;
+    void setTiling(int want);                // -1 toggle, 0 off, 1 on
+    void tilingLine(const char* arg);        // the control fifo's "tiling [on|off|toggle]"
+    bool tileable(View* v) const;            // it would be tiled (shown, not zoomed, floated, a dialog...)
+    bool tiled(View* v) const;               // ... and it is
+    void tilingSoon();                       // after this event: the tiles again
+    void tilingArrange(bool animate);
+    bool tilingPlan(View* v, wlr_box* frame); // a window about to open: the tile it will get
+    void tilingPlace(View* v);               // ... it opened
+    void tilingForget(View* v);
+    void tilingMoved(View* v);               // a tiled window dropped after a move: swapped with the one under it
+    bool tilingResize(View* v);              // resizing a tiled window: the main window's share (true: handled)
+    bool tilingAction(const std::string& a, View* v);   // tile-float, tile-main, snap-left / -right
 
     // main.cpp
     void spawn(const std::string& cmd);

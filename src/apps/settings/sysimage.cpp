@@ -21,6 +21,7 @@ pid_t gPid = -1;
 int gFd = -1;
 std::string gBuf;
 bool gFakeRunning = false;
+std::function<void()> gThen;   // after it went well (restartIntoRecovery)
 
 bool fake() { return getenv("VELOCITY_FAKE_SYSTEM") != nullptr; }
 
@@ -84,8 +85,9 @@ const Status& status() { return gS; }
 void refresh() {
     bool busy = gS.busy, done = gS.done;
     int progress = gS.progress;
-    std::string stage = gS.stage, error = gS.error;
+    std::string stage = gS.stage, error = gS.error, op = gS.op;
     gS = Status{};
+    gS.op = op;
     gS.busy = busy;
     gS.done = done;
     gS.progress = progress;
@@ -95,7 +97,7 @@ void refresh() {
     if (fake()) {
         out = "slot=a\nrunning=0.1.0 (2026.12.14.r20)\ndefault=a\nnext=" + std::string(done ? "b" : "") +
               "\nother=" + (done ? "0.1.1 (2026.12.20.r24)" : "0.1.0 (2026.12.13.r18)") +
-              "\ndata_size=486000000000\ndata_free=401000000000\nencrypted=1\n";
+              "\ndata_size=486000000000\ndata_free=401000000000\nencrypted=1\nrecovery=1\n";
     } else if (FILE* p = popen("/usr/sbin/velocity-system status --machine 2>/dev/null", "r")) {
         char buf[512];
         while (fgets(buf, sizeof buf, p)) out += buf;
@@ -114,11 +116,13 @@ void refresh() {
         else if (k == "data_size") gS.dataSize = atoll(v.c_str());
         else if (k == "data_free") gS.dataFree = atoll(v.c_str());
         else if (k == "encrypted") gS.encrypted = v == "1";
+        else if (k == "recovery") gS.recovery = v == "1";
     }
 }
 
-static void begin(const std::string& cmd, const char* stage) {
+static void begin(const std::string& cmd, const char* stage, const char* op) {
     if (gS.busy) return;
+    gS.op = op;
     gS.busy = true;
     gS.done = false;
     gS.error.clear();
@@ -126,7 +130,8 @@ static void begin(const std::string& cmd, const char* stage) {
     gS.stage = stage;
     if (fake()) {
         gFakeRunning = true;
-        start("for p in 10 30 50 70 86 92; do echo \"PROGRESS $p\"; sleep 0.4; done; echo DONE");
+        start(gS.op == "update" ? "for p in 10 30 50 70 86 92; do echo \"PROGRESS $p\"; sleep 0.4; done; echo DONE"
+                                : "sleep 0.5; echo DONE");
         return;
     }
     if (!start(cmd)) {
@@ -136,10 +141,18 @@ static void begin(const std::string& cmd, const char* stage) {
 }
 
 void update(const std::string& file) {
-    begin("pkexec /usr/sbin/velocity-system --machine update " + quote(file), "Waiting for authentication…");
+    begin("pkexec /usr/sbin/velocity-system --machine update " + quote(file), "Waiting for authentication…", "update");
 }
 
-void switchOther() { begin("pkexec /usr/sbin/velocity-system --machine switch", "Waiting for authentication…"); }
+void switchOther() {
+    begin("pkexec /usr/sbin/velocity-system --machine switch", "Waiting for authentication…", "switch");
+}
+
+void restartIntoRecovery(std::function<void()> then) {
+    if (gS.busy) return;
+    gThen = std::move(then);
+    begin("pkexec /usr/sbin/velocity-system --machine recovery", "Waiting for authentication…", "recovery");
+}
 
 bool poll() {
     if (gPid <= 0) return false;
@@ -169,6 +182,16 @@ bool poll() {
     gS.progress = -1;
     gS.stage.clear();
     gFakeRunning = false;
+    auto then = std::move(gThen);
+    gThen = nullptr;
+    // (done: the next restart starts a new System; not after Recovery was asked for)
+    if (gS.op == "recovery") {
+        bool ok = gS.done;
+        gS.done = false;
+        refresh();
+        if (ok && then) then();
+        return true;
+    }
     refresh();
     return true;
 }

@@ -160,6 +160,9 @@ sphere_program(velocity-openwith src/apps/openwith/main.cpp)   # the app chooser
 sphere_program(velocity-fonts src/apps/fonts/main.cpp src/apps/fonts/fontlist.cpp src/apps/fonts/raster.cpp)
 sphere_program(velocity-media src/apps/media/main.cpp src/apps/files/media.cpp)   # Media Player (Quick Look's player)
 target_link_libraries(velocity-media PRIVATE PkgConfig::PULSE_SIMPLE)
+sphere_program(velocity-notepad src/apps/notepad/main.cpp src/apps/notepad/textfile.cpp)   # Notepad (text files)
+sphere_program(velocity-logs src/apps/logs/main.cpp)   # Logs (the system journal)
+sphere_program(velocity-recovery src/apps/recovery/main.cpp src/apps/installer/common.cpp)   # Velocity OS Recovery (os/debian/recovery)
 sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to computers close by, and its service
 sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
 sphere_program(velocity-installer src/apps/installer/main.cpp src/apps/installer/common.cpp)   # Install Velocity OS (live medium)
@@ -227,7 +230,7 @@ if(WLROOTS_FOUND)
     DEPENDS ${KAM_XML} VERBATIM)
   list(APPEND SPROTO_HDRS ${SPROTO_DIR}/kde-appmenu-protocol.h ${SPROTO_DIR}/kde-appmenu-protocol.c)
   add_executable(velocity-compositor src/compositor/main.cpp src/compositor/output.cpp src/compositor/view.cpp
-                 src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp
+                 src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp src/compositor/tiling.cpp
                  src/compositor/record.cpp src/compositor/lock.cpp src/compositor/security.cpp src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
   target_include_directories(velocity-compositor PRIVATE ${SPROTO_DIR} ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}/generated)
   target_link_libraries(velocity-compositor PRIVATE PkgConfig::WLROOTS m)
@@ -259,9 +262,10 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 endif()
 install(TARGETS velocity-shell velocity-files velocity-terminal velocity-settings velocity-activity velocity-preview velocity-calculator
                 velocity-camera velocity-forcequit velocity-about velocity-systeminfo velocity-hosts velocity-packages velocity-displays velocity-screenshot velocity-diskutil
-                velocity-openwith velocity-fonts velocity-media
+                velocity-openwith velocity-fonts velocity-media velocity-notepad velocity-logs velocity-recovery
                 velocity-installer velocity-setup velocity-greeter velocity-nearby RUNTIME DESTINATION bin)
 install(PROGRAMS session/velocityos-session session/velocityos-shell-start session/velocityos-shell-loop
+                 session/velocityos-recovery-session session/velocityos-recovery-start
                  session/velocityos-askpass session/velocityos-greeter session/velocity-browser scripts/uninstall.sh
         DESTINATION bin)
 install(TARGETS velocity-gtk-dialogs LIBRARY DESTINATION libexec/velocityos)   # (install.sh clears lib/)
@@ -273,6 +277,7 @@ install(PROGRAMS session/velocity-boot session/velocity-boot-status session/velo
 install(FILES session/polkit/org.velocityos.boot.policy DESTINATION share/velocityos/polkit)
 # Memory Compression (zram-generator's config, swappiness) through pkexec: org.velocityos.zram.policy
 install(PROGRAMS session/velocity-zram DESTINATION libexec/velocityos)
+install(PROGRAMS session/velocity-recovery-helper DESTINATION libexec/velocityos)   # (Recovery's, as root)
 install(FILES session/polkit/org.velocityos.zram.policy DESTINATION share/velocityos/polkit)
 # Hosts saving /etc/hosts through pkexec: org.velocityos.hosts.policy
 install(PROGRAMS session/velocity-hosts-save DESTINATION libexec/velocityos)

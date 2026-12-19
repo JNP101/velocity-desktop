@@ -1,0 +1,139 @@
+# Velocity OS: vi (notepad). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Notepad"
+msgstr "Notepad"
+
+msgid "New"
+msgstr "Mới"
+
+msgid "The file to open:"
+msgstr "Tệp cần mở:"
+
+msgid "There's no such file."
+msgstr "Không có tệp này."
+
+msgid "Saved as UTF-8: some characters have no place in %1."
+msgstr "Đã lưu dạng UTF-8: %1 không có chỗ cho một số ký tự."
+
+msgid "The document couldn't be saved."
+msgstr "Không thể lưu tài liệu."
+
+msgid "Save As"
+msgstr "Lưu thành"
+
+msgid "Where to save the document:"
+msgstr "Lưu tài liệu vào đâu:"
+
+msgid "There's no such folder."
+msgstr "Không có thư mục này."
+
+msgid "%1 replaced"
+msgstr "Đã thay thế %1"
+
+msgid "Go to Line"
+msgstr "Đi tới dòng"
+
+msgid "A line from 1 to %1:"
+msgstr "Một dòng từ 1 đến %1:"
+
+msgid "Type a line number."
+msgstr "Hãy nhập số dòng."
+
+msgid "There's no such line."
+msgstr "Không có dòng này."
+
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+msgid "%1 match"
+msgstr "%1 kết quả"
+
+msgid "%1 matches"
+msgstr "%1 kết quả"
+
+msgid "Replace With"
+msgstr "Thay bằng"
+
+msgid "Replace All"
+msgstr "Thay thế tất cả"
+
+msgid "Line %1, Column %2"
+msgstr "Dòng %1, Cột %2"
+
+msgid "%1 character selected"
+msgstr "Đã chọn %1 ký tự"
+
+msgid "%1 characters selected"
+msgstr "Đã chọn %1 ký tự"
+
+msgid "Changed by another app"
+msgstr "Đã bị ứng dụng khác thay đổi"
+
+msgid "Do you want to save the changes to “%1”?"
+msgstr "Bạn có muốn lưu các thay đổi trong “%1” không?"
+
+msgid "Monospaced Font"
+msgstr "Phông đơn cách"
+
+msgid "Windows Line Endings (CRLF)"
+msgstr "Kết thúc dòng kiểu Windows (CRLF)"
+
+msgid "Find and Replace…"
+msgstr "Tìm và thay thế…"
+
+msgid "Find Next"
+msgstr "Tìm tiếp"
+
+msgid "Find Previous"
+msgstr "Tìm lùi"
+
+msgid "Use Selection for Find"
+msgstr "Dùng vùng chọn để tìm"
+
+msgid "Go to Line…"
+msgstr "Đi tới dòng…"
+
+msgid "Insert Date and Time"
+msgstr "Chèn ngày giờ"
+
+msgid "Wrap Lines"
+msgstr "Ngắt dòng"
+
+msgid "Show Line Numbers"
+msgstr "Hiện số dòng"
+
+msgid "Unicode (UTF-8)"
+msgstr "Unicode (UTF-8)"
+
+msgid "Unicode (UTF-16)"
+msgstr "Unicode (UTF-16)"
+
+msgid "Thai (TIS-620)"
+msgstr "Tiếng Thái (TIS-620)"
+
+msgid "Western (Windows-1252)"
+msgstr "Phương Tây (Windows-1252)"
+
+msgid "“%1” couldn't be opened: %2"
+msgstr "Không thể mở “%1”: %2"
+
+msgid "“%1” is a folder."
+msgstr "“%1” là một thư mục."
+
+msgid "“%1” is too large to open in Notepad."
+msgstr "“%1” quá lớn để mở trong Notepad."
+
+msgid "“%1” isn't a text file."
+msgstr "“%1” không phải tệp văn bản."
+
+msgid "Some characters can't be saved as %1."
+msgstr "Không thể lưu một số ký tự dưới dạng %1."
+
+msgid "“%1” couldn't be saved: %2"
+msgstr "Không thể lưu “%1”: %2"
+
+msgid "You don't have permission to save “%1”."
+msgstr "Bạn không có quyền lưu “%1”."

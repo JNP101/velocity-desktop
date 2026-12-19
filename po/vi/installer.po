@@ -168,8 +168,8 @@ msgstr "Mọi thứ trên ổ đĩa bạn chọn sẽ bị xóa: chương trình
 msgid "Velocity OS is running from this disk"
 msgstr "Velocity OS đang chạy từ ổ đĩa này"
 
-msgid "Too small: Velocity OS needs at least 20 GB"
-msgstr "Quá nhỏ: Velocity OS cần ít nhất 20 GB"
+msgid "Too small: Velocity OS needs at least 24 GB"
+msgstr "Quá nhỏ: Velocity OS cần ít nhất 24 GB"
 
 msgid "File system:"
 msgstr "Hệ thống tệp:"
@@ -357,3 +357,6 @@ msgstr "Chỉ có môi trường desktop và các ứng dụng đi kèm. Cài th
 
 msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
 msgstr "Máy tính này đã khởi động ở chế độ BIOS (legacy). Velocity OS chỉ cài được trên máy tính khởi động bằng UEFI: hãy bật UEFI trong cài đặt firmware, rồi khởi động lại từ đĩa này."
+
+msgid "Copying Recovery"
+msgstr "Đang sao chép Khôi phục"

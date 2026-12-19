@@ -64,6 +64,8 @@ enum ShellAction {
     // ⌥ items: the whole About in System Settings; restart, shut down, log out and empty the Trash without asking;
     // Go ▸ Library
     SSystemInfo, SRestartNow, SShutDownNow, SLogOutNow, SEmptyTrashNow, SGoLibrary,
+    // Recovery (VELOCITY_RECOVERY=1): its window, its utilities
+    SRecoveryShow, SStartupDisk, SDiskUtility, SLogs,
     SRecent0 = 100,
 };
 
@@ -200,7 +202,7 @@ private:
     void redrawAll();
     void updateOverlay();
     bool overlayNeeded() const;
-    float dockSurfaceH() const { return dockSurfaceHFor(settings_.num("dock.size")); }
+    float dockSurfaceH() const { return recovery_ ? 1.f : dockSurfaceHFor(settings_.num("dock.size")); }
     float dockSurfaceHFor(float tile) const;
     // the Dock's icon size as drawn: it glides to a new size (Settings' slider, dragging the divider)
     float dockTile() const { return dockTile_ > 0 ? dockTile_ : settings_.num("dock.size"); }
@@ -573,6 +575,9 @@ private:
     View views_[PCount];
     View* cur_ = nullptr;
     bool single_ = false;
+    // Velocity OS Recovery (VELOCITY_RECOVERY=1, os/debian/recovery): no Dock, no Launchpad or Spotlight; the
+    // Velocity menu has Startup Disk, Restart and Shut Down, the menu bar the Recovery's utilities
+    bool recovery_ = getenv("VELOCITY_RECOVERY") != nullptr;
     // after the login screen (VELOCITY_LOGIN_INTRO=1, from velocity-greeter): the desktop fades in from the
     // black the login screen faded to, the wallpaper sharpens, the menu bar drops in and the Dock rises
     bool intro_ = false;

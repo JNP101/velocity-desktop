@@ -41,6 +41,9 @@ const std::vector<AppDesc>& knownApps() {
         {"fonts", N_("Fonts"), 14, "file font"},              // the installed fonts (src/apps/fonts)
         {"media", N_("Media Player"), 4, "file video"},       // music and movies (src/apps/media)
         {"openwith", N_("Choose an App"), 14, ""},            // "How do you want to open this?": not in Launchpad
+        {"notepad", N_("Notepad"), 14, "Notepad"},            // plain text files (src/apps/notepad)
+        {"logs", N_("Logs"), 12, "Logs"},                     // the system journal (src/apps/logs)
+        {"recovery", N_("Velocity OS Recovery"), 14, "Installer"},   // Recovery's own window: not in Launchpad
     };
     return apps;
 }
@@ -489,9 +492,13 @@ void App::baseAction(int id) {
 }
 
 // ------------------------------------------------------------------- render
+// 14 pt buttons, 23 pt between centres; a toolbar window's sit lower and further in
+constexpr float kLightD = 14, kLightPitch = 23;
+
+float App::titleX() const { return (toolbarWindow() ? 26 : 20) + 2 * kLightPitch + kLightD / 2 + 12; }
+
 void App::trafficLights(ui::Node& root, bool focused) {
-    // 14 pt buttons, 23 pt between centres
-    const float d = 14, pitch = 23;
+    const float d = kLightD, pitch = kLightPitch;
     bool tool = toolbarWindow();
     float cx = tool ? 26 : 20, cy = tool ? 26 : titleBarH() / 2;
     bool groupHot = hover_ == "close" || hover_ == "min" || hover_ == "zoom";
@@ -726,13 +733,14 @@ bool App::textKey(TextEdit& t, const platform::InputEvent& e, std::function<void
     return true;
 }
 
-void App::textMenu(TextEdit& t, float x, float y, std::function<void()> changed, bool secure) {
+void App::textMenu(TextEdit& t, float x, float y, std::function<void()> changed, bool secure, bool multiline) {
     tm_.open = true;
     tm_.x = x;
     tm_.y = y;
     tm_.t = &t;
     tm_.changed = std::move(changed);
     tm_.secure = secure;
+    tm_.multiline = multiline;
     hover_.clear();
     redraw();
 }
@@ -753,8 +761,8 @@ void App::textMenuAction(int a) {
         if (t->hasSelection() && !tm_.secure) copyText(t->selection());
         break;
     case TmPaste:
-        pasteText([this, t, changed](std::string s) {
-            s = oneLine(s);
+        pasteText([this, t, changed, multi = tm_.multiline](std::string s) {
+            if (!multi) s = oneLine(s);
             if (s.empty()) return;
             t->replace(s);
             if (changed) changed();

@@ -1,0 +1,103 @@
+# Velocity OS: th (logs). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Logs"
+msgstr "บันทึกระบบ"
+
+msgid "Emergency"
+msgstr "ฉุกเฉิน"
+
+msgid "Alert"
+msgstr "แจ้งเตือนด่วน"
+
+msgid "Notice"
+msgstr "ข้อสังเกต"
+
+msgid "Debug"
+msgstr "ดีบัก"
+
+msgid "“%1” couldn't be saved."
+msgstr "บันทึก “%1” ไม่ได้"
+
+msgid "Logs %1"
+msgstr "บันทึกระบบ %1"
+
+msgid "Save Messages As"
+msgstr "บันทึกข้อความเป็น"
+
+msgid "Where to save the messages shown:"
+msgstr "บันทึกข้อความที่แสดงอยู่ไว้ที่ไหน"
+
+msgid "All Messages"
+msgstr "ข้อความทั้งหมด"
+
+msgid "Errors and Warnings"
+msgstr "ข้อผิดพลาดและคำเตือน"
+
+msgid "System Services"
+msgstr "บริการของระบบ"
+
+msgid "Velocity OS"
+msgstr "Velocity OS"
+
+msgid "My Apps"
+msgstr "แอปของฉัน"
+
+msgid "Messages"
+msgstr "ข้อความ"
+
+msgid "Starts"
+msgstr "การเปิดเครื่อง"
+
+msgid "This Start"
+msgstr "เปิดเครื่องครั้งนี้"
+
+msgid "The Last Start"
+msgstr "เปิดเครื่องครั้งล่าสุด"
+
+msgid "The Start Before"
+msgstr "เปิดเครื่องครั้งก่อน"
+
+msgid "Reading the journal…"
+msgstr "กำลังอ่านบันทึก…"
+
+msgid "%1 message"
+msgstr "%1 ข้อความ"
+
+msgid "%1 messages"
+msgstr "%1 ข้อความ"
+
+msgid "%1 new"
+msgstr "ใหม่ %1"
+
+msgid "Process"
+msgstr "โปรเซส"
+
+msgid "Message"
+msgstr "ข้อความ"
+
+msgid "There's no system journal here (journalctl wasn't found)."
+msgstr "เครื่องนี้ไม่มีบันทึกของระบบ (ไม่พบ journalctl)"
+
+msgid "No messages from the start before: the journal may be kept only until the computer restarts."
+msgstr "ไม่มีข้อความจากการเปิดเครื่องครั้งก่อน เครื่องนี้อาจเก็บบันทึกไว้แค่จนกว่าจะรีสตาร์ต"
+
+msgid "No messages."
+msgstr "ไม่มีข้อความ"
+
+msgid "PID %1"
+msgstr "PID %1"
+
+msgid "Only your own messages are shown. Members of the “adm” or “systemd-journal” group see the whole system's."
+msgstr "แสดงเฉพาะข้อความของคุณ สมาชิกกลุ่ม “adm” หรือ “systemd-journal” จะเห็นของทั้งระบบ"
+
+msgid "Save Messages As…"
+msgstr "บันทึกข้อความเป็น…"
+
+msgid "Live Updates"
+msgstr "อัปเดตสด"
+
+msgid "Show Debug Messages"
+msgstr "แสดงข้อความดีบัก"

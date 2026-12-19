@@ -51,13 +51,13 @@ package() {
   velocity-shell-desktop/scripts/install.sh --no-build --no-assets --dest "$pkgdir" --prefix /opt/velocityos
   install -Dm644 velocity-shell-desktop/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   # the boot splash (os/plymouth; the ISO and the installer turn it on): the logo, plus the spinner
-  # theme's spinner and passphrase prompt images. Plymouth's initramfs hook takes ImageDir whole, so
+  # theme's passphrase prompt images, not its spinner. Plymouth's initramfs hook takes ImageDir whole, so
   # they're copies, not links to ../spinner
   local th="$pkgdir/usr/share/plymouth/themes/velocityos"
   install -Dm644 velocity-shell-desktop/os/plymouth/velocityos/{velocityos.plymouth,watermark.png} -t "$th"
   find /usr/share/plymouth/themes/spinner -maxdepth 1 -name '*.png' ! -name watermark.png \
-    -exec install -m644 -t "$th" {} +
-  [ -f "$th/throbber-0001.png" ] || { echo "no spinner images from plymouth's spinner theme" >&2; return 1; }
+    ! -name 'throbber-*' ! -name 'animation-*' -exec install -m644 -t "$th" {} +
+  [ -f "$th/entry.png" ] || { echo "no prompt images from plymouth's spinner theme" >&2; return 1; }
   install -Dm644 velocity-shell-desktop/os/plymouth/greetd-plymouth.conf \
     "$pkgdir/usr/lib/systemd/system/greetd.service.d/velocityos-plymouth.conf"
   install -Dm644 velocity-shell-desktop/os/plymouth/plymouth-quit-handoff.conf \

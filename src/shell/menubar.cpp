@@ -625,7 +625,7 @@ void Shell::drawMenuBar() {
     glyph(!wifi ? "wifi.slash" : joining ? wifiSearchingSymbol(motion::now())
                  : wf.present && wf.current.empty() ? "wifi.exclamationmark" : sys::wifiSymbol(signal), 101, 18,
           14, "status:wifi");
-    if (settings_.flag("menubar.spotlight")) glyph("magnifyingglass", 103, 15, 15, "status:search");
+    if (settings_.flag("menubar.spotlight") && !recovery_) glyph("magnifyingglass", 103, 15, 15, "status:search");
     glyph("switch.2", 104, 18, 14, "status:control");
     ui::Node& clock = L.box().row().h(kMenuBarH).pad(7, 0).center().hit("status:clock");
     clock.onPaint([this, openBg, pill](const Rect& f) { if (ncOpen_) R().rect(pill(f), 6, openBg); });

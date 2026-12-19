@@ -137,6 +137,7 @@ void Server::processMotion(uint32_t timeMs) {
     }
     if (mode == CursorMode::Resize && grabView) {
         View* v = grabView;
+        if (tilingResize(v)) return;
         double dx = cursor->x - grabX, dy = cursor->y - grabY;
         wlr_box b = grabBox;   // content box when the drag began
         int left = b.x, right = b.x + b.width, top = b.y, bottom = b.y + b.height;
@@ -236,8 +237,10 @@ static void endGrab(Server* s) {
     if (s->mode == CursorMode::Resize && s->grabView && s->grabView->xdg)
         wlr_xdg_toplevel_set_resizing(s->grabView->xdg, false);
     if (s->grabView && s->mode == CursorMode::Move) s->grabView->updateOutput();
+    View* moved = s->mode == CursorMode::Move ? s->grabView : nullptr;
     s->mode = CursorMode::Passthrough;
     s->grabView = nullptr;
+    if (moved) s->tilingMoved(moved);
     s->cursorName.clear();
     s->pointerRefocus();
 }
@@ -537,6 +540,7 @@ void Server::loadBindings(const std::string& path) {
                               "C-W-Escape record stop",
                               "W-S-Left display-left", "W-S-Right display-right", "W-S-Up display-up",
                               "W-S-Down display-down", "C-W-S-Right display-next", "W-p screen-mode", "C-W-l lineup",
+                              "C-W-t tiling", "W-S-f tile-float", "W-Return tile-main",
                               "C-A-Left space-prev", "C-A-Right space-next", "C-W-Left space-prev",
                               "C-W-Right space-next",
                               "C-A-S-Left space-move-prev", "C-A-S-Right space-move-next",
@@ -597,6 +601,8 @@ void Server::runAction(const std::string& a, const std::string& arg) {
     else if (a == "mission-control") missionControl(-1);
     else if (a == "screen-mode") screenModeChooser();
     else if (a == "lineup") setLineup(-1);
+    else if (a == "tiling") setTiling(-1);
+    else if (tilingAction(a, v)) {}   // tile-float, tile-main; the snaps move a tiled window among the tiles
     else if (a == "screenshot") screenshot(arg);
     else if (a == "record") recordLine(arg.c_str());
     else if (a == "next-window") cycle(false);
@@ -1064,6 +1070,7 @@ void Server::setupControl(const char* socket) {
             else if (!strcmp(line, "switcher")) s->switcher(false);
             else if (!strncmp(line, "screen-mode", 11)) s->screenModeLine(line + 11);   // Super+P, or a mode
             else if (!strncmp(line, "lineup", 6)) s->lineupLine(line + 6);   // Lineup (Control Center)
+            else if (!strncmp(line, "tiling", 6)) s->tilingLine(line + 6);   // Tiling (System Settings)
             else if (!strcmp(line, "screenshot")) s->screenshot("");   // the shell: Spotlight, menus
             else if (!strncmp(line, "screenshot ", 11)) s->screenshot(line + 11);
             else if (!strncmp(line, "record", 6)) s->recordLine(line + 6);   // the shell's stop button, tests

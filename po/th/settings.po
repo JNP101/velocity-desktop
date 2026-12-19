@@ -3990,3 +3990,45 @@ msgstr "กำลังปิดการบีบอัดหน่วยคว
 msgid "Installing zram-generator…"
 msgstr "กำลังติดตั้ง zram-generator…"
 
+# Experimental Features (General)
+msgid "Experimental Features"
+msgstr "ฟีเจอร์ทดลอง"
+
+msgid "Features still being made. They may change or go away, and may not always work as they should."
+msgstr "ฟีเจอร์ที่ยังทำไม่เสร็จ อาจเปลี่ยนหรือถูกเอาออก และอาจทำงานไม่ถูกต้องเสมอไป"
+
+msgid "Tiling Window Manager"
+msgstr "ตัวจัดการหน้าต่างแบบไทล์"
+
+msgid "Full system: every window on every screen and desktop, side by side"
+msgstr "ทั้งระบบ: ทุกหน้าต่างบนทุกจอและทุกเดสก์ท็อปเรียงต่อกัน"
+
+msgid "Needs the Velocity OS window manager (velocity-compositor)."
+msgstr "ต้องใช้ตัวจัดการหน้าต่างของ Velocity OS (velocity-compositor)"
+
+msgid "Turn Tiling On or Off"
+msgstr "เปิดหรือปิดการจัดแบบไทล์"
+
+msgid "Float or Tile a Window"
+msgstr "ให้หน้าต่างลอยหรือกลับเข้าไทล์"
+
+msgid "Make It the Main Window"
+msgstr "ให้เป็นหน้าต่างหลัก"
+
+msgid "Swap With the Window Beside It"
+msgstr "สลับกับหน้าต่างข้าง ๆ"
+
+msgid "Recovery couldn't be chosen"
+msgstr "ไม่สามารถเลือกการกู้คืนได้"
+
+msgid "The other version couldn't be chosen"
+msgstr "ไม่สามารถเลือกเวอร์ชันอื่นได้"
+
+msgid "Reinstall Velocity OS, go back to the version before, reset a password or erase this computer. Pressing Esc as the computer starts, then R, opens it too."
+msgstr "ติดตั้ง Velocity OS ใหม่ ย้อนกลับไปเวอร์ชันก่อนหน้า รีเซ็ตรหัสผ่าน หรือลบข้อมูลทั้งหมดในคอมพิวเตอร์เครื่องนี้ กด Esc ขณะเปิดเครื่อง แล้วกด R ก็เข้าได้เช่นกัน"
+
+msgid "Restart into Recovery"
+msgstr "รีสตาร์ตเข้าสู่การกู้คืน"
+
+msgid "Restart into Recovery?"
+msgstr "รีสตาร์ตเข้าสู่การกู้คืนหรือไม่"

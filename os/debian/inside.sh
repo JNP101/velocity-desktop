@@ -76,7 +76,7 @@ kernel)
     URL="https://cdn.kernel.org/pub/linux/kernel/v$MAJOR.x"
     T=/work/dl/linux-$V.tar.xz
     apt-get install -y -q --no-install-recommends bc bison flex libssl-dev libelf-dev libdw-dev dwarves cpio kmod \
-        rsync python3 xz-utils zstd >/dev/null
+        rsync python3 xz-utils zstd patch >/dev/null
     if [ ! -f "$T" ]; then
         say "downloading Linux $V"
         curl -fL --progress-bar -o "$T.part" "$URL/linux-$V.tar.xz"
@@ -94,6 +94,11 @@ kernel)
     rm -rf "$D" /work/build/linux-image-* /work/build/linux-headers-* /work/build/linux-libc-dev_* /work/build/linux-upstream*
     tar -xf "$T" -C /work/build
     cd "$D"
+    # Velocity OS's panic screen (drm.panic_screen=velocity): its code and pictures beside drm_panic.c, which
+    # learns its name (os/debian/kernel/panic; the pictures: tools/panic/bake.py)
+    cp /src/os/debian/kernel/panic/drm_panic_velocity.c /src/os/debian/kernel/panic/drm_panic_velocity_art.h \
+        drivers/gpu/drm/
+    patch -p1 --forward --quiet < /src/os/debian/kernel/panic/drm_panic.patch
     # Debian's config for this suite (from its kernel package), then ours over it; what is new since takes its default
     rm -rf /work/build/debian-kernel && mkdir /work/build/debian-kernel
     DEB="$(apt-cache depends linux-image-amd64 | sed -n 's/^ *Depends: \(linux-image-[0-9].*\)$/\1/p' | head -1)"
@@ -101,7 +106,7 @@ kernel)
     cp /work/build/debian-kernel/root/boot/config-* .config
     scripts/kconfig/merge_config.sh -m .config /src/os/debian/kernel/velocity.config >/dev/null
     make olddefconfig >/dev/null
-    for o in FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER DEBUG_INFO_NONE HYPERV; do
+    for o in FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER DEBUG_INFO_NONE HYPERV DRM_PANIC; do
         grep -q "^CONFIG_$o=y" .config || { echo "kernel config: CONFIG_$o didn't stay on" >&2; exit 1; }
     done
     say "building Linux $V ($(nproc) jobs)"
@@ -126,6 +131,17 @@ iso)
     mksquashfs "$R" "$T/live/filesystem.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
         -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
     du -sx --block-size=1 "$R" | cut -f1 > "$T/live/filesystem.size"
+    # Velocity OS Recovery (build.sh recovery): its kernel, initramfs and system, which velocityos-install puts
+    # on the installed computer (its EFI system partition and its own partition)
+    RC=/work/recovery
+    mkdir -p "$T/recovery"
+    K="$(ls "$RC"/boot/vmlinuz-* | sort -V | tail -1)"
+    KV="${K##*/vmlinuz-}"
+    install -m 644 "$K" "$T/recovery/vmlinuz"
+    install -m 644 "$RC/boot/initrd.img-$KV" "$T/recovery/initrd.img"
+    say "squashing Velocity OS Recovery"
+    mksquashfs "$RC" "$T/recovery/recovery.squashfs" -noappend -comp zstd -Xcompression-level 15 -b 1M \
+        -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*' 'boot/*'
     install -m 644 /src/os/debian/grub.cfg "$T/boot/grub/grub.cfg"
     say "making the ISO (UEFI only)"
     # grub-mkrescue makes a medium for every GRUB platform installed: without grub-pc-bin, UEFI alone

@@ -5,9 +5,11 @@ prereqs() { echo "$PREREQ"; }
 case "$1" in prereqs) prereqs; exit 0 ;; esac
 . /usr/share/initramfs-tools/hook-functions
 
-for m in squashfs overlay ext4 btrfs dm_crypt; do manual_add_modules "$m"; done
+for m in squashfs overlay ext4 btrfs dm_crypt loop; do manual_add_modules "$m"; done
 copy_exec /sbin/blkid /sbin
 copy_exec /sbin/e2fsck /sbin
 copy_exec /sbin/cryptsetup /sbin
+copy_exec /sbin/losetup /sbin   # (Recovery: its system is a file on its partition)
+copy_exec /usr/bin/tr /bin       # (velocity_dev: PARTUUIDs in lowercase; no busybox to lean on)
 [ -x /lib/cryptsetup/askpass ] && copy_exec /lib/cryptsetup/askpass /lib/cryptsetup
 exit 0

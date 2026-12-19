@@ -175,12 +175,12 @@ void ForceQuit::build(ui::Node& root, bool focused) {
             R.rect(f, kWinR, isDark() ? Color::rgb(36, 36, 38) : Color::rgb(246, 246, 246));
         }
     });
-    // the title bar (moves the window), the title centred in it
+    // the title bar (moves the window), the title after the traffic lights
     ui::Node& bar = L.box().absolute(0, 0).size(W.w, kTop).hit("title");
     std::string title = tr("Force Quit Applications");
     bar.onPaint([this, title, focused](const Rect& f) {
-        float tw = ts().measure(Semibold, 13, title);
-        ts().draw(r(), Semibold, 13, f.cx() - tw / 2, f.y + 14, title, fg(focused ? 0.85f : 0.45f));
+        float x = titleX();
+        ts().draw(r(), Semibold, 13, f.x + x, f.y + 14, ts().ellipsize(Semibold, 13, title, f.w - x - 16), fg(focused ? 0.85f : 0.45f));
     });
     root.add(bar);
 

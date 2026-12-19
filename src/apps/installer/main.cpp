@@ -58,7 +58,7 @@ const char* const kStepTitles[SCount] = {N_("Welcome to Velocity OS"),     N_("K
         N_("Downloading and installing the software"),
     N_("Setting up the system"), N_("Setting up the encryption"), N_("Installing the boot loader"), N_("Finishing"),
     // the Debian edition's (os/debian)
-    N_("Copying the system"), N_("Setting up the boot splash")};
+    N_("Copying the system"), N_("Setting up the boot splash"), N_("Copying Recovery")};
 
 bool fakeMode() { return getenv("VELOCITY_FAKE_INSTALL") != nullptr; }
 // the Debian edition (os/debian): Debian's live-boot medium, apt, GRUB
@@ -129,7 +129,7 @@ struct Disk {
     uint64_t size = 0;
     bool removable = false, live = false;
     std::vector<std::string> parts;   // "Windows (NTFS, 451 GB)"
-    bool tooSmall() const { return size < 20ull * 1000 * 1000 * 1000 * 1074 / 1000; }   // 20 GiB
+    bool tooSmall() const { return size < 24ull * 1000 * 1000 * 1000; }   // velocityos-install: 24 GB
     bool usable() const { return !live && !tooSmall(); }
 };
 
@@ -558,8 +558,8 @@ void Installer::build(ui::Node& root, bool focused) {
     ui::Node& bar = node(root, {0, 0, W.w, kTop}, "title");
     std::string title = tr("Install Velocity OS");
     bar.onPaint([this, title, focused](const Rect& f) {
-        float tw = ts().measure(Semibold, 13, title);
-        text(Semibold, 13, f.cx() - tw / 2, f.y + 14, title, fg(focused ? 0.85f : 0.45f));
+        float x = titleX();
+        text(Semibold, 13, f.x + x, f.y + 14, ts().ellipsize(Semibold, 13, title, f.w - x - 16), fg(focused ? 0.85f : 0.45f));
     });
 
     buildSidebar(root, W, focused);
@@ -891,7 +891,7 @@ void Installer::buildDisk(ui::Node& root, const Rect& C) {
         text(Medium, 13, f.x + 46, f.y + 8, ts().ellipsize(Medium, 13, t, f.w - 56), ink);
         std::string s;
         if (d.live) s = tr("Velocity OS is running from this disk");
-        else if (d.tooSmall()) s = tr("Too small: Velocity OS needs at least 20 GB");
+        else if (d.tooSmall()) s = tr("Too small: Velocity OS needs at least 24 GB");
         else {
             std::string tr0 = d.tran == "nvme" ? "NVMe" : d.tran == "usb" ? "USB" : d.tran == "sata" ? "SATA" : d.tran;
             s = "/dev/" + d.name + (tr0.empty() ? "" : " · " + tr0) + " · ";

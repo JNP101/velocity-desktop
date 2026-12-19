@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Notepad
+Name[th]=โน้ตแพด
+Name[vi]=Notepad
+Name[zh_CN]=记事本
+Name[ja]=メモ帳
+Comment=Write and edit plain text files
+Comment[th]=เขียนและแก้ไขไฟล์ข้อความธรรมดา
+Comment[vi]=Viết và sửa tệp văn bản thuần
+Comment[zh_CN]=编写和编辑纯文本文件
+Comment[ja]=プレーンテキストファイルを作成・編集します
+Exec=@PREFIX@/bin/velocity-notepad %F
+Icon=@PREFIX@/share/velocityos/appicons/Notepad.png
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/x-log;text/markdown;text/csv;text/x-readme;application/x-desktop;application/x-shellscript;application/json;application/xml;text/x-csrc;text/x-chdr;text/x-c++src;text/x-python;
+Keywords=text;editor;notes;txt;notepad;
+StartupNotify=true

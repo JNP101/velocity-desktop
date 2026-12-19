@@ -38,7 +38,11 @@ A-S-Tab switcher-back
 W-Tab mission-control
 W-p screen-mode
 C-W-l lineup
+C-W-t tiling
+W-S-f tile-float
+W-Return tile-main
 W-Left snap-left
+W-Right snap-right
 W-Up maximize
 W-S-4 screenshot area
 W-S-5 screenshot

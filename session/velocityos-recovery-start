@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# In Velocity OS Recovery's session (velocityos-recovery-session), on velocity-compositor: the shell (its
+# recovery mode: VELOCITY_RECOVERY=1), kept running, and the Recovery window, opened again whenever it is
+# closed (the utilities it opens - Disk Utility, Terminal, Logs - are windows beside it).
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE LANG LANGUAGE \
+  VELOCITY_RECOVERY XDG_DATA_DIRS 2>/dev/null || true
+(
+  while :; do
+    "$HERE/velocity-shell"
+    echo "[velocityos-recovery-start] velocity-shell exited ($?)"
+    sleep 1
+  done
+) &
+sleep 1
+while :; do
+  "$HERE/velocity-recovery"
+  echo "[velocityos-recovery-start] velocity-recovery exited ($?)"
+  sleep 0.5
+done

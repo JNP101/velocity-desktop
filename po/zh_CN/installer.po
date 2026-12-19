@@ -168,8 +168,8 @@ msgstr "你所选磁盘上的所有内容都将被删除：程序、文稿、照
 msgid "Velocity OS is running from this disk"
 msgstr "Velocity OS 正从此磁盘运行"
 
-msgid "Too small: Velocity OS needs at least 20 GB"
-msgstr "太小：Velocity OS 至少需要 20 GB"
+msgid "Too small: Velocity OS needs at least 24 GB"
+msgstr "太小：Velocity OS 至少需要 24 GB"
 
 msgid "File system:"
 msgstr "文件系统："
@@ -357,3 +357,6 @@ msgstr "仅桌面及其自带应用。之后可使用 apt 添加更多软件。"
 
 msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
 msgstr "这台电脑以 BIOS（传统）模式启动。Velocity OS 只能安装在使用 UEFI 启动的电脑上：请在固件设置中开启 UEFI，然后再次从此磁盘启动。"
+
+msgid "Copying Recovery"
+msgstr "正在拷贝恢复系统"

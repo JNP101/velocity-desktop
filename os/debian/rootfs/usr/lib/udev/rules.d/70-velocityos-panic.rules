@@ -1,0 +1,3 @@
+# the kernel's panic screen in the system's language too, once the display drivers' module (drm) is there
+# (later than start-up: velocity-panic-language.service sees to a drm that came in the initramfs)
+ACTION=="add", SUBSYSTEM=="module", KERNEL=="drm", RUN+="/usr/lib/velocityos/velocity-panic-language"

@@ -168,8 +168,8 @@ msgstr "選択したディスク上のすべてが削除されます：プログ
 msgid "Velocity OS is running from this disk"
 msgstr "Velocity OSがこのディスクから実行されています"
 
-msgid "Too small: Velocity OS needs at least 20 GB"
-msgstr "小さすぎます：Velocity OSには20 GB以上必要です"
+msgid "Too small: Velocity OS needs at least 24 GB"
+msgstr "小さすぎます：Velocity OSには24 GB以上必要です"
 
 msgid "File system:"
 msgstr "ファイルシステム："
@@ -357,3 +357,6 @@ msgstr "デスクトップとその付属アプリのみ。あとでaptで追加
 
 msgid "This computer started in BIOS (legacy) mode. Velocity OS installs only on computers that start with UEFI: turn on UEFI in the firmware settings, then start from this disk again."
 msgstr "このコンピュータはBIOS（レガシー）モードで起動しました。Velocity OSはUEFIで起動するコンピュータにのみインストールできます。ファームウェア設定でUEFIをオンにしてから、もう一度このディスクから起動してください。"
+
+msgid "Copying Recovery"
+msgstr "復旧システムをコピー中"

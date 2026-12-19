@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Logs
+Name[th]=บันทึกระบบ
+Name[vi]=Nhật ký
+Name[zh_CN]=日志
+Name[ja]=ログ
+Comment=Read the system's messages
+Comment[th]=อ่านข้อความของระบบ
+Comment[vi]=Đọc các thông báo của hệ thống
+Comment[zh_CN]=查看系统消息
+Comment[ja]=システムのメッセージを読みます
+Exec=@PREFIX@/bin/velocity-logs
+Icon=@PREFIX@/share/velocityos/appicons/Logs.png
+Categories=System;Monitor;
+Keywords=log;journal;journalctl;console;syslog;messages;errors;
+StartupNotify=true

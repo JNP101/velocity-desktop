@@ -681,3 +681,6 @@ msgstr "%1 Mb/s"
 
 msgid "Condition"
 msgstr "สภาพ"
+
+msgid "Show Recovery Options"
+msgstr "แสดงตัวเลือกการกู้คืน"
