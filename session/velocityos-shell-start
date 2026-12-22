@@ -23,8 +23,11 @@ if [ -z "${VELOCITYOS_ENV_DONE:-}" ] && [ -z "${VELOCITYOS_NO_SYSTEMD:-}" ]; the
   # Velocity OS theme. The backend owning its name ends that wait at once.
   # Then the login items (XDG autostart; System Settings > General > Login Items), once per session.
   # All of it beside the shell, which comes up meanwhile (in a process of its own: not velocity-shell's child).
+  # Ensure no competing GNOME polkit agent steals PolicyKit1 before velocity-shell registers
+  pkill -u "$(id -u)" -x polkit-gnome-authentication-agent-1 2>/dev/null || true
   if command -v systemctl >/dev/null; then
     ( (
+      systemctl --user start graphical-session.target 2>/dev/null || true
       systemctl --user stop xdg-desktop-portal.service xdg-desktop-portal-wlr.service \
         xdg-desktop-portal-gtk.service 2>/dev/null || true
       pkill -u "$(id -u)" -x -f "$HERE/velocity-files --portal" 2>/dev/null || true
