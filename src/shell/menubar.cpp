@@ -662,7 +662,7 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
     if (!motion::reduceMotion() && dt >= 0.f && dt < mdur) {
         animating_ = true;
         float sp = motion::spring(dt / motion::slow(), 0.32f, 0.76f);
-        mAlpha = std::min(1.f, dt / (0.10f * motion::slow()));
+        mAlpha = std::min(1.f, dt / (0.045f * motion::slow()));
         y += (y > H_ * 0.5f ? 1.f : -1.f) * (1.f - sp) * 10.f;
     }
     auto& L = *layout_;

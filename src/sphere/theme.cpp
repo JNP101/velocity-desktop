@@ -309,7 +309,6 @@ float glassBlurScale(const Settings& s) {
 // A dark contour outside; inside, Velocity's edge light: a hairline that catches the light along the
 // top edge and fades down the sides, so a glass panel reads as lit from above.
 void popoverBorder(gfx::Renderer& r, const Rect& f, float rad) {
-    r.rectBorder(f.inset(-0.5f), rad + 0.5f, Color::black(0), 0.75f, Color::black(gDark ? 0.85f : 0.16f));
     static const float dark[4] = {0.42f, 0.13f, 0.07f, 0.09f};
     static const float light[4] = {1.0f, 0.6f, 0.4f, 0.45f};
     r.rimGradient(f.inset(0.5f), rad - 0.5f, 1, Color::white(), gDark ? dark : light, 0.16f, 0.55f, false);
