@@ -166,18 +166,12 @@ void Shell::drawPadIcon(const Rect& f, const apps::App& a, bool async) {
         }
     // an icon that isn't a tile of its own sits on a plain tile
     // (the dark tile of the dark appearance)
-    Rect tile = f.inset(f.w * 0.06f);
-    float rad = tile.w * 0.225f;
-    R().shadow(tile.offset(0, 1.5f), rad, 4, Color::black(0.30f));
     if (!a.iconPath.empty()) {
-        R().rectGradient(tile, rad, Color::rgb(64, 64, 68), Color::rgb(40, 40, 44));
-        R().rim(tile, rad, 0.8f, Color::white(0.16f), 1.0f, 0.35f);
-        Rect in = tile.inset(tile.w * 0.15f);
-        // a few sizes only (Launchpad zooms in and out): see Shell::appIcon
+        Rect in = f.inset(-f.w * 0.02f);
         int want = (int)std::lround(in.w * R().scale()), px = 16;
         while (px < want && px < 1024) px = px % 3 == 0 ? px * 4 / 3 : px * 3 / 2;
         gfx::Texture t = padPicture(a.iconPath, px, async);
-        if (async && !t && R().decoding()) return;   // on its way: the tile alone for now
+        if (async && !t && R().decoding()) return;
         if (t && t.w > 0) {
             float s = std::min(in.w / t.w, in.h / t.h);
             float w = t.w * s, h = t.h * s;
@@ -185,6 +179,9 @@ void Shell::drawPadIcon(const Rect& f, const apps::App& a, bool async) {
             return;
         }
     }
+    Rect tile = f.inset(f.w * 0.06f);
+    float rad = tile.w * 0.225f;
+    R().shadow(tile.offset(0, 1.5f), rad, 4, Color::black(0.30f));
     static const Color kTop[] = {
         Color::rgb(38, 132, 250), Color::rgb(92, 90, 230), Color::rgb(184, 84, 240),
         Color::rgb(252, 76, 115), Color::rgb(255, 158, 30), Color::rgb(46, 204, 112),
