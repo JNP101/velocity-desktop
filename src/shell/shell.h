@@ -378,6 +378,8 @@ private:
     // the Appearance glass's blur strength, to velocity-compositor // the trackpad's, the mouse's settings and the
     // gestures, to velocity-compositor
     void sendGlassBlur();
+    void sendNightShift();
+    int lastNightTemp_ = -1;
 
     // top bar (topbar.cpp)
     std::vector<MenuEntry> sphereMenu() const;

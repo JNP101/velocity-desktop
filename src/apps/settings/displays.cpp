@@ -291,22 +291,32 @@ Page SystemSettings::displays() {
                                                           : tr("You'll be asked to keep a new setting; otherwise it reverts after 20 seconds.");
                 break;
             }
-    if (S::displaysApplyAtLogin() || S::displaysLive()) {   // Night Shift is GNOME's settings daemon: not here
-        graphicsGroup(p);
-        return p;
-    }
+    auto applyNight = [] {
+        bool on = S::gsBool(COLOR, "night-light-enabled", false);
+        bool automatic = S::gsBool(COLOR, "night-light-schedule-automatic", true);
+        int temp = std::clamp(S::gsInt(COLOR, "night-light-temperature", 2700), 1700, 4700);
+        time_t nowt = time(nullptr);
+        struct tm lt{};
+        localtime_r(&nowt, &lt);
+        bool night = lt.tm_hour >= 19 || lt.tm_hour < 6;
+        S::setNightShift((on && (!automatic || night)) ? temp : 6500);
+    };
     Group n{tr("Night Shift"), tr("Shifts the colors of the display to the warmer end of the spectrum after dark.")};
-    n.rows.push_back(gsToggle(tr("Night Shift"), COLOR, "night-light-enabled"));
+    Row nt = toggle(tr("Night Shift"), S::gsBool(COLOR, "night-light-enabled", false),
+                    [applyNight](bool v) { S::gsSetBool(COLOR, "night-light-enabled", v); applyNight(); });
+    nt.enabled = S::gsHas(COLOR, "night-light-enabled");
+    n.rows.push_back(nt);
     Row sch = toggle(tr("Sunset to sunrise"), S::gsBool(COLOR, "night-light-schedule-automatic", true),
-                     [](bool v) { S::gsSetBool(COLOR, "night-light-schedule-automatic", v); },
-                         tr("Follows your location's sunset"));
+                     [applyNight](bool v) { S::gsSetBool(COLOR, "night-light-schedule-automatic", v); applyNight(); },
+                     tr("Follows your location's sunset (19:00–06:00)"));
     sch.enabled = S::gsHas(COLOR, "night-light-schedule-automatic");
     n.rows.push_back(sch);
     if (S::gsHas(COLOR, "night-light-temperature")) {
         int t = S::gsInt(COLOR, "night-light-temperature", 2700);   // 1700 K (more warm) .. 4700 K (less warm)
         n.rows.push_back(slider(tr("Color temperature"), 1 - (t - 1700) / 3000.f,
-                                [](float v) {
+                                [applyNight](float v) {
                                     S::gsSetInt(COLOR, "night-light-temperature", (int)std::lround(4700 - v * 3000));
+                                    applyNight();
                                 },
                                 "sun.min", "sun.max.fill"));
     }

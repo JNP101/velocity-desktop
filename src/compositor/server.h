@@ -282,6 +282,9 @@ struct Server {
     wlr_idle_inhibit_manager_v1* idleInhibit;
     wlr_cursor_shape_manager_v1* cursorShape;
     wlr_gamma_control_manager_v1* gamma;
+    int nightTemp = 6500;   // Night Shift colour temperature (6500 = off, 1700..6499 = warm)
+    void setNightShift(int kelvin);
+    void applyNightShift(Output* o);
     wlr_relative_pointer_manager_v1* relPointer;
     wlr_xwayland* xwayland = nullptr;
 

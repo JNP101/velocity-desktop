@@ -748,7 +748,7 @@ static void captureBox(Server* s, wlr_box b) {
 // 5. The frame is cut to the window's rounded corners (anti-aliased) and laid over its shadow.
 // 6-7. Read back premultiplied; the PNG writer makes it straight alpha (encodePng).
 // Alt held when picking: the frame alone, no shadow .
-constexpr double kCornerR = 10;   // deco.cpp kRadius: the frame's corners
+constexpr double kCornerR = 18;   // deco.cpp kRadius: the frame's corners
 
 static bool renderItems(Server* s, const std::vector<SceneItem>& items, const wlr_box& box, int bw, int bh,
                         Picture& out) {

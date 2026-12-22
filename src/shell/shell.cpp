@@ -179,6 +179,7 @@ int Shell::run(int argc, char** argv) {
         sendPointerPrefs();
         sendWindowPrefs();
         sendGlassBlur();
+        sendNightShift();
         sendAppearance();
     }
     if (!getenv("VELOCITY_NO_DISKS")) startDiskWatch();   // plugged-in disks ask before they open
@@ -852,6 +853,7 @@ void Shell::tick() {
     if (now() - appearanceChecked_ > 1) {   // Dark Mode switched (Settings, elsewhere), Auto's hour
         appearanceChecked_ = now();
         followAppearance();
+        sendNightShift();
     }
     time_t t = time(nullptr);
     tm lt{};

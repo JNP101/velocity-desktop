@@ -1235,7 +1235,7 @@ void Server::setupControl(const char* socket) {
             // the desktop under the cover or sends keys
             if (s->locked) {
                 static const char* const settings[] = {"keymap ", "layout ", "graphics ", "appearance ", "blur-scale ",
-                                                       "pointer ", "titlebar-dbl ", "double-click "};
+                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift "};
                 bool ok = false;
                 for (const char* p : settings) ok |= !strncmp(line, p, strlen(p));
                 if (!ok) continue;
@@ -1265,6 +1265,7 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "graphics ", 9)) s->setGraphics(line + 9);
             else if (!strncmp(line, "appearance ", 11)) s->setDark(!strcmp(line + 11, "dark"));   // light / dark
             else if (!strncmp(line, "blur-scale ", 11)) s->setBlurScale((float)atof(line + 11));   // Appearance's glass
+            else if (!strncmp(line, "night-shift ", 12)) s->setNightShift(atoi(line + 12));
             // the shell: System Settings' choices
             else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);
             else if (!strncmp(line, "titlebar-dbl ", 13)) s->titlebarDblAction = line + 13;

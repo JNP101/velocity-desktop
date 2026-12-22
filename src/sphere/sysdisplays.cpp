@@ -641,6 +641,10 @@ bool setSessionConf(const std::string& key, const std::string& value) {
     return std::rename(tmp.c_str(), path.c_str()) == 0;
 }
 
+bool setNightShift(int kelvin) {
+    return compositorCtl("night-shift " + std::to_string(std::clamp(kelvin, 1700, 6500)));
+}
+
 bool setGraphicsMode(const std::string& want) {
     bool saved = setSessionConf("VELOCITY_GRAPHICS", want == "auto" ? "" : want);
     compositorCtl("graphics " + want);

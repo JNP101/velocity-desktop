@@ -163,6 +163,46 @@ Output::Output(Server* srv, wlr_output* o) : s(srv), out(o) {
             o->height, o->scale, enable ? "" : " (off: displays.conf)");
 }
 
+
+static void kelvinToRgb(int kelvin, double& r, double& g, double& b) {
+    if (kelvin >= 6500) { r = g = b = 1.0; return; }
+    double t = std::clamp(kelvin, 1700, 6500) / 100.0;
+    if (t <= 66.0) {
+        r = 1.0;
+        g = std::clamp((99.4708025861 * std::log(t) - 161.1195681661) / 255.0, 0.0, 1.0);
+        b = t <= 19.0 ? 0.0 : std::clamp((138.5177312231 * std::log(t - 10.0) - 305.0447927307) / 255.0, 0.0, 1.0);
+    } else {
+        r = std::clamp((329.698727446 * std::pow(t - 60.0, -0.1332047592)) / 255.0, 0.0, 1.0);
+        g = std::clamp((288.1221695283 * std::pow(t - 60.0, -0.0755148492)) / 255.0, 0.0, 1.0);
+        b = 1.0;
+    }
+}
+
+void Server::applyNightShift(Output* o) {
+    if (!o || !o->out || !o->out->enabled) return;
+    size_t sz = wlr_output_get_gamma_size(o->out);
+    if (sz == 0) return;
+    double r = 1, g = 1, b = 1;
+    kelvinToRgb(nightTemp, r, g, b);
+    std::vector<uint16_t> lut(sz * 3);
+    for (size_t i = 0; i < sz; i++) {
+        double t = sz > 1 ? (double)i / (double)(sz - 1) : 1.0;
+        lut[i] = (uint16_t)std::lround(65535.0 * t * r);
+        lut[sz + i] = (uint16_t)std::lround(65535.0 * t * g);
+        lut[2 * sz + i] = (uint16_t)std::lround(65535.0 * t * b);
+    }
+    wlr_output_state st;
+    wlr_output_state_init(&st);
+    wlr_output_state_set_gamma_lut(&st, sz, lut.data(), lut.data() + sz, lut.data() + 2 * sz);
+    if (wlr_output_test_state(o->out, &st)) wlr_output_commit_state(o->out, &st);
+    wlr_output_state_finish(&st);
+}
+
+void Server::setNightShift(int kelvin) {
+    nightTemp = std::clamp(kelvin, 1700, 6500);
+    for (Output* o : outputs) applyNightShift(o);
+}
+
 // On (with its mode, scale and rotation from displays.conf, else its preferred mode and a scale for its
 // density) or off. Not into the layout: place() does that.
 bool Output::configure(bool enable) {
@@ -196,9 +236,13 @@ bool Output::configure(bool enable) {
         wlr_output_state_finish(&st);
         return ok;
     };
-    if (commit(true)) return true;
-    fprintf(stderr, "[compositor] %s: the saved setup failed, using the preferred mode\n", o->name);
-    return commit(false);
+    bool ok = commit(true);
+    if (!ok) {
+        fprintf(stderr, "[compositor] %s: the saved setup failed, using the preferred mode\n", o->name);
+        ok = commit(false);
+    }
+    if (ok && enable && s->nightTemp < 6500) s->applyNightShift(this);
+    return ok;
 }
 
 // In the layout (at x, y, or right of the others), with a scene output tied to it. wlroots drops the

@@ -38,6 +38,11 @@ struct Pixels {
     std::vector<uint8_t> px;
 };
 
+struct AnimFrame {
+    std::shared_ptr<Pixels> pixels;
+    int delayMs = 100;
+};
+
 // Decodes on two background threads, newest request first (what was just asked for is what shows).
 // fd() becomes readable when results wait; take() them on the UI thread.
 class Decoder {
@@ -50,6 +55,7 @@ public:
         bool scalable = false;     // vector (SVG): any scale is sharp
         bool failed = false;
         std::shared_ptr<Pixels> pixels;
+        std::vector<AnimFrame> frames;
     };
     Decoder();
     ~Decoder();

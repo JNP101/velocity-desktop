@@ -200,7 +200,8 @@ struct GraphicsInfo {
     float blurMs = 0, budgetMs = 8;
 };
 GraphicsInfo graphicsInfo();
-bool setGraphicsMode(const std::string& want);    // auto | full | lite: now and at login
+bool setGraphicsMode(const std::string& want);
+bool setNightShift(int kelvin);    // auto | full | lite: now and at login
 bool measureGraphicsAgain();                       // forget "too slow" and measure again (Automatic)
 std::string sessionConf(const std::string& key);   // ~/.config/velocityos/session.conf's KEY=value ("" = unset)
 bool setSessionConf(const std::string& key, const std::string& value);   // "" removes the line

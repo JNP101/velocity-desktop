@@ -256,6 +256,48 @@ Decoder::Result Decoder::decode(const Job& j) {
         return r;
     }
     r.scalable = gdk_pixbuf_format_is_scalable(fmt);
+    // Animated GIF/WebP playback for the main view (tag != 0)
+    if (j.tag != 0) {
+        GdkPixbufAnimation* anim = gdk_pixbuf_animation_new_from_file(j.path.c_str(), nullptr);
+        if (anim && !gdk_pixbuf_animation_is_static_image(anim)) {
+            G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+            GTimeVal tv{0, 0};
+            GdkPixbufAnimationIter* it = gdk_pixbuf_animation_get_iter(anim, &tv);
+            G_GNUC_END_IGNORE_DEPRECATIONS
+            int totalMs = 0;
+            for (int f = 0; f < 120 && totalMs < 15000 && it; f++) {
+                GdkPixbuf* fpb = gdk_pixbuf_animation_iter_get_pixbuf(it);
+                if (!fpb) break;
+                int fw = gdk_pixbuf_get_width(fpb), fh = gdk_pixbuf_get_height(fpb);
+                if (f == 0) { r.fullW = fw; r.fullH = fh; }
+                GdkPixbuf* scaled = nullptr;
+                double s = std::min(1.0, (double)j.maxSide / std::max(1, std::max(fw, fh)));
+                if (s < 0.999) {
+                    scaled = gdk_pixbuf_scale_simple(fpb, std::max(1, (int)std::lround(fw * s)),
+                                                     std::max(1, (int)std::lround(fh * s)), GDK_INTERP_BILINEAR);
+                }
+                int delay = gdk_pixbuf_animation_iter_get_delay_time(it);
+                bool stop = delay < 0;
+                delay = std::clamp(delay < 0 ? 100 : delay, 20, 2000);
+                r.frames.push_back({toPixels(scaled ? scaled : fpb), delay});
+                if (scaled) g_object_unref(scaled);
+                if (stop) break;
+                totalMs += delay;
+                G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+                g_time_val_add(&tv, (glong)delay * 1000);
+                gdk_pixbuf_animation_iter_advance(it, &tv);
+                G_GNUC_END_IGNORE_DEPRECATIONS
+            }
+            if (it) g_object_unref(it);
+            if (!r.frames.empty()) {
+                r.pixels = r.frames[0].pixels;
+                r.scale = (float)r.pixels->w / (float)std::max(1, r.fullW);
+                g_object_unref(anim);
+                return r;
+            }
+        }
+        if (anim) g_object_unref(anim);
+    }
     GdkPixbuf* pb = nullptr;
     if (iw > 0 && ih > 0) {
         // decoded straight at the size asked for: JPEG's decoder scales by 1/2, 1/4, 1/8 as it reads,

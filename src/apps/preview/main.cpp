@@ -197,6 +197,9 @@ private:
     // ---- the pictures
     std::vector<Pic> pics_;
     int cur_ = -1;
+    std::vector<preview::AnimFrame> gifFrames_;
+    size_t gifIdx_ = 0;
+    double gifNextT_ = 0;
     bool folderMode_ = false;   // one picture given: the list is its folder
     preview::Decoder dec_;
     int maxSide_ = 4096;
@@ -322,6 +325,9 @@ void Preview::show(int i) {
     cur_ = i;
     mode_ = Mode::Auto;
     anim_.on = false;
+    gifFrames_.clear();
+    gifIdx_ = 0;
+    gifNextT_ = 0;
     ox_ = oy_ = tox_ = toy_ = 0;
     panning_ = false;
     showTitle();
@@ -401,7 +407,14 @@ void Preview::decoded() {
             p.fullH = res.fullH;
             p.scalable = res.scalable;
             if (res.tag == TagThumb) place(p, p.thumb, res);
-            else if (std::abs(i - cur_) <= 1 && (!p.view.tex || res.scale > p.view.scale)) place(p, p.view, res);
+            else if (std::abs(i - cur_) <= 1 && (!p.view.tex || res.scale > p.view.scale)) {
+                place(p, p.view, res);
+                if (i == cur_) {
+                    gifFrames_ = res.frames;
+                    gifIdx_ = 0;
+                    gifNextT_ = gifFrames_.size() > 1 ? motion::now() + gifFrames_[0].delayMs / 1000.0 : 0;
+                }
+            }
         }
     }
     redraw();
@@ -454,6 +467,19 @@ bool Preview::pannable() const {
 
 // this frame's zoom and pan: the running animation, else the mode's (fitting follows the window's size)
 void Preview::settle() {
+    if (gifFrames_.size() > 1 && current()) {
+        double nowT = motion::now();
+        if (nowT >= gifNextT_) {
+            Pic* p = current();
+            gifIdx_ = (gifIdx_ + 1) % gifFrames_.size();
+            GLuint old = p->view.tex;
+            p->view.px = gifFrames_[gifIdx_].pixels;
+            p->view.tex = upload(*p->view.px, p->rot, p->view.w, p->view.h);
+            if (old) glDeleteTextures(1, &old);
+            gifNextT_ = nowT + gifFrames_[gifIdx_].delayMs / 1000.0;
+        }
+        animate();
+    }
     if (anim_.on) {
         float t = (float)((motion::now() - anim_.t0) / std::max(anim_.dur, 1e-3f));
         float e = motion::easeOut(t);

@@ -278,6 +278,21 @@ void Shell::sendGlassBlur() {
     compositorCtl(l);
 }
 
+void Shell::sendNightShift() {
+    const char* C = "org.gnome.settings-daemon.plugins.color";
+    bool on = sys::gsBool(C, "night-light-enabled", false);
+    bool automatic = sys::gsBool(C, "night-light-schedule-automatic", true);
+    int temp = std::clamp(sys::gsInt(C, "night-light-temperature", 2700), 1700, 4700);
+    time_t nowt = time(nullptr);
+    struct tm lt{};
+    localtime_r(&nowt, &lt);
+    bool night = lt.tm_hour >= 19 || lt.tm_hour < 6;
+    int target = (on && (!automatic || night)) ? temp : 6500;
+    if (target == lastNightTemp_) return;
+    lastNightTemp_ = target;
+    compositorCtl("night-shift " + std::to_string(target));
+}
+
 void Shell::followAppearance() {
     const char* I = "org.gnome.desktop.interface";
     if (!getenv("VELOCITY_APPEARANCE")) {
@@ -359,6 +374,7 @@ void Shell::settingsChanged(Client* from) {
         sendPointerPrefs();   // (the gestures' switches)
         sendWindowPrefs();
         sendGlassBlur();
+        sendNightShift();
     }
     for (auto& c : clients_)
         if (&c != from) c.conn->send({"settings"});
