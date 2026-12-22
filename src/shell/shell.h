@@ -257,6 +257,8 @@ private:
     // drawing
     void drawMenuBar();
     void drawDock();
+    void drawDynamicAtmosphere(gfx::Renderer& r, float w, float h);
+    void drawDesktopWidgets(gfx::Renderer& r, float w, float h);
     void drawTooltip();
     void drawMenu();
     void drawNotification();

@@ -159,6 +159,7 @@ void Shell::renderScreenWall(ScreenWall& w) {
     r.setOrigin(0, 0);
     r.beginFrame(false);
     r.drawWallpaper();
+    drawDynamicAtmosphere(r, w.surf->width(), w.surf->height());
     introWallpaper(r, (float)W, (float)H);
     r.endFrame();
     if (intro_) w.surf->requestRedraw();

@@ -513,6 +513,108 @@ std::string Shell::hitAt(float x, float y) const {
 }
 
 // ================================================================ render
+
+void Shell::drawDynamicAtmosphere(gfx::Renderer& r, float w, float h) {
+    if (!settings_.flag("wallpaper.dynamic")) return;
+    time_t nowt = time(nullptr);
+    struct tm lt{};
+    localtime_r(&nowt, &lt);
+    double hr = lt.tm_hour + lt.tm_min / 60.0;
+    auto blend = [](const Color& a, const Color& b, double t) {
+        float k = (float)std::clamp(t, 0.0, 1.0);
+        return Color{a.r + (b.r - a.r) * k, a.g + (b.g - a.g) * k, a.b + (b.b - a.b) * k, a.a + (b.a - a.a) * k};
+    };
+    const Color dawnT{0.40f, 0.52f, 0.85f, 0.08f}, dawnB{1.00f, 0.62f, 0.40f, 0.18f};
+    const Color dayT{0.f, 0.f, 0.f, 0.f}, dayB{0.f, 0.f, 0.f, 0.f};
+    const Color duskT{0.42f, 0.24f, 0.56f, 0.14f}, duskB{1.00f, 0.48f, 0.24f, 0.24f};
+    const Color nightT{0.04f, 0.07f, 0.20f, 0.34f}, nightB{0.07f, 0.11f, 0.25f, 0.20f};
+    Color topC = dayT, botC = dayB;
+    if (hr >= 5.0 && hr < 8.5) {
+        double k = (hr - 5.0) / 3.5;
+        topC = blend(nightT, dawnT, k * 2.0);
+        botC = blend(nightB, dawnB, k * 2.0);
+        if (k > 0.5) { topC = blend(dawnT, dayT, (k - 0.5) * 2.0); botC = blend(dawnB, dayB, (k - 0.5) * 2.0); }
+    } else if (hr >= 16.5 && hr < 19.5) {
+        double k = (hr - 16.5) / 3.0;
+        topC = blend(dayT, duskT, k * 2.0);
+        botC = blend(dayB, duskB, k * 2.0);
+        if (k > 0.5) { topC = blend(duskT, nightT, (k - 0.5) * 2.0); botC = blend(duskB, nightB, (k - 0.5) * 2.0); }
+    } else if (hr >= 19.5 || hr < 5.0) {
+        topC = nightT;
+        botC = nightB;
+    }
+    if (topC.a > 0.005f || botC.a > 0.005f) r.rectGradient({0, 0, w, h}, 0, topC, botC);
+}
+
+void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
+    if (!settings_.flag("desktop.widgets") || w < 520 || h < 360) return;
+    if (!r.lite()) r.captureBackdrop();
+    time_t nowt = time(nullptr);
+    struct tm lt{};
+    localtime_r(&nowt, &lt);
+    const float gap = 14, padR = 24, topY = kMenuBarH + 22;
+    const float sq = 162, wideW = sq * 2 + gap;
+    const float x0 = w - padR - wideW;
+    const Color ink = kInk, ink2 = kInk2;
+
+    // 1. Clock & Date card
+    Rect c1{x0, topY, sq, sq};
+    r.shadow(c1.offset(0, 6), 22, 18, Color::black(0.24f));
+    r.glass(c1, 22, liquidGlass());
+    char dayBuf[32], timeBuf[16], dateBuf[32];
+    strftime(dayBuf, sizeof dayBuf, "%A", &lt);
+    strftime(timeBuf, sizeof timeBuf, "%H:%M", &lt);
+    strftime(dateBuf, sizeof dateBuf, "%-d %B", &lt);
+    ts_.drawIn(r, Semibold, 11.5f, {c1.x + 16, c1.y + 14, sq - 32, 18}, dayBuf, accentInk(), 0);
+    ts_.drawIn(r, Bold, 36.f, {c1.x + 16, c1.y + 42, sq - 32, 46}, timeBuf, ink, 0);
+    ts_.drawIn(r, Medium, 12.5f, {c1.x + 16, c1.y + 94, sq - 32, 20}, dateBuf, ink2, 0);
+    float dayProg = (float)((lt.tm_hour * 60 + lt.tm_min) / 1440.0);
+    Rect dp{c1.x + 16, c1.bottom() - 22, sq - 32, 4.5f};
+    r.rect(dp, 2.25f, fg(0.14f));
+    r.rect({dp.x, dp.y, std::max(5.f, dp.w * dayProg), dp.h}, 2.25f, kAccent);
+
+    // 2. Calendar card
+    Rect c2{x0 + sq + gap, topY, sq, sq};
+    r.shadow(c2.offset(0, 6), 22, 18, Color::black(0.24f));
+    r.glass(c2, 22, liquidGlass());
+    char monBuf[32];
+    strftime(monBuf, sizeof monBuf, "%B", &lt);
+    ts_.drawIn(r, Semibold, 11.5f, {c2.x + 14, c2.y + 12, sq - 28, 16}, monBuf, accentInk(), 0);
+    static const char* kDow[7] = {"S", "M", "T", "W", "T", "F", "S"};
+    float cw = (sq - 24) / 7.f, ch = 17.f, gy0 = c2.y + 34;
+    for (int d = 0; d < 7; d++)
+        ts_.drawIn(r, Semibold, 9.f, {c2.x + 12 + d * cw, gy0, cw, 14}, kDow[d], ink2, 1);
+    int year = lt.tm_year + 1900, mon = lt.tm_mon;
+    static const int kDim[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int dim = kDim[mon] + ((mon == 1 && ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)) ? 1 : 0);
+    int firstWday = (lt.tm_wday - (lt.tm_mday - 1) % 7 + 7) % 7;
+    for (int day = 1; day <= dim; day++) {
+        int slot = firstWday + day - 1;
+        int col = slot % 7, row = slot / 7;
+        if (row >= 6) break;
+        Rect cell{c2.x + 12 + col * cw, gy0 + 16 + row * ch, cw, ch};
+        bool today = (day == lt.tm_mday);
+        if (today) r.rect({cell.cx() - 7.5f, cell.cy() - 7.5f, 15, 15}, 7.5f, kAccent);
+        ts_.drawIn(r, today ? Bold : Medium, 9.5f, cell, std::to_string(day), today ? Color::white() : ink, 1);
+    }
+
+    // 3. Battery & Power card
+    if (batPct_ >= 0) {
+        Rect c3{x0, topY + sq + gap, wideW, 88};
+        r.shadow(c3.offset(0, 6), 22, 18, Color::black(0.24f));
+        r.glass(c3, 22, liquidGlass());
+        ts_.drawIn(r, Semibold, 12.f, {c3.x + 18, c3.y + 16, 180, 18}, tr("Battery"), ink2, 0);
+        const char* st = batChg_ ? "Charging" : batSaver_ ? "Low Power Mode" : "On Battery";
+        ts_.drawIn(r, Regular, 11.5f, {c3.x + 18, c3.y + 34, 180, 16}, tr(st), ink2, 0);
+        ts_.drawIn(r, Bold, 26.f, {c3.right() - 108, c3.y + 16, 90, 32}, std::to_string(batPct_) + "%", ink, 2);
+        Rect bt{c3.x + 18, c3.bottom() - 22, c3.w - 36, 8};
+        r.rect(bt, 4, fg(0.14f));
+        Color bc = batChg_ ? Color::rgb(52, 199, 89) : (batPct_ <= 20 ? Color::rgb(255, 59, 48) : kAccent);
+        float bw = bt.w * std::clamp(batPct_ / 100.f, 0.f, 1.f);
+        if (bw > 2) r.rect({bt.x, bt.y, bw, bt.h}, 4, bc);
+    }
+}
+
 void Shell::renderPart(Part p) {
     View& v = views_[p];
     std::optional<OnScreen> on;
@@ -570,6 +672,8 @@ void Shell::renderPart(Part p) {
     if (single_) {
         r.beginFrame(false);
         r.drawWallpaper();
+        drawDynamicAtmosphere(r, W_, H_);
+        if (!wallpaperOnly_) drawDesktopWidgets(r, W_, H_);
         introWallpaper(r, W_, H_);
         if (!wallpaperOnly_) {
             // everything above the wallpaper samples a blur of it
@@ -599,8 +703,10 @@ void Shell::renderPart(Part p) {
         case PWall:
             r.beginFrame(false);
             r.drawWallpaper();
+            drawDynamicAtmosphere(r, W_, H_);
             r.readSceneBand(std::max(0, (int)std::floor(H_) - 220), 220, wallBandW_, wallBandH_, wallBandPy0_,
                             wallBand_);
+            drawDesktopWidgets(r, W_, H_);
             introWallpaper(r, W_, H_);
             break;
         case PBar:
@@ -869,6 +975,7 @@ void Shell::tick() {
     if (clockText_ != clock) {
         clockText_ = clock;
         if (View& v = views_[single_ ? PWall : PBar]; v.surf) v.surf->requestRedraw();
+        if (!single_ && views_[PWall].surf) views_[PWall].surf->requestRedraw();
     }
     if (now() - trashChecked_ > 3) {
         trashChecked_ = now();

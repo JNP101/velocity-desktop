@@ -437,6 +437,14 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
             break;
         }
     bool first = touches.empty();
+    if (first && !locked && mode == CursorMode::Passthrough && lu) {
+        wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
+        if (lineupButton(true)) {
+            p.emulated = true;
+            touches.push_back(p);
+            return;
+        }
+    }
     if (first && mode == CursorMode::Passthrough && !shot && !ov && !chooser && !locked) {
         wlr_surface* surf;
         double sx, sy;

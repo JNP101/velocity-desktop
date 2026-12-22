@@ -217,6 +217,10 @@ Page SystemSettings::appearance() {
     p.groups.push_back(glassGroup());
     Group s;
     s.rows.push_back(gsToggle(tr("Always show scroll bars"), IFACE, "overlay-scrolling", true));
+    s.rows.push_back(toggle(tr("Show Desktop Widgets"), settings().flag("desktop.widgets"), [this](bool v) {
+        settings().set("desktop.widgets", v ? 1.f : 0.f);
+        saveSettings();
+    }, tr("Liquid Glass clock, calendar, and battery cards on the desktop")));
     s.rows.push_back(value(tr("Icon theme"), S::gsString(IFACE, "icon-theme", "—")));
     p.groups.push_back(s);
     Group adv;

@@ -148,11 +148,12 @@ static double gnomeScale(const std::string& connector) {   // the scale GNOME us
     }
     return 0;
 }
-static std::vector<double> sessionScales(int width) {
+static std::vector<double> sessionScales(int width, int height) {
     std::vector<double> out;
-    const double whole[] = {1, 2, 3}, fractional[] = {1, 1.25, 1.5, 1.75, 2, 2.5, 3};
-    if (liveDisplays()) { for (double s : fractional) if (s == 1 || width / s >= 1024) out.push_back(s); }
-    else for (double s : whole) if (s == 1 || width / s >= 1024) out.push_back(s);
+    int longSide = std::max(width, height);
+    const double whole[] = {1, 2, 3}, fractional[] = {1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3};
+    if (liveDisplays()) { for (double s : fractional) if (s == 1 || longSide / s >= 800) out.push_back(s); }
+    else for (double s : whole) if (s == 1 || longSide / s >= 800) out.push_back(s);
     return out;
 }
 
@@ -374,7 +375,7 @@ static void refreshSessionMonitors() {
                 for (auto& o : mo.modes) dup |= o.id == dm.id;
                 if (dup) continue;
                 dm.preferred = m.type & DRM_MODE_TYPE_PREFERRED;
-                dm.scales = sessionScales(dm.width);   // keep the desktop >= 1024 px wide
+                dm.scales = sessionScales(dm.width, dm.height);   // keep the desktop >= 1024 px wide
                 dm.preferredScale = dm.width >= 2560 && dm.scales.size() > 1 ? 2 : 1;
                 mo.modes.push_back(dm);
             }
@@ -404,7 +405,7 @@ static void refreshSessionMonitors() {
                         dm.height = cm[1];
                         dm.refresh = hz;
                         dm.id = std::to_string(cm[0]) + "x" + std::to_string(cm[1]) + "@" + std::to_string(hz);
-                        dm.scales = sessionScales(dm.width);
+                        dm.scales = sessionScales(dm.width, dm.height);
                         dm.preferredScale = 1;
                         gSynthModes[dm.id] = cvtReducedModeline(cm[0], cm[1], hz);
                         mo.modes.push_back(dm);
@@ -460,7 +461,7 @@ static void refreshSessionMonitors() {
                 continue;
             dm.preferred = lm.preferred;
             dm.current = lm.current;
-            dm.scales = sessionScales(dm.width);
+            dm.scales = sessionScales(dm.width, dm.height);
             dm.preferredScale = 1;
             if (dm.current) {
                 mo.mode = dm.id;

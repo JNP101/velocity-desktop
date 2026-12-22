@@ -486,6 +486,10 @@ Page SystemSettings::wallpaper() {
             redraw();
         }));
     }
+    g.rows.push_back(toggle(tr("Dynamic atmosphere"), settings().flag("wallpaper.dynamic"), [this](bool v) {
+        settings().set("wallpaper.dynamic", v ? 1.f : 0.f);
+        saveSettings();
+    }, tr("Shifts wallpaper lighting from dawn to night")));
     g.rows.push_back(button(tr("Use a picture of your own"), tr("Choose…"), [this] { chooseWallpaper(); }));
     if (forScreen && !mine.empty())
         g.rows.push_back(button(tr("This display has its own wallpaper"), tr("Use the Same as All Displays"), [this] {
