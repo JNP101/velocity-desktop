@@ -9,7 +9,7 @@ sphere::AppPrefs& terminalPrefs() {
         {"fontSize", "13"}, {"spacing", "normal"}, {"cursor", "block"}, {"cursorBlink", "1"},
         {"appearance", "system"}, {"glass", "1"}, {"bellDot", "1"},
         {"shell", ""}, {"newTabDir", "same"}, {"scrollback", "10000"}, {"onExit", "close"},
-        {"useOther", "1"},
+        {"useOther", "0"},
     });
     return p;
 }
