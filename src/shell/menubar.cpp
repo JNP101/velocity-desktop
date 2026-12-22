@@ -651,6 +651,20 @@ float Shell::menuWidth(const std::vector<MenuEntry>& entries, float minW) {
 
 void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float y, const std::string& prefix,
                           float minW) {
+    std::string mkey = prefix + std::to_string((int)x) + ":" + std::to_string((int)y);
+    if (mkey != menuAnimKey_) {
+        menuAnimKey_ = mkey;
+        menuOpenAt_ = now();
+    }
+    float dt = now() - menuOpenAt_;
+    float mdur = motion::springDuration(0.32f, 0.76f) * motion::slow();
+    float mAlpha = 1.f;
+    if (!motion::reduceMotion() && dt >= 0.f && dt < mdur) {
+        animating_ = true;
+        float sp = motion::spring(dt / motion::slow(), 0.32f, 0.76f);
+        mAlpha = std::min(1.f, dt / (0.10f * motion::slow()));
+        y += (y > H_ * 0.5f ? 1.f : -1.f) * (1.f - sp) * 10.f;
+    }
     auto& L = *layout_;
     bool gutter = std::any_of(entries.begin(), entries.end(), [](const MenuEntry& e) { return e.checked; });
     float width = menuWidth(entries, minW);
@@ -737,11 +751,16 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
     }
     root.onPaint([this](const Rect& f) {
         R().shadow(f.offset(0, 10), kMenuR, 30, Color::black(isDark() ? 0.40f : 0.2f));
-        R().glass(f, kMenuR, menuGlass());
+        gfx::GlassStyle mg = menuGlass();
+        mg.refract = 0.45f;
+        mg.chroma = 0.42f;
+        R().glass(f, kMenuR, mg);
         popoverBorder(R(), f, kMenuR);
     });
     L.compute(root, YGUndefined, YGUndefined, x, y);
+    R().setOpacity(mAlpha);
     L.paint(R(), root, &cur_->hits);
+    R().setOpacity(1.f);
 }
 
 void Shell::drawMenu() {
@@ -770,7 +789,7 @@ void Shell::drawMenu() {
         drawPopupMenu(dockMenu_, icon.cx() - w / 2, icon.y - h - 12, "dockmenu:", w);
         return;
     }
-    if (menuOpen_ < 0 || menuOpen_ >= (int)menuBarRects_.size()) return;
+    if (menuOpen_ < 0 || menuOpen_ >= (int)menuBarRects_.size()) { menuAnimKey_.clear(); return; }
     const auto items = withOption(menuOpen_ == 0 ? sphereMenu() : openMenus_[menuOpen_ - 1].items, menuAlt_);
     drawPopupMenu(items, menuBarRects_[menuOpen_].x, kMenuBarH + 2, "menuitem:", 230);
 }

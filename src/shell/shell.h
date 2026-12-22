@@ -635,6 +635,8 @@ private:
     float mx_ = -1, my_ = -1;
     Part pointerPart_ = PWall;
     int menuOpen_ = -1;
+    float menuOpenAt_ = -10.f;
+    std::string menuAnimKey_;
     std::vector<Menu> openMenus_;          // snapshot while a menu is open
     int menuClientFd_ = -1;                // whose menus they are (-1 = shell)
     std::vector<Rect> menuBarRects_;

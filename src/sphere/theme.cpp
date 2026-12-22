@@ -1,4 +1,6 @@
 #include "sphere/theme.h"
+#include "sphere/motion.h"
+#include <map>
 #include "sphere/wallpaper.h"
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <sys/stat.h>
@@ -323,8 +325,8 @@ GlassStyle controlGlass(bool hot) {
     g.saturation = 1.6f;
     g.brightness = 1.0f;
     g.frost = 0.5f;
-    g.refract = 0.55f;
-    g.chroma = 0.55f;
+    g.refract = hot ? 0.78f : 0.58f;
+    g.chroma = hot ? 0.72f : 0.55f;
     g.veil = 0.02f;
     if (!gDark) {   // light: whitish capsules over the white page
         g.tintAmount = hot ? 0.62f : 0.48f;
@@ -343,6 +345,10 @@ void glassControl(gfx::Renderer& r, const Rect& f, float radius, bool hot) {
     bool see = r.seeThrough();
     r.setSeeThrough(false);
     r.glass(f, radius, controlGlass(hot));
+    if (hot) {
+        static const float rimHot[4] = {0.72f, 0.25f, 0.14f, 0.18f};
+        r.rimGradient(f.inset(0.5f), std::max(0.f, radius - 0.5f), 1.f, Color::white(), rimHot, 0.18f, 0.55f, false);
+    }
     r.setSeeThrough(see);
 }
 
@@ -351,8 +357,8 @@ void popoverGlass(gfx::Renderer& r, const Rect& f, float rad) {
     r.shadow(f.offset(0, 8), rad, 24, Color::black(gDark ? 0.42f : 0.2f));
     GlassStyle g = menuGlass();
     g.tintAmount = gDark ? 0.6f : 0.7f;    // clearer than frosted menus
-    g.refract = 0.25f;      // a soft lens at the rim
-    g.chroma = 0.3f;
+    g.refract = 0.42f;      // richer Liquid Glass lens at the rim
+    g.chroma = 0.45f;
     bool see = r.seeThrough();
     r.setSeeThrough(false);
     r.glass(f, rad, g);
@@ -377,11 +383,38 @@ void scrollEdge(gfx::Renderer& r, const Rect& f, Color bg, float floor, bool rou
 }
 
 void toggleSwitch(gfx::Renderer& r, const Rect& f, bool on) {
-    r.rect(f, f.h / 2, on ? kAccent : fg(0.16f));
+    struct SwAnim { bool last; double t0; float from; };
+    static std::map<long long, SwAnim> anims;
+    if (anims.size() > 64) anims.clear();
+    long long key = ((long long)std::lround(f.x) << 20) ^ (long long)std::lround(f.y);
+    double now = motion::now();
+    auto it = anims.find(key);
+    if (it == anims.end()) {
+        it = anims.emplace(key, SwAnim{on, -10.0, on ? 1.f : 0.f}).first;
+    } else if (it->second.last != on) {
+        it->second.from = it->second.last ? 1.f : 0.f;
+        it->second.last = on;
+        it->second.t0 = now;
+    }
+    float target = on ? 1.f : 0.f;
+    float dt = (float)(now - it->second.t0);
+    float k = target, stretch = 0.f;
+    if (!motion::reduceMotion() && dt >= 0.f && dt < 0.38f * motion::slow()) {
+        float sp = motion::spring(dt / motion::slow(), 0.34f, 0.72f);
+        k = it->second.from + (target - it->second.from) * sp;
+        stretch = std::sin(std::clamp(dt / (0.22f * motion::slow()), 0.f, 1.f) * 3.14159f) * 4.5f;
+    }
+    float t = std::clamp(k, 0.f, 1.f);
+    Color offC = fg(0.16f);
+    Color trC{offC.r + (kAccent.r - offC.r) * t, offC.g + (kAccent.g - offC.g) * t,
+              offC.b + (kAccent.b - offC.b) * t, offC.a + (kAccent.a - offC.a) * t};
+    r.rect(f, f.h / 2, trC);
     float d = f.h - 4;
-    float x = on ? f.right() - d - 2 : f.x + 2;
-    r.shadow({x, f.y + 2.5f, d, d}, d / 2, 3, Color::black(0.25f));
-    r.rect({x, f.y + 2, d, d}, d / 2, Color::white());
+    float kw = d + stretch;
+    float minX = f.x + 2, maxX = f.right() - kw - 2;
+    float x = std::clamp(minX + (maxX - minX) * k, f.x + 1, f.right() - kw - 1);
+    r.shadow({x, f.y + 2.5f, kw, d}, d / 2, 3.5f, Color::black(0.25f));
+    r.rect({x, f.y + 2, kw, d}, d / 2, Color::white());
 }
 
 // The sidebar: a pane flush with the window's left, top and bottom edges, from its corner curve
