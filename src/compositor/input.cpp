@@ -362,13 +362,47 @@ static bool wantsTouch(Server* s, wlr_surface* surf) {
     return sc && !wl_list_empty(&sc->touches);
 }
 
-static void emulateButton(Server* s, bool press, uint32_t t) {
+static void emulateButton(Server* s, bool press, uint32_t t, uint32_t btn = 0x110) {
     wlr_pointer_button_event ev{};
     ev.time_msec = t;
-    ev.button = 0x110;   // BTN_LEFT
+    ev.button = btn;
     ev.state = press ? WL_POINTER_BUTTON_STATE_PRESSED : WL_POINTER_BUTTON_STATE_RELEASED;
     onButton(s, &ev);
     wlr_seat_pointer_notify_frame(s->seat);
+}
+
+void Server::updateOsk(bool want) {
+    if (want && !hasRealKeyboard) {
+        if (system("pgrep -x wvkbd-mobintl >/dev/null 2>&1") != 0) {
+            pid_t pid = fork();
+            if (pid == 0) {
+                setsid();
+                execlp("wvkbd-mobintl", "wvkbd-mobintl", "-L", "280", "-H", "280",
+                       "--bg", "1c1c24", "--fg", "2c2c38", "--fg-sp", "3a3a48",
+                       "--text", "ffffff", "--text-sp", "cdd6f4", nullptr);
+                _exit(127);
+            }
+        }
+    } else {
+        if (system("pgrep -x wvkbd-mobintl >/dev/null 2>&1") == 0) {
+            (void)system("pkill -x wvkbd-mobintl >/dev/null 2>&1");
+        }
+    }
+}
+
+void Server::textInputFocus(wlr_surface* surf) {
+    wl_client* target = (surf && surf->resource) ? wl_resource_get_client(surf->resource) : nullptr;
+    for (auto& item : textInputs) {
+        wlr_text_input_v3* ti = item->ti;
+        if (!ti) continue;
+        if (ti->focused_surface && ti->focused_surface != surf) {
+            wlr_text_input_v3_send_leave(ti);
+        }
+        if (surf && target && ti->resource && wl_resource_get_client(ti->resource) == target &&
+            ti->focused_surface != surf) {
+            wlr_text_input_v3_send_enter(ti, surf);
+        }
+    }
 }
 
 static Server::TouchPt* findTouch(Server* s, int32_t id) {
@@ -436,6 +470,18 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
         return;   // more fingers while one drives the pointer: nothing to give them to
     }
     touches.push_back(p);
+    if (touches.size() == 1 && touchLongTimer) {
+        touchDownX = lx;
+        touchDownY = ly;
+        touchLongFired = false;
+        wl_event_source_timer_update(touchLongTimer, 550);
+    } else if (touchLongTimer) {
+        wl_event_source_timer_update(touchLongTimer, 0);
+    }
+    if (touches.size() == 3) {
+        touch3StartY = (touches[0].ly + touches[1].ly + touches[2].ly) / 3.0;
+        touch3Fired = false;
+    }
 }
 
 void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
@@ -444,6 +490,21 @@ void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
     p->lx = lx;
     p->ly = ly;
+    if (touches.size() == 1 && touchLongTimer && !touchLongFired) {
+        if (std::hypot(lx - touchDownX, ly - touchDownY) > 14.0)
+            wl_event_source_timer_update(touchLongTimer, 0);
+    }
+    if (touches.size() == 3 && !touch3Fired) {
+        double avgY = (touches[0].ly + touches[1].ly + touches[2].ly) / 3.0;
+        double dy = avgY - touch3StartY;
+        if (dy < -70.0) {
+            touch3Fired = true;
+            missionControl(1);
+        } else if (dy > 70.0) {
+            touch3Fired = true;
+            missionControl(0);
+        }
+    }
     if (p->emulated || id == touchGrabId) {
         wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
         processMotion(t);
@@ -463,8 +524,14 @@ void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
 }
 
 void Server::touchUp(int32_t id, uint32_t t) {
+    if (touchLongTimer) wl_event_source_timer_update(touchLongTimer, 0);
     TouchPt* found = findTouch(this, id);
     if (!found) return;
+    if (touchLongFired && found->emulated) {
+        touchLongFired = false;
+        touches.erase(touches.begin() + (found - touches.data()));
+        return;
+    }
     TouchPt p = *found;
     touches.erase(touches.begin() + (found - touches.data()));
     if (id == touchDragId) touchDragId = -1;
@@ -685,6 +752,13 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
                                                          WLR_MODIFIER_SHIFT);
     bool handled = false;
 
+    if (k->own && ev->state == WL_KEYBOARD_KEY_STATE_PRESSED &&
+        ev->keycode != 116 && ev->keycode != 114 && ev->keycode != 115) {
+        if (!s->hasRealKeyboard) {
+            s->hasRealKeyboard = true;
+            s->updateOsk(false);
+        }
+    }
     if (s->locked) {   // only the lock screen gets keys; switching VTs and the media keys still work
         if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED)
             for (int i = 0; i < n; i++) {
@@ -841,7 +915,12 @@ void Server::setupInput() {
         auto* dev = static_cast<wlr_input_device*>(d);
         if (dev->type == WLR_INPUT_DEVICE_KEYBOARD) newKeyboard(this, dev);
         else if (dev->type == WLR_INPUT_DEVICE_POINTER) newPointer(this, dev);
-        else if (dev->type == WLR_INPUT_DEVICE_TOUCH) {
+        else if (dev->type == WLR_INPUT_DEVICE_TABLET) {
+            wlr_cursor_attach_input_device(cursor, dev);
+            for (Output* o : outputs)
+                if (o->builtin) { wlr_cursor_map_input_to_output(cursor, dev, o->out); break; }
+            if (tabletMgr) tabletV2 = wlr_tablet_create(tabletMgr, seat, dev);
+        } else if (dev->type == WLR_INPUT_DEVICE_TOUCH) {
             wlr_cursor_attach_input_device(cursor, dev);
             // on its own screen: the one it names, else the laptop's panel (not the whole desktop)
             wlr_touch* tch = wlr_touch_from_input_device(dev);
@@ -919,6 +998,128 @@ void Server::setupInput() {
     cursorFrame.on(&cursor->events.frame, [this](void*) { wlr_seat_pointer_notify_frame(seat); });
 
     // virtual input (wtype, wlrctl, tests: tools/headless): keyboards bring their own keymap
+    // Long-press right-click timer (550ms)
+    touchLongTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
+        auto* s = static_cast<Server*>(d);
+        if (s->touches.size() == 1 && !s->locked) {
+            s->touchLongFired = true;
+            uint32_t t = nowMs();
+            if (s->touches[0].emulated) emulateButton(s, false, t, 0x110);
+            wlr_cursor_warp_closest(s->cursor, nullptr, s->touchDownX, s->touchDownY);
+            s->processMotion(t);
+            emulateButton(s, true, t, 0x111);
+            emulateButton(s, false, t, 0x111);
+        }
+        return 0;
+    }, this);
+
+    // Auto On-Screen Keyboard via text-input-v3
+    textInputMgr = wlr_text_input_manager_v3_create(dpy);
+    newTextInputH.on(&textInputMgr->events.text_input, [this](void* d) {
+        auto* ti = static_cast<wlr_text_input_v3*>(d);
+        auto item = std::make_unique<TextInputItem>();
+        item->ti = ti;
+        TextInputItem* raw = item.get();
+        item->enable.on(&ti->events.enable, [this](void*) { updateOsk(true); });
+        item->disable.on(&ti->events.disable, [this](void*) { updateOsk(false); });
+        item->destroy.on(&ti->events.destroy, [this, raw](void*) {
+            updateOsk(false);
+            textInputs.erase(std::remove_if(textInputs.begin(), textInputs.end(),
+                [raw](const std::unique_ptr<TextInputItem>& x) { return x.get() == raw; }), textInputs.end());
+        });
+        textInputs.push_back(std::move(item));
+        if (seat->keyboard_state.focused_surface) textInputFocus(seat->keyboard_state.focused_surface);
+    });
+
+    // Stylus / Pen support via tablet-v2 (with seamless pointer fallback on non-tablet surfaces)
+    tabletMgr = wlr_tablet_v2_create(dpy);
+    auto penMapXY = [this](wlr_tablet* tab, double x, double y, bool hasX, bool hasY) {
+        for (Output* o : outputs)
+            if (o->builtin) { wlr_cursor_map_input_to_output(cursor, &tab->base, o->out); break; }
+        double lx = cursor->x, ly = cursor->y;
+        wlr_cursor_absolute_to_layout_coords(cursor, &tab->base, hasX ? x : NAN, hasY ? y : NAN, &lx, &ly);
+        wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
+    };
+    auto penTool = [this](wlr_tablet_tool* t) -> wlr_tablet_v2_tablet_tool* {
+        if (!tabletToolV2 && tabletMgr && t)
+            tabletToolV2 = wlr_tablet_tool_create(tabletMgr, seat, t);
+        return tabletToolV2;
+    };
+    tabletProxH.on(&cursor->events.tablet_tool_proximity, [this, penMapXY, penTool](void* d) {
+        auto* ev = static_cast<wlr_tablet_tool_proximity_event*>(d);
+        wlr_idle_notifier_v1_notify_activity(idle, seat);
+        penMapXY(ev->tablet, ev->x, ev->y, true, true);
+        auto* tool = penTool(ev->tool);
+        if (ev->state == WLR_TABLET_TOOL_PROXIMITY_OUT) {
+            if (tool && tabletSurf) {
+                wlr_send_tablet_v2_tablet_tool_proximity_out(tool);
+                tabletSurf = nullptr;
+            }
+            if (tabletEmulatedDown) {
+                emulateButton(this, false, ev->time_msec, 0x110);
+                tabletEmulatedDown = false;
+            }
+            return;
+        }
+        wlr_surface* surf = nullptr; double sx = 0, sy = 0;
+        tagAt(this, cursor->x, cursor->y, &surf, &sx, &sy, nullptr);
+        if (surf && tool && tabletV2 && wlr_surface_accepts_tablet_v2(surf, tabletV2)) {
+            tabletSurf = surf;
+            wlr_send_tablet_v2_tablet_tool_proximity_in(tool, tabletV2, surf);
+            wlr_send_tablet_v2_tablet_tool_motion(tool, sx, sy);
+        } else {
+            processMotion(ev->time_msec);
+        }
+    });
+    tabletAxisH.on(&cursor->events.tablet_tool_axis, [this, penMapXY, penTool](void* d) {
+        auto* ev = static_cast<wlr_tablet_tool_axis_event*>(d);
+        wlr_idle_notifier_v1_notify_activity(idle, seat);
+        penMapXY(ev->tablet, ev->x, ev->y, ev->updated_axes & WLR_TABLET_TOOL_AXIS_X, ev->updated_axes & WLR_TABLET_TOOL_AXIS_Y);
+        auto* tool = penTool(ev->tool);
+        wlr_surface* surf = nullptr; double sx = 0, sy = 0;
+        tagAt(this, cursor->x, cursor->y, &surf, &sx, &sy, nullptr);
+        if (surf && tool && tabletV2 && wlr_surface_accepts_tablet_v2(surf, tabletV2)) {
+            if (tabletSurf != surf) {
+                if (tabletSurf) wlr_send_tablet_v2_tablet_tool_proximity_out(tool);
+                tabletSurf = surf;
+                wlr_send_tablet_v2_tablet_tool_proximity_in(tool, tabletV2, surf);
+            }
+            wlr_send_tablet_v2_tablet_tool_motion(tool, sx, sy);
+            if (ev->updated_axes & WLR_TABLET_TOOL_AXIS_PRESSURE)
+                wlr_send_tablet_v2_tablet_tool_pressure(tool, ev->pressure);
+            if (ev->updated_axes & (WLR_TABLET_TOOL_AXIS_TILT_X | WLR_TABLET_TOOL_AXIS_TILT_Y))
+                wlr_send_tablet_v2_tablet_tool_tilt(tool, ev->tilt_x, ev->tilt_y);
+        } else {
+            if (tool && tabletSurf) {
+                wlr_send_tablet_v2_tablet_tool_proximity_out(tool);
+                tabletSurf = nullptr;
+            }
+            processMotion(ev->time_msec);
+        }
+    });
+    tabletTipH.on(&cursor->events.tablet_tool_tip, [this, penMapXY, penTool](void* d) {
+        auto* ev = static_cast<wlr_tablet_tool_tip_event*>(d);
+        wlr_idle_notifier_v1_notify_activity(idle, seat);
+        penMapXY(ev->tablet, ev->x, ev->y, true, true);
+        auto* tool = penTool(ev->tool);
+        bool down = ev->state == WLR_TABLET_TOOL_TIP_DOWN;
+        if (tabletSurf && tool && tabletV2) {
+            if (down) wlr_send_tablet_v2_tablet_tool_down(tool);
+            else wlr_send_tablet_v2_tablet_tool_up(tool);
+        } else {
+            tabletEmulatedDown = down;
+            emulateButton(this, down, ev->time_msec, 0x110);
+        }
+    });
+    tabletBtnH.on(&cursor->events.tablet_tool_button, [this, penTool](void* d) {
+        auto* ev = static_cast<wlr_tablet_tool_button_event*>(d);
+        auto* tool = penTool(ev->tool);
+        if (tabletSurf && tool && tabletV2) {
+            wlr_send_tablet_v2_tablet_tool_button(tool, ev->button,
+                ev->state == WLR_BUTTON_PRESSED ? ZWP_TABLET_PAD_V2_BUTTON_STATE_PRESSED : ZWP_TABLET_PAD_V2_BUTTON_STATE_RELEASED);
+        }
+    });
+
     wlr_virtual_keyboard_manager_v1* vkb = wlr_virtual_keyboard_manager_v1_create(dpy);
     newVKeyboard.on(&vkb->events.new_virtual_keyboard, [this](void* d) {
         auto* vk = static_cast<wlr_virtual_keyboard_v1*>(d);

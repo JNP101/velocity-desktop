@@ -610,6 +610,30 @@ struct Server {
     void showCursorAgain();
     std::vector<std::unique_ptr<Hook>> touchGone;
     Hook touchDownH, touchUpH, touchMotionH, touchCancelH, touchFrameH;
+    // Tablet / Stylus (tablet-v2)
+    wlr_tablet_manager_v2* tabletMgr = nullptr;
+    wlr_tablet_v2_tablet* tabletV2 = nullptr;
+    wlr_tablet_v2_tablet_tool* tabletToolV2 = nullptr;
+    wlr_surface* tabletSurf = nullptr;
+    bool tabletEmulatedDown = false;
+    Hook tabletAxisH, tabletProxH, tabletTipH, tabletBtnH;
+    // Auto On-Screen Keyboard (text-input-v3)
+    wlr_text_input_manager_v3* textInputMgr = nullptr;
+    Hook newTextInputH;
+    struct TextInputItem {
+        wlr_text_input_v3* ti = nullptr;
+        Hook enable, disable, destroy;
+    };
+    std::vector<std::unique_ptr<TextInputItem>> textInputs;
+    bool hasRealKeyboard = false;
+    void textInputFocus(wlr_surface* surf);
+    void updateOsk(bool want);
+    // Touch long-press right-click & 3-finger swipe
+    wl_event_source* touchLongTimer = nullptr;
+    double touchDownX = 0, touchDownY = 0;
+    bool touchLongFired = false;
+    double touch3StartY = 0;
+    bool touch3Fired = false;
     void touchDown(int32_t id, double lx, double ly, uint32_t timeMs);
     void touchMotion(int32_t id, double lx, double ly, uint32_t timeMs);
     void touchUp(int32_t id, uint32_t timeMs);

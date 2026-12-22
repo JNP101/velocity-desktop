@@ -310,10 +310,12 @@ static void keyboardEnter(Server* s, wlr_surface* surf) {
     wlr_keyboard* kb = wlr_seat_get_keyboard(s->seat);
     if (!surf) {
         wlr_seat_keyboard_notify_clear_focus(s->seat);
+        s->textInputFocus(nullptr);
         return;
     }
     if (kb) wlr_seat_keyboard_notify_enter(s->seat, surf, kb->keycodes, kb->num_keycodes, &kb->modifiers);
     else wlr_seat_keyboard_notify_enter(s->seat, surf, nullptr, 0, nullptr);
+    s->textInputFocus(surf);
 }
 
 void Server::focusView(View* v, bool raise) {
