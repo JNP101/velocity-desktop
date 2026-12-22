@@ -12,7 +12,7 @@ namespace sc {
 namespace mo = sphere::motion;
 
 constexpr int kTitleH = 28;
-constexpr double kRadius = 10;     // window corner radius (top corners of the frame)
+constexpr double kRadius = 18;     // window corner radius (top corners of the frame)
 constexpr double kLightD = 14;     // traffic light diameter, as in the Velocity OS GTK theme
 constexpr double kLight0 = 19;     // first light's centre
 constexpr double kLightPitch = 22;
