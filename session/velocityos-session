@@ -166,7 +166,7 @@ session_end() {
   if command -v give_gtk_theme_back >/dev/null 2>&1; then give_gtk_theme_back; fi
   if command -v give_accent_back >/dev/null 2>&1; then give_accent_back; fi
   if command -v give_gtk4_css_back >/dev/null 2>&1; then give_gtk4_css_back; fi
-  command -v systemctl >/dev/null && systemctl --user stop graphical-session.target 2>/dev/null || true
+  command -v systemctl >/dev/null && systemctl --user stop velocityos-session.target 2>/dev/null || true
 }
 
 # ---- other apps' windows look like Velocity OS's (VELOCITYOS_WINDOW_STYLE=app in session.conf: leave them be)

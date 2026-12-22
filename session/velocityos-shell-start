@@ -27,7 +27,7 @@ if [ -z "${VELOCITYOS_ENV_DONE:-}" ] && [ -z "${VELOCITYOS_NO_SYSTEMD:-}" ]; the
   pkill -u "$(id -u)" -x polkit-gnome-authentication-agent-1 2>/dev/null || true
   if command -v systemctl >/dev/null; then
     ( (
-      systemctl --user start graphical-session.target 2>/dev/null || true
+      systemctl --user start velocityos-session.target 2>/dev/null || true
       systemctl --user stop xdg-desktop-portal.service xdg-desktop-portal-wlr.service \
         xdg-desktop-portal-gtk.service 2>/dev/null || true
       pkill -u "$(id -u)" -x -f "$HERE/velocity-files --portal" 2>/dev/null || true
