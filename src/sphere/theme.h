@@ -94,6 +94,9 @@ float glassBlurScale(const Settings& s);
 Color accentColor();
 // whether the accent is Velocity's own now
 bool velocityAccent();
+bool autoAccent();
+Color wallpaperAccent(const std::string& path);
+std::string nearestGnomeAccent(Color c);
 // a control in the accent colour under the pointer: a little lighter
 Color accentHot();
 // accent-coloured text and symbols on a window or sidebar: lifted a little in the dark, to stay readable

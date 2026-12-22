@@ -192,16 +192,19 @@ Page SystemSettings::appearance() {
             n.add(L.label(tr("Accent color"), Regular, 13, kInk).grow());
             // Velocity's own first (the default; GNOME's accent-color says blue then, the nearest for other apps)
             static const std::pair<const char*, Color> cols[] = {
-                {"velocity", kVelocityAccent}, {"blue", cBlue}, {"purple", cPurple}, {"pink", cPink}, {"red", cRed},
-                {"orange", cOrange}, {"yellow", Color::rgb(255, 204, 0)}, {"green", cGreen}, {"teal", cTeal},
-                {"slate", cGray}};
-            bool vel = velocityAccent();
+                {"auto", kVelocityAccent}, {"velocity", kVelocityAccent}, {"blue", cBlue}, {"purple", cPurple},
+                {"pink", cPink}, {"red", cRed}, {"orange", cOrange}, {"yellow", Color::rgb(255, 204, 0)},
+                {"green", cGreen}, {"teal", cTeal}, {"slate", cGray}};
+            bool isAuto = autoAccent();
+            bool vel = !isAuto && velocityAccent();
             for (auto& [name, c] : cols) {
-                bool sel = std::string(name) == "velocity" ? vel : !vel && a == name;
+                bool dotAuto = std::string(name) == "auto";
+                bool sel = dotAuto ? isAuto : (std::string(name) == "velocity" ? vel : (!isAuto && !vel && a == name));
                 ui::Node& dot = L.box().size(18, 18).hit(std::string("accent:") + name);
-                Color cc = c;
-                dot.onPaint([&R, cc, sel](const Rect& f) {
-                    R.rectGradient(f, f.w / 2, lighter(cc), cc);
+                Color cc = dotAuto ? kAccent : c;
+                dot.onPaint([&R, cc, sel, dotAuto](const Rect& f) {
+                    if (dotAuto) R.rectGradient(f, f.w / 2, Color::rgb(255, 92, 138), Color::rgb(52, 168, 255));
+                    else R.rectGradient(f, f.w / 2, lighter(cc), cc);
                     R.rectBorder(f, f.w / 2, Color::black(0), 0.5f, Color::black(0.3f));
                     if (sel) R.rect(Rect{f.cx() - 3, f.cy() - 3, 6, 6}, 3, Color::white());
                 });

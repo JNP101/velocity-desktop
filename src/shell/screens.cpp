@@ -317,6 +317,14 @@ void Shell::refreshWallpaper(bool startup) {
         for (auto& o : dpy_.outputs()) sig += "|" + where(&o);
     if (!startup && sig == wallSig_) return;
     wallSig_ = sig;
+    if (cur.str("accent") == "auto") {
+        Color wc = wallpaperAccent(w.path);
+        std::string gn = nearestGnomeAccent(wc);
+        if (sys::gsString("org.gnome.desktop.interface", "accent-color") != gn)
+            sys::gsSetString("org.gnome.desktop.interface", "accent-color", gn);
+        applyGlass(cur);
+        for (auto& c : clients_) c.conn->send({"settings"});
+    }
     if (mo) {   // which screen is main, for System Settings (the compositor's choice when none is saved)
         const char* rt = getenv("XDG_RUNTIME_DIR");
         const char* wd = getenv("WAYLAND_DISPLAY");

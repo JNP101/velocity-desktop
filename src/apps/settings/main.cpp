@@ -318,8 +318,13 @@ void SystemSettings::click(const std::string& part, bool) {
         refreshArea();
     } else if (part.rfind("accent:", 0) == 0) {
         std::string name = part.substr(7);
-        settings().setStr("accent", name);   // "velocity": ours, which other apps (libadwaita) see as blue
-        S::gsSetString(IFACE, "accent-color", name == "velocity" ? "blue" : name);
+        settings().setStr("accent", name);   // "auto": wallpaper-adaptive; "velocity": ours
+        if (name == "auto") {
+            Color wc = wallpaperAccent(resolveWallpaper(settings()).path);
+            S::gsSetString(IFACE, "accent-color", nearestGnomeAccent(wc));
+        } else {
+            S::gsSetString(IFACE, "accent-color", name == "velocity" ? "blue" : name);
+        }
         saveSettings();           // the shell and the other apps take the accent again
         applyGlass(settings());   // this window too, now
     } else if (part.rfind("glass:", 0) == 0) {   // Appearance: the glass's style

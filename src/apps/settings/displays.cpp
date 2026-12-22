@@ -547,6 +547,11 @@ void SystemSettings::useWallpaper(const std::string& path) {
         for (auto& m : S::monitors()) settings().setStr(wallpaperKey(m.connector), "");
     }
     saveSettings();
+    if (settings().str("accent") == "auto") {
+        Color wc = wallpaperAccent(resolveWallpaper(settings()).path);
+        S::gsSetString("org.gnome.desktop.interface", "accent-color", nearestGnomeAccent(wc));
+        applyGlass(settings());
+    }
     auto& ws = wallpapers();
     if (std::find(ws.begin(), ws.end(), path) == ws.end()) ws.insert(ws.begin(), path);
     refreshArea();

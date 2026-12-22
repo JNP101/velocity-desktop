@@ -1,4 +1,8 @@
 #include "sphere/theme.h"
+#include "sphere/wallpaper.h"
+#include <gdk-pixbuf/gdk-pixbuf.h>
+#include <sys/stat.h>
+#include <cmath>
 #include "sphere/settings.h"
 #include "sphere/system.h"
 #include <cmath>
@@ -134,19 +138,109 @@ Color accentHot() {
                  kAccent.b + (1 - kAccent.b) * 0.12f, kAccent.a};
 }
 
-// Velocity's own accent unless the settings name another (applyGlass)
+// Auto (wallpaper-adaptive) and Velocity's own accent unless the settings name another (applyGlass)
+static bool gAutoAccent = false;
+static Color gAutoColor = kVelocityAccent;
 static bool gVelocityAccent = true;
+
+bool autoAccent() { return gAutoAccent; }
+
+static void rgbToHsv(double r, double g, double b, double& h, double& s, double& v) {
+    double mx = std::max({r, g, b}), mn = std::min({r, g, b}), d = mx - mn;
+    v = mx;
+    s = mx > 1e-6 ? d / mx : 0.0;
+    if (d < 1e-6) { h = 0.0; return; }
+    if (mx == r) h = 60.0 * std::fmod((g - b) / d + 6.0, 6.0);
+    else if (mx == g) h = 60.0 * ((b - r) / d + 2.0);
+    else h = 60.0 * ((r - g) / d + 4.0);
+}
+
+static Color hsvToRgb(double h, double s, double v) {
+    double c = v * s;
+    double x = c * (1.0 - std::abs(std::fmod(h / 60.0, 2.0) - 1.0));
+    double m = v - c;
+    double r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return Color{(float)(r + m), (float)(g + m), (float)(b + m), 1.0f};
+}
+
+Color wallpaperAccent(const std::string& path) {
+    static std::string lastPath;
+    static time_t lastMtime = 0;
+    static Color lastColor = kVelocityAccent;
+    if (path.empty()) return Color::rgb(235, 132, 62);   // procedural Golden Hour
+    struct stat st{};
+    time_t mt = stat(path.c_str(), &st) == 0 ? st.st_mtime : 0;
+    if (path == lastPath && mt == lastMtime) return lastColor;
+    GdkPixbuf* pb = gdk_pixbuf_new_from_file_at_scale(path.c_str(), 48, 48, FALSE, nullptr);
+    if (!pb) return kVelocityAccent;
+    int w = gdk_pixbuf_get_width(pb), h = gdk_pixbuf_get_height(pb);
+    int ch = gdk_pixbuf_get_n_channels(pb), stride = gdk_pixbuf_get_rowstride(pb);
+    const guchar* px = gdk_pixbuf_read_pixels(pb);
+    double bw[12] = {}, br[12] = {}, bg[12] = {}, bb[12] = {};
+    for (int y = 0; y < h; y++) {
+        const guchar* row = px + (size_t)y * stride;
+        for (int x = 0; x < w; x++) {
+            const guchar* p = row + x * ch;
+            if (ch >= 4 && p[3] < 128) continue;
+            double r = p[0] / 255.0, g = p[1] / 255.0, b = p[2] / 255.0;
+            double hh, ss, vv;
+            rgbToHsv(r, g, b, hh, ss, vv);
+            double wt = ss * ss * (0.25 + 0.75 * std::max(0.0, 1.0 - std::abs(vv - 0.55) * 1.6));
+            int bin = ((int)(hh / 30.0)) % 12;
+            bw[bin] += wt; br[bin] += wt * r; bg[bin] += wt * g; bb[bin] += wt * b;
+        }
+    }
+    g_object_unref(pb);
+    int best = 0;
+    for (int i = 1; i < 12; i++) if (bw[i] > bw[best]) best = i;
+    Color out = kVelocityAccent;
+    if (bw[best] >= 1.0) {
+        double hh, ss, vv;
+        rgbToHsv(br[best] / bw[best], bg[best] / bw[best], bb[best] / bw[best], hh, ss, vv);
+        out = hsvToRgb(hh, std::clamp(ss, 0.55, 0.85), std::clamp(vv, 0.68, 0.92));
+    }
+    lastPath = path; lastMtime = mt; lastColor = out;
+    return out;
+}
+
+static const std::pair<const char*, Color> kGnomeAccents[] = {
+    {"blue", Color::rgb(10, 122, 255)}, {"purple", Color::rgb(175, 82, 222)}, {"pink", Color::rgb(255, 55, 95)},
+    {"red", Color::rgb(255, 59, 48)}, {"orange", Color::rgb(255, 149, 0)}, {"yellow", Color::rgb(255, 204, 0)},
+    {"green", Color::rgb(52, 199, 89)}, {"teal", Color::rgb(48, 176, 199)}, {"slate", Color::rgb(142, 142, 147)}};
+
+std::string nearestGnomeAccent(Color c) {
+    const char* best = "blue";
+    float bestD = 1e9f;
+    for (auto& [n, gc] : kGnomeAccents) {
+        float dr = c.r - gc.r, dg = c.g - gc.g, db = c.b - gc.b;
+        float d = dr * dr + dg * dg + db * db;
+        if (d < bestD) { bestD = d; best = n; }
+    }
+    return best;
+}
+
 // ... and GNOME's accent-color is the distribution's default (some make it orange) or blue
 static bool velocityNow() {
-    if (!gVelocityAccent) return false;
+    if (gAutoAccent || !gVelocityAccent) return false;
     const char* IF = "org.gnome.desktop.interface";
     std::string a = sys::gsString(IF, "accent-color", "blue");
     return a.empty() || a == "blue" || !sys::gsUserSet(IF, "accent-color");
 }
 bool velocityAccent() { return velocityNow(); }
 
-// the controls' and the menus' accent: Velocity's, or the one chosen, a shade deeper for the menus' white text
+// the controls' and the menus' accent: Auto, Velocity's, or the one chosen, a shade deeper for the menus' white text
 static void applyAccent() {
+    if (gAutoAccent) {
+        kAccent = gAutoColor;
+        kMenuAccent = Color{gAutoColor.r * 0.88f, gAutoColor.g * 0.88f, gAutoColor.b * 0.88f, 1};
+        return;
+    }
     if (velocityNow()) {
         kAccent = kVelocityAccent;
         kMenuAccent = kVelocityMenuAccent;
@@ -158,15 +252,12 @@ static void applyAccent() {
 }
 
 Color accentColor() {
-    static const std::pair<const char*, Color> cols[] = {
-        {"blue", Color::rgb(10, 122, 255)}, {"purple", Color::rgb(175, 82, 222)}, {"pink", Color::rgb(255, 55, 95)},
-        {"red", Color::rgb(255, 59, 48)}, {"orange", Color::rgb(255, 149, 0)}, {"yellow", Color::rgb(255, 204, 0)},
-        {"green", Color::rgb(52, 199, 89)}, {"teal", Color::rgb(48, 176, 199)}, {"slate", Color::rgb(142, 142, 147)}};
+    if (gAutoAccent) return gAutoColor;
     if (velocityNow()) return kVelocityAccent;   // (another desktop may have set GNOME's: then that one)
     std::string a = sys::gsString("org.gnome.desktop.interface", "accent-color", "blue");
-    for (auto& [n, c] : cols)
+    for (auto& [n, c] : kGnomeAccents)
         if (a == n) return c;
-    return cols[0].second;
+    return kGnomeAccents[0].second;
 }
 
 gfx::GlassTuning glassTuningFor(int style, float opacity, bool accent, bool edges) {
@@ -196,7 +287,9 @@ gfx::GlassTuning glassTuningFor(int style, float opacity, bool accent, bool edge
 
 void applyGlass(const Settings& s) {
     std::string acc = s.str("accent");
+    gAutoAccent = (acc == "auto");
     gVelocityAccent = acc.empty() || acc == "velocity";
+    if (gAutoAccent) gAutoColor = wallpaperAccent(resolveWallpaper(s).path);
     applyAccent();
     gfx::setGlassTuning(glassTuningFor((int)s.num("glass.style"), s.num("glass.opacity"), s.flag("glass.accent"),
                                        s.flag("glass.edges")));
