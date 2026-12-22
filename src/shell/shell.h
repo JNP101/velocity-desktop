@@ -381,6 +381,7 @@ private:
     // gestures, to velocity-compositor
     void sendGlassBlur();
     void sendNightShift();
+    void sendHotCorners();
     int lastNightTemp_ = -1;
 
     // top bar (topbar.cpp)

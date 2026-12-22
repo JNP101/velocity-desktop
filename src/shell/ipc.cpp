@@ -278,6 +278,11 @@ void Shell::sendGlassBlur() {
     compositorCtl(l);
 }
 
+void Shell::sendHotCorners() {
+    auto hc = [&](const char* k) { std::string v = settings_.str(k); return v.empty() ? std::string("none") : v; };
+    compositorCtl("hot-corners " + hc("hc.tl") + " " + hc("hc.tr") + " " + hc("hc.bl") + " " + hc("hc.br"));
+}
+
 void Shell::sendNightShift() {
     const char* C = "org.gnome.settings-daemon.plugins.color";
     bool on = sys::gsBool(C, "night-light-enabled", false);
@@ -375,6 +380,7 @@ void Shell::settingsChanged(Client* from) {
         sendWindowPrefs();
         sendGlassBlur();
         sendNightShift();
+        sendHotCorners();
     }
     for (auto& c : clients_)
         if (&c != from) c.conn->send({"settings"});

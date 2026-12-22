@@ -126,6 +126,8 @@ void Server::processMotion(uint32_t timeMs) {
         return;
     }
     if (chooserMotion()) return;
+    if (tileMenuMotion()) return;
+    checkHotCorners(cursor->x, cursor->y);
     if (dragIcon)
         wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
     if (mode == CursorMode::Move && grabView) {
@@ -312,6 +314,7 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
         auto* l = static_cast<LayerSurf*>(hit);
         if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) s->focusLayer(l);
     }
+    if (s->tileMenuOpen()) { s->tileMenuButton(ev->state == WL_POINTER_BUTTON_STATE_PRESSED); return; }
     if (ev->state == WL_POINTER_BUTTON_STATE_PRESSED)
         s->hintModifiers(hit && hit->kind == Kind::Layer && surf ? wl_resource_get_client(surf->resource) : nullptr);
 
@@ -369,6 +372,68 @@ static void emulateButton(Server* s, bool press, uint32_t t, uint32_t btn = 0x11
     ev.state = press ? WL_POINTER_BUTTON_STATE_PRESSED : WL_POINTER_BUTTON_STATE_RELEASED;
     onButton(s, &ev);
     wlr_seat_pointer_notify_frame(s->seat);
+}
+
+
+void Server::setHotCorners(const char* args) {
+    std::string t[4];
+    std::istringstream ss(args ? args : "");
+    for (int i = 0; i < 4; i++) {
+        if (ss >> t[i]) hotCorner[i] = (t[i] == "none" || t[i] == "-") ? "" : t[i];
+    }
+}
+
+void Server::fireHotCorner(int c) {
+    if (c < 0 || c > 3 || locked) return;
+    const std::string& a = hotCorner[c];
+    if (a.empty()) return;
+    if (a == "mission-control") missionControl(-1);
+    else if (a == "lineup") setLineup(-1);
+    else if (a == "desktop") {
+        bool anyShown = false;
+        for (View* v : views) if (v->mapped && v->onSpace() && !v->minimized) { anyShown = true; break; }
+        for (View* v : views) {
+            if (!v->mapped || !v->onSpace()) continue;
+            if (anyShown && !v->minimized) v->setMinimized(true);
+            else if (!anyShown && v->minimized) v->setMinimized(false);
+        }
+    } else if (a == "lock") {
+        pid_t pid = fork();
+        if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+    } else if (a == "launchpad") {
+        pid_t pid = fork();
+        if (pid == 0) { setsid(); execlp("/opt/velocityos/bin/velocity-shell", "velocity-shell", "--send", "launchpad", nullptr); _exit(127); }
+    }
+}
+
+void Server::checkHotCorners(double lx, double ly) {
+    if (!hotCornerTimer) return;
+    if (locked || mode != CursorMode::Passthrough) {
+        hotCornerArmed = -1;
+        wl_event_source_timer_update(hotCornerTimer, 0);
+        return;
+    }
+    Output* o = outputAt(lx, ly);
+    if (!o) {
+        hotCornerArmed = -1;
+        wl_event_source_timer_update(hotCornerTimer, 0);
+        return;
+    }
+    const wlr_box& f = o->full;
+    int hit = -1;
+    if (lx <= f.x + 6 && ly <= f.y + 6) hit = 0;
+    else if (lx >= f.x + f.width - 6 && ly <= f.y + 6) hit = 1;
+    else if (lx <= f.x + 6 && ly >= f.y + f.height - 6) hit = 2;
+    else if (lx >= f.x + f.width - 6 && ly >= f.y + f.height - 6) hit = 3;
+    if (hit >= 0 && !hotCorner[hit].empty()) {
+        if (hotCornerArmed != hit) {
+            hotCornerArmed = hit;
+            wl_event_source_timer_update(hotCornerTimer, 250);
+        }
+    } else {
+        hotCornerArmed = -1;
+        wl_event_source_timer_update(hotCornerTimer, 0);
+    }
 }
 
 void Server::updateOsk(bool want) {
@@ -437,6 +502,13 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
             break;
         }
     bool first = touches.empty();
+    if (first && !locked && tileMenuOpen()) {
+        wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
+        tileMenuButton(true);
+        p.emulated = true;
+        touches.push_back(p);
+        return;
+    }
     if (first && !locked && mode == CursorMode::Passthrough && lu) {
         wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
         if (lineupButton(true)) {
@@ -1008,6 +1080,11 @@ void Server::setupInput() {
     cursorFrame.on(&cursor->events.frame, [this](void*) { wlr_seat_pointer_notify_frame(seat); });
 
     // virtual input (wtype, wlrctl, tests: tools/headless): keyboards bring their own keymap
+    hotCornerTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
+        auto* s = static_cast<Server*>(d);
+        if (s->hotCornerArmed >= 0) s->fireHotCorner(s->hotCornerArmed);
+        return 0;
+    }, this);
     // Long-press right-click timer (550ms)
     touchLongTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
         auto* s = static_cast<Server*>(d);
@@ -1245,7 +1322,7 @@ void Server::setupControl(const char* socket) {
             // the desktop under the cover or sends keys
             if (s->locked) {
                 static const char* const settings[] = {"keymap ", "layout ", "graphics ", "appearance ", "blur-scale ",
-                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift "};
+                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift ", "hot-corners "};
                 bool ok = false;
                 for (const char* p : settings) ok |= !strncmp(line, p, strlen(p));
                 if (!ok) continue;
@@ -1276,6 +1353,8 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "appearance ", 11)) s->setDark(!strcmp(line + 11, "dark"));   // light / dark
             else if (!strncmp(line, "blur-scale ", 11)) s->setBlurScale((float)atof(line + 11));   // Appearance's glass
             else if (!strncmp(line, "night-shift ", 12)) s->setNightShift(atoi(line + 12));
+            else if (!strncmp(line, "hot-corners ", 12)) s->setHotCorners(line + 12);
+            else if (!strncmp(line, "tile ", 5)) { if (s->focused) s->focused->snapTile(line + 5); }
             // the shell: System Settings' choices
             else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);
             else if (!strncmp(line, "titlebar-dbl ", 13)) s->titlebarDblAction = line + 13;

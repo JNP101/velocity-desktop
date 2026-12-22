@@ -211,6 +211,7 @@ struct View : Tagged {
     void setContent(const wlr_box& b);       // ask for this content box (layout coordinates)
     void setActivated(bool on);
     void setMaximized(bool on, bool animate = true);
+    void snapTile(const std::string& where);
     void setFullscreen(bool on, bool animate = true);
     void setMinimized(bool on);
     void close();
@@ -631,6 +632,19 @@ struct Server {
     bool hasRealKeyboard = false;
     void textInputFocus(wlr_surface* surf);
     void updateOsk(bool want);
+    // Hot Corners (0=TL, 1=TR, 2=BL, 3=BR)
+    std::string hotCorner[4] = {"", "", "", ""};
+    int hotCornerArmed = -1;
+    wl_event_source* hotCornerTimer = nullptr;
+    void setHotCorners(const char* args);
+    void checkHotCorners(double lx, double ly);
+    void fireHotCorner(int corner);
+    // Green Button Tile Popover
+    void openTileMenu(View* v, int bx, int by);
+    void closeTileMenu();
+    bool tileMenuMotion();
+    bool tileMenuButton(bool press);
+    bool tileMenuOpen() const;
     // Touch long-press right-click & 3-finger swipe
     wl_event_source* touchLongTimer = nullptr;
     double touchDownX = 0, touchDownY = 0;

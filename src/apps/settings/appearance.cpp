@@ -440,6 +440,24 @@ Page SystemSettings::dock() {
     w.rows.push_back(ff);
     w.rows.push_back(gsToggle(tr("Hot corner shows all windows"), IFACE, "enable-hot-corners"));
     p.groups.push_back(w);
+    Group hc{tr("Hot Corners"), tr("Move the pointer to a screen corner to trigger an action.")};
+    static const std::vector<std::string> hcIds = {"none", "mission-control", "launchpad", "lineup", "desktop", "lock"};
+    static const std::vector<std::string> hcNames = {"Off", "Mission Control", "Launchpad", "Lineup (Stage Manager)", "Show Desktop", "Lock Screen"};
+    auto hcRow = [&](const char* label, const char* key) {
+        std::string cur = settings().str(key);
+        int sel = 0;
+        for (size_t i = 0; i < hcIds.size(); i++) if (hcIds[i] == cur) sel = (int)i;
+        std::string k = key;
+        return popup(tr(label), hcNames, sel, [this, k](int i) {
+            settings().setStr(k, hcIds[i]);
+            saveSettings();
+        });
+    };
+    hc.rows.push_back(hcRow("Top-Left", "hc.tl"));
+    hc.rows.push_back(hcRow("Top-Right", "hc.tr"));
+    hc.rows.push_back(hcRow("Bottom-Left", "hc.bl"));
+    hc.rows.push_back(hcRow("Bottom-Right", "hc.br"));
+    p.groups.push_back(hc);
     return p;
 }
 

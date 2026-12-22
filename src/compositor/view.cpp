@@ -96,6 +96,31 @@ void View::setMaximized(bool on, bool animate) {
     if (was != on && animate) s->animZoom(this, before, {x, y, requested.width, requested.height + titleH()});
 }
 
+void View::snapTile(const std::string& where) {
+    Output* o = lastOutput ? lastOutput : s->outputAt(x + 10, y + 10);
+    if (!o) return;
+    if (where == "fullscreen") { setFullscreen(!fullscreen); return; }
+    if (where == "fill") { setMaximized(!maximized); return; }
+    if (fullscreen) setFullscreen(false, false);
+    if (maximized) setMaximized(false, false);
+    wlr_box before = frameBox();
+    wlr_box u = o->usable;
+    int g = 8;
+    wlr_box dst = before;
+    if (where == "left") {
+        dst = {u.x + g, u.y + g + titleH(), u.width / 2 - g - g / 2, u.height - 2 * g - titleH()};
+    } else if (where == "right") {
+        dst = {u.x + u.width / 2 + g / 2, u.y + g + titleH(), u.width - u.width / 2 - g - g / 2, u.height - 2 * g - titleH()};
+    } else if (where == "center") {
+        int cw = (int)(u.width * 0.72), ch = (int)(u.height * 0.78);
+        dst = {u.x + (u.width - cw) / 2, u.y + (u.height - ch) / 2 + titleH(), cw, ch - titleH()};
+    } else {
+        return;
+    }
+    setContent(dst);
+    s->animZoom(this, before, {x, y, requested.width, requested.height + titleH()});
+}
+
 void View::setFullscreen(bool on, bool animate) {
     Output* o = lastOutput ? lastOutput : s->outputAt(x + 10, y + 10);
     if (!o) return;

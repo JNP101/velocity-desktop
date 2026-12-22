@@ -180,6 +180,7 @@ int Shell::run(int argc, char** argv) {
         sendWindowPrefs();
         sendGlassBlur();
         sendNightShift();
+        sendHotCorners();
         sendAppearance();
     }
     if (!getenv("VELOCITY_NO_DISKS")) startDiskWatch();   // plugged-in disks ask before they open
@@ -612,6 +613,50 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
         Color bc = batChg_ ? Color::rgb(52, 199, 89) : (batPct_ <= 20 ? Color::rgb(255, 59, 48) : kAccent);
         float bw = bt.w * std::clamp(batPct_ / 100.f, 0.f, 1.f);
         if (bw > 2) r.rect({bt.x, bt.y, bw, bt.h}, 4, bc);
+    }
+    // 4. System Monitor card (CPU & Memory)
+    {
+        static float lastPoll = -10, cpuPct = 0, memUsedGb = 0, memTotGb = 0;
+        static unsigned long long prevIdle = 0, prevTot = 0;
+        if (now() - lastPoll >= 2.0f) {
+            lastPoll = now();
+            if (FILE* f = fopen("/proc/stat", "r")) {
+                unsigned long long u=0,n=0,sy=0,id=0,io=0,ir=0,so=0;
+                if (fscanf(f, "cpu %llu %llu %llu %llu %llu %llu %llu", &u,&n,&sy,&id,&io,&ir,&so) >= 4) {
+                    unsigned long long tot = u+n+sy+id+io+ir+so, dTot = tot - prevTot, dId = (id+io) - prevIdle;
+                    if (prevTot > 0 && dTot > 0) cpuPct = (float)(100.0 * (double)(dTot - dId) / (double)dTot);
+                    prevTot = tot; prevIdle = id + io;
+                }
+                fclose(f);
+            }
+            if (FILE* f = fopen("/proc/meminfo", "r")) {
+                char key[64]; unsigned long long val = 0, mt = 0, ma = 0;
+                while (fscanf(f, "%63s %llu %*s", key, &val) == 2) {
+                    if (!strcmp(key, "MemTotal:")) mt = val;
+                    else if (!strcmp(key, "MemAvailable:")) ma = val;
+                }
+                fclose(f);
+                if (mt > 0) { memTotGb = mt / 1048576.0f; memUsedGb = (mt - ma) / 1048576.0f; }
+            }
+        }
+        float c4y = topY + sq + gap + (batPct_ >= 0 ? 88 + gap : 0);
+        Rect c4{x0, c4y, wideW, 88};
+        r.shadow(c4.offset(0, 6), 22, 18, Color::black(0.24f));
+        r.glass(c4, 22, liquidGlass());
+        char cpuBuf[24], memBuf[48];
+        snprintf(cpuBuf, sizeof cpuBuf, "%.0f%%", cpuPct);
+        snprintf(memBuf, sizeof memBuf, "%.1f / %.1f GB", memUsedGb, memTotGb);
+        ts_.drawIn(r, Semibold, 11.5f, {c4.x + 18, c4.y + 13, 120, 16}, "CPU", ink2, 0);
+        ts_.drawIn(r, Semibold, 11.5f, {c4.right() - 88, c4.y + 13, 70, 16}, cpuBuf, ink, 2);
+        Rect cp{c4.x + 18, c4.y + 32, c4.w - 36, 6};
+        r.rect(cp, 3, fg(0.14f));
+        r.rect({cp.x, cp.y, std::max(4.f, cp.w * std::clamp(cpuPct / 100.f, 0.f, 1.f)), cp.h}, 3, kAccent);
+        ts_.drawIn(r, Semibold, 11.5f, {c4.x + 18, c4.y + 47, 120, 16}, tr("Memory"), ink2, 0);
+        ts_.drawIn(r, Semibold, 11.5f, {c4.right() - 128, c4.y + 47, 110, 16}, memBuf, ink, 2);
+        Rect mp{c4.x + 18, c4.y + 66, c4.w - 36, 6};
+        r.rect(mp, 3, fg(0.14f));
+        float mfr = memTotGb > 0 ? std::clamp(memUsedGb / memTotGb, 0.f, 1.f) : 0.f;
+        r.rect({mp.x, mp.y, std::max(4.f, mp.w * mfr), mp.h}, 3, Color::rgb(48, 176, 199));
     }
 }
 

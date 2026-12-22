@@ -804,4 +804,144 @@ void Server::fullBarForget(LayerSurf* l) {
     }
 }
 
+
+// =================================================================== TileMenu (Green button popover)
+namespace {
+struct TileMenu {
+    wlr_scene_buffer* node = nullptr;
+    View* v = nullptr;
+    int x = 0, y = 0, w = 290, h = 54;
+    int hover = -1;
+};
+static TileMenu gTileMenu;
+static const char* const kTileIds[5] = {"fill", "left", "right", "center", "fullscreen"};
+static const char* const kTileLabels[5] = {"Fill", "Left", "Right", "Center", "Full"};
+
+static void drawTileMenu(Server* s) {
+    if (!gTileMenu.node || !gTileMenu.v) return;
+    float sc = gTileMenu.v->lastOutput ? gTileMenu.v->lastOutput->out->scale : s->maxScale();
+    int w = gTileMenu.w, h = gTileMenu.h;
+    cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, (int)std::ceil(w * sc), (int)std::ceil(h * sc));
+    cairo_t* cr = cairo_create(surf);
+    cairo_scale(cr, sc, sc);
+    auto rrect = [&](double rx, double ry, double rw, double rh, double rad) {
+        cairo_new_path(cr);
+        cairo_arc(cr, rx + rad, ry + rad, rad, M_PI, 1.5 * M_PI);
+        cairo_arc(cr, rx + rw - rad, ry + rad, rad, 1.5 * M_PI, 2 * M_PI);
+        cairo_arc(cr, rx + rw - rad, ry + rh - rad, rad, 0, 0.5 * M_PI);
+        cairo_arc(cr, rx + rad, ry + rh - rad, rad, 0.5 * M_PI, M_PI);
+        cairo_close_path(cr);
+    };
+    rrect(0.5, 0.5, w - 1, h - 1, 14);
+    cairo_set_source_rgba(cr, s->dark ? 0.14 : 0.96, s->dark ? 0.14 : 0.96, s->dark ? 0.17 : 0.98, 0.94);
+    cairo_fill_preserve(cr);
+    cairo_set_source_rgba(cr, s->dark ? 1 : 0, s->dark ? 1 : 0, s->dark ? 1 : 0, s->dark ? 0.18 : 0.14);
+    cairo_set_line_width(cr, 1.0);
+    cairo_stroke(cr);
+
+    double bw = (w - 16.0) / 5.0;
+    PangoLayout* lay = pango_cairo_create_layout(cr);
+    PangoFontDescription* fd = pango_font_description_from_string("Sans Medium 9");
+    pango_layout_set_font_description(lay, fd);
+    for (int i = 0; i < 5; i++) {
+        double bx = 8 + i * bw, by = 6, bhh = h - 12;
+        if (gTileMenu.hover == i) {
+            rrect(bx + 2, by, bw - 4, bhh, 9);
+            cairo_set_source_rgba(cr, 0.32, 0.42, 0.96, 0.9);
+            cairo_fill(cr);
+        }
+        // Mini window icon
+        double ix = bx + (bw - 24) / 2.0, iy = by + 6, iw = 24, ih = 16;
+        rrect(ix, iy, iw, ih, 3);
+        double fg = gTileMenu.hover == i ? 1.0 : (s->dark ? 0.9 : 0.18);
+        cairo_set_source_rgba(cr, fg, fg, fg, 0.28);
+        cairo_fill_preserve(cr);
+        cairo_set_source_rgba(cr, fg, fg, fg, 0.75);
+        cairo_set_line_width(cr, 1.0);
+        cairo_stroke(cr);
+        // Active region inside icon
+        cairo_set_source_rgba(cr, fg, fg, fg, 0.85);
+        if (i == 0) rrect(ix + 2, iy + 2, iw - 4, ih - 4, 1.5);
+        else if (i == 1) rrect(ix + 2, iy + 2, iw / 2 - 2.5, ih - 4, 1.5);
+        else if (i == 2) rrect(ix + iw / 2 + 0.5, iy + 2, iw / 2 - 2.5, ih - 4, 1.5);
+        else if (i == 3) rrect(ix + 5, iy + 3.5, iw - 10, ih - 7, 1.5);
+        else rrect(ix + 1, iy + 1, iw - 2, ih - 2, 2);
+        cairo_fill(cr);
+
+        pango_layout_set_text(lay, kTileLabels[i], -1);
+        int tw, th;
+        pango_layout_get_pixel_size(lay, &tw, &th);
+        cairo_move_to(cr, bx + (bw - tw) / 2.0, by + 26);
+        cairo_set_source_rgba(cr, fg, fg, fg, gTileMenu.hover == i ? 1.0 : 0.82);
+        pango_cairo_show_layout(cr, lay);
+    }
+    pango_font_description_free(fd);
+    g_object_unref(lay);
+    cairo_destroy(cr);
+    wlr_buffer* buf = toBuffer(surf);
+    wlr_scene_buffer_set_buffer(gTileMenu.node, buf);
+    wlr_buffer_drop(buf);
+    wlr_scene_buffer_set_dest_size(gTileMenu.node, w, h);
+    wlr_scene_node_set_position(&gTileMenu.node->node, gTileMenu.x, gTileMenu.y);
+}
+} // namespace
+
+bool Server::tileMenuOpen() const { return gTileMenu.node != nullptr && gTileMenu.v != nullptr; }
+
+void Server::closeTileMenu() {
+    if (gTileMenu.node) {
+        wlr_scene_node_destroy(&gTileMenu.node->node);
+        gTileMenu.node = nullptr;
+    }
+    gTileMenu.v = nullptr;
+    gTileMenu.hover = -1;
+}
+
+void Server::openTileMenu(View* v, int bx, int by) {
+    closeTileMenu();
+    if (!v || !v->mapped) return;
+    gTileMenu.v = v;
+    gTileMenu.x = std::max(4, bx);
+    gTileMenu.y = std::max(4, by);
+    if (Output* o = v->lastOutput ? v->lastOutput : outputAt(bx, by)) {
+        if (gTileMenu.x + gTileMenu.w > o->full.x + o->full.width - 4)
+            gTileMenu.x = o->full.x + o->full.width - gTileMenu.w - 4;
+    }
+    gTileMenu.node = wlr_scene_buffer_create(lOverlay, nullptr);
+    gTileMenu.node->point_accepts_input = noInput;
+    drawTileMenu(this);
+}
+
+bool Server::tileMenuMotion() {
+    if (!tileMenuOpen()) return false;
+    double cx = cursor->x, cy = cursor->y;
+    int h = -1;
+    if (cx >= gTileMenu.x && cx < gTileMenu.x + gTileMenu.w && cy >= gTileMenu.y && cy < gTileMenu.y + gTileMenu.h) {
+        double bw = (gTileMenu.w - 16.0) / 5.0;
+        int i = (int)((cx - gTileMenu.x - 8.0) / bw);
+        if (i >= 0 && i < 5) h = i;
+    }
+    if (h != gTileMenu.hover) {
+        gTileMenu.hover = h;
+        drawTileMenu(this);
+    }
+    return h >= 0;
+}
+
+bool Server::tileMenuButton(bool press) {
+    if (!tileMenuOpen()) return false;
+    if (!press) return true;
+    double cx = cursor->x, cy = cursor->y;
+    View* v = gTileMenu.v;
+    if (cx >= gTileMenu.x && cx < gTileMenu.x + gTileMenu.w && cy >= gTileMenu.y && cy < gTileMenu.y + gTileMenu.h) {
+        double bw = (gTileMenu.w - 16.0) / 5.0;
+        int i = (int)((cx - gTileMenu.x - 8.0) / bw);
+        closeTileMenu();
+        if (i >= 0 && i < 5 && v && v->mapped) v->snapTile(kTileIds[i]);
+        return true;
+    }
+    closeTileMenu();
+    return true;
+}
+
 } // namespace sc
