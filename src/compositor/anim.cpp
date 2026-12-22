@@ -716,9 +716,9 @@ static void pose(Anim* a, const std::vector<wlr_scene_buffer*>& nodes, float p, 
     wlr_scene_buffer* n = nodes[0];
     switch (a->kind) {
     case Anim::Open: {
-        float k = mo::easeInOut(p);
-        scaleAbout(a, n, a->from, mo::lerp(0.94f, 1.f, k));
-        setOpacity(n, mo::clamp01(p * 1.8f) * alpha);
+        float k = mo::spring(p, 0.42f, 0.76f);
+        scaleAbout(a, n, a->from, mo::lerp(0.88f, 1.f, k));
+        setOpacity(n, mo::clamp01(p * 2.2f) * alpha);
         break;
     }
     case Anim::Close:
@@ -765,7 +765,7 @@ void Server::tickAnims() {
         Snap snap;
         if (snapshot(this, v, snap)) {
             v->pendingOpen = false;
-            Anim* a = start(this, Anim::Open, v, snap, 0.14);
+            Anim* a = start(this, Anim::Open, v, snap, 0.30);
             a->from = a->ref = v->frameBox();
         } else if (now - v->mappedAt > 0.3) {
             v->pendingOpen = false;
@@ -874,7 +874,7 @@ void Server::animClose(View* v) {
         if (getenv("VELOCITY_ANIM_DEBUG")) fprintf(stderr, "[anim] close: no snapshot\n");
         return;
     }
-    Anim* a = start(this, Anim::Close, nullptr, snap, 0.12);
+    Anim* a = start(this, Anim::Close, nullptr, snap, 0.22);
     a->from = a->ref = v->frameBox();
     // where the window was in the stack: closing windows stay under the ones above them
     if (v->tree->node.parent == lViews) {
@@ -903,7 +903,7 @@ static Anim* zoom(Server* s, View* v, const wlr_box& fromFrame, const wlr_box& t
 }
 
 void Server::animZoom(View* v, const wlr_box& fromFrame, const wlr_box& toFrame) {
-    zoom(this, v, fromFrame, toFrame, 0.18);
+    zoom(this, v, fromFrame, toFrame, 0.28);
 }
 
 void Server::animScreenMove(View* v, const wlr_box& fromFrame, const wlr_box& toFrame, bool fromGone) {
