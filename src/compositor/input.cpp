@@ -278,8 +278,8 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
                     // Option-click zooms; a plain click goes full screen
                     wlr_keyboard* kb = wlr_seat_get_keyboard(s->seat);
                     bool alt = kb && (wlr_keyboard_get_modifiers(kb) & WLR_MODIFIER_ALT);
-                    if (alt || !v->xdg) v->setMaximized(!v->maximized);
-                    else v->setFullscreen(!v->fullscreen);
+                    if (alt && v->xdg) v->setFullscreen(!v->fullscreen);
+                    else v->setMaximized(!v->maximized);
                 }
             }
             s->pointerRefocus();
@@ -378,9 +378,15 @@ static Server::TouchPt* findTouch(Server* s, int32_t id) {
 
 void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
-    if (locked) return;   // (the lock screen takes the keyboard and the pointer, not touch yet)
+    // Allow touch on lock screen via pointer emulation (handled below via !locked)
     superAlone = false;
-    if (findTouch(this, id)) return;
+    if (findTouch(this, id)) touchUp(id, t);
+    if (!cursorHidden) {
+        cursorHidden = true;
+        wlr_cursor_unset_image(cursor);
+        cursorName = "(hidden)";
+        cursorImageSet("", nullptr, 0, 0);
+    }
     TouchPt p;
     p.id = id;
     p.lx = lx;
@@ -394,7 +400,7 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
             break;
         }
     bool first = touches.empty();
-    if (first && mode == CursorMode::Passthrough && !shot && !ov) {
+    if (first && mode == CursorMode::Passthrough && !shot && !ov && !chooser && !locked) {
         wlr_surface* surf;
         double sx, sy;
         uint32_t edges = 0;
@@ -422,7 +428,6 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
         wlr_seat_touch_notify_down(seat, p.surf, t, id, lx - p.ox, ly - p.oy);
     } else if (first) {   // the pointer, under the finger, pressed
         p.emulated = true;
-        showCursorAgain();
         wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
         processMotion(t);
         emulateButton(this, true, t);
@@ -500,7 +505,6 @@ bool Server::touchGrab(wlr_surface* origin, uint32_t serial) {
     TouchPt* p = findTouch(this, pt->touch_id);
     if (!p) return false;
     touchGrabId = p->id;
-    showCursorAgain();
     wlr_cursor_warp_closest(cursor, nullptr, p->lx, p->ly);
     // the app has its touch no more: the window follows it now
     if (origin && origin->resource)
@@ -860,6 +864,8 @@ void Server::setupInput() {
     wlr_seat_set_capabilities(seat, WL_SEAT_CAPABILITY_POINTER | WL_SEAT_CAPABILITY_KEYBOARD |
                                         (fakeTouch ? WL_SEAT_CAPABILITY_TOUCH : 0));
     auto touchXY = [this](wlr_touch* t, double x, double y, double* lx, double* ly) {
+        for (Output* o : outputs)
+            if (o->builtin) { wlr_cursor_map_input_to_output(cursor, &t->base, o->out); break; }
         wlr_cursor_absolute_to_layout_coords(cursor, &t->base, x, y, lx, ly);
     };
     touchDownH.on(&cursor->events.touch_down, [this, touchXY](void* d) {

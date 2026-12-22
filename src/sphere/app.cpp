@@ -997,7 +997,7 @@ void App::input(const platform::InputEvent& e) {
         lastClickTime_ = dbl ? -10 : t;
         if (h == "close") baseAction(ActClose);
         else if (h == "min") baseAction(ActMinimize);
-        else if (h == "zoom") baseAction(e.alt ? ActZoom : ActFullscreen);   // ⌥-click zooms
+        else if (h == "zoom") baseAction(e.alt ? ActFullscreen : ActZoom);   // tap zooms (keeps titlebar)
         else if (h == "title") {
             if (dbl) {
                 std::string act = sys::gsString("org.gnome.desktop.wm.preferences", "action-double-click-titlebar",

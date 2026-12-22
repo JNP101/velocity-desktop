@@ -514,10 +514,19 @@ Formats formats(const std::string& locale) {
     f.number = grouped + (dec.empty() ? "." : dec) + "89";
     if (strfmon_l(buf, sizeof buf, L, "%n", 1234.56) > 0) f.currency = buf;
     // LC_MEASUREMENT: 1 metric, 2 US
+#ifdef _NL_MEASUREMENT_MEASUREMENT
     f.metric = *nl_langinfo_l(_NL_MEASUREMENT_MEASUREMENT, L) != 2;
+#else
+    f.metric = true;
+#endif
     // the first day: _NL_TIME_FIRST_WEEKDAY counts from the day _NL_TIME_WEEK_1STDAY is (19971130 Sunday)
+#ifdef _NL_TIME_FIRST_WEEKDAY
     int first = *nl_langinfo_l(_NL_TIME_FIRST_WEEKDAY, L);
     long day1 = (long)(intptr_t)nl_langinfo_l(_NL_TIME_WEEK_1STDAY, L);
+#else
+    int first = 1;
+    long day1 = 19971130;
+#endif
     int base = day1 == 19971201 ? 1 : 0;
     f.firstDay = ((first - 1) + base + 7) % 7;
     freelocale(L);

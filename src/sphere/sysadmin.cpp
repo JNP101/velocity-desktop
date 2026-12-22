@@ -408,14 +408,18 @@ std::string suggestLogin(const std::string& fullName) {
 
 // SetPassword wants it hashed: yescrypt (libxcrypt), else SHA-512
 static std::string hashPassword(const std::string& pw) {
-    char* salt = crypt_gensalt_ra("$y$", 0, nullptr, 0);
-    if (!salt) salt = crypt_gensalt_ra("$6$", 0, nullptr, 0);
-    if (!salt) return "";
+    static const char alpha[] = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    char salt[24] = "$6$";
+    unsigned char rnd[16] = {};
+    FILE* ur = fopen("/dev/urandom", "rb");
+    if (!ur || fread(rnd, 1, sizeof(rnd), ur) != sizeof(rnd)) { if (ur) fclose(ur); return ""; }
+    fclose(ur);
+    for (int i = 0; i < 16; i++) salt[3 + i] = alpha[rnd[i] & 63];
+    salt[19] = '$'; salt[20] = 0;
     struct crypt_data* cd = (struct crypt_data*)calloc(1, sizeof(struct crypt_data));
     const char* h = cd ? crypt_r(pw.c_str(), salt, cd) : nullptr;
     std::string out = h && h[0] != '*' ? h : "";
     free(cd);
-    free(salt);
     return out;
 }
 
