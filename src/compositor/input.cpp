@@ -372,6 +372,8 @@ static void emulateButton(Server* s, bool press, uint32_t t, uint32_t btn = 0x11
 }
 
 void Server::updateOsk(bool want) {
+    (void)want;
+    return;   // Disabled: wvkbd-mobintl OSK removed for now
     if (want && !hasRealKeyboard) {
         if (system("pgrep -x wvkbd-mobintl >/dev/null 2>&1") != 0) {
             pid_t pid = fork();
