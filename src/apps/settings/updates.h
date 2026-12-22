@@ -30,7 +30,7 @@ struct Text {
     std::string str() const;
 };
 
-enum class Pm { None, Apt, Pacman };
+enum class Pm { None, Apt, Pacman, Apk };
 enum class State { Idle, Checking, Ready, Installing, Done, Failed };
 
 struct Pkg {

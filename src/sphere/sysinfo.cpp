@@ -131,6 +131,22 @@ int batteryPercent() {
         int v;
         if (f >> v) return v;
     }
+    if (DIR* d = opendir("/sys/class/power_supply")) {
+        int found = -1;
+        while (dirent* e = readdir(d)) {
+            if (e->d_name[0] == '.') continue;
+            std::string dir = std::string("/sys/class/power_supply/") + e->d_name;
+            std::string type, scope;
+            std::ifstream(dir + "/type") >> type;
+            std::ifstream(dir + "/scope") >> scope;
+            if (type == "Battery" && scope != "Device") {
+                int v;
+                if (std::ifstream(dir + "/capacity") >> v) { found = v; break; }
+            }
+        }
+        closedir(d);
+        if (found >= 0) return found;
+    }
     return -1;
 }
 

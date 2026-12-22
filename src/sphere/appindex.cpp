@@ -332,6 +332,17 @@ void rescan() {
         if (!id) continue;
         std::string sid = id;
         if (sid.rfind("org.velocityos.", 0) == 0) continue;   // our own entries are listed above
+        static const std::set<std::string> kHiddenDuplicates = {
+            "org.gnome.Nautilus.desktop", "org.gnome.Console.desktop", "org.gnome.Settings.desktop",
+            "org.gnome.Calculator.desktop", "org.gnome.SystemMonitor.desktop", "gnome-system-monitor-kde.desktop",
+            "org.gnome.TextEditor.desktop", "org.gnome.Loupe.desktop", "org.gnome.Papers.desktop",
+            "org.gnome.Showtime.desktop", "org.gnome.Decibels.desktop", "org.gnome.Software.desktop",
+            "org.gnome.Tour.desktop", "org.gnome.tweaks.desktop", "org.gnome.baobab.desktop",
+            "mobi.phosh.MobileSettings.desktop", "mobi.phosh.MobileSettings.nobuiltins.desktop",
+            "kvantummanager.desktop", "org.freedesktop.IBus.Setup.desktop", "org.freedesktop.MalcontentControl.desktop",
+            "system-config-printer.desktop", "vkcube.desktop", "vkcubepp.desktop", "com.mattjakeman.ExtensionManager.desktop"
+        };
+        if (kHiddenDuplicates.count(sid)) continue;
         App a;
         a.id = sid;
         a.name = g_app_info_get_display_name(info) ? g_app_info_get_display_name(info) : g_app_info_get_name(info);

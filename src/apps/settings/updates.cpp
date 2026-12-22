@@ -130,6 +130,8 @@ void readLastCheck() {
         gS.lastCheck = std::max(gS.lastCheck, mtime((aptLists() + kAptStamp).c_str()));
     } else if (gS.pm == Pm::Pacman) {
         if (!gS.lastCheck) gS.lastCheck = mtime("/var/lib/pacman/sync");
+    } else if (gS.pm == Pm::Apk) {
+        if (!gS.lastCheck) gS.lastCheck = mtime("/var/cache/apk");
     }
 }
 
@@ -244,7 +246,9 @@ std::string listCmd(bool refresh) {
                "mesa-vulkan-drivers/resolute-updates 25.2.5-1ubuntu1 amd64 [upgradable from: 25.2.4-1ubuntu2]\\n'";
     }
     if (gS.pm == Pm::Apt) return aptListCmd(refresh);
+    if (gS.pm == Pm::Apk) return "pkexec sh -c 'apk update && apk upgrade'";
     if (gS.pm == Pm::Pacman) return pacmanListCmd(refresh);
+    if (gS.pm == Pm::Apk) return "apk version -l '<' 2>/dev/null | tail -n +2 | awk '{print $1 \" \" $2 \" -> \" $4}'";
     return "true";
 }
 
@@ -370,7 +374,7 @@ void finished(int code) {
         check(false);
         return;
     case Job::List: {
-        bool pacman = fake() ? !strcmp(fake(), "pacman") : gS.pm == Pm::Pacman;
+        bool pacman = fake() ? !strcmp(fake(), "pacman") : (gS.pm == Pm::Pacman || gS.pm == Pm::Apk);
         if (pacman && code == 126) {   // the password asked for and cancelled: the list we had
             gS.state = State::Ready;
             return;
@@ -431,6 +435,7 @@ Pm detect() {
         // (Velocity OS's read-only System has apt, but nothing it installs could stay: velocity-system updates it)
         else if (exists("/run/velocity/slot")) gS.pm = Pm::None;
         else if (exists("/usr/bin/apt-get") && exists("/usr/bin/dpkg")) gS.pm = Pm::Apt;
+        else if (exists("/sbin/apk") || exists("/usr/bin/apk")) gS.pm = Pm::Apk;
         else if (exists("/usr/bin/pacman")) gS.pm = Pm::Pacman;
         gS.refreshable = gS.pm != Pm::None;
         gS.refreshAsks = refreshAsks();
