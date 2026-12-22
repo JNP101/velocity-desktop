@@ -126,7 +126,7 @@ int batteryPercent() {
     float fp;
     std::string fs;
     if (fakeBattery(fp, fs)) return (int)std::lround(fp);
-    for (const char* b : {"BAT0", "BAT1", "BATT", "battery"}) {
+    for (const char* b : {"BAT0", "BAT1", "BATT", "battery", "qcom-battery"}) {
         std::ifstream f(std::string("/sys/class/power_supply/") + b + "/capacity");
         int v;
         if (f >> v) return v;
@@ -159,7 +159,7 @@ bool batteryCharging() {
     float fp;
     std::string fs;
     if (fakeBattery(fp, fs)) return fs == "charging" || fs == "full";
-    for (const char* b : {"BAT0", "BAT1", "BATT", "battery"}) {
+    for (const char* b : {"BAT0", "BAT1", "BATT", "battery", "qcom-battery"}) {
         std::ifstream f(std::string("/sys/class/power_supply/") + b + "/status");
         std::string v;
         if (f >> v) {
