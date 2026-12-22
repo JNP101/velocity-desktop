@@ -233,7 +233,7 @@ void Shell::appIcon(const Rect& f, int procId, const std::string& file) {
         return;
     }
     if (!file.empty() && file[0] == '/') {
-        Rect in = f.inset(f.w * 0.04f);
+        Rect in = f.inset(-f.w * 0.05f);
         // decoded at a few sizes only (about 1.5x apart, drawn smaller with mipmaps): the Dock's
         // magnification changes the size every frame, and each new size was a file decoded and a
         // texture uploaded right then - the stutter when the pointer swept the Dock

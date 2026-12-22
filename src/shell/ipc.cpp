@@ -316,6 +316,17 @@ void Shell::followAppearance() {
 
 void Shell::sendAppearance() {
     compositorCtl(isDark() ? "appearance dark" : "appearance light");
+    {
+        std::string cur = sys::gsString("org.gnome.desktop.interface", "icon-theme");
+        std::string want = cur;
+        if (isDark() && cur.size() > 6 && cur.rfind("-light") == cur.size() - 6)
+            want = cur.substr(0, cur.size() - 6) + "-dark";
+        else if (!isDark() && cur.size() > 5 && cur.rfind("-dark") == cur.size() - 5)
+            want = cur.substr(0, cur.size() - 5) + "-light";
+        if (!want.empty() && want != cur) {
+            sys::gsSetString("org.gnome.desktop.interface", "icon-theme", want);
+        }
+    }
     // GTK 3 / 4 apps (the session set them up: VELOCITYOS_GTK_THEME): the Velocity OS theme, light or
     // dark. GTK reads gtk-theme again at once; libadwaita, Qt and browsers follow color-scheme.
     if (const char* t = getenv("VELOCITYOS_GTK_THEME"); t && *t) {
