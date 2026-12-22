@@ -569,7 +569,7 @@ static const Level& blurLevels(BlurGL* g, std::vector<Level>& levels, GLenum src
                                float sigmaPx) {
     int downs = 0;
     float sig = sigmaPx;
-    while (sig > 5.f && downs < 5 && w >> (downs + 1) >= 4 && h >> (downs + 1) >= 4) {
+    while (sig > 2.5f && downs < 5 && w >> (downs + 1) >= 4 && h >> (downs + 1) >= 4) {
         sig /= 2;
         downs++;
     }
