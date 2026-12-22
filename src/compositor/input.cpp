@@ -94,6 +94,7 @@ static View* borderAt(Server* s, double lx, double ly, Tagged* hit, uint32_t* ed
 }
 
 void Server::setCursor(const char* name) {
+    if (cursorHidden) return;
     if (cursorName == name) return;
     cursorName = name;
     if (bootHandoff) return;   // hidden over the boot splash (bootHandoffDone puts it up)
@@ -934,7 +935,7 @@ void Server::setupInput() {
         if (mode != CursorMode::Passthrough) return;
         if (bootHandoff) return;
         if (seat->pointer_state.focused_client == ev->seat_client) {
-            wlr_cursor_set_surface(cursor, ev->surface, ev->hotspot_x, ev->hotspot_y);
+            if (!cursorHidden) wlr_cursor_set_surface(cursor, ev->surface, ev->hotspot_x, ev->hotspot_y);
             cursorName = "(client)";
             cursorImageSet("", ev->surface, ev->hotspot_x, ev->hotspot_y);
         }
