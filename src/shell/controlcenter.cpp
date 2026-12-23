@@ -243,53 +243,77 @@ void Shell::drawControlCenter() {
         return;
     }
 
-    // everything in the grid's box is Control Center (gaps too: a click there keeps it open)
+    // Dynamic macOS 26 Tahoe Control Center with 3 layouts & module toggles
     const auto& vpnList = sys::vpns();
-    // Lineup (velocity-compositor only): a row of its own
-    const bool lineupRow = compositorCtlAvailable();
-    float rows = 6 + (lineupRow ? 1 : 0) + (vpnList.empty() ? 0 : 1);
-    Rect all{x0, y0, CW, rows * u + (rows - 1) * gap};
+    const sys::Wifi& wf = sys::wifi();
+    const sys::Bluetooth& bth = sys::bluetooth();
+    const sys::Power& pw = sys::power();
+    bool wifi = wf.present ? wf.enabled : settings_.flag("wifi");
+    bool bt = bth.present ? bth.powered : settings_.flag("bluetooth");
+    bool nearby = settings_.flag("nearby");
+    bool focusOn = doNotDisturb();
+    bool lineupOn = lineupIsOn();
+    bool canLow = std::find(pw.profiles.begin(), pw.profiles.end(), "power-saver") != pw.profiles.end();
+    bool joining = wifi && (wifiBusy() || wf.connecting), btWorking = bt && !btBusy_.empty();
+    const char* wifiSym = !wifi ? "wifi.slash" : joining ? wifiSearchingSymbol(motion::now()) : "wifi";
+
+    int lay = std::clamp((int)settings_.num("cc.layout"), 0, 2);
+    bool showMedia = settings_.flag("cc.show.media");
+    bool showFocus = settings_.flag("cc.show.focus");
+    bool showQuick = settings_.flag("cc.show.quick");
+    bool showVpn = settings_.flag("cc.show.vpn") && !vpnList.empty();
+
+    int totalRows = 0;
+    if (lay == 0) totalRows = 2 + (showFocus && showMedia ? 1 : 0) + 2 + (showQuick ? 1 : 0) + (showVpn ? 1 : 0);
+    else if (lay == 1) totalRows = 1 + 2 + (showQuick ? 1 : 0) + (showVpn ? 1 : 0);
+    else totalRows = (showMedia ? 2 : 0) + 1 + 2 + (showQuick ? 1 : 0) + (showVpn ? 1 : 0);
+
+    float editH = 26, editGap = 12;
+    float totalH = totalRows * u + std::max(0, totalRows - 1) * gap + editGap + editH;
+    Rect all{x0, y0, CW, totalH};
     hits.push_back({"cc", all});
     fx.r = all.inset(-6);
     fx.rad = 30;
 
-    // ---- connectivity 2x2: Wi-Fi, Bluetooth, Nearby, Airplane Mode
-    const sys::Wifi& wf = sys::wifi();
-    const sys::Bluetooth& bth = sys::bluetooth();
-    bool wifi = wf.present ? wf.enabled : settings_.flag("wifi");
-    bool bt = bth.present ? bth.powered : settings_.flag("bluetooth");
-    bool nearby = settings_.flag("nearby"), airplane = !wifi && !bt;
-    Rect conn = cell(0, 0, 2, 2);
-    module(conn, 28, "");
-    struct C { const char* id; const char* sym; int fb; bool on; };
-    const bool joining = wifi && (wifiBusy() || wf.connecting), btWorking = bt && !btBusy_.empty();
-    C cs[4] = {{"cc:wifi", !wifi ? "wifi.slash" : joining ? wifiSearchingSymbol(motion::now()) : "wifi", 101, wifi},
-               {"cc:bluetooth", "bluetooth", 121, bt},
-               {"cc:nearby", "dot.radiowaves.left.and.right", 122, nearby},
-               {"cc:airplane", "airplane", 127, airplane}};
-    for (int i = 0; i < 4; i++) {
-        float cw = conn.w / 2, ch = conn.h / 2;
-        Rect area{conn.x + (i % 2) * cw, conn.y + (i / 2) * ch, cw, ch};
-        // symbols only: the circles sit centred in their quarter
-        Rect c{area.cx() - 26, area.cy() - 26, 52, 52};
-        circle(c, cs[i].sym, cs[i].fb, cs[i].on);
-        if (hover_ == cs[i].id) r.rect(c, 26, Color::white(0.10f));
-        if ((i == 0 && joining) || (i == 1 && btWorking)) {   // working on it: a ring going round the circle
-            Color rc = kMenuAccent;
-            rc.a = 1;
-            ringSpinner(r, c.inset(-6), rc, motion::now(), 2.5f);
-            animating_ = true;
+    auto drawFullCircle = [&](int col, int rIdx, const char* id, const char* sym, int fb, bool on, bool spin = false) {
+        Rect orig = cell(col, rIdx, 1, 1);
+        Rect f = (hover_ == id && pointerDown_) ? orig.inset(1.5f) : orig;
+        if (on) {
+            r.shadow(f.offset(0, 6), u / 2, 18, Color::black(dark ? 0.30f : 0.16f));
+            r.rect(f, u / 2, Color::white(0.95f));
+        } else {
+            module(orig, u / 2, "");
         }
-        hits.push_back({cs[i].id, area.inset(4)});
-    }
+        if (hover_ == id) r.rect(f, u / 2, fg(on ? 0.06f : 0.05f));
+        float sz = f.w * 0.38f;
+        symbol({f.cx() - sz / 2, f.cy() - sz / 2, sz, sz}, sym, on ? kAccent : ink, fb);
+        if (spin) { Color rc = kAccent; rc.a = 1; ringSpinner(r, f.inset(-4), rc, motion::now(), 2.5f); animating_ = true; }
+        hits.push_back({id, orig});
+    };
 
-    // ---- now playing 2x2: whatever plays, from any MPRIS player - music, video, browsers (media.cpp)
-    Rect np = cell(2, 0, 2, 2);
-    module(np, 28, "");
-    {
+    auto drawPill = [&](int col, int rIdx, const char* id, const char* sym, int fb, bool on,
+                        const std::string& title, const std::string& sub, bool spin = false) {
+        Rect f = cell(col, rIdx, 2, 1);
+        module(f, u / 2, id);
+        const float d = 44, p = (f.h - d) / 2;
+        Rect c{f.x + p, f.y + p, d, d};
+        circle(c, sym, fb, on);
+        if (spin) { Color rc = kAccent; rc.a = 1; ringSpinner(r, c.inset(-5), rc, motion::now(), 2.5f); animating_ = true; }
+        float tx = c.right() + 10, tw = f.right() - p - 2 - tx;
+        if (!sub.empty()) {
+            ts_.drawIn(r, Semibold, 12.5f, {tx, f.cy() - 15, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink, 0);
+            ts_.drawIn(r, Regular, 11.f, {tx, f.cy() + 1, tw, 14}, ts_.ellipsize(Regular, 11.f, sub, tw), ink2, 0);
+        } else {
+            ts_.drawIn(r, Semibold, 12.5f, {tx, f.cy() - 8, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink, 0);
+        }
+    };
+
+    auto drawNowPlaying = [&](int col, int rIdx, int wCells) {
+        Rect np = cell(col, rIdx, wCells, 2);
+        module(np, 28, "");
         const Media& m = ccMedia_;
-        Rect art{np.x + 14, np.y + 14, 46, 46};
-        // the player's icon: the one its app has, else one named like the player ("Brave"), else none
+        float artSz = wCells >= 4 ? 68.f : 46.f;
+        Rect art{np.x + 14, np.y + 14, artSz, artSz};
         auto usable = [&](const std::string& ic) {
             return !ic.empty() && (ic[0] == '/' ? access(ic.c_str(), R_OK) == 0 : (bool)themeIcon(ic));
         };
@@ -300,163 +324,149 @@ void Shell::drawControlCenter() {
             if (gfx::Texture t = r.loadImage(m.art, px, px, false); t.id && t.w > 0 && t.h > 0) {
                 pic = true;
                 float aspect = t.w / t.h;
-                if (std::fabs(aspect - 1) < 0.15f) {   // album art: the square, rounded
-                    r.image(art, t.id, 9);
-                } else {                                // a video's frame: whole, on black
-                    r.rect(art, 9, Color::black(0.85f));
+                if (std::fabs(aspect - 1) < 0.15f) r.image(art, t.id, 10);
+                else {
+                    r.rect(art, 10, Color::black(0.85f));
                     float k = std::min(art.w / t.w, art.h / t.h);
-                    Rect in{art.cx() - t.w * k / 2, art.cy() - t.h * k / 2, t.w * k, t.h * k};
-                    r.image(in, t.id, 3);
-                }
-                if (!icon.empty()) {   // whose it is: its app's icon on the picture's corner
-                    Rect badge{art.right() - 13, art.bottom() - 13, 20, 20};
-                    r.shadow(badge.offset(0, 1), 6, 4, Color::black(0.30f));
-                    appIcon(badge, 8, icon);
+                    r.image({art.cx() - t.w * k / 2, art.cy() - t.h * k / 2, t.w * k, t.h * k}, t.id, 3);
                 }
             }
         }
-        if (!pic) {
-            if (!icon.empty()) appIcon(art, 8, icon);   // the player's own icon
-            else appIcon(art, 3, "Music");
-        }
-        float tx = np.x + 14, tw = np.w - 28;
+        if (!pic) appIcon(art, 8, !icon.empty() ? icon : "Music");
         std::string title = m.have ? m.title : tr("Not Playing");
-        // under the title: the artist, else which app plays it (a browser tab, a video)
         std::string sub = !m.have ? tr("Music") : !m.artist.empty() ? m.artist : m.app;
-        ts_.drawIn(r, Semibold, 12.5f, {tx, art.bottom() + 10, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink,
-                   0);
-        ts_.drawIn(r, Regular, 11.5f, {tx, art.bottom() + 27, tw, 15}, ts_.ellipsize(Regular, 11.5f, sub, tw), ink2, 0);
+        if (wCells >= 4) {
+            float tx = art.right() + 14, tw = np.right() - tx - 16;
+            ts_.drawIn(r, Semibold, 14.f, {tx, np.y + 20, tw, 18}, ts_.ellipsize(Semibold, 14.f, title, tw), ink, 0);
+            ts_.drawIn(r, Regular, 12.f, {tx, np.y + 42, tw, 16}, ts_.ellipsize(Regular, 12.f, sub, tw), ink2, 0);
+        } else {
+            float tx = np.x + 14, tw = np.w - 28;
+            ts_.drawIn(r, Semibold, 12.5f, {tx, art.bottom() + 10, tw, 16}, ts_.ellipsize(Semibold, 12.5f, title, tw), ink, 0);
+            ts_.drawIn(r, Regular, 11.5f, {tx, art.bottom() + 27, tw, 15}, ts_.ellipsize(Regular, 11.5f, sub, tw), ink2, 0);
+        }
         const char* syms[3] = {"backward.fill", m.playing ? "pause.fill" : "play.fill", "forward.fill"};
         const char* ids[3] = {"cc:prev", "cc:play", "cc:next"};
         bool on[3] = {m.have && m.canPrev, m.have && m.canPlay, m.have && m.canNext};
-        float by = np.bottom() - 40, bw = (np.w - 20) / 3;
+        float by = np.bottom() - 36, step = wCells >= 4 ? 54.f : 38.f;
         for (int i = 0; i < 3; i++) {
-            Rect b{np.x + 10 + i * bw, by, bw, 32};
-            if (on[i] && hover_ == ids[i]) r.rect(b.inset(4, 0), 16, fg(0.08f));
-            float s = i == 1 ? 17 : 15;
-            symbol({b.cx() - s / 2, b.cy() - s / 2, s, s}, syms[i], on[i] ? ink : fg(0.3f), 126);
+            Rect b{np.cx() + (i - 1) * step - 14, by, 28, 28};
+            if (hover_ == ids[i] && on[i]) r.rect(b, 14, fg(0.10f));
+            symbol(b.inset(6), syms[i], on[i] ? ink : fg(0.32f), 0);
             if (on[i]) hits.push_back({ids[i], b});
         }
-    }
-
-    // ---- focus 2x1, dark mode, screen mirroring
-    bool focus = doNotDisturb();
-    Rect fo = cell(0, 2, 2, 1);
-    module(fo, u / 2, "cc:focus");
-    {   // the circle concentric with the pill's end: the same padding on three sides
-        const float d = 46, p = (fo.h - d) / 2;
-        Rect c{fo.x + p, fo.y + p, d, d};
-        circle(c, "moon.fill", 123, focus);
-        float tx = c.right() + 10, tw = fo.right() - p - 4 - tx;
-        ts_.drawIn(r, Semibold, 13, {tx, fo.cy() - 17, tw, 17}, ts_.ellipsize(Semibold, 13, tr("Focus"), tw), ink, 0);
-        ts_.drawIn(r, Regular, 11.5f, {tx, fo.cy() + 1, tw, 15}, focus ? tr("On") : tr("Off"), ink2, 0);
-    }
-    auto roundModule = [&](int col, int row, const std::string& id, const std::string& sym, int fb, bool on) {
-        Rect f = cell(col, row, 1, 1);
-        module(f, u / 2, id);
-        if (on) r.rect(f.inset(1), u / 2 - 1, Color{kMenuAccent.r, kMenuAccent.g, kMenuAccent.b, 0.92f});
-        float s = 24;
-        symbol({f.cx() - s / 2, f.cy() - s / 2, s, s}, sym, on ? Color::white() : ink, fb);
-        return f;
     };
-    roundModule(2, 2, "cc:dark", "circle.lefthalf.filled", 134, dark);
-    roundModule(3, 2, "cc:mirror", "rectangle.on.rectangle", 112, false);
 
-    // ---- sliders: Display, Sound (the whole module drags)
-    auto slider = [&](int idx, int row, const std::string& title, float value, const std::string& sym, int fb) {
-        Rect f = cell(0, row, 4, 1);
-        std::string id = "cc:slider:" + std::to_string(idx);
-        module(f, 26, "");
-        hits.push_back({id, f});
-        ts_.drawIn(r, Semibold, 12.5f, {f.x + 16, f.y + 9, f.w - 32, 16}, title, ink, 0);
-        float trackL = f.x + 36, trackR = f.right() - (idx == 1 ? 62 : 36);
-        Rect t{trackL, f.y + 40, std::max(40.f, trackR - trackL), 6};
-        ccSlider_[idx] = t.inset(-10, -14);
-        r.rect(t, 3, fg(dark ? 0.22f : 0.16f));
-        float clamped = std::clamp(value, 0.f, 1.f);
-        float fw = std::max(6.f, t.w * clamped);
-        r.rect({t.x, t.y, fw, 6}, 3, Color::white(0.95f));
-        // Tahoe crisp white thumb knob
-        float kx = t.x + fw;
-        Rect knob{kx - 8, t.cy() - 8, 16, 16};
-        r.shadow(knob.offset(0, 1.5f), 8, 5, Color::black(0.28f));
-        r.rect(knob, 8, Color::white(0.98f));
-        // Flanking small/large icons
-        symbol({f.x + 14, t.cy() - 7, 14, 14}, idx == 0 ? "sun.min" : "speaker.wave.1.fill", ink2, fb);
-        symbol({trackR + 8, t.cy() - 7, 15, 14}, sym, ink, fb);
-        if (idx == 1) {   // the outputs (the button at the title's end)
-            Rect b{f.right() - 14 - 22, f.y + 6, 22, 22};
-            std::string over = overVolumeText();   // past 100%: how far, in red, before the button
-            if (!over.empty())
-                ts_.drawIn(r, Semibold, 12.5f, {b.x - 66, f.y + 9, 60, 16}, over, Color::rgb(255, 69, 58), 2);
-            if (hover_ == "cc:audio") r.rect(b, 11, fg(0.10f));
-            symbol(b.inset(4), "audio.output", ink, 125);
-            hits.push_back({"cc:audio", b.inset(-4)});
+    auto drawSliders = [&](int rIdx) {
+        auto slider = [&](int idx, int sr, const std::string& title, float value, const std::string& sym, int fb) {
+            Rect f = cell(0, sr, 4, 1);
+            module(f, 26, "");
+            hits.push_back({"cc:slider:" + std::to_string(idx), f});
+            ts_.drawIn(r, Semibold, 12.5f, {f.x + 16, f.y + 9, f.w - 32, 16}, title, ink, 0);
+            float trackL = f.x + 36, trackR = f.right() - (idx == 1 ? 62 : 36);
+            Rect t{trackL, f.y + 40, std::max(40.f, trackR - trackL), 6};
+            ccSlider_[idx] = t.inset(-10, -14);
+            r.rect(t, 3, fg(dark ? 0.22f : 0.16f));
+            float fw = std::max(6.f, t.w * std::clamp(value, 0.f, 1.f));
+            r.rect({t.x, t.y, fw, 6}, 3, Color::white(0.95f));
+            Rect knob{t.x + fw - 8, t.cy() - 8, 16, 16};
+            r.shadow(knob.offset(0, 1.5f), 8, 5, Color::black(0.28f));
+            r.rect(knob, 8, Color::white(0.98f));
+            symbol({f.x + 14, t.cy() - 7, 14, 14}, idx == 0 ? "sun.min" : "speaker.wave.1.fill", ink2, fb);
+            symbol({trackR + 8, t.cy() - 7, 15, 14}, sym, ink, fb);
+            if (idx == 1) {
+                Rect b{f.right() - 14 - 22, f.y + 6, 22, 22};
+                if (std::string over = overVolumeText(); !over.empty())
+                    ts_.drawIn(r, Semibold, 12.5f, {b.x - 66, f.y + 9, 60, 16}, over, Color::rgb(255, 69, 58), 2);
+                if (hover_ == "cc:audio") r.rect(b, 11, fg(0.10f));
+                symbol(b.inset(4), "audio.output", ink, 125);
+                hits.push_back({"cc:audio", b.inset(-4)});
+            }
+        };
+        float bri = sys::hasBacklight() ? sys::brightness() : settings_.num("display.brightness");
+        float vol = sys::audio().ok ? (sys::audio().muted ? 0.f : std::min(1.f, sys::audio().volume / maxVolume()))
+                                    : settings_.num("sound.volume");
+        slider(0, rIdx, tr("Display"), bri, "sun.max.fill", 124);
+        slider(1, rIdx + 1, tr("Sound"), vol,
+               vol <= 0.01f ? "speaker.slash.fill" : vol < 0.34f ? "speaker.wave.1.fill"
+                   : vol < 0.67f ? "speaker.wave.2.fill" : "speaker.wave.3.fill", 125);
+    };
+
+    auto drawQuickRow = [&](int rIdx, bool compactLineup) {
+        drawFullCircle(0, rIdx, "cc:dark", dark ? "moon.fill" : "sun.max.fill", 124, dark);
+        if (compactLineup) drawFullCircle(1, rIdx, "cc:lineup", "rectangle.lineup", 112, lineupOn);
+        else drawFullCircle(1, rIdx, "cc:calc", "plus.slash.minus", 8, false);
+        if (compactLineup) drawFullCircle(2, rIdx, "cc:calc", "plus.slash.minus", 8, false);
+        else drawFullCircle(2, rIdx, "cc:lowpower", "battery.25percent", 102, canLow && pw.profile == "power-saver");
+        drawFullCircle(3, rIdx, "cc:shot", "camera.viewfinder", 112, false);
+    };
+
+    std::string wifiSub = !wifi ? tr("Off") : !wf.current.empty() ? wf.current : tr("Not Connected");
+    int row = 0;
+    if (lay == 0) {
+        // Tahoe (exact Image 1)
+        drawPill(0, 0, "cc:wifi", wifiSym, 101, wifi, "Wi-Fi", wifiSub, joining);
+        drawFullCircle(0, 1, "cc:bluetooth", "bluetooth", 121, bt, btWorking);
+        drawFullCircle(1, 1, "cc:nearby", "dot.radiowaves.left.and.right", 122, nearby);
+        if (showMedia) {
+            drawNowPlaying(2, 0, 2);
+            row = 2;
+            if (showFocus) {
+                drawPill(0, row, "cc:focus", "moon.fill", 123, focusOn, tr("Focus"), focusOn ? tr("On") : "");
+                drawFullCircle(2, row, "cc:lineup", "rectangle.lineup", 112, lineupOn);
+                drawFullCircle(3, row, "cc:mirror", "rectangle.on.rectangle", 112, false);
+                row++;
+            }
+        } else {
+            drawPill(2, 0, "cc:focus", "moon.fill", 123, focusOn, tr("Focus"), focusOn ? tr("On") : "");
+            drawFullCircle(2, 1, "cc:lineup", "rectangle.lineup", 112, lineupOn);
+            drawFullCircle(3, 1, "cc:mirror", "rectangle.on.rectangle", 112, false);
+            row = 2;
         }
-    };
-    float bri = sys::hasBacklight() ? sys::brightness() : settings_.num("display.brightness");
-    float vol = sys::audio().ok ? (sys::audio().muted ? 0.f : std::min(1.f, sys::audio().volume / maxVolume()))
-                                : settings_.num("sound.volume");
-    slider(0, 3, tr("Display"), bri, "sun.max.fill", 124);
-    slider(1, 4, tr("Sound"), vol,
-           vol <= 0.01f ? "speaker.slash.fill" : vol < 0.34f ? "speaker.wave.1.fill" : vol < 0.67f
-               ? "speaker.wave.2.fill" : "speaker.wave.3.fill",
-           125);
-
-    // ---- screenshot, low power, input source, settings
-    const sys::Power& pw = sys::power();
-    bool canLow = std::find(pw.profiles.begin(), pw.profiles.end(), "power-saver") != pw.profiles.end();
-    roundModule(0, 5, "cc:shot", "camera.viewfinder", 112, false);
-    roundModule(1, 5, "cc:lowpower", "battery.25percent", 102, canLow && pw.profile == "power-saver");
-    {
-        Rect f = cell(2, 5, 1, 1);
-        module(f, u / 2, inputLayouts_.size() >= 2 ? "cc:input" : "");
-        std::string code = inputLayouts_.size() >= 2 ? layoutBadge(inputLayout_) : "EN";
-        ts_.drawIn(r, Bold, 17, f, code, inputLayouts_.size() >= 2 ? ink : fg(0.35f), 1);
-    }
-    roundModule(3, 5, "cc:settings", "gearshape.fill", 8, false);
-
-    // ---- Lineup 4x1: one app in the middle, the others' windows waiting in a line on the left
-    if (lineupRow) {
-        bool on = lineupIsOn();
-        Rect f = cell(0, 6, 4, 1);
-        module(f, u / 2, "cc:lineup");
-        const float d = 46, p = (f.h - d) / 2;
-        Rect c{f.x + p, f.y + p, d, d};
-        circle(c, "rectangle.lineup", 112, on);
-        float tx = c.right() + 10, tw = f.right() - p - 4 - tx;
-        ts_.drawIn(r, Semibold, 13, {tx, f.cy() - 17, tw, 17}, ts_.ellipsize(Semibold, 13, tr("Lineup"), tw), ink, 0);
-        std::string state = on ? tr("On · other apps wait on the left") : tr("Off");
-        ts_.drawIn(r, Regular, 11.5f, {tx, f.cy() + 1, tw, 15}, ts_.ellipsize(Regular, 11.5f, state, tw), ink2, 0);
+        drawSliders(row); row += 2;
+        if (showQuick) { drawQuickRow(row, false); row++; }
+    } else if (lay == 1) {
+        // Compact
+        drawFullCircle(0, row, "cc:wifi", wifiSym, 101, wifi, joining);
+        drawFullCircle(1, row, "cc:bluetooth", "bluetooth", 121, bt, btWorking);
+        drawFullCircle(2, row, "cc:nearby", "dot.radiowaves.left.and.right", 122, nearby);
+        drawFullCircle(3, row, "cc:focus", "moon.fill", 123, focusOn);
+        row++;
+        drawSliders(row); row += 2;
+        if (showQuick) { drawQuickRow(row, true); row++; }
+    } else {
+        // Media Focus
+        if (showMedia) { drawNowPlaying(0, row, 4); row += 2; }
+        drawFullCircle(0, row, "cc:wifi", wifiSym, 101, wifi, joining);
+        drawFullCircle(1, row, "cc:bluetooth", "bluetooth", 121, bt, btWorking);
+        drawFullCircle(2, row, "cc:focus", "moon.fill", 123, focusOn);
+        drawFullCircle(3, row, "cc:lineup", "rectangle.lineup", 112, lineupOn);
+        row++;
+        drawSliders(row); row += 2;
+        if (showQuick) { drawQuickRow(row, false); row++; }
     }
 
-    // ---- VPN 4x1, once there is one: the one that is up (or was used last), its switch
-    if (!vpnList.empty()) {
+    if (showVpn) {
         const sys::Vpn* v = nullptr;
-        for (auto& x : vpnList)
-            if (x.active || x.connecting) v = v ? v : &x;
-        if (!v)
-            for (auto& x : vpnList)
-                if (x.path == settings_.str("vpn.last")) v = &x;
+        for (auto& x : vpnList) if (x.active || x.connecting) v = v ? v : &x;
+        if (!v) for (auto& x : vpnList) if (x.path == settings_.str("vpn.last")) v = &x;
         if (!v) v = &vpnList.front();
-        Rect f = cell(0, lineupRow ? 7 : 6, 4, 1);
+        Rect f = cell(0, row++, 4, 1);
         module(f, u / 2, "cc:vpn");
-        const float d = 46, p = (f.h - d) / 2;
+        const float d = 44, p = (f.h - d) / 2;
         Rect c{f.x + p, f.y + p, d, d};
         circle(c, v->active ? "lock.fill" : "lock", 101, v->active);
-        if (v->connecting) {
-            Color rc = kMenuAccent;
-            rc.a = 1;
-            ringSpinner(r, c.inset(-6), rc, motion::now(), 2.5f);
-            animating_ = true;
-        }
+        if (v->connecting) { Color rc = kAccent; rc.a = 1; ringSpinner(r, c.inset(-5), rc, motion::now(), 2.5f); animating_ = true; }
         float tx = c.right() + 10, tw = f.right() - p - 4 - tx;
         std::string state = v->connecting ? tr("Connecting…") : v->active ? tr("Connected") : tr("Not Connected");
-        ts_.drawIn(r, Semibold, 13, {tx, f.cy() - 17, tw, 17},
-                   ts_.ellipsize(Semibold, 13, trf("VPN · %1", v->name), tw), ink, 0);
+        ts_.drawIn(r, Semibold, 13, {tx, f.cy() - 16, tw, 16}, ts_.ellipsize(Semibold, 13, trf("VPN · %1", v->name), tw), ink, 0);
         ts_.drawIn(r, Regular, 11.5f, {tx, f.cy() + 1, tw, 15}, state, ink2, 0);
     }
 
+    // Bottom centered "Edit Controls" capsule pill (macOS 26 Tahoe)
+    float editY = y0 + row * (u + gap) + editGap - gap;
+    Rect editR{x0 + (CW - 116) / 2, editY, 116, editH};
+    module(editR, editH / 2, "cc:edit");
+    ts_.drawIn(r, Semibold, 11.5f, editR, tr("Edit Controls"), ink, 1);
     r.setOpacity(1);
 }
 
