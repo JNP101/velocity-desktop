@@ -148,6 +148,7 @@ void Shell::onInput(const platform::InputEvent& e) {
     }
 
     case EventType::Button: {
+        pointerDown_ = e.pressed;
         if (e.button == BTN_RIGHT && e.pressed) {
             std::string h = hitAt(e.x, e.y);
             menuOpen_ = -1;

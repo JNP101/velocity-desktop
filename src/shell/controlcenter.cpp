@@ -90,12 +90,13 @@ void Shell::drawControlCenter() {
         r.setOpacity(e * k);
         return f.offset((1 - s) * 10, -(1 - s) * 12);
     };
-    auto module = [&](const Rect& f, float rad, const std::string& id) {
+    auto module = [&](const Rect& orig, float rad, const std::string& id) {
+        Rect f = (!id.empty() && hover_ == id && pointerDown_) ? orig.inset(1.5f) : orig;
         r.shadow(f.offset(0, 8), rad, 22, Color::black(dark ? 0.28f : 0.12f));
         r.glass(f, rad, g);
         r.rectBorder(f.inset(0.5f), rad - 0.5f, Color::black(0), 1, Color::white(dark ? 0.12f : 0.6f));
         if (!id.empty() && hover_ == id) r.rect(f, rad, fg(0.05f));
-        if (!id.empty()) hits.push_back({id, f});
+        if (!id.empty()) hits.push_back({id, orig});
     };
     const Color ink = menuInk(), ink2 = fg(0.55f);
     // a round toggle: accent when on

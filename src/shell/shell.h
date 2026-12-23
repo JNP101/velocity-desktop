@@ -636,6 +636,7 @@ private:
 
     std::vector<DockItem> dock_;
     std::string hover_;
+    bool pointerDown_ = false;
     float mx_ = -1, my_ = -1;
     Part pointerPart_ = PWall;
     int menuOpen_ = -1;

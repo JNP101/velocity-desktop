@@ -12,14 +12,33 @@ void SystemSettings::tile(const Rect& f, float rad, Color c, const std::string& 
 }
 
 void SystemSettings::smallSwitch(const Rect& f, bool on, bool enabled) {
-    // small switch: 36 x 16 track, 20 x 12 white pill knob
+    // small switch: 36 x 16 track, 20 x 12 white pill knob with elastic spring animation
+    struct Sw { bool last; double t0; float from; };
+    static std::map<long long, Sw> anims;
+    if (anims.size() > 64) anims.clear();
+    long long key = ((long long)std::lround(f.x) << 20) ^ (long long)std::lround(f.y);
+    double nowT = motion::now();
+    auto it = anims.find(key);
+    if (it == anims.end()) it = anims.emplace(key, Sw{on, -10.0, on ? 1.f : 0.f}).first;
+    else if (it->second.last != on) { it->second.from = it->second.last ? 1.f : 0.f; it->second.last = on; it->second.t0 = nowT; }
+    float target = on ? 1.f : 0.f, dt = (float)(nowT - it->second.t0), kv = target, stretch = 0.f;
+    if (!motion::reduceMotion() && dt >= 0.f && dt < 0.36f * motion::slow()) {
+        float sp = motion::spring(dt / motion::slow(), 0.32f, 0.74f);
+        kv = it->second.from + (target - it->second.from) * sp;
+        stretch = std::sin(std::clamp(dt / (0.20f * motion::slow()), 0.f, 1.f) * 3.14159f) * 3.5f;
+        animate();
+    }
     auto& R = r();
     const float TW = 36, TH = 16;
     Rect t{f.right() - TW, f.cy() - TH / 2, TW, TH};
-    Color c = on ? kAccent : fg(0.18f);
+    float bl = std::clamp(kv, 0.f, 1.f);
+    Color offC = fg(0.18f);
+    Color c{offC.r + (kAccent.r - offC.r) * bl, offC.g + (kAccent.g - offC.g) * bl,
+            offC.b + (kAccent.b - offC.b) * bl, offC.a + (kAccent.a - offC.a) * bl};
     if (!enabled) c.a *= 0.5f;
     R.rect(t, TH / 2, c);
-    float kw = 20, kx = t.x + 2 + (on ? TW - 4 - kw : 0);
+    float kw = 20 + stretch;
+    float kx = std::clamp(t.x + 2 + (TW - 4 - kw) * kv, t.x + 1, t.right() - kw - 1);
     Rect k{kx, t.y + 2, kw, TH - 4};
     R.rect(k.offset(0, 0.6f), k.h / 2, Color::black(0.16f));
     R.rect(k, k.h / 2, Color::white(enabled ? 1 : 0.7f));

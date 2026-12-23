@@ -371,6 +371,7 @@ void Deco::destroy() {
     // the nodes go with the view's tree
     tree = nullptr;
     bar = nullptr;
+    if (v && v->s && v->s->tileMenuOpen()) v->s->closeTileMenu();
     cornerTree = nullptr;
     corner[0] = corner[1] = nullptr;
     cornerSig = 0;

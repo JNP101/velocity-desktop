@@ -952,7 +952,10 @@ bool Shell::readBattery() {
     bool c = p >= 0 && sysinfo::batteryCharging();
     bool s = sys::power().profile == "power-saver";   // Low Power Mode turned on or off elsewhere: the charge's colour
     if (p == batPct_ && c == batChg_ && s == batSaver_) return false;
-    if (batPct_ >= 0 && c != batChg_) (c ? batPlugAt_ : batUnplugAt_) = now();   // (not on the first read)
+    if (batPct_ >= 0 && c != batChg_) {
+        (c ? batPlugAt_ : batUnplugAt_) = now();
+        if (c) playSystemSound("charge");
+    }
     batPct_ = p;
     batChg_ = c;
     batSaver_ = s;
