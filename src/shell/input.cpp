@@ -27,6 +27,12 @@
 
 namespace shell {
 
+static int safeStoi(const std::string& s, int def = -1) {
+    char* end = nullptr;
+    long v = strtol(s.c_str(), &end, 10);
+    return (end != s.c_str() && *end == 0) ? (int)v : def;
+}
+
 using namespace text;
 using namespace sphere;
 
@@ -91,7 +97,7 @@ void Shell::onInput(const platform::InputEvent& e) {
         // drag a pinned icon sideways to reorder the Dock (the order is kept)
         if (!dockPressHit_.empty() && dockPressHit_.size() > 5 && isdigit((unsigned char)dockPressHit_[5])) {
             if (!dockDragging_ && (std::fabs(e.x - dockPressX_) > 6 || std::fabs(e.y - dockPressY_) > 6)) {
-                int pin = std::stoi(dockPressHit_.substr(5));
+                int pin = safeStoi(dockPressHit_.substr(5));
                 if (pin >= 0 && pin < (int)dock_.size() && !dock_[pin].appId.empty() &&
                     strcmp(dock_[pin].file, "Launchpad") != 0) {
                     dockDragging_ = true;
@@ -139,7 +145,7 @@ void Shell::onInput(const platform::InputEvent& e) {
         }
         std::string h = hitAt(mx_, my_);
         if (menuOpen_ >= 0 && h.rfind("menubar:", 0) == 0) {
-            menuOpen_ = std::stoi(h.substr(8));
+            menuOpen_ = safeStoi(h.substr(8));
             setActiveScreen(pointerScreen_);   // onto another screen's menu bar: the menu follows
         }
         hover_ = h;
@@ -332,14 +338,14 @@ void Shell::onInput(const platform::InputEvent& e) {
             break;
         }
         if (menuOpen_ >= 0) {
-            if (h.rfind("menuitem:", 0) == 0) {
-                int i = std::stoi(h.substr(9));
+            if (h.rfind("menuitem:", 0) == 0 && h != "menuitem:bg") {
+                int i = safeStoi(h.substr(9));
                 int menu = menuOpen_;
                 const auto items = withOption(menu == 0 ? sphereMenu() : openMenus_[menu - 1].items, menuAlt_);
                 menuOpen_ = -1;
                 if (i >= 0 && i < (int)items.size()) menuAction(menu, items[i]);
             } else if (h.rfind("menubar:", 0) == 0) {
-                int i = std::stoi(h.substr(8));
+                int i = safeStoi(h.substr(8));
                 menuOpen_ = i == menuOpen_ ? -1 : i;
             } else if (h != "menuitem:bg") {
                 menuOpen_ = -1;
@@ -357,7 +363,7 @@ void Shell::onInput(const platform::InputEvent& e) {
             else if (ft) openMenus_ = appMenus_.build(dpy_, *ft, foreignFns_);
             else openMenus_ = desktopMenus();
             menuClientFd_ = c ? c->fd : ft ? -2 : -1;   // -2: another app's (foreignFns_)
-            menuOpen_ = std::stoi(h.substr(8));
+            menuOpen_ = safeStoi(h.substr(8));
         } else if (h.rfind("dock:", 0) == 0) {
             dockPressHit_ = h;
             dockPressX_ = e.x;
