@@ -657,13 +657,11 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
         menuOpenAt_ = now();
     }
     float dt = now() - menuOpenAt_;
-    float mdur = motion::springDuration(0.32f, 0.76f) * motion::slow();
+    float mdur = 0.11f * motion::slow();
     float mAlpha = 1.f;
     if (!motion::reduceMotion() && dt >= 0.f && dt < mdur) {
         animating_ = true;
-        float sp = motion::spring(dt / motion::slow(), 0.32f, 0.76f);
-        mAlpha = std::min(1.f, dt / (0.045f * motion::slow()));
-        y += (y > H_ * 0.5f ? 1.f : -1.f) * (1.f - sp) * 10.f;
+        mAlpha = motion::easeOut(dt / mdur);
     }
     auto& L = *layout_;
     bool gutter = std::any_of(entries.begin(), entries.end(), [](const MenuEntry& e) { return e.checked; });

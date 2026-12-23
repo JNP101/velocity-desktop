@@ -299,9 +299,9 @@ void Shell::statusClick(const std::string& h) {
     if (h == "status:control") {
         ccOpen_ = !ccOpen_;
         ccDetail_.clear();   // opens on the grid
-        if (ccOpen_ && (now() - lastPwrRef_ > 3.f || now() - lastMediaRef_ > 3.f)) {
+        if (ccOpen_ && (now() - lastPwrRef_ > 8.f || now() - lastMediaRef_ > 8.f)) {
             pendingRefresh_ = "status:control";
-            pendingRefreshAt_ = now() + 0.05f;
+            pendingRefreshAt_ = now() + 0.35f;
         }
     }
     else if (h == "status:clock") ncOpen_ = !ncOpen_;
@@ -456,10 +456,12 @@ void Shell::openStatusMenu(const std::string& h, bool fromRefresh) {
         if (fromRefresh) {
             sys::refreshNetwork();
             lastNetRef_ = now();
-            sys::wifiScan();
         } else {
-            pendingRefresh_ = "status:wifi";
-            pendingRefreshAt_ = now() + 0.05f;
+            sys::wifiScan();   // async D-Bus, non-blocking
+            if (now() - lastNetRef_ > 8.f) {
+                pendingRefresh_ = "status:wifi";
+                pendingRefreshAt_ = now() + 0.35f;
+            }
         }
         const sys::Wifi& w = sys::wifi();
         const bool scanning = w.enabled && sys::wifiScanning();
@@ -527,7 +529,7 @@ void Shell::openStatusMenu(const std::string& h, bool fromRefresh) {
         add(tr("Wi-Fi Settings…"), settingsPane("wifi"));
     } else if (h == "status:vpn") {
         if (fromRefresh) { sys::refreshNetwork(); lastNetRef_ = now(); }
-        else if (now() - lastNetRef_ > 5.f) { pendingRefresh_ = "status:vpn"; pendingRefreshAt_ = now() + 0.05f; }
+        else if (now() - lastNetRef_ > 8.f) { pendingRefresh_ = "status:vpn"; pendingRefreshAt_ = now() + 0.35f; }
         const auto& vs = sys::vpns();
         int up = 0;
         for (auto& v : vs) up += v.active;
@@ -543,7 +545,7 @@ void Shell::openStatusMenu(const std::string& h, bool fromRefresh) {
         add(tr("VPN Settings…"), settingsPane("network"));
     } else if (h == "status:bt") {
         if (fromRefresh) { sys::refreshBluetooth(); lastBtRef_ = now(); }
-        else if (now() - lastBtRef_ > 5.f) { pendingRefresh_ = "status:bt"; pendingRefreshAt_ = now() + 0.05f; }
+        else if (now() - lastBtRef_ > 8.f) { pendingRefresh_ = "status:bt"; pendingRefreshAt_ = now() + 0.35f; }
         const sys::Bluetooth& b = sys::bluetooth();
         header(tr("Bluetooth"), b.present ? (b.powered ? tr("On") : tr("Off")) : "");
         if (!b.present) {
@@ -594,7 +596,7 @@ void Shell::openStatusMenu(const std::string& h, bool fromRefresh) {
         add(tr("Bluetooth Settings…"), settingsPane("bluetooth"));
     } else if (h == "status:battery") {
         if (fromRefresh) { sys::refreshPower(); lastPwrRef_ = now(); }
-        else if (now() - lastPwrRef_ > 5.f) { pendingRefresh_ = "status:battery"; pendingRefreshAt_ = now() + 0.05f; }
+        else if (now() - lastPwrRef_ > 8.f) { pendingRefresh_ = "status:battery"; pendingRefreshAt_ = now() + 0.35f; }
         const sys::Power& p = sys::power();
         header(tr("Battery"), p.hasBattery ? std::to_string((int)std::lround(p.percent)) + "%" : "");
         if (p.hasBattery) {
