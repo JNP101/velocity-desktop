@@ -140,6 +140,9 @@ struct Deco : Tagged {
     wlr_scene_tree* tree = nullptr;          // shadow + titlebar, below the content
     wlr_scene_buffer* bar = nullptr;
     wlr_scene_buffer* shadow[8] = {};
+    wlr_scene_tree* cornerTree = nullptr;
+    wlr_scene_buffer* corner[2] = {};   // 0 = bottom-left, 1 = bottom-right (18x18 logical px)
+    uint64_t cornerSig = 0;
     int w = 0, fh = 0;                       // drawn for this frame size / state
     bool active = false;
     bool barActive = false, shadowActive = false, shadowMax = false;
@@ -340,6 +343,7 @@ struct Server {
     float blurSaturation = 1.6f;
     void setupBlur();
     void updateBlur();
+    void updateRoundedCorners();
 
     // anim.cpp: window animations on snapshots (wlr_scene cannot scale a live tree)
     std::list<Anim*> anims;

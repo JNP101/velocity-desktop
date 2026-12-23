@@ -123,6 +123,7 @@ Output::Output(Server* srv, wlr_output* o) : s(srv), out(o) {
         if (s->mirrorOn) s->mirrorCursors();
         auto t1 = std::chrono::steady_clock::now();
         s->updateBlur();
+        s->updateRoundedCorners();
         auto t2 = std::chrono::steady_clock::now();
         wlr_scene_output_commit(so, nullptr);
         if (stats) {

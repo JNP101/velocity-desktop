@@ -217,6 +217,12 @@ void Deco::create(View* view) {
     overTree->node.data = static_cast<Tagged*>(this);
     over = wlr_scene_buffer_create(overTree, nullptr);
     wlr_scene_node_set_enabled(&overTree->node, false);
+    cornerTree = wlr_scene_tree_create(v->tree);
+    for (int i = 0; i < 2; i++) {
+        corner[i] = wlr_scene_buffer_create(cornerTree, nullptr);
+        corner[i]->point_accepts_input = noInput;
+    }
+    wlr_scene_node_set_enabled(&cornerTree->node, false);
 }
 
 void Deco::raiseOver() {
@@ -485,6 +491,18 @@ void Deco::update() {
         shadowMax = v->maximized;
         if (v->maximized) for (auto* sh : shadow) wlr_scene_node_set_enabled(&sh->node, false);
         else placeShadow(this, w, h, scale);
+    }
+    if (cornerTree) {
+        bool cshow = show && !v->maximized && g.width >= 40 && g.height >= 40;
+        wlr_scene_node_set_enabled(&cornerTree->node, cshow);
+        if (cshow) {
+            int R = (int)kRadius;
+            wlr_scene_node_raise_to_top(&cornerTree->node);
+            wlr_scene_node_set_position(&corner[0]->node, 0, kTitleH + g.height - R);
+            wlr_scene_node_set_position(&corner[1]->node, g.width - R, kTitleH + g.height - R);
+        } else {
+            cornerSig = 0;
+        }
     }
 }
 
@@ -804,6 +822,104 @@ void Server::fullBarForget(LayerSurf* l) {
     }
 }
 
+
+
+// =================================================================== Rounded bottom corners for SSD/XWayland
+static inline uint64_t fnv(uint64_t h, uint64_t v) { return (h ^ v) * 1099511628211ULL; }
+
+void Server::updateRoundedCorners() {
+    const int R = (int)kRadius;
+    for (View* v : views) {
+        if (!v->ssd || !v->mapped || v->fullscreen || v->maximized || !v->shown()) continue;
+        if (!v->deco.cornerTree || !v->deco.cornerTree->node.enabled || !v->content) continue;
+        wlr_box g = v->geo();
+        if (g.width < 40 || g.height < 40) continue;
+        float sc = v->lastOutput ? v->lastOutput->out->scale : maxScale();
+        wlr_box box[2] = {
+            {v->x, v->y + kTitleH + g.height - R, R, R},
+            {v->x + g.width - R, v->y + kTitleH + g.height - R, R, R},
+        };
+        std::vector<SceneItem> all;
+        sceneWalk(&scene->tree.node, 0, 0, &v->content->node, all);
+        std::vector<SceneItem> items[2];
+        uint64_t sig = 1469598103934665603ULL;
+        sig = fnv(sig, (uint64_t)v->x);
+        sig = fnv(sig, (uint64_t)v->y);
+        sig = fnv(sig, (uint64_t)g.width);
+        sig = fnv(sig, (uint64_t)g.height);
+        sig = fnv(sig, (uint64_t)std::lround(sc * 100));
+        for (int c = 0; c < 2; c++) {
+            const wlr_box& b = box[c];
+            for (const SceneItem& it : all) {
+                if (it.x + it.w <= b.x || it.x >= b.x + b.width || it.y + it.h <= b.y || it.y >= b.y + b.height)
+                    continue;
+                items[c].push_back(it);
+                sig = fnv(sig, (uint64_t)(uintptr_t)it.n);
+                sig = fnv(sig, (uint64_t)it.x);
+                sig = fnv(sig, (uint64_t)it.y);
+                sig = fnv(sig, (uint64_t)it.w);
+                sig = fnv(sig, (uint64_t)it.h);
+                if (it.n->type == WLR_SCENE_NODE_BUFFER) {
+                    auto* sb = wlr_scene_buffer_from_node(it.n);
+                    sig = fnv(sig, (uint64_t)(uintptr_t)sb->buffer);
+                }
+            }
+        }
+        if (sig == v->deco.cornerSig) continue;
+        v->deco.cornerSig = sig;
+        int pw = std::max(1, (int)std::ceil(R * sc));
+        int ph = pw;
+        double rpx = R * sc;
+        for (int c = 0; c < 2; c++) {
+            wlr_buffer* cap = wlr_allocator_create_buffer(allocator, pw, ph, argbFormat(this));
+            if (!cap) continue;
+            wlr_render_pass* pass = wlr_renderer_begin_buffer_pass(renderer, cap, nullptr);
+            if (!pass) { wlr_buffer_drop(cap); continue; }
+            sceneRender(this, pass, items[c], box[c].x, box[c].y, sc, sc);
+            wlr_render_pass_submit(pass);
+            wlr_texture* tex = wlr_texture_from_buffer(renderer, cap);
+            cairo_surface_t* surf = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, pw, ph);
+            cairo_surface_flush(surf);
+            bool ok = false;
+            if (tex) {
+                wlr_texture_read_pixels_options ro{};
+                ro.data = cairo_image_surface_get_data(surf);
+                ro.format = DRM_FORMAT_ARGB8888;
+                ro.stride = (uint32_t)cairo_image_surface_get_stride(surf);
+                ok = wlr_texture_read_pixels(tex, &ro);
+                wlr_texture_destroy(tex);
+            }
+            wlr_buffer_drop(cap);
+            if (!ok) { cairo_surface_destroy(surf); continue; }
+            unsigned char* data = cairo_image_surface_get_data(surf);
+            int stride = cairo_image_surface_get_stride(surf);
+            double cx = (c == 0) ? rpx : 0.0;
+            double cy = 0.0;
+            for (int py = 0; py < ph; py++) {
+                auto* row = reinterpret_cast<uint32_t*>(data + py * stride);
+                for (int px = 0; px < pw; px++) {
+                    double dist = std::hypot((px + 0.5) - cx, (py + 0.5) - cy);
+                    double a = std::clamp(dist - (rpx - 0.5), 0.0, 1.0);
+                    if (a <= 0.0) { row[px] = 0; continue; }
+                    if (a < 1.0) {
+                        uint32_t p = row[px];
+                        uint32_t pb = (uint32_t)std::lround((p & 255) * a);
+                        uint32_t pg = (uint32_t)std::lround(((p >> 8) & 255) * a);
+                        uint32_t pr = (uint32_t)std::lround(((p >> 16) & 255) * a);
+                        uint32_t pa = (uint32_t)std::lround(((p >> 24) & 255) * a);
+                        row[px] = (pa << 24) | (pr << 16) | (pg << 8) | pb;
+                    }
+                }
+            }
+            cairo_surface_mark_dirty(surf);
+            wlr_buffer* buf = toBuffer(surf);
+            wlr_scene_buffer_set_buffer(v->deco.corner[c], buf);
+            wlr_buffer_drop(buf);
+            wlr_scene_buffer_set_dest_size(v->deco.corner[c], R, R);
+        }
+    }
+    dropTempTextures(this);
+}
 
 // =================================================================== TileMenu (Green button popover)
 namespace {
