@@ -406,6 +406,10 @@ static int readBacklight(const std::string& name) {
 
 static void setBacklight(const std::string& name, int val) {
     if (name.empty() || val < 0) return;
+    {
+        std::ofstream f("/sys/class/backlight/" + name + "/brightness");
+        if (f && (f << val).good()) return;   // instant direct sysfs write (< 0.1ms)
+    }
     std::string vs = std::to_string(val);
     pid_t pid = fork();
     if (pid == 0) {
@@ -465,7 +469,7 @@ void Server::startBlankFade(bool blank, bool thenSleep) {
 void Server::tickIdleFade() {
     if (!blankCurtain || blankFadeT0 < 0) return;
     namespace mo = sphere::motion;
-    constexpr double kFadeOut = 0.36, kFadeIn = 0.28;
+    constexpr double kFadeOut = 0.36, kFadeIn = 0.20;
     bool darkening = blankTarget > blankFadeFrom;
     double dur = mo::reduceMotion() ? 0.01 : (darkening ? kFadeOut : kFadeIn) * mo::slow();
     float t = mo::clamp01((float)((mo::now() - blankFadeT0) / std::max(0.01, dur)));
@@ -518,7 +522,7 @@ void Server::noteActivity() {
 }
 
 void Server::checkIdle() {
-    if (idleTimer) wl_event_source_timer_update(idleTimer, 1000);
+    if (idleTimer) wl_event_source_timer_update(idleTimer, screenBlanked ? 200 : 1000);
     time_t nowWall = time(nullptr);
     if (screenBlanked && sleepFired && lastWallSec > 0 && (nowWall - lastWallSec >= 2)) {
         lastWallSec = nowWall;
@@ -1558,7 +1562,7 @@ void Server::setupControl(const char* socket) {
             // the desktop under the cover or sends keys
             if (s->locked) {
                 static const char* const settings[] = {"keymap ", "layout ", "graphics ", "appearance ", "blur-scale ",
-                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift ", "hot-corners ", "idle "};
+                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift ", "hot-corners ", "idle ", "wake"};
                 bool ok = false;
                 for (const char* p : settings) ok |= !strncmp(line, p, strlen(p));
                 if (!ok) continue;
