@@ -216,7 +216,10 @@ bool Shell::noteShowing() const {
 }
 
 void Shell::showLevelHud(int kind, float level, bool muted) {
-    if (now() - hud_.at > kHudHold + 0.4f || hud_.kind != kind) hud_.shown = -1;   // a new one starts from its level
+    if (now() - hud_.at > kHudHold + 0.4f || hud_.kind != kind) {
+        hud_.shown = -1;   // a new one starts from its level
+        hud_.openAt = now();
+    }
     hud_.at = now();
     hud_.kind = kind;
     hud_.level = std::clamp(level, 0.f, 1.f);
@@ -234,9 +237,10 @@ void Shell::drawLevelHud() {
         return;
     }
     animating_ = true;
-    float in = motion::spring(t / motion::slow(), 0.36f, 0.72f);
+    float tIn = now() - hud_.openAt;
+    float in = motion::spring(tIn / motion::slow(), 0.36f, 0.72f);
     float out = t > kHudHold ? motion::easeIn(std::min(1.f, (t - kHudHold) / 0.4f)) : 0.f;
-    float a = std::min(1.f, t / (0.12f * motion::slow())) * (1 - out);
+    float a = std::min(1.f, tIn / (0.12f * motion::slow())) * (1 - out);
     if (a <= 0.01f) return;
     if (hud_.shown < 0) hud_.shown = hud_.level;
     hud_.shown += (hud_.level - hud_.shown) * (1 - std::exp(-frameDt_ * 18.f));   // glides to each step

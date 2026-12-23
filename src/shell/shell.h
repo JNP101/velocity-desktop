@@ -800,7 +800,7 @@ private:
     void drawLayoutHud();
     float flashTime_ = -10;   // screenshot flash
     // kind 0 sound, 1 display
-    struct { float at = -10; int kind = 0; float level = 0, shown = -1; bool muted = false; } hud_;
+    struct { float at = -10, openAt = -10; int kind = 0; float level = 0, shown = -1; bool muted = false; } hud_;
     static constexpr float kHudHold = 1.5f;
     sphere::motion::Tween ccTw_, lpTw_, mcTw_, ncTw_, alertTw_, authTw_;
     float tweenTo(sphere::motion::Tween& tw, bool open, float durIn, float durOut) {
