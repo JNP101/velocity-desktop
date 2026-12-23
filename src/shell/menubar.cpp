@@ -708,12 +708,16 @@ void Shell::drawPopupMenu(const std::vector<MenuEntry>& entries, float x, float 
             badge.onPaint([this, e, hot, busyBadge](const Rect& f) {
                 gfx::Renderer& r = R();
                 bool on = e.iconOn && !busyBadge;
-                r.rect(f, f.w / 2, on ? (hot ? Color::white(0.28f) : kMenuAccent) : hot ? Color::white(0.28f)
-                       : fg(0.16f));
+                if (on) {
+                    r.shadow(f.offset(0, 1.f), f.w / 2, 4.f, Color::black(0.16f));
+                    r.rect(f, f.w / 2, Color::white(0.95f));
+                } else {
+                    r.rect(f, f.w / 2, hot ? Color::white(0.28f) : fg(0.16f));
+                }
                 bool wifiSym = e.icon.rfind("wifi", 0) == 0;
                 Rect g = wifiSym ? Rect{f.x + 6, f.y + 7, 14, 12} : f.inset(6.5f);
-                bool onColour = on || hot || isDark();
-                symbol(g, e.icon, onColour ? Color::white() : menuInk(), 101);   // wifi.1 / .2 dim their empty tiers
+                Color symCol = on ? kAccent : (hot || isDark()) ? Color::white() : menuInk();
+                symbol(g, e.icon, symCol, 101);   // wifi.1 / .2 dim their empty tiers
                 if (busyBadge) {
                     Color c = hot ? Color::white() : kMenuAccent;
                     c.a = 1;
