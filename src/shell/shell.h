@@ -390,7 +390,10 @@ private:
     std::vector<Menu> desktopMenus() const;
     void shellAction(int action);
     void statusClick(const std::string& hit);
-    void openStatusMenu(const std::string& hit);
+    void openStatusMenu(const std::string& hit, bool fromRefresh = false);
+    std::string pendingRefresh_;
+    float pendingRefreshAt_ = -1.f;
+    float lastNetRef_ = -100.f, lastBtRef_ = -100.f, lastPwrRef_ = -100.f, lastMediaRef_ = -100.f;
     void drawNotificationCenter();
     void showAlert(const std::string& title, const std::string& message, const std::string& ok, bool destructive,
                    std::function<void()> fn);

@@ -116,6 +116,10 @@ std::vector<MenuEntry> Shell::sphereMenu() const {
     // made each time the menu is drawn: follows the language
     // ⌥ items (optionItem) take the place of the one before them while ⌥ is held: the whole story instead
     // of the small window, and no question before restarting, shutting down or logging out
+    static std::vector<MenuEntry> cached;
+    static double cachedAt = -10.0;
+    double tNow = motion::now();
+    if (!cached.empty() && tNow - cachedAt < 2.0) return cached;
     std::vector<MenuEntry> m = {{tr("About This Computer"), "", SAbout},
                                 optionItem({tr("System Information…"), "", SSystemInfo}), sep,
                                 {tr("System Settings…"), "", SSettings}};
@@ -146,6 +150,8 @@ std::vector<MenuEntry> Shell::sphereMenu() const {
     const char* user = getenv("USER");
     m.push_back({trf("Log Out %1…", user ? user : ""), "⇧⌘Q", SLogOut});
     m.push_back(optionItem({trf("Log Out %1", user ? user : ""), "⌥⇧⌘Q", SLogOutNow}));
+    cached = m;
+    cachedAt = tNow;
     return m;
 }
 
@@ -293,9 +299,9 @@ void Shell::statusClick(const std::string& h) {
     if (h == "status:control") {
         ccOpen_ = !ccOpen_;
         ccDetail_.clear();   // opens on the grid
-        if (ccOpen_) {   // what Control Center shows: fresh
-            sys::refreshPower();
-            refreshMedia();
+        if (ccOpen_ && (now() - lastPwrRef_ > 3.f || now() - lastMediaRef_ > 3.f)) {
+            pendingRefresh_ = "status:control";
+            pendingRefreshAt_ = now() + 0.05f;
         }
     }
     else if (h == "status:clock") ncOpen_ = !ncOpen_;
@@ -403,7 +409,7 @@ void Shell::checkWifiJoin() {
     }
 }
 
-void Shell::openStatusMenu(const std::string& h) {
+void Shell::openStatusMenu(const std::string& h, bool fromRefresh) {
     dockMenu_.clear();
     dockMenuFns_.clear();
     menuOpen_ = -1;
@@ -447,8 +453,14 @@ void Shell::openStatusMenu(const std::string& h) {
     };
 
     if (h == "status:wifi") {
-        sys::refreshNetwork();
-        if (dockMenuFor_ != h) sys::wifiScan();   // opened now (not shown again while it scans: tick)
+        if (fromRefresh) {
+            sys::refreshNetwork();
+            lastNetRef_ = now();
+            sys::wifiScan();
+        } else {
+            pendingRefresh_ = "status:wifi";
+            pendingRefreshAt_ = now() + 0.05f;
+        }
         const sys::Wifi& w = sys::wifi();
         const bool scanning = w.enabled && sys::wifiScanning();
         if (!w.present) {
@@ -514,7 +526,8 @@ void Shell::openStatusMenu(const std::string& h) {
         sep();
         add(tr("Wi-Fi Settings…"), settingsPane("wifi"));
     } else if (h == "status:vpn") {
-        sys::refreshNetwork();
+        if (fromRefresh) { sys::refreshNetwork(); lastNetRef_ = now(); }
+        else if (now() - lastNetRef_ > 5.f) { pendingRefresh_ = "status:vpn"; pendingRefreshAt_ = now() + 0.05f; }
         const auto& vs = sys::vpns();
         int up = 0;
         for (auto& v : vs) up += v.active;
@@ -529,7 +542,8 @@ void Shell::openStatusMenu(const std::string& h) {
         sep();
         add(tr("VPN Settings…"), settingsPane("network"));
     } else if (h == "status:bt") {
-        sys::refreshBluetooth();
+        if (fromRefresh) { sys::refreshBluetooth(); lastBtRef_ = now(); }
+        else if (now() - lastBtRef_ > 5.f) { pendingRefresh_ = "status:bt"; pendingRefreshAt_ = now() + 0.05f; }
         const sys::Bluetooth& b = sys::bluetooth();
         header(tr("Bluetooth"), b.present ? (b.powered ? tr("On") : tr("Off")) : "");
         if (!b.present) {
@@ -579,7 +593,8 @@ void Shell::openStatusMenu(const std::string& h) {
         sep();
         add(tr("Bluetooth Settings…"), settingsPane("bluetooth"));
     } else if (h == "status:battery") {
-        sys::refreshPower();
+        if (fromRefresh) { sys::refreshPower(); lastPwrRef_ = now(); }
+        else if (now() - lastPwrRef_ > 5.f) { pendingRefresh_ = "status:battery"; pendingRefreshAt_ = now() + 0.05f; }
         const sys::Power& p = sys::power();
         header(tr("Battery"), p.hasBattery ? std::to_string((int)std::lround(p.percent)) + "%" : "");
         if (p.hasBattery) {

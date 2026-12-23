@@ -1074,6 +1074,24 @@ void Shell::tick() {
     bool h12 = sys::gsString(I, "clock-format", "24h") == "12h", sec = sys::gsBool(I, "clock-show-seconds", false);
     fmt += h12 ? (sec ? "%-I:%M:%S %p" : "%-I:%M %p") : (sec ? "%H:%M:%S" : "%H:%M");
     std::string clock = i18n::strftime(fmt, lt);
+    if (lastNetRef_ < -50.f) {
+        sys::refreshNetwork();
+        sys::refreshBluetooth();
+        sys::refreshPower();
+        lastNetRef_ = lastBtRef_ = lastPwrRef_ = now();
+    }
+    if (!pendingRefresh_.empty() && now() >= pendingRefreshAt_) {
+        std::string target = std::move(pendingRefresh_);
+        pendingRefreshAt_ = -1.f;
+        if (target == "status:control" && ccOpen_) {
+            if (now() - lastPwrRef_ > 3.f) { sys::refreshPower(); lastPwrRef_ = now(); }
+            if (now() - lastMediaRef_ > 3.f) { refreshMedia(); lastMediaRef_ = now(); }
+            redrawAll();
+        } else if (dockMenuFor_ == target) {
+            openStatusMenu(target, true);
+            redrawAll();
+        }
+    }
     if (clockText_ != clock) {
         clockText_ = clock;
         if (View& v = views_[single_ ? PWall : PBar]; v.surf) v.surf->requestRedraw();
