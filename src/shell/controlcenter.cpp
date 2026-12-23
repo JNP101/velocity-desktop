@@ -394,8 +394,8 @@ void Shell::drawControlCenter() {
     auto drawQuickRow = [&](int rIdx, bool compactLineup) {
         drawFullCircle(0, rIdx, "cc:dark", dark ? "moon.fill" : "sun.max.fill", 124, dark);
         if (compactLineup) drawFullCircle(1, rIdx, "cc:lineup", "rectangle.lineup", 112, lineupOn);
-        else drawFullCircle(1, rIdx, "cc:calc", "plus.slash.minus", 8, false);
-        if (compactLineup) drawFullCircle(2, rIdx, "cc:calc", "plus.slash.minus", 8, false);
+        else drawFullCircle(1, rIdx, "cc:calc", "plus.forwardslash.minus", 8, false);
+        if (compactLineup) drawFullCircle(2, rIdx, "cc:calc", "plus.forwardslash.minus", 8, false);
         else drawFullCircle(2, rIdx, "cc:lowpower", "battery.25percent", 102, canLow && pw.profile == "power-saver");
         drawFullCircle(3, rIdx, "cc:shot", "camera.viewfinder", 112, false);
     };
