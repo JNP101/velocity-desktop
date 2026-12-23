@@ -1,0 +1,798 @@
+# Velocity OS: zh_CN (mediadevices). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/mediadevices/audio.cpp:114
+msgid "Can't be opened: %1"
+msgstr "无法打开：%1"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channel"
+msgstr "%1 个声道"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channels"
+msgstr "%1 个声道"
+
+#: src/apps/mediadevices/audio.cpp:124
+msgid "%1–%2 channels"
+msgstr "%1–%2 个声道"
+
+#: src/apps/mediadevices/audio.cpp:171
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Recording"
+msgstr "正在录音"
+
+#: src/apps/mediadevices/audio.cpp:171
+msgid "Playing"
+msgstr "正在播放"
+
+#: src/apps/mediadevices/audio.cpp:318
+#: src/apps/mediadevices/midi.cpp:301
+#: src/apps/mediadevices/video.cpp:442
+msgid "This device is no longer connected."
+msgstr "此设备已不再连接。"
+
+#: src/apps/mediadevices/audio.cpp:325
+#: src/apps/mediadevices/midi.cpp:239
+#: src/apps/mediadevices/video.cpp:459
+msgid "Brand"
+msgstr "品牌"
+
+#: src/apps/mediadevices/audio.cpp:331
+#: src/apps/mediadevices/video.cpp:463
+msgid "USB ID Name"
+msgstr "USB ID 名称"
+
+#: src/apps/mediadevices/audio.cpp:335
+#: src/apps/mediadevices/midi.cpp:244
+#: src/apps/mediadevices/video.cpp:469
+msgid "Vendor / Product ID"
+msgstr "厂商 / 产品 ID"
+
+#: src/apps/mediadevices/audio.cpp:338
+#: src/apps/mediadevices/audio.cpp:361
+msgid "Subsystem"
+msgstr "子系统"
+
+#: src/apps/mediadevices/audio.cpp:341
+#: src/apps/mediadevices/video.cpp:471
+msgid "Bus Address"
+msgstr "总线地址"
+
+#: src/apps/mediadevices/audio.cpp:346
+#: src/apps/mediadevices/midi.cpp:248
+msgid "ALSA Card"
+msgstr "ALSA 声卡"
+
+#: src/apps/mediadevices/audio.cpp:348
+msgid "Full Name"
+msgstr "全名"
+
+#: src/apps/mediadevices/audio.cpp:352
+msgid "Codecs"
+msgstr "编解码器"
+
+#: src/apps/mediadevices/audio.cpp:394
+msgid "In use by another program"
+msgstr "正被其他程序使用"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/main.cpp:37
+msgid "MIDI"
+msgstr "MIDI"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/midi.cpp:265
+msgid "Ports"
+msgstr "端口"
+
+#: src/apps/mediadevices/audio.cpp:412
+msgid "see the MIDI tab"
+msgstr "见 MIDI 标签页"
+
+#: src/apps/mediadevices/audio.cpp:414
+msgid "Mixer Controls"
+msgstr "混音器控件"
+
+#: src/apps/mediadevices/devices.cpp:21
+msgid "Expansion Cards"
+msgstr "扩展卡"
+
+#: src/apps/mediadevices/devices.cpp:24
+msgid "Capture Cards"
+msgstr "采集卡"
+
+#: src/apps/mediadevices/main.cpp:37
+msgid "Cameras & Capture"
+msgstr "相机与采集"
+
+#: src/apps/mediadevices/main.cpp:51
+#: src/apps/mediadevices/main.cpp:115
+#: src/apps/mediadevices/main.cpp:373
+msgid "Media Device Manager"
+msgstr "媒体设备管理器"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No sound cards"
+msgstr "没有声卡"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No MIDI devices"
+msgstr "没有 MIDI 设备"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No cameras or capture cards"
+msgstr "没有相机或采集卡"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 device"
+msgstr "%1 个设备"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 devices"
+msgstr "%1 个设备"
+
+#: src/apps/mediadevices/main.cpp:465
+msgid "No sound cards were found. ALSA lists none: the sound driver may not be loaded."
+msgstr "未找到声卡。ALSA 没有列出任何声卡：可能没有加载声音驱动程序。"
+
+#: src/apps/mediadevices/main.cpp:466
+msgid "No MIDI devices are connected. Plug in a MIDI keyboard or interface and it shows up here."
+msgstr "没有连接 MIDI 设备。插入 MIDI 键盘或接口后会显示在这里。"
+
+#: src/apps/mediadevices/main.cpp:467
+msgid "No cameras or capture cards are connected."
+msgstr "没有连接相机或采集卡。"
+
+#: src/apps/mediadevices/main.cpp:486
+#: src/apps/mediadevices/main.cpp:794
+msgid "Stop Preview"
+msgstr "停止预览"
+
+#: src/apps/mediadevices/main.cpp:487
+#: src/apps/mediadevices/main.cpp:796
+msgid "Clear Activity"
+msgstr "清除活动"
+
+#: src/apps/mediadevices/main.cpp:553
+msgid "Opening…"
+msgstr "正在打开…"
+
+#: src/apps/mediadevices/main.cpp:554
+msgid "Another app is using this device."
+msgstr "另一个应用正在使用此设备。"
+
+#: src/apps/mediadevices/main.cpp:555
+msgid "No permission to open this device."
+msgstr "没有打开此设备的权限。"
+
+#: src/apps/mediadevices/main.cpp:556
+msgid "Camera access is turned off in Privacy & Security."
+msgstr "相机访问已在“隐私与安全性”中关闭。"
+
+#: src/apps/mediadevices/main.cpp:558
+msgid "The preview shows YUYV video only, and this device doesn't offer it."
+msgstr "预览仅支持 YUYV 视频，而此设备不提供该格式。"
+
+#: src/apps/mediadevices/main.cpp:560
+msgid "The device was disconnected."
+msgstr "设备已断开连接。"
+
+#: src/apps/mediadevices/main.cpp:561
+msgid "The device failed: %1"
+msgstr "设备出错：%1"
+
+#: src/apps/mediadevices/main.cpp:562
+msgid "Waiting for a picture…"
+msgstr "正在等待画面…"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "Activity"
+msgstr "活动"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "%1 events"
+msgstr "%1 个事件"
+
+#: src/apps/mediadevices/main.cpp:585
+msgid "Play a note or move a control on the device: it shows up here."
+msgstr "在设备上弹奏一个音符或拨动一个控制器，它就会显示在这里。"
+
+#: src/apps/mediadevices/main.cpp:688
+msgid "The device is no longer there."
+msgstr "设备已不存在。"
+
+#: src/apps/mediadevices/main.cpp:791
+msgid "Copy Device Information"
+msgstr "拷贝设备信息"
+
+#: src/apps/mediadevices/midi.cpp:121
+msgid "hardware"
+msgstr "硬件"
+
+#: src/apps/mediadevices/midi.cpp:122
+msgid "software"
+msgstr "软件"
+
+#: src/apps/mediadevices/midi.cpp:123
+msgid "synthesizer"
+msgstr "合成器"
+
+#: src/apps/mediadevices/midi.cpp:124
+msgid "connector"
+msgstr "连接器"
+
+#: src/apps/mediadevices/midi.cpp:125
+msgid "application"
+msgstr "应用程序"
+
+#: src/apps/mediadevices/midi.cpp:221
+msgid "%1 in, %2 out"
+msgstr "%1 进，%2 出"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "Yes (Universal MIDI Packets)"
+msgstr "是（Universal MIDI Packets）"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "No (MIDI 1.0)"
+msgstr "否（MIDI 1.0）"
+
+#: src/apps/mediadevices/midi.cpp:257
+msgid "Sequencer Client"
+msgstr "音序器客户端"
+
+#: src/apps/mediadevices/midi.cpp:269
+msgid "sends"
+msgstr "发送"
+
+#: src/apps/mediadevices/midi.cpp:270
+msgid "receives"
+msgstr "接收"
+
+#: src/apps/mediadevices/midi.cpp:281
+msgid "Raw MIDI"
+msgstr "原始 MIDI"
+
+#: src/apps/mediadevices/midi.cpp:302
+msgid "The ALSA sequencer isn't available (the snd-seq module isn't loaded), so ports and activity can't be shown."
+msgstr "ALSA 音序器不可用（未加载 snd-seq 模块），因此无法显示端口和活动。"
+
+#: src/apps/mediadevices/midi.cpp:347
+msgid "ch %1"
+msgstr "通道 %1"
+
+#: src/apps/mediadevices/midi.cpp:352
+#: src/apps/mediadevices/midi.cpp:358
+msgid "Note Off"
+msgstr "音符关"
+
+#: src/apps/mediadevices/midi.cpp:355
+msgid "Note On"
+msgstr "音符开"
+
+#: src/apps/mediadevices/midi.cpp:356
+msgid "velocity %1"
+msgstr "力度 %1"
+
+#: src/apps/mediadevices/midi.cpp:361
+msgid "Aftertouch"
+msgstr "触后"
+
+#: src/apps/mediadevices/midi.cpp:365
+msgid "Control Change"
+msgstr "控制变化"
+
+#: src/apps/mediadevices/midi.cpp:369
+msgid "Program Change"
+msgstr "音色变化"
+
+#: src/apps/mediadevices/midi.cpp:371
+msgid "Channel Pressure"
+msgstr "通道压力"
+
+#: src/apps/mediadevices/midi.cpp:373
+msgid "Pitch Bend"
+msgstr "弯音"
+
+#: src/apps/mediadevices/midi.cpp:390
+msgid "SysEx"
+msgstr "SysEx"
+
+#: src/apps/mediadevices/midi.cpp:395
+msgid "Song Position"
+msgstr "乐曲位置"
+
+#: src/apps/mediadevices/midi.cpp:396
+msgid "Song Select"
+msgstr "乐曲选择"
+
+#: src/apps/mediadevices/midi.cpp:398
+msgid "Tune Request"
+msgstr "调音请求"
+
+#: src/apps/mediadevices/midi.cpp:399
+msgid "System Reset"
+msgstr "系统复位"
+
+#: src/apps/mediadevices/video.cpp:253
+msgid "compressed"
+msgstr "压缩"
+
+#: src/apps/mediadevices/video.cpp:262
+msgid "Video Capture"
+msgstr "视频采集"
+
+#: src/apps/mediadevices/video.cpp:263
+msgid "Video Output"
+msgstr "视频输出"
+
+#: src/apps/mediadevices/video.cpp:264
+msgid "Memory-to-Memory"
+msgstr "内存到内存"
+
+#: src/apps/mediadevices/video.cpp:265
+msgid "Metadata"
+msgstr "元数据"
+
+#: src/apps/mediadevices/video.cpp:267
+#: src/apps/mediadevices/video.cpp:284
+msgid "Tuner"
+msgstr "调谐器"
+
+#: src/apps/mediadevices/video.cpp:269
+msgid "Radio"
+msgstr "收音机"
+
+#: src/apps/mediadevices/video.cpp:271
+#: src/apps/mediadevices/video.cpp:284
+msgid "Touch"
+msgstr "触摸"
+
+#: src/apps/mediadevices/video.cpp:272
+msgid "Streaming"
+msgstr "流式传输"
+
+#: src/apps/mediadevices/video.cpp:285
+msgid "Camera / Video"
+msgstr "相机 / 视频"
+
+#: src/apps/mediadevices/video.cpp:286
+msgid "no power"
+msgstr "无电源"
+
+#: src/apps/mediadevices/video.cpp:288
+msgid "no signal"
+msgstr "无信号"
+
+#: src/apps/mediadevices/video.cpp:289
+msgid "no colour"
+msgstr "无色彩"
+
+#: src/apps/mediadevices/video.cpp:293
+msgid "Selected"
+msgstr "已选择"
+
+#: src/apps/mediadevices/video.cpp:305
+msgid "No signal"
+msgstr "无信号"
+
+#: src/apps/mediadevices/video.cpp:359
+msgid "inactive"
+msgstr "未激活"
+
+#: src/apps/mediadevices/video.cpp:401
+msgid "Built-in Camera"
+msgstr "内置相机"
+
+#: src/apps/mediadevices/video.cpp:431
+msgid "Synthetic test camera (VELOCITY_CAMERA_TEST)"
+msgstr "模拟测试相机（VELOCITY_CAMERA_TEST）"
+
+#: src/apps/mediadevices/video.cpp:432
+#: src/apps/mediadevices/video.cpp:529
+msgid "Formats"
+msgstr "格式"
+
+#: src/apps/mediadevices/video.cpp:455
+msgid "Sensor"
+msgstr "传感器"
+
+#: src/apps/mediadevices/video.cpp:457
+msgid "Image Processor"
+msgstr "图像处理器"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Built-in camera (MIPI CSI-2)"
+msgstr "内置相机（MIPI CSI-2）"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Capture card"
+msgstr "采集卡"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Virtual camera"
+msgstr "虚拟相机"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Video device"
+msgstr "视频设备"
+
+#: src/apps/mediadevices/video.cpp:478
+msgid "Name in V4L2"
+msgstr "V4L2 中的名称"
+
+#: src/apps/mediadevices/video.cpp:479
+msgid "Bus Info"
+msgstr "总线信息"
+
+#: src/apps/mediadevices/video.cpp:486
+msgid "Device Nodes"
+msgstr "设备节点"
+
+#: src/apps/mediadevices/video.cpp:490
+msgid "can't be opened (no permission)"
+msgstr "无法打开（没有权限）"
+
+#: src/apps/mediadevices/video.cpp:507
+msgid "Sub-devices"
+msgstr "子设备"
+
+#: src/apps/mediadevices/video.cpp:512
+msgid "This camera's sensor is connected straight to the processor's image unit (IPU). Apps use it through libcamera and PipeWire; its raw nodes give no picture by themselves, so there is no preview here."
+msgstr "此相机的传感器直接连接到处理器的图像单元（IPU）。应用通过 libcamera 和 PipeWire 使用它；它的原始节点本身不输出画面，因此这里没有预览。"
+
+#: src/apps/mediadevices/video.cpp:527
+msgid "Current Format"
+msgstr "当前格式"
+
+#: src/apps/mediadevices/video.cpp:531
+msgid "Controls"
+msgstr "控件"
+
+#: src/apps/mediadevices/video.cpp:534
+msgid "%1 can't be opened: %2"
+msgstr "无法打开 %1：%2"
+
+#: src/apps/mediadevices/video.cpp:544
+msgid "see the Audio tab"
+msgstr "见“音频”标签页"
+
+#: src/apps/mediadevices/audio.cpp:324
+msgid "Sound Server Name"
+msgstr "声音服务器中的名称"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Input"
+msgstr "用作输入"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Output"
+msgstr "用作输出"
+
+#: src/apps/mediadevices/audio.cpp:327
+#: src/apps/mediadevices/midi.cpp:302
+msgid "Test"
+msgstr "测试"
+
+#: src/apps/mediadevices/audio.cpp:334
+msgid "%1 (not connected)"
+msgstr "%1（未连接）"
+
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Profile"
+msgstr "配置文件"
+
+#: src/apps/mediadevices/audio.cpp:379
+msgid "%1 (unavailable)"
+msgstr "%1（不可用）"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:559
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device"
+msgstr "多输出设备"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:561
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Virtual Cable"
+msgstr "虚拟线缆"
+
+#: src/apps/mediadevices/audio.cpp:476
+msgctxt "loopback"
+msgid "Off"
+msgstr "关"
+
+#: src/apps/mediadevices/audio.cpp:477
+msgid "not running"
+msgstr "未运行"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Sample Rate and Buffer Size"
+msgstr "采样率和缓冲区大小"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Every device"
+msgstr "所有设备"
+
+#: src/apps/mediadevices/audio.cpp:519
+msgid "Sample Rate"
+msgstr "采样率"
+
+#: src/apps/mediadevices/audio.cpp:522
+msgid "Automatic (%1 kHz)"
+msgstr "自动（%1 kHz）"
+
+#: src/apps/mediadevices/audio.cpp:532
+msgid "Buffer Size"
+msgstr "缓冲区大小"
+
+#: src/apps/mediadevices/audio.cpp:537
+msgid "Automatic (%1 samples)"
+msgstr "自动（%1 个采样）"
+
+#: src/apps/mediadevices/audio.cpp:540
+msgid "%1 samples (%2 ms)"
+msgstr "%1 个采样（%2 毫秒）"
+
+#: src/apps/mediadevices/audio.cpp:547
+msgid "Follow Each Song's Rate"
+msgstr "跟随每首歌的采样率"
+
+#: src/apps/mediadevices/audio.cpp:552
+msgid "A lower buffer size means less delay (for music apps and live monitoring) and more work for the processor. Following each song's rate plays 44.1 kHz music without resampling."
+msgstr "缓冲区越小，延迟越低（适合音乐应用和实时监听），处理器负担也越大。跟随每首歌的采样率可以不经重采样播放 44.1 kHz 音乐。"
+
+#: src/apps/mediadevices/audio.cpp:558
+msgid "Virtual Devices"
+msgstr "虚拟设备"
+
+#: src/apps/mediadevices/audio.cpp:559
+msgid "Plays on several outputs at once."
+msgstr "同时在多个输出上播放。"
+
+#: src/apps/mediadevices/audio.cpp:561
+msgid "An output whose sound comes back as a microphone: one app's sound into another (streaming, recording, calls)."
+msgstr "声音会作为麦克风返回的输出：把一个应用的声音送进另一个应用（直播、录音、通话）。"
+
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Create…"
+msgstr "创建…"
+
+#: src/apps/mediadevices/audio.cpp:563
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable"
+msgstr "新建虚拟线缆"
+
+#: src/apps/mediadevices/audio.cpp:564
+msgid "Hear an input on an output: a capture card's or a microphone's sound through the speakers."
+msgstr "在输出上听到输入：通过扬声器听采集卡或麦克风的声音。"
+
+#: src/apps/mediadevices/audio.cpp:575
+#: src/apps/mediadevices/audio.cpp:879
+#: src/apps/mediadevices/audio.cpp:950
+msgid "This device is no longer there."
+msgstr "此设备已不存在。"
+
+#: src/apps/mediadevices/audio.cpp:578
+msgid "Virtual Device"
+msgstr "虚拟设备"
+
+#: src/apps/mediadevices/audio.cpp:592
+msgid "The sound server hasn't made it (a device it needs isn't there?)"
+msgstr "声音服务器未能创建它（它需要的设备可能不在？）"
+
+#: src/apps/mediadevices/audio.cpp:597
+msgid "Play On"
+msgstr "播放到"
+
+#: src/apps/mediadevices/audio.cpp:621
+msgid "Route"
+msgstr "路由"
+
+#: src/apps/mediadevices/audio.cpp:622
+msgid "From"
+msgstr "来自"
+
+#: src/apps/mediadevices/audio.cpp:629
+msgid "What plays on %1"
+msgstr "%1 上播放的声音"
+
+#: src/apps/mediadevices/audio.cpp:632
+msgid "To"
+msgstr "到"
+
+#: src/apps/mediadevices/audio.cpp:647
+msgid "Delay"
+msgstr "延迟"
+
+#: src/apps/mediadevices/audio.cpp:651
+msgid "%1 ms"
+msgstr "%1 毫秒"
+
+#: src/apps/mediadevices/audio.cpp:660
+msgid "Pick what to hear and where, then turn on Playing. A microphone heard on the speakers near it makes a loud howl: use headphones for that."
+msgstr "选好要听什么、在哪里听，然后打开“正在播放”。麦克风的声音从附近的扬声器播出会产生啸叫：请使用耳机。"
+
+#: src/apps/mediadevices/audio.cpp:663
+msgid "Apps that play to “%1” are heard by apps that record from “%1”, as if a cable joined them."
+msgstr "播放到“%1”的应用的声音，会被从“%1”录音的应用听到，就像有一根线把它们连在一起。"
+
+#: src/apps/mediadevices/audio.cpp:850
+msgid "The volume can't be changed."
+msgstr "无法更改音量。"
+
+#: src/apps/mediadevices/audio.cpp:854
+msgid "It can't be muted."
+msgstr "无法静音。"
+
+#: src/apps/mediadevices/audio.cpp:858
+msgid "The sound server didn't switch the port."
+msgstr "声音服务器未切换端口。"
+
+#: src/apps/mediadevices/audio.cpp:861
+msgid "The sound server didn't switch the profile."
+msgstr "声音服务器未切换配置文件。"
+
+#: src/apps/mediadevices/audio.cpp:862
+#: src/apps/mediadevices/audio.cpp:910
+msgid "It can't be made the default."
+msgstr "无法设为默认。"
+
+#: src/apps/mediadevices/audio.cpp:886
+msgid "A Multi-Output Device plays on at least one output."
+msgstr "多输出设备至少要在一个输出上播放。"
+
+#: src/apps/mediadevices/audio.cpp:920
+#: src/apps/mediadevices/pulse.cpp:241
+msgid "The sound server isn't running."
+msgstr "声音服务器未运行。"
+
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device %1"
+msgstr "多输出设备 %1"
+
+#: src/apps/mediadevices/audio.cpp:973
+msgid "New Multi-Output Device"
+msgstr "新建多输出设备"
+
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable…"
+msgstr "新建虚拟线缆…"
+
+#: src/apps/mediadevices/audio.cpp:975
+msgid "New Loopback"
+msgstr "新建环回"
+
+#: src/apps/mediadevices/main.cpp:943
+msgid "There is nothing it can be connected to."
+msgstr "没有可以连接的对象。"
+
+#: src/apps/mediadevices/midi.cpp:202
+msgid "Virtual MIDI Ports"
+msgstr "虚拟 MIDI 端口"
+
+#: src/apps/mediadevices/midi.cpp:301
+msgid "Connect…"
+msgstr "连接…"
+
+#: src/apps/mediadevices/midi.cpp:319
+msgid "Apps connected to a virtual port hear what other apps send to it, like a cable between them. The ports are made again at each login."
+msgstr "连接到虚拟端口的应用会收到其他应用发送给它的内容，就像它们之间有一根线。每次登录时都会重新创建这些端口。"
+
+#: src/apps/mediadevices/midi.cpp:321
+msgid "New Port…"
+msgstr "新建端口…"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port"
+msgstr "新建虚拟 MIDI 端口"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port"
+msgstr "虚拟端口"
+
+#: src/apps/mediadevices/midi.cpp:548
+msgid "The ALSA sequencer isn't available."
+msgstr "ALSA 音序器不可用。"
+
+#: src/apps/mediadevices/midi.cpp:555
+msgid "The sequencer said no: %1"
+msgstr "音序器拒绝了：%1"
+
+#: src/apps/mediadevices/midi.cpp:652
+#: src/apps/mediadevices/midi.cpp:666
+#: src/apps/mediadevices/vaudio.cpp:165
+msgid "The name can't be empty."
+msgstr "名称不能为空。"
+
+#: src/apps/mediadevices/midi.cpp:654
+#: src/apps/mediadevices/midi.cpp:668
+msgid "There is a port called “%1” already."
+msgstr "已有名为“%1”的端口。"
+
+#: src/apps/mediadevices/midi.cpp:663
+msgid "This port is no longer there."
+msgstr "此端口已不存在。"
+
+#: src/apps/mediadevices/midi.cpp:707
+msgid "Send to %1"
+msgstr "发送到 %1"
+
+#: src/apps/mediadevices/midi.cpp:709
+msgid "Receive from %1"
+msgstr "接收自 %1"
+
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port…"
+msgstr "新建虚拟 MIDI 端口…"
+
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port %1"
+msgstr "虚拟端口 %1"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Mono"
+msgstr "单声道"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Left"
+msgstr "前左"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Right"
+msgstr "前右"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Left"
+msgstr "后左"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Right"
+msgstr "后右"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Rear Center"
+msgstr "后中"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Subwoofer"
+msgstr "低音炮"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Side Left"
+msgstr "侧左"
+
+#: src/apps/mediadevices/pulse.cpp:291
+msgid "Side Right"
+msgstr "侧右"
+
+#: src/apps/mediadevices/vaudio.cpp:171
+msgid "The sound server couldn't make it: %1"
+msgstr "声音服务器无法创建它：%1"
+
+#: src/apps/mediadevices/vaudio.cpp:240
+msgid "PipeWire's settings can't be changed (pw-metadata didn't work)."
+msgstr "无法更改 PipeWire 的设置（pw-metadata 未能运行）。"
+
+#: src/apps/mediadevices/video.cpp:376
+msgid "Changes apply at once and last until the device is unplugged."
+msgstr "更改立即生效，并保持到设备拔出为止。"
+
+#: src/apps/mediadevices/video.cpp:377
+msgid "Reset to Defaults"
+msgstr "恢复默认值"
+
+#: src/apps/mediadevices/video.cpp:591
+msgid "The device didn't take it: %1"
+msgstr "设备不接受此值：%1"
+
+#: src/apps/mediadevices/video.cpp:593
+msgid "The device no longer has this control."
+msgstr "设备已没有此控制项。"
+

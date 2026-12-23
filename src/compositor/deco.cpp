@@ -394,6 +394,21 @@ int Deco::buttonAt(double lx, double ly) const {
     return -1;
 }
 
+bool Deco::lightCentre(int i, double* lx, double* ly) const {
+    if (!v || v->fullscreen) return false;
+    double x0, cy;
+    if (!v->ssd && ruleApplies(v, rule)) {
+        x0 = rule->lightX;
+        cy = rule->lightY;
+    } else if (v->ssd) {
+        x0 = kLight0;
+        cy = kTitleH / 2.0;
+    } else return false;
+    *lx = x0 + i * kLightPitch;
+    *ly = cy;
+    return true;
+}
+
 static void drawTitle(cairo_t* cr, const std::string& title, double w, uint32_t color);
 
 static void drawBar(Deco* d, int w, float scale) {

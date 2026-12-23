@@ -9,6 +9,7 @@
 #include "platform/wayland.h"
 #include "shell/appmenus.h"
 #include "shell/cliphist.h"
+#include "shell/privacy.h"
 #include "shell/tray.h"
 #include "sphere/app.h"
 #include "sphere/appindex.h"
@@ -467,6 +468,7 @@ private:
     // other apps' windows (wlr-foreign-toplevel) and their menus (appmenus.cpp)
     AppMenus appMenus_;
     Tray tray_;                                     // other apps' tray icons (tray.cpp)
+    MediaWatch privacy_;                            // who uses the microphone and the camera (privacy.cpp)
     void openTrayMenu(const std::string& hit);
     std::vector<std::function<void()>> foreignFns_;   // actions of the open foreign menu
     uint32_t foreignActive_ = 0;                        // the active non-Velocity OS window, 0 = none

@@ -44,3 +44,55 @@ msgstr "Ghi"
 
 msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
 msgstr "Bản ghi màn hình %Y-%m-%d lúc %H.%M.%S"
+#: src/compositor/winmenu.cpp:55
+msgid "Top"
+msgstr "Trên"
+
+#: src/compositor/winmenu.cpp:56
+msgid "Bottom"
+msgstr "Dưới"
+
+#: src/compositor/winmenu.cpp:57
+msgid "Top Left"
+msgstr "Trên bên trái"
+
+#: src/compositor/winmenu.cpp:58
+msgid "Top Right"
+msgstr "Trên bên phải"
+
+#: src/compositor/winmenu.cpp:59
+msgid "Bottom Left"
+msgstr "Dưới bên trái"
+
+#: src/compositor/winmenu.cpp:60
+msgid "Bottom Right"
+msgstr "Dưới bên phải"
+
+#: src/compositor/winmenu.cpp:61
+msgid "Fill"
+msgstr "Lấp đầy"
+
+#: src/compositor/winmenu.cpp:63
+msgid "Left & Right"
+msgstr "Trái & Phải"
+
+#: src/compositor/winmenu.cpp:64
+msgid "Top & Bottom"
+msgstr "Trên & Dưới"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Move & Resize"
+msgstr "Di chuyển & Đổi kích thước"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Fill & Arrange"
+msgstr "Lấp đầy & Sắp xếp"
+
+#: src/compositor/winmenu.cpp:338
+msgid "Move to %1"
+msgstr "Di chuyển đến %1"
+
+#: src/compositor/winmenu.cpp:339
+msgid "Return to Previous Size"
+msgstr "Trở về kích thước trước"
+

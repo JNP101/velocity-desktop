@@ -1066,6 +1066,15 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
         v.back().shortcut = gi->shortcut;
         return true;
     };
+    // An app that brings an app menu of its own, titled with its name as on a Mac (Rune apps, Qt's
+    // on KDE): About, Settings and Quit are found in it below, its other items join ours, and it is
+    // not shown a second time beside ours.
+    const GtkMenu* ownApp = nullptr;
+    if (!p.menubar.empty()) {
+        std::string t = lower(p.menubar.front().title);
+        if (!t.empty() && menuRole(t).empty() && (t == lower(inf.name) || t == lower(appId) || t == baseName(appId)))
+            ownApp = &p.menubar.front();
+    }
     // ---- the app menu
     Menu app{inf.name};
     // (dmFind's words are matched against the app's own labels, as the app gives them: not translated)
@@ -1076,6 +1085,23 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
     if (!gtkAction(app.items, tr("Settings…"), "app.preferences") &&
         !gtkAction(app.items, tr("Settings…"), "app.settings"))
         dmItem(app.items, tr("Settings…"), dmFind({"preferences", "settings", "configure", "options"}));
+    if (ownApp) {
+        sep(app.items);
+        for (auto& gi : ownApp->items) {
+            if (gi.separator) { sep(app.items); continue; }
+            if (gi.header || gi.dbusId < 0) continue;
+            std::string l = lower(gi.label);
+            bool ours = false;   // what the app menu has already, above or below
+            for (const char* st : {"about", "preferences", "settings", "configure", "options", "quit", "exit", "hide",
+                                   "show all"})
+                ours |= l.rfind(st, 0) == 0;
+            if (ours) continue;
+            int id = gi.dbusId;
+            item(app.items, gi.label,
+                 gi.enabled ? std::function<void()>([probe, id] { dmEvent(*probe, id); }) : nullptr, gi.toggle == 1);
+            app.items.back().shortcut = gi.shortcut;
+        }
+    }
     sep(app.items);
     item(app.items, trf("Hide %1", inf.name), [D, windowsOf] {
         for (auto& t : windowsOf()) D->toplevelSetMinimized(t.id, true);
@@ -1131,6 +1157,7 @@ std::vector<Menu> AppMenus::build(platform::Display& dpy, const ForeignToplevel&
     };
     bool hadFile = false;
     for (auto& gm : p.menubar) {
+        if (&gm == ownApp) continue;   // in ours, above
         std::string role = menuRole(gm.title);
         if (role == "help" || role == "window") continue;   // ours, below
         hadFile |= role == "file";

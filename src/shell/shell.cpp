@@ -986,6 +986,15 @@ void Shell::tick() {
     if (std::any_of(screenWalls_.begin(), screenWalls_.end(), [](auto& w) { return w->surf->closed(); })) syncScreens();
     if (appMenus_.poll()) redrawAll();
     if (tray_.changed()) redrawAll();
+    // the microphone's and the camera's indicators: an open menu of theirs follows (or closes when it ends)
+    if (privacy_.changed()) {
+        if (dockMenuFor_ == "status:mic" || dockMenuFor_ == "status:camera") {
+            std::string h = dockMenuFor_;
+            if ((h == "status:mic" ? privacy_.mic() : privacy_.camera()).empty()) dockMenuFor_.clear();
+            else openStatusMenu(h);
+        }
+        redrawAll();
+    }
     // the Wi-Fi menu while it looks for networks: the list as it fills, the spinner until it is done
     if (dockMenuFor_ == "status:wifi" && now() - wifiMenuPoll_ > 0.8f) {
         wifiMenuPoll_ = now();

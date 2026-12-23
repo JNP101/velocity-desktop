@@ -9,6 +9,8 @@
 // windows open when Files quits come back next time (state.h).
 #include "window.h"
 
+#include <fnmatch.h>
+
 namespace filesapp {
 
 // ======================================================================= folder
@@ -312,7 +314,9 @@ bool Files::enabled(const FileEntry& e) const {
     if (gChooser.filters.empty() || gChooser.filter >= (int)gChooser.filters.size()) return true;
     for (auto& [kind, pat] : gChooser.filters[gChooser.filter].pats) {
         if (kind == 0) {
-            if (pat == "*" || g_pattern_match_simple(lower(pat).c_str(), lower(e.name).c_str())) return true;
+            // fnmatch, not g_pattern_match_simple: Chromium and others send case-blind globs like
+            // "*.[bB][rR][uU][sS][hH]", and GLib's simple matcher takes the brackets literally
+            if (pat == "*" || fnmatch(pat.c_str(), e.name.c_str(), FNM_CASEFOLD) == 0) return true;
         } else {
             if (pat.size() > 2 && pat.compare(pat.size() - 2, 2, "/*") == 0) {
                 if (e.type.rfind(pat.substr(0, pat.size() - 1), 0) == 0) return true;

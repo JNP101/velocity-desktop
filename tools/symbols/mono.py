@@ -49,10 +49,12 @@ MAP = {
     "speaker.wave.3.fill": ("volume-3", F), "hifispeaker.fill": ("speaker", F),
     "headphones": ("headphones", O), "headset": ("headset", O), "earbuds": ("earbuds", O),
     "microphone.fill": ("microphone", F), "music.note": ("music-note", O),
+    "waveform": ("waveform", O), "pianokeys": ("piano-keys", O), "slider.horizontal.3": ("sliders", O),
     # media
     "play.fill": ("play", F), "pause.fill": ("pause", F), "forward.fill": ("forward", F),
     "backward.fill": ("backward", F), "eject.fill": ("eject", F), "film": ("film", O),
-    "video": ("video-camera", O), "tv": ("tv", O),
+    "video": ("video-camera", O), "tv": ("tv", O), "web.camera": ("webcam", O),
+    "record.circle": ("record-circle", O), "cable.usb": ("usb", O),
     # devices
     "desktopcomputer": ("desktop", O), "display": ("monitor", O), "smartphone": ("phone", O),
     "keyboard": ("keyboard", O), "keyboard.fill": ("keyboard", F), "computermouse.fill": ("mouse", F),

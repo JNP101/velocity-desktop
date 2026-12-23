@@ -1,0 +1,798 @@
+# Velocity OS: vi (mediadevices). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/mediadevices/audio.cpp:114
+msgid "Can't be opened: %1"
+msgstr "Không mở được: %1"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channel"
+msgstr "%1 kênh"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channels"
+msgstr "%1 kênh"
+
+#: src/apps/mediadevices/audio.cpp:124
+msgid "%1–%2 channels"
+msgstr "%1–%2 kênh"
+
+#: src/apps/mediadevices/audio.cpp:171
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Recording"
+msgstr "Đang ghi"
+
+#: src/apps/mediadevices/audio.cpp:171
+msgid "Playing"
+msgstr "Đang phát"
+
+#: src/apps/mediadevices/audio.cpp:318
+#: src/apps/mediadevices/midi.cpp:301
+#: src/apps/mediadevices/video.cpp:442
+msgid "This device is no longer connected."
+msgstr "Thiết bị này không còn được kết nối."
+
+#: src/apps/mediadevices/audio.cpp:325
+#: src/apps/mediadevices/midi.cpp:239
+#: src/apps/mediadevices/video.cpp:459
+msgid "Brand"
+msgstr "Thương hiệu"
+
+#: src/apps/mediadevices/audio.cpp:331
+#: src/apps/mediadevices/video.cpp:463
+msgid "USB ID Name"
+msgstr "Tên theo USB ID"
+
+#: src/apps/mediadevices/audio.cpp:335
+#: src/apps/mediadevices/midi.cpp:244
+#: src/apps/mediadevices/video.cpp:469
+msgid "Vendor / Product ID"
+msgstr "ID nhà sản xuất / sản phẩm"
+
+#: src/apps/mediadevices/audio.cpp:338
+#: src/apps/mediadevices/audio.cpp:361
+msgid "Subsystem"
+msgstr "Subsystem"
+
+#: src/apps/mediadevices/audio.cpp:341
+#: src/apps/mediadevices/video.cpp:471
+msgid "Bus Address"
+msgstr "Địa chỉ bus"
+
+#: src/apps/mediadevices/audio.cpp:346
+#: src/apps/mediadevices/midi.cpp:248
+msgid "ALSA Card"
+msgstr "Card ALSA"
+
+#: src/apps/mediadevices/audio.cpp:348
+msgid "Full Name"
+msgstr "Tên đầy đủ"
+
+#: src/apps/mediadevices/audio.cpp:352
+msgid "Codecs"
+msgstr "Codec"
+
+#: src/apps/mediadevices/audio.cpp:394
+msgid "In use by another program"
+msgstr "Chương trình khác đang dùng"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/main.cpp:37
+msgid "MIDI"
+msgstr "MIDI"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/midi.cpp:265
+msgid "Ports"
+msgstr "Cổng"
+
+#: src/apps/mediadevices/audio.cpp:412
+msgid "see the MIDI tab"
+msgstr "xem tab MIDI"
+
+#: src/apps/mediadevices/audio.cpp:414
+msgid "Mixer Controls"
+msgstr "Điều khiển mixer"
+
+#: src/apps/mediadevices/devices.cpp:21
+msgid "Expansion Cards"
+msgstr "Card mở rộng"
+
+#: src/apps/mediadevices/devices.cpp:24
+msgid "Capture Cards"
+msgstr "Card capture"
+
+#: src/apps/mediadevices/main.cpp:37
+msgid "Cameras & Capture"
+msgstr "Camera & Capture"
+
+#: src/apps/mediadevices/main.cpp:51
+#: src/apps/mediadevices/main.cpp:115
+#: src/apps/mediadevices/main.cpp:373
+msgid "Media Device Manager"
+msgstr "Trình quản lý thiết bị đa phương tiện"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No sound cards"
+msgstr "Không có card âm thanh"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No MIDI devices"
+msgstr "Không có thiết bị MIDI"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No cameras or capture cards"
+msgstr "Không có camera hay card capture"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 device"
+msgstr "%1 thiết bị"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 devices"
+msgstr "%1 thiết bị"
+
+#: src/apps/mediadevices/main.cpp:465
+msgid "No sound cards were found. ALSA lists none: the sound driver may not be loaded."
+msgstr "Không tìm thấy card âm thanh nào. ALSA không liệt kê card nào: có thể driver âm thanh chưa được nạp."
+
+#: src/apps/mediadevices/main.cpp:466
+msgid "No MIDI devices are connected. Plug in a MIDI keyboard or interface and it shows up here."
+msgstr "Không có thiết bị MIDI nào được kết nối. Cắm bàn phím hoặc interface MIDI vào và nó sẽ hiện ở đây."
+
+#: src/apps/mediadevices/main.cpp:467
+msgid "No cameras or capture cards are connected."
+msgstr "Không có camera hay card capture nào được kết nối."
+
+#: src/apps/mediadevices/main.cpp:486
+#: src/apps/mediadevices/main.cpp:794
+msgid "Stop Preview"
+msgstr "Dừng xem trước"
+
+#: src/apps/mediadevices/main.cpp:487
+#: src/apps/mediadevices/main.cpp:796
+msgid "Clear Activity"
+msgstr "Xoá hoạt động"
+
+#: src/apps/mediadevices/main.cpp:553
+msgid "Opening…"
+msgstr "Đang mở…"
+
+#: src/apps/mediadevices/main.cpp:554
+msgid "Another app is using this device."
+msgstr "Một ứng dụng khác đang dùng thiết bị này."
+
+#: src/apps/mediadevices/main.cpp:555
+msgid "No permission to open this device."
+msgstr "Không có quyền mở thiết bị này."
+
+#: src/apps/mediadevices/main.cpp:556
+msgid "Camera access is turned off in Privacy & Security."
+msgstr "Quyền truy cập camera đang tắt trong Quyền riêng tư & Bảo mật."
+
+#: src/apps/mediadevices/main.cpp:558
+msgid "The preview shows YUYV video only, and this device doesn't offer it."
+msgstr "Bản xem trước chỉ hiển thị video YUYV, và thiết bị này không có định dạng đó."
+
+#: src/apps/mediadevices/main.cpp:560
+msgid "The device was disconnected."
+msgstr "Thiết bị đã bị ngắt kết nối."
+
+#: src/apps/mediadevices/main.cpp:561
+msgid "The device failed: %1"
+msgstr "Thiết bị gặp lỗi: %1"
+
+#: src/apps/mediadevices/main.cpp:562
+msgid "Waiting for a picture…"
+msgstr "Đang chờ hình ảnh…"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "Activity"
+msgstr "Hoạt động"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "%1 events"
+msgstr "%1 sự kiện"
+
+#: src/apps/mediadevices/main.cpp:585
+msgid "Play a note or move a control on the device: it shows up here."
+msgstr "Hãy chơi một nốt hoặc chỉnh một nút điều khiển trên thiết bị: nó sẽ hiện ở đây."
+
+#: src/apps/mediadevices/main.cpp:688
+msgid "The device is no longer there."
+msgstr "Thiết bị không còn nữa."
+
+#: src/apps/mediadevices/main.cpp:791
+msgid "Copy Device Information"
+msgstr "Sao chép thông tin thiết bị"
+
+#: src/apps/mediadevices/midi.cpp:121
+msgid "hardware"
+msgstr "phần cứng"
+
+#: src/apps/mediadevices/midi.cpp:122
+msgid "software"
+msgstr "phần mềm"
+
+#: src/apps/mediadevices/midi.cpp:123
+msgid "synthesizer"
+msgstr "bộ tổng hợp âm"
+
+#: src/apps/mediadevices/midi.cpp:124
+msgid "connector"
+msgstr "cổng nối"
+
+#: src/apps/mediadevices/midi.cpp:125
+msgid "application"
+msgstr "ứng dụng"
+
+#: src/apps/mediadevices/midi.cpp:221
+msgid "%1 in, %2 out"
+msgstr "%1 vào, %2 ra"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "Yes (Universal MIDI Packets)"
+msgstr "Có (Universal MIDI Packets)"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "No (MIDI 1.0)"
+msgstr "Không (MIDI 1.0)"
+
+#: src/apps/mediadevices/midi.cpp:257
+msgid "Sequencer Client"
+msgstr "Client của sequencer"
+
+#: src/apps/mediadevices/midi.cpp:269
+msgid "sends"
+msgstr "gửi"
+
+#: src/apps/mediadevices/midi.cpp:270
+msgid "receives"
+msgstr "nhận"
+
+#: src/apps/mediadevices/midi.cpp:281
+msgid "Raw MIDI"
+msgstr "Raw MIDI"
+
+#: src/apps/mediadevices/midi.cpp:302
+msgid "The ALSA sequencer isn't available (the snd-seq module isn't loaded), so ports and activity can't be shown."
+msgstr "ALSA sequencer không khả dụng (module snd-seq chưa được nạp), nên không thể hiển thị cổng và hoạt động."
+
+#: src/apps/mediadevices/midi.cpp:347
+msgid "ch %1"
+msgstr "kênh %1"
+
+#: src/apps/mediadevices/midi.cpp:352
+#: src/apps/mediadevices/midi.cpp:358
+msgid "Note Off"
+msgstr "Note Off"
+
+#: src/apps/mediadevices/midi.cpp:355
+msgid "Note On"
+msgstr "Note On"
+
+#: src/apps/mediadevices/midi.cpp:356
+msgid "velocity %1"
+msgstr "lực nhấn %1"
+
+#: src/apps/mediadevices/midi.cpp:361
+msgid "Aftertouch"
+msgstr "Aftertouch"
+
+#: src/apps/mediadevices/midi.cpp:365
+msgid "Control Change"
+msgstr "Control Change"
+
+#: src/apps/mediadevices/midi.cpp:369
+msgid "Program Change"
+msgstr "Program Change"
+
+#: src/apps/mediadevices/midi.cpp:371
+msgid "Channel Pressure"
+msgstr "Channel Pressure"
+
+#: src/apps/mediadevices/midi.cpp:373
+msgid "Pitch Bend"
+msgstr "Pitch Bend"
+
+#: src/apps/mediadevices/midi.cpp:390
+msgid "SysEx"
+msgstr "SysEx"
+
+#: src/apps/mediadevices/midi.cpp:395
+msgid "Song Position"
+msgstr "Song Position"
+
+#: src/apps/mediadevices/midi.cpp:396
+msgid "Song Select"
+msgstr "Song Select"
+
+#: src/apps/mediadevices/midi.cpp:398
+msgid "Tune Request"
+msgstr "Tune Request"
+
+#: src/apps/mediadevices/midi.cpp:399
+msgid "System Reset"
+msgstr "System Reset"
+
+#: src/apps/mediadevices/video.cpp:253
+msgid "compressed"
+msgstr "nén"
+
+#: src/apps/mediadevices/video.cpp:262
+msgid "Video Capture"
+msgstr "Ghi hình video"
+
+#: src/apps/mediadevices/video.cpp:263
+msgid "Video Output"
+msgstr "Xuất video"
+
+#: src/apps/mediadevices/video.cpp:264
+msgid "Memory-to-Memory"
+msgstr "Bộ nhớ sang bộ nhớ"
+
+#: src/apps/mediadevices/video.cpp:265
+msgid "Metadata"
+msgstr "Siêu dữ liệu"
+
+#: src/apps/mediadevices/video.cpp:267
+#: src/apps/mediadevices/video.cpp:284
+msgid "Tuner"
+msgstr "Bộ dò kênh"
+
+#: src/apps/mediadevices/video.cpp:269
+msgid "Radio"
+msgstr "Radio"
+
+#: src/apps/mediadevices/video.cpp:271
+#: src/apps/mediadevices/video.cpp:284
+msgid "Touch"
+msgstr "Cảm ứng"
+
+#: src/apps/mediadevices/video.cpp:272
+msgid "Streaming"
+msgstr "Streaming"
+
+#: src/apps/mediadevices/video.cpp:285
+msgid "Camera / Video"
+msgstr "Camera / Video"
+
+#: src/apps/mediadevices/video.cpp:286
+msgid "no power"
+msgstr "không có nguồn"
+
+#: src/apps/mediadevices/video.cpp:288
+msgid "no signal"
+msgstr "không có tín hiệu"
+
+#: src/apps/mediadevices/video.cpp:289
+msgid "no colour"
+msgstr "không có màu"
+
+#: src/apps/mediadevices/video.cpp:293
+msgid "Selected"
+msgstr "Đang chọn"
+
+#: src/apps/mediadevices/video.cpp:305
+msgid "No signal"
+msgstr "Không có tín hiệu"
+
+#: src/apps/mediadevices/video.cpp:359
+msgid "inactive"
+msgstr "không hoạt động"
+
+#: src/apps/mediadevices/video.cpp:401
+msgid "Built-in Camera"
+msgstr "Camera tích hợp"
+
+#: src/apps/mediadevices/video.cpp:431
+msgid "Synthetic test camera (VELOCITY_CAMERA_TEST)"
+msgstr "Camera thử nghiệm giả lập (VELOCITY_CAMERA_TEST)"
+
+#: src/apps/mediadevices/video.cpp:432
+#: src/apps/mediadevices/video.cpp:529
+msgid "Formats"
+msgstr "Định dạng"
+
+#: src/apps/mediadevices/video.cpp:455
+msgid "Sensor"
+msgstr "Cảm biến"
+
+#: src/apps/mediadevices/video.cpp:457
+msgid "Image Processor"
+msgstr "Bộ xử lý hình ảnh"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Built-in camera (MIPI CSI-2)"
+msgstr "Camera tích hợp (MIPI CSI-2)"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Capture card"
+msgstr "Card capture"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Virtual camera"
+msgstr "Camera ảo"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Video device"
+msgstr "Thiết bị video"
+
+#: src/apps/mediadevices/video.cpp:478
+msgid "Name in V4L2"
+msgstr "Tên trong V4L2"
+
+#: src/apps/mediadevices/video.cpp:479
+msgid "Bus Info"
+msgstr "Thông tin bus"
+
+#: src/apps/mediadevices/video.cpp:486
+msgid "Device Nodes"
+msgstr "Nút thiết bị"
+
+#: src/apps/mediadevices/video.cpp:490
+msgid "can't be opened (no permission)"
+msgstr "không mở được (không có quyền)"
+
+#: src/apps/mediadevices/video.cpp:507
+msgid "Sub-devices"
+msgstr "Thiết bị con"
+
+#: src/apps/mediadevices/video.cpp:512
+msgid "This camera's sensor is connected straight to the processor's image unit (IPU). Apps use it through libcamera and PipeWire; its raw nodes give no picture by themselves, so there is no preview here."
+msgstr "Cảm biến của camera này nối thẳng vào bộ xử lý hình ảnh của vi xử lý (IPU). Các ứng dụng dùng nó qua libcamera và PipeWire; bản thân các nút thô không cho ra hình, nên ở đây không có bản xem trước."
+
+#: src/apps/mediadevices/video.cpp:527
+msgid "Current Format"
+msgstr "Định dạng hiện tại"
+
+#: src/apps/mediadevices/video.cpp:531
+msgid "Controls"
+msgstr "Điều khiển"
+
+#: src/apps/mediadevices/video.cpp:534
+msgid "%1 can't be opened: %2"
+msgstr "Không mở được %1: %2"
+
+#: src/apps/mediadevices/video.cpp:544
+msgid "see the Audio tab"
+msgstr "xem tab Âm thanh"
+
+#: src/apps/mediadevices/audio.cpp:324
+msgid "Sound Server Name"
+msgstr "Tên trong máy chủ âm thanh"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Input"
+msgstr "Dùng làm đầu vào"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Output"
+msgstr "Dùng làm đầu ra"
+
+#: src/apps/mediadevices/audio.cpp:327
+#: src/apps/mediadevices/midi.cpp:302
+msgid "Test"
+msgstr "Thử"
+
+#: src/apps/mediadevices/audio.cpp:334
+msgid "%1 (not connected)"
+msgstr "%1 (chưa cắm)"
+
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Profile"
+msgstr "Cấu hình"
+
+#: src/apps/mediadevices/audio.cpp:379
+msgid "%1 (unavailable)"
+msgstr "%1 (không khả dụng)"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:559
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device"
+msgstr "Thiết bị nhiều đầu ra"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:561
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Virtual Cable"
+msgstr "Cáp ảo"
+
+#: src/apps/mediadevices/audio.cpp:476
+msgctxt "loopback"
+msgid "Off"
+msgstr "Tắt"
+
+#: src/apps/mediadevices/audio.cpp:477
+msgid "not running"
+msgstr "không chạy"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Sample Rate and Buffer Size"
+msgstr "Tần số lấy mẫu và kích thước bộ đệm"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Every device"
+msgstr "Mọi thiết bị"
+
+#: src/apps/mediadevices/audio.cpp:519
+msgid "Sample Rate"
+msgstr "Tần số lấy mẫu"
+
+#: src/apps/mediadevices/audio.cpp:522
+msgid "Automatic (%1 kHz)"
+msgstr "Tự động (%1 kHz)"
+
+#: src/apps/mediadevices/audio.cpp:532
+msgid "Buffer Size"
+msgstr "Kích thước bộ đệm"
+
+#: src/apps/mediadevices/audio.cpp:537
+msgid "Automatic (%1 samples)"
+msgstr "Tự động (%1 mẫu)"
+
+#: src/apps/mediadevices/audio.cpp:540
+msgid "%1 samples (%2 ms)"
+msgstr "%1 mẫu (%2 ms)"
+
+#: src/apps/mediadevices/audio.cpp:547
+msgid "Follow Each Song's Rate"
+msgstr "Theo tần số của từng bài"
+
+#: src/apps/mediadevices/audio.cpp:552
+msgid "A lower buffer size means less delay (for music apps and live monitoring) and more work for the processor. Following each song's rate plays 44.1 kHz music without resampling."
+msgstr "Bộ đệm nhỏ hơn nghĩa là độ trễ thấp hơn (cho ứng dụng âm nhạc và nghe trực tiếp) nhưng bộ xử lý phải làm việc nhiều hơn. Theo tần số của từng bài sẽ phát nhạc 44,1 kHz mà không cần chuyển đổi tần số."
+
+#: src/apps/mediadevices/audio.cpp:558
+msgid "Virtual Devices"
+msgstr "Thiết bị ảo"
+
+#: src/apps/mediadevices/audio.cpp:559
+msgid "Plays on several outputs at once."
+msgstr "Phát ra nhiều đầu ra cùng lúc."
+
+#: src/apps/mediadevices/audio.cpp:561
+msgid "An output whose sound comes back as a microphone: one app's sound into another (streaming, recording, calls)."
+msgstr "Một đầu ra có âm thanh quay lại như một micrô: âm thanh từ ứng dụng này sang ứng dụng khác (phát trực tiếp, ghi âm, cuộc gọi)."
+
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Create…"
+msgstr "Tạo…"
+
+#: src/apps/mediadevices/audio.cpp:563
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable"
+msgstr "Cáp ảo mới"
+
+#: src/apps/mediadevices/audio.cpp:564
+msgid "Hear an input on an output: a capture card's or a microphone's sound through the speakers."
+msgstr "Nghe một đầu vào qua một đầu ra: âm thanh của thẻ ghi hình hoặc micrô qua loa."
+
+#: src/apps/mediadevices/audio.cpp:575
+#: src/apps/mediadevices/audio.cpp:879
+#: src/apps/mediadevices/audio.cpp:950
+msgid "This device is no longer there."
+msgstr "Thiết bị này không còn nữa."
+
+#: src/apps/mediadevices/audio.cpp:578
+msgid "Virtual Device"
+msgstr "Thiết bị ảo"
+
+#: src/apps/mediadevices/audio.cpp:592
+msgid "The sound server hasn't made it (a device it needs isn't there?)"
+msgstr "Máy chủ âm thanh chưa tạo được (có thể thiếu một thiết bị cần thiết?)"
+
+#: src/apps/mediadevices/audio.cpp:597
+msgid "Play On"
+msgstr "Phát ra"
+
+#: src/apps/mediadevices/audio.cpp:621
+msgid "Route"
+msgstr "Định tuyến"
+
+#: src/apps/mediadevices/audio.cpp:622
+msgid "From"
+msgstr "Từ"
+
+#: src/apps/mediadevices/audio.cpp:629
+msgid "What plays on %1"
+msgstr "Âm thanh đang phát trên %1"
+
+#: src/apps/mediadevices/audio.cpp:632
+msgid "To"
+msgstr "Đến"
+
+#: src/apps/mediadevices/audio.cpp:647
+msgid "Delay"
+msgstr "Độ trễ"
+
+#: src/apps/mediadevices/audio.cpp:651
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#: src/apps/mediadevices/audio.cpp:660
+msgid "Pick what to hear and where, then turn on Playing. A microphone heard on the speakers near it makes a loud howl: use headphones for that."
+msgstr "Chọn nghe gì và nghe ở đâu, rồi bật \"Đang phát\". Micrô phát ra loa ở gần sẽ gây tiếng hú lớn: hãy dùng tai nghe."
+
+#: src/apps/mediadevices/audio.cpp:663
+msgid "Apps that play to “%1” are heard by apps that record from “%1”, as if a cable joined them."
+msgstr "Ứng dụng phát tới “%1” sẽ được nghe bởi ứng dụng ghi từ “%1”, như thể có một sợi cáp nối chúng."
+
+#: src/apps/mediadevices/audio.cpp:850
+msgid "The volume can't be changed."
+msgstr "Không thể thay đổi âm lượng."
+
+#: src/apps/mediadevices/audio.cpp:854
+msgid "It can't be muted."
+msgstr "Không thể tắt tiếng."
+
+#: src/apps/mediadevices/audio.cpp:858
+msgid "The sound server didn't switch the port."
+msgstr "Máy chủ âm thanh không chuyển cổng."
+
+#: src/apps/mediadevices/audio.cpp:861
+msgid "The sound server didn't switch the profile."
+msgstr "Máy chủ âm thanh không chuyển cấu hình."
+
+#: src/apps/mediadevices/audio.cpp:862
+#: src/apps/mediadevices/audio.cpp:910
+msgid "It can't be made the default."
+msgstr "Không thể đặt làm mặc định."
+
+#: src/apps/mediadevices/audio.cpp:886
+msgid "A Multi-Output Device plays on at least one output."
+msgstr "Thiết bị nhiều đầu ra phải phát ra ít nhất một đầu ra."
+
+#: src/apps/mediadevices/audio.cpp:920
+#: src/apps/mediadevices/pulse.cpp:241
+msgid "The sound server isn't running."
+msgstr "Máy chủ âm thanh không chạy."
+
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device %1"
+msgstr "Thiết bị nhiều đầu ra %1"
+
+#: src/apps/mediadevices/audio.cpp:973
+msgid "New Multi-Output Device"
+msgstr "Thiết bị nhiều đầu ra mới"
+
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable…"
+msgstr "Cáp ảo mới…"
+
+#: src/apps/mediadevices/audio.cpp:975
+msgid "New Loopback"
+msgstr "Loopback mới"
+
+#: src/apps/mediadevices/main.cpp:943
+msgid "There is nothing it can be connected to."
+msgstr "Không có gì để kết nối."
+
+#: src/apps/mediadevices/midi.cpp:202
+msgid "Virtual MIDI Ports"
+msgstr "Cổng MIDI ảo"
+
+#: src/apps/mediadevices/midi.cpp:301
+msgid "Connect…"
+msgstr "Kết nối…"
+
+#: src/apps/mediadevices/midi.cpp:319
+msgid "Apps connected to a virtual port hear what other apps send to it, like a cable between them. The ports are made again at each login."
+msgstr "Ứng dụng kết nối với cổng ảo sẽ nghe những gì ứng dụng khác gửi tới, như một sợi cáp giữa chúng. Các cổng được tạo lại mỗi lần đăng nhập."
+
+#: src/apps/mediadevices/midi.cpp:321
+msgid "New Port…"
+msgstr "Cổng mới…"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port"
+msgstr "Cổng MIDI ảo mới"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port"
+msgstr "Cổng ảo"
+
+#: src/apps/mediadevices/midi.cpp:548
+msgid "The ALSA sequencer isn't available."
+msgstr "Không có ALSA sequencer."
+
+#: src/apps/mediadevices/midi.cpp:555
+msgid "The sequencer said no: %1"
+msgstr "Sequencer từ chối: %1"
+
+#: src/apps/mediadevices/midi.cpp:652
+#: src/apps/mediadevices/midi.cpp:666
+#: src/apps/mediadevices/vaudio.cpp:165
+msgid "The name can't be empty."
+msgstr "Tên không được để trống."
+
+#: src/apps/mediadevices/midi.cpp:654
+#: src/apps/mediadevices/midi.cpp:668
+msgid "There is a port called “%1” already."
+msgstr "Đã có cổng tên “%1”."
+
+#: src/apps/mediadevices/midi.cpp:663
+msgid "This port is no longer there."
+msgstr "Cổng này không còn nữa."
+
+#: src/apps/mediadevices/midi.cpp:707
+msgid "Send to %1"
+msgstr "Gửi tới %1"
+
+#: src/apps/mediadevices/midi.cpp:709
+msgid "Receive from %1"
+msgstr "Nhận từ %1"
+
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port…"
+msgstr "Cổng MIDI ảo mới…"
+
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port %1"
+msgstr "Cổng ảo %1"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Mono"
+msgstr "Mono"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Left"
+msgstr "Trước trái"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Right"
+msgstr "Trước phải"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Left"
+msgstr "Sau trái"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Right"
+msgstr "Sau phải"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Rear Center"
+msgstr "Sau giữa"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Subwoofer"
+msgstr "Loa trầm"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Side Left"
+msgstr "Bên trái"
+
+#: src/apps/mediadevices/pulse.cpp:291
+msgid "Side Right"
+msgstr "Bên phải"
+
+#: src/apps/mediadevices/vaudio.cpp:171
+msgid "The sound server couldn't make it: %1"
+msgstr "Máy chủ âm thanh không tạo được: %1"
+
+#: src/apps/mediadevices/vaudio.cpp:240
+msgid "PipeWire's settings can't be changed (pw-metadata didn't work)."
+msgstr "Không thể thay đổi cài đặt của PipeWire (pw-metadata không hoạt động)."
+
+#: src/apps/mediadevices/video.cpp:376
+msgid "Changes apply at once and last until the device is unplugged."
+msgstr "Thay đổi có hiệu lực ngay và giữ đến khi rút thiết bị."
+
+#: src/apps/mediadevices/video.cpp:377
+msgid "Reset to Defaults"
+msgstr "Đặt lại mặc định"
+
+#: src/apps/mediadevices/video.cpp:591
+msgid "The device didn't take it: %1"
+msgstr "Thiết bị không nhận giá trị: %1"
+
+#: src/apps/mediadevices/video.cpp:593
+msgid "The device no longer has this control."
+msgstr "Thiết bị không còn điều khiển này."
+

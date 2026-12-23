@@ -64,6 +64,7 @@ struct Spaces;
 struct ScreenChooser;
 struct Lineup;
 struct Tiling;
+struct ZoomMenu;
 
 // scene nodes point back at what they belong to (node->data)
 enum class Kind { View, Layer, Deco, Unmanaged };
@@ -164,6 +165,7 @@ struct Deco : Tagged {
     void update();                           // redraw if size / state / title changed
     void destroy();
     int buttonAt(double lx, double ly) const; // -1 or the light at that frame-local point
+    bool lightCentre(int i, double* lx, double* ly) const;   // light i's centre, frame-local (false: none)
 };
 
 struct View : Tagged {
@@ -179,6 +181,8 @@ struct View : Tagged {
     int x = 0, y = 0;                        // frame top-left, layout coordinates
     bool mapped = false, maximized = false, fullscreen = false, minimized = false, placed = false;
     wlr_box restore{};                       // content box before zoom / full screen
+    wlr_box preTile{};                       // content box before Move & Resize placed it (winmenu.cpp)
+    bool tilePlaced = false;                 // ... and it is still where it was put
     wlr_foreign_toplevel_handle_v1* ftl = nullptr;
     Output* lastOutput = nullptr;
     Hook map, unmap, commit, destroy, reqMove, reqResize, reqMax, reqFull, reqMin, setTitle, setAppId,
@@ -205,7 +209,10 @@ struct View : Tagged {
 
     wlr_surface* surface() const;
     std::string title() const;
-    std::string appId() const;
+    std::string appId() const;               // its app id, else its program's name (procName)
+    std::string procName() const;            // the client process's name (/proc/<pid>/comm), read once
+    mutable std::string procName_;
+    mutable bool procNameRead_ = false;
     int titleH() const;                      // titlebar height (0 without one)
     wlr_box geo() const;                     // the content's own size (xdg window geometry)
     wlr_box contentBox() const;              // content in layout coordinates
@@ -376,6 +383,19 @@ struct Server {
     void tickFullBar();
     void fullBarForget(View* v);             // v left full screen, was hidden or went away
     void fullBarForget(LayerSurf* l);        // the borrowed menu bar went away
+
+    // winmenu.cpp: the pointer resting on a window's green light shows a popover of where to put the
+    // window (halves, quarters, fill, centre, side by side with the window behind it, full screen,
+    // another screen). The lights the compositor draws say so themselves; Velocity OS apps draw their
+    // own and say so on the control fifo ("zoom-hover PID X Y": the light's centre, window-local).
+    ZoomMenu* zm = nullptr;
+    void zoomHover(View* v, double cx, double cy);   // the pointer came onto v's green light (layout coords)
+    bool zoomMenuMotion();                   // true: the pointer is over the popover (used up)
+    bool zoomMenuButton(bool press);         // true: the click was the popover's
+    bool zoomMenuKey(xkb_keysym_t sym);      // Escape closes it
+    void zoomMenuForget(View* v);
+    void zoomMenuLine(const char* line);     // the control fifo's "zoom-hover PID X Y"
+    void placeView(View* v, const std::string& where);   // left, right, top-left..., fill, center, restore
 
     // overview.cpp: Mission Control (every window side by side) and the window switcher (Alt-Tab)
     Overview* ov = nullptr;

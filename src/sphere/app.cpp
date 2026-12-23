@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fcntl.h>
 #include <filesystem>
 #include <linux/input-event-codes.h>
 #include <sys/wait.h>
@@ -43,6 +44,7 @@ const std::vector<AppDesc>& knownApps() {
         {"openwith", N_("Choose an App"), 14, ""},            // "How do you want to open this?": not in Launchpad
         {"notepad", N_("Notepad"), 14, "Notepad"},            // plain text files (src/apps/notepad)
         {"logs", N_("Logs"), 12, "Logs"},                     // the system journal (src/apps/logs)
+        {"mediadevices", N_("Media Device Manager"), 12, "Media Devices"},   // sound cards, MIDI, cameras (src/apps/mediadevices)
         {"recovery", N_("Velocity OS Recovery"), 14, "Installer"},   // Recovery's own window: not in Launchpad
     };
     return apps;
@@ -497,6 +499,22 @@ constexpr float kLightD = 14, kLightPitch = 23;
 
 float App::titleX() const { return (toolbarWindow() ? 26 : 20) + 2 * kLightPitch + kLightD / 2 + 12; }
 
+// The pointer came onto the green light: velocity-compositor shows where the window can go (a popover
+// of halves, quarters, fill...) if it stays there a moment. Its control fifo: "zoom-hover PID X Y", the
+// light's centre in the window's coordinates. Nothing with another compositor (no fifo).
+static void tellZoomHover(float x, float y) {
+    const char* rt = getenv("XDG_RUNTIME_DIR");
+    const char* wd = getenv("WAYLAND_DISPLAY");
+    if (!rt || !*rt || !wd || !*wd || wd[0] == '/') return;
+    std::string path = std::string(rt) + "/velocity-compositor-" + wd + ".ctl";
+    int fd = open(path.c_str(), O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return;
+    char line[96];
+    int n = snprintf(line, sizeof line, "zoom-hover %d %.1f %.1f\n", (int)getpid(), x, y);
+    if (write(fd, line, (size_t)n) != n) {}
+    close(fd);
+}
+
 void App::trafficLights(ui::Node& root, bool focused) {
     const float d = kLightD, pitch = kLightPitch;
     bool tool = toolbarWindow();
@@ -634,6 +652,12 @@ void App::render() {
         hover_ = h;
         animating_ = true;
     }
+    bool onZoom = hover_ == "zoom" && !fs && resizable();
+    if (onZoom && !zoomHover_) {
+        bool tool = toolbarWindow();
+        tellZoomHover((tool ? 26 : 20) + 2 * kLightPitch, tool ? 26 : titleBarH() / 2);
+    }
+    zoomHover_ = onZoom;
     syncShell();
     if (!snapPath_.empty()) {   // after this frame: the window as it looks now
         bool ok = shell_.connected() && r_.snapshot(snapPath_, win_, 1400);

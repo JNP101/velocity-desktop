@@ -33,6 +33,7 @@ ICONS = {
     "calculator": "Calculator",
     "notepad": "Notepad",
     "logs": "Logs",
+    "media-devices": "Media Devices",
     "download": "Downloads",
     "trash-empty": "trashempty@2x",
     "trash-full": "trashfull@2x",

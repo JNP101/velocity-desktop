@@ -323,30 +323,12 @@ void rescan() {
         out.push_back(std::move(a));
     }
 
-    GList* list = g_app_info_get_all();
-    std::set<std::string> seenNames;
-    for (GList* l = list; l; l = l->next) {
-        GAppInfo* info = G_APP_INFO(l->data);
-        if (!g_app_info_should_show(info)) continue;
-        const char* id = g_app_info_get_id(info);
-        if (!id) continue;
-        std::string sid = id;
-        if (sid.rfind("org.velocityos.", 0) == 0) continue;   // our own entries are listed above
-        static const std::set<std::string> kHiddenDuplicates = {
-            "org.gnome.Nautilus.desktop", "org.gnome.Console.desktop", "org.gnome.Settings.desktop",
-            "org.gnome.Calculator.desktop", "org.gnome.SystemMonitor.desktop", "gnome-system-monitor-kde.desktop",
-            "org.gnome.TextEditor.desktop", "org.gnome.Loupe.desktop", "org.gnome.Papers.desktop",
-            "org.gnome.Showtime.desktop", "org.gnome.Decibels.desktop", "org.gnome.Software.desktop",
-            "org.gnome.Tour.desktop", "org.gnome.tweaks.desktop", "org.gnome.baobab.desktop",
-            "mobi.phosh.MobileSettings.desktop", "mobi.phosh.MobileSettings.nobuiltins.desktop",
-            "kvantummanager.desktop", "org.freedesktop.IBus.Setup.desktop", "org.freedesktop.MalcontentControl.desktop",
-            "system-config-printer.desktop", "vkcube.desktop", "vkcubepp.desktop", "com.mattjakeman.ExtensionManager.desktop"
-        };
-        if (kHiddenDuplicates.count(sid)) continue;
+    // an entry's names (every language), keywords, category and icon
+    auto fromEntry = [&](GAppInfo* info, const std::string& sid) {
         App a;
         a.id = sid;
         a.name = g_app_info_get_display_name(info) ? g_app_info_get_display_name(info) : g_app_info_get_name(info);
-        if (a.name.empty()) continue;
+        if (a.name.empty()) return a;
         const char* desc = g_app_info_get_description(info);
         a.comment = desc ? desc : "";
         std::string cats;
@@ -391,7 +373,96 @@ void rescan() {
         a.category = categoryFrom(cats, a.name);
         a.iconPath = iconFor(info, res);
         a.themeFile = themeFileFor(sid, a.name);
+        return a;
+    };
+    // our own entries (org.velocityos.<id>.desktop) not listed above: every app added since, from its entry
+    // (NoDisplay ones, the Velocity menu's and file types' helpers, are left out as for any other app)
+    auto addOwn = [&](GAppInfo* info, const std::string& appId) {
+        for (const App& o : out)
+            if (o.sphere && o.sphereAppId == appId) return;
+        if (!sphere::findApp(appId)) return;   // not a program of ours (velocity-<id>)
+        App a = fromEntry(info, "org.velocityos." + appId + ".desktop");
+        if (a.name.empty()) return;
+        a.id = "sphere:" + appId;
+        a.sphere = true;
+        a.sphereAppId = appId;
+        a.exec = "velocity-" + appId;
+        a.search += " sphere velocity";
+        if (const char* f = sphere::findApp(appId)->iconFile; f && *f) a.themeFile = f;
+        // the system's tools (Media Device Manager, Hosts) with the other utilities, not in Entertainment
+        if (G_IS_DESKTOP_APP_INFO(info))
+            if (const char* c = g_desktop_app_info_get_categories(G_DESKTOP_APP_INFO(info)))
+                if (strstr(c, "System;") || strstr(c, "Settings;")) a.category = Utilities;
         out.push_back(std::move(a));
+    };
+    auto ownId = [](const std::string& sid) {
+        const std::string pre = "org.velocityos.", suf = ".desktop";
+        if (sid.rfind(pre, 0) != 0 || sid.size() <= pre.size() + suf.size() ||
+            sid.compare(sid.size() - suf.size(), suf.size(), suf) != 0)
+            return std::string();
+        return sid.substr(pre.size(), sid.size() - pre.size() - suf.size());
+    };
+
+    GList* list = g_app_info_get_all();
+    std::set<std::string> seenNames;
+    for (GList* l = list; l; l = l->next) {
+        GAppInfo* info = G_APP_INFO(l->data);
+        if (!g_app_info_should_show(info)) continue;
+        const char* id = g_app_info_get_id(info);
+        if (!id) continue;
+        std::string sid = id;
+        if (std::string own = ownId(sid); !own.empty()) {
+            addOwn(info, own);
+            continue;
+        }
+        static const std::set<std::string> kHiddenDuplicates = {
+            "org.gnome.Nautilus.desktop", "org.gnome.Console.desktop", "org.gnome.Settings.desktop",
+            "org.gnome.Calculator.desktop", "org.gnome.SystemMonitor.desktop", "gnome-system-monitor-kde.desktop",
+            "org.gnome.TextEditor.desktop", "org.gnome.Loupe.desktop", "org.gnome.Papers.desktop",
+            "org.gnome.Showtime.desktop", "org.gnome.Decibels.desktop", "org.gnome.Software.desktop",
+            "org.gnome.Tour.desktop", "org.gnome.tweaks.desktop", "org.gnome.baobab.desktop",
+            "mobi.phosh.MobileSettings.desktop", "mobi.phosh.MobileSettings.nobuiltins.desktop",
+            "kvantummanager.desktop", "org.freedesktop.IBus.Setup.desktop", "org.freedesktop.MalcontentControl.desktop",
+            "system-config-printer.desktop", "vkcube.desktop", "vkcubepp.desktop", "com.mattjakeman.ExtensionManager.desktop"
+        };
+        if (kHiddenDuplicates.count(sid)) continue;
+        App a = fromEntry(info, sid);
+        if (a.name.empty()) continue;
+        out.push_back(std::move(a));
+    }
+    // run from the build tree (nothing installed): the entries in session/applications beside it
+    {
+        std::error_code ec;
+        fs::path self = fs::read_symlink("/proc/self/exe", ec);
+        fs::path dir = ec ? fs::path() : self.parent_path().parent_path() / "session" / "applications";
+        if (!dir.empty() && fs::is_directory(dir, ec)) {
+            std::vector<fs::path> files;
+            for (const auto& e : fs::directory_iterator(dir, ec))
+                if (e.path().extension() == ".in") files.push_back(e.path());
+            std::sort(files.begin(), files.end());
+            for (const fs::path& f : files) {
+                std::string own = ownId(f.stem().string());   // org.velocityos.<id>.desktop(.in)
+                if (own.empty()) continue;
+                std::string installed = "org.velocityos." + own + ".desktop";
+                if (GDesktopAppInfo* di = g_desktop_app_info_new(installed.c_str())) {   // installed: done above
+                    g_object_unref(di);
+                    continue;
+                }
+                // @PREFIX@/bin: the programs beside this one; @PREFIX@/share/velocityos: the tree's data/
+                std::ifstream in(f);
+                std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+                for (auto [from, to] : {std::pair<std::string, std::string>{"@PREFIX@/bin", self.parent_path().string()},
+                                        {"@PREFIX@/share/velocityos", (dir.parent_path().parent_path() / "data").string()}})
+                    for (size_t at; (at = text.find(from)) != std::string::npos;) text.replace(at, from.size(), to);
+                GKeyFile* kf = g_key_file_new();
+                if (g_key_file_load_from_data(kf, text.data(), text.size(), G_KEY_FILE_NONE, nullptr))
+                    if (GDesktopAppInfo* di = g_desktop_app_info_new_from_keyfile(kf)) {
+                        if (g_app_info_should_show(G_APP_INFO(di))) addOwn(G_APP_INFO(di), own);
+                        g_object_unref(di);
+                    }
+                g_key_file_free(kf);
+            }
+        }
     }
     g_list_free_full(list, g_object_unref);
 

@@ -44,3 +44,55 @@ msgstr "录制"
 
 msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
 msgstr "录屏 %Y-%m-%d %H.%M.%S"
+#: src/compositor/winmenu.cpp:55
+msgid "Top"
+msgstr "顶部"
+
+#: src/compositor/winmenu.cpp:56
+msgid "Bottom"
+msgstr "底部"
+
+#: src/compositor/winmenu.cpp:57
+msgid "Top Left"
+msgstr "左上"
+
+#: src/compositor/winmenu.cpp:58
+msgid "Top Right"
+msgstr "右上"
+
+#: src/compositor/winmenu.cpp:59
+msgid "Bottom Left"
+msgstr "左下"
+
+#: src/compositor/winmenu.cpp:60
+msgid "Bottom Right"
+msgstr "右下"
+
+#: src/compositor/winmenu.cpp:61
+msgid "Fill"
+msgstr "填充"
+
+#: src/compositor/winmenu.cpp:63
+msgid "Left & Right"
+msgstr "左右"
+
+#: src/compositor/winmenu.cpp:64
+msgid "Top & Bottom"
+msgstr "上下"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Move & Resize"
+msgstr "移动与调整大小"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Fill & Arrange"
+msgstr "填充与排列"
+
+#: src/compositor/winmenu.cpp:338
+msgid "Move to %1"
+msgstr "移到 %1"
+
+#: src/compositor/winmenu.cpp:339
+msgid "Return to Previous Size"
+msgstr "恢复之前的大小"
+

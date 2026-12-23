@@ -684,3 +684,7 @@ msgstr "Tình trạng"
 
 msgid "Show Recovery Options"
 msgstr "Hiện các tùy chọn khôi phục"
+#: src/shell/topbar.cpp:641
+msgid "Privacy & Security Settings…"
+msgstr "Cài đặt Quyền riêng tư & Bảo mật…"
+

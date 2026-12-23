@@ -1,0 +1,798 @@
+# Velocity OS: ja (mediadevices). Glossary: docs/i18n.md
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/apps/mediadevices/audio.cpp:114
+msgid "Can't be opened: %1"
+msgstr "開けません: %1"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channel"
+msgstr "%1 チャンネル"
+
+#: src/apps/mediadevices/audio.cpp:123
+msgid "%1 channels"
+msgstr "%1 チャンネル"
+
+#: src/apps/mediadevices/audio.cpp:124
+msgid "%1–%2 channels"
+msgstr "%1–%2 チャンネル"
+
+#: src/apps/mediadevices/audio.cpp:171
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Recording"
+msgstr "録音中"
+
+#: src/apps/mediadevices/audio.cpp:171
+msgid "Playing"
+msgstr "再生中"
+
+#: src/apps/mediadevices/audio.cpp:318
+#: src/apps/mediadevices/midi.cpp:301
+#: src/apps/mediadevices/video.cpp:442
+msgid "This device is no longer connected."
+msgstr "このデバイスはもう接続されていません。"
+
+#: src/apps/mediadevices/audio.cpp:325
+#: src/apps/mediadevices/midi.cpp:239
+#: src/apps/mediadevices/video.cpp:459
+msgid "Brand"
+msgstr "ブランド"
+
+#: src/apps/mediadevices/audio.cpp:331
+#: src/apps/mediadevices/video.cpp:463
+msgid "USB ID Name"
+msgstr "USB ID 名"
+
+#: src/apps/mediadevices/audio.cpp:335
+#: src/apps/mediadevices/midi.cpp:244
+#: src/apps/mediadevices/video.cpp:469
+msgid "Vendor / Product ID"
+msgstr "ベンダー / 製品 ID"
+
+#: src/apps/mediadevices/audio.cpp:338
+#: src/apps/mediadevices/audio.cpp:361
+msgid "Subsystem"
+msgstr "サブシステム"
+
+#: src/apps/mediadevices/audio.cpp:341
+#: src/apps/mediadevices/video.cpp:471
+msgid "Bus Address"
+msgstr "バスアドレス"
+
+#: src/apps/mediadevices/audio.cpp:346
+#: src/apps/mediadevices/midi.cpp:248
+msgid "ALSA Card"
+msgstr "ALSA カード"
+
+#: src/apps/mediadevices/audio.cpp:348
+msgid "Full Name"
+msgstr "フルネーム"
+
+#: src/apps/mediadevices/audio.cpp:352
+msgid "Codecs"
+msgstr "コーデック"
+
+#: src/apps/mediadevices/audio.cpp:394
+msgid "In use by another program"
+msgstr "ほかのプログラムが使用中"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/main.cpp:37
+msgid "MIDI"
+msgstr "MIDI"
+
+#: src/apps/mediadevices/audio.cpp:411
+#: src/apps/mediadevices/midi.cpp:265
+msgid "Ports"
+msgstr "ポート"
+
+#: src/apps/mediadevices/audio.cpp:412
+msgid "see the MIDI tab"
+msgstr "MIDI タブを参照"
+
+#: src/apps/mediadevices/audio.cpp:414
+msgid "Mixer Controls"
+msgstr "ミキサーコントロール"
+
+#: src/apps/mediadevices/devices.cpp:21
+msgid "Expansion Cards"
+msgstr "拡張カード"
+
+#: src/apps/mediadevices/devices.cpp:24
+msgid "Capture Cards"
+msgstr "キャプチャカード"
+
+#: src/apps/mediadevices/main.cpp:37
+msgid "Cameras & Capture"
+msgstr "カメラとキャプチャ"
+
+#: src/apps/mediadevices/main.cpp:51
+#: src/apps/mediadevices/main.cpp:115
+#: src/apps/mediadevices/main.cpp:373
+msgid "Media Device Manager"
+msgstr "メディアデバイスマネージャ"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No sound cards"
+msgstr "サウンドカードがありません"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No MIDI devices"
+msgstr "MIDI デバイスがありません"
+
+#: src/apps/mediadevices/main.cpp:350
+msgid "No cameras or capture cards"
+msgstr "カメラやキャプチャカードがありません"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 device"
+msgstr "%1 台のデバイス"
+
+#: src/apps/mediadevices/main.cpp:375
+msgid "%1 devices"
+msgstr "%1 台のデバイス"
+
+#: src/apps/mediadevices/main.cpp:465
+msgid "No sound cards were found. ALSA lists none: the sound driver may not be loaded."
+msgstr "サウンドカードが見つかりません。ALSA にカードがありません: サウンドドライバが読み込まれていない可能性があります。"
+
+#: src/apps/mediadevices/main.cpp:466
+msgid "No MIDI devices are connected. Plug in a MIDI keyboard or interface and it shows up here."
+msgstr "MIDI デバイスが接続されていません。MIDI キーボードやインターフェイスを接続すると、ここに表示されます。"
+
+#: src/apps/mediadevices/main.cpp:467
+msgid "No cameras or capture cards are connected."
+msgstr "カメラやキャプチャカードが接続されていません。"
+
+#: src/apps/mediadevices/main.cpp:486
+#: src/apps/mediadevices/main.cpp:794
+msgid "Stop Preview"
+msgstr "プレビューを停止"
+
+#: src/apps/mediadevices/main.cpp:487
+#: src/apps/mediadevices/main.cpp:796
+msgid "Clear Activity"
+msgstr "アクティビティを消去"
+
+#: src/apps/mediadevices/main.cpp:553
+msgid "Opening…"
+msgstr "開いています…"
+
+#: src/apps/mediadevices/main.cpp:554
+msgid "Another app is using this device."
+msgstr "ほかのアプリがこのデバイスを使用しています。"
+
+#: src/apps/mediadevices/main.cpp:555
+msgid "No permission to open this device."
+msgstr "このデバイスを開く権限がありません。"
+
+#: src/apps/mediadevices/main.cpp:556
+msgid "Camera access is turned off in Privacy & Security."
+msgstr "カメラへのアクセスが「プライバシーとセキュリティ」でオフになっています。"
+
+#: src/apps/mediadevices/main.cpp:558
+msgid "The preview shows YUYV video only, and this device doesn't offer it."
+msgstr "プレビューは YUYV 形式のビデオのみ表示できますが、このデバイスはその形式に対応していません。"
+
+#: src/apps/mediadevices/main.cpp:560
+msgid "The device was disconnected."
+msgstr "デバイスが取り外されました。"
+
+#: src/apps/mediadevices/main.cpp:561
+msgid "The device failed: %1"
+msgstr "デバイスでエラーが起きました: %1"
+
+#: src/apps/mediadevices/main.cpp:562
+msgid "Waiting for a picture…"
+msgstr "映像を待っています…"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "Activity"
+msgstr "アクティビティ"
+
+#: src/apps/mediadevices/main.cpp:574
+msgid "%1 events"
+msgstr "%1 件のイベント"
+
+#: src/apps/mediadevices/main.cpp:585
+msgid "Play a note or move a control on the device: it shows up here."
+msgstr "デバイスで音を鳴らすかコントロールを動かすと、ここに表示されます。"
+
+#: src/apps/mediadevices/main.cpp:688
+msgid "The device is no longer there."
+msgstr "デバイスはもうありません。"
+
+#: src/apps/mediadevices/main.cpp:791
+msgid "Copy Device Information"
+msgstr "デバイス情報をコピー"
+
+#: src/apps/mediadevices/midi.cpp:121
+msgid "hardware"
+msgstr "ハードウェア"
+
+#: src/apps/mediadevices/midi.cpp:122
+msgid "software"
+msgstr "ソフトウェア"
+
+#: src/apps/mediadevices/midi.cpp:123
+msgid "synthesizer"
+msgstr "シンセサイザー"
+
+#: src/apps/mediadevices/midi.cpp:124
+msgid "connector"
+msgstr "コネクタ"
+
+#: src/apps/mediadevices/midi.cpp:125
+msgid "application"
+msgstr "アプリケーション"
+
+#: src/apps/mediadevices/midi.cpp:221
+msgid "%1 in, %2 out"
+msgstr "入力 %1、出力 %2"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "Yes (Universal MIDI Packets)"
+msgstr "はい（Universal MIDI Packets）"
+
+#: src/apps/mediadevices/midi.cpp:253
+msgid "No (MIDI 1.0)"
+msgstr "いいえ（MIDI 1.0）"
+
+#: src/apps/mediadevices/midi.cpp:257
+msgid "Sequencer Client"
+msgstr "シーケンサクライアント"
+
+#: src/apps/mediadevices/midi.cpp:269
+msgid "sends"
+msgstr "送信"
+
+#: src/apps/mediadevices/midi.cpp:270
+msgid "receives"
+msgstr "受信"
+
+#: src/apps/mediadevices/midi.cpp:281
+msgid "Raw MIDI"
+msgstr "Raw MIDI"
+
+#: src/apps/mediadevices/midi.cpp:302
+msgid "The ALSA sequencer isn't available (the snd-seq module isn't loaded), so ports and activity can't be shown."
+msgstr "ALSA シーケンサを利用できません（snd-seq モジュールが読み込まれていません）。ポートとアクティビティは表示できません。"
+
+#: src/apps/mediadevices/midi.cpp:347
+msgid "ch %1"
+msgstr "ch %1"
+
+#: src/apps/mediadevices/midi.cpp:352
+#: src/apps/mediadevices/midi.cpp:358
+msgid "Note Off"
+msgstr "ノートオフ"
+
+#: src/apps/mediadevices/midi.cpp:355
+msgid "Note On"
+msgstr "ノートオン"
+
+#: src/apps/mediadevices/midi.cpp:356
+msgid "velocity %1"
+msgstr "ベロシティ %1"
+
+#: src/apps/mediadevices/midi.cpp:361
+msgid "Aftertouch"
+msgstr "アフタータッチ"
+
+#: src/apps/mediadevices/midi.cpp:365
+msgid "Control Change"
+msgstr "コントロールチェンジ"
+
+#: src/apps/mediadevices/midi.cpp:369
+msgid "Program Change"
+msgstr "プログラムチェンジ"
+
+#: src/apps/mediadevices/midi.cpp:371
+msgid "Channel Pressure"
+msgstr "チャンネルプレッシャー"
+
+#: src/apps/mediadevices/midi.cpp:373
+msgid "Pitch Bend"
+msgstr "ピッチベンド"
+
+#: src/apps/mediadevices/midi.cpp:390
+msgid "SysEx"
+msgstr "SysEx"
+
+#: src/apps/mediadevices/midi.cpp:395
+msgid "Song Position"
+msgstr "ソングポジション"
+
+#: src/apps/mediadevices/midi.cpp:396
+msgid "Song Select"
+msgstr "ソングセレクト"
+
+#: src/apps/mediadevices/midi.cpp:398
+msgid "Tune Request"
+msgstr "チューンリクエスト"
+
+#: src/apps/mediadevices/midi.cpp:399
+msgid "System Reset"
+msgstr "システムリセット"
+
+#: src/apps/mediadevices/video.cpp:253
+msgid "compressed"
+msgstr "圧縮"
+
+#: src/apps/mediadevices/video.cpp:262
+msgid "Video Capture"
+msgstr "ビデオキャプチャ"
+
+#: src/apps/mediadevices/video.cpp:263
+msgid "Video Output"
+msgstr "ビデオ出力"
+
+#: src/apps/mediadevices/video.cpp:264
+msgid "Memory-to-Memory"
+msgstr "メモリ間"
+
+#: src/apps/mediadevices/video.cpp:265
+msgid "Metadata"
+msgstr "メタデータ"
+
+#: src/apps/mediadevices/video.cpp:267
+#: src/apps/mediadevices/video.cpp:284
+msgid "Tuner"
+msgstr "チューナー"
+
+#: src/apps/mediadevices/video.cpp:269
+msgid "Radio"
+msgstr "ラジオ"
+
+#: src/apps/mediadevices/video.cpp:271
+#: src/apps/mediadevices/video.cpp:284
+msgid "Touch"
+msgstr "タッチ"
+
+#: src/apps/mediadevices/video.cpp:272
+msgid "Streaming"
+msgstr "ストリーミング"
+
+#: src/apps/mediadevices/video.cpp:285
+msgid "Camera / Video"
+msgstr "カメラ / ビデオ"
+
+#: src/apps/mediadevices/video.cpp:286
+msgid "no power"
+msgstr "電源なし"
+
+#: src/apps/mediadevices/video.cpp:288
+msgid "no signal"
+msgstr "信号なし"
+
+#: src/apps/mediadevices/video.cpp:289
+msgid "no colour"
+msgstr "カラーなし"
+
+#: src/apps/mediadevices/video.cpp:293
+msgid "Selected"
+msgstr "選択中"
+
+#: src/apps/mediadevices/video.cpp:305
+msgid "No signal"
+msgstr "信号なし"
+
+#: src/apps/mediadevices/video.cpp:359
+msgid "inactive"
+msgstr "非アクティブ"
+
+#: src/apps/mediadevices/video.cpp:401
+msgid "Built-in Camera"
+msgstr "内蔵カメラ"
+
+#: src/apps/mediadevices/video.cpp:431
+msgid "Synthetic test camera (VELOCITY_CAMERA_TEST)"
+msgstr "テスト用の仮想カメラ（VELOCITY_CAMERA_TEST）"
+
+#: src/apps/mediadevices/video.cpp:432
+#: src/apps/mediadevices/video.cpp:529
+msgid "Formats"
+msgstr "フォーマット"
+
+#: src/apps/mediadevices/video.cpp:455
+msgid "Sensor"
+msgstr "センサー"
+
+#: src/apps/mediadevices/video.cpp:457
+msgid "Image Processor"
+msgstr "画像処理ユニット"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Built-in camera (MIPI CSI-2)"
+msgstr "内蔵カメラ（MIPI CSI-2）"
+
+#: src/apps/mediadevices/video.cpp:466
+msgid "Capture card"
+msgstr "キャプチャカード"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Virtual camera"
+msgstr "仮想カメラ"
+
+#: src/apps/mediadevices/video.cpp:467
+msgid "Video device"
+msgstr "ビデオデバイス"
+
+#: src/apps/mediadevices/video.cpp:478
+msgid "Name in V4L2"
+msgstr "V4L2 での名前"
+
+#: src/apps/mediadevices/video.cpp:479
+msgid "Bus Info"
+msgstr "バス情報"
+
+#: src/apps/mediadevices/video.cpp:486
+msgid "Device Nodes"
+msgstr "デバイスノード"
+
+#: src/apps/mediadevices/video.cpp:490
+msgid "can't be opened (no permission)"
+msgstr "開けません（権限がありません）"
+
+#: src/apps/mediadevices/video.cpp:507
+msgid "Sub-devices"
+msgstr "サブデバイス"
+
+#: src/apps/mediadevices/video.cpp:512
+msgid "This camera's sensor is connected straight to the processor's image unit (IPU). Apps use it through libcamera and PipeWire; its raw nodes give no picture by themselves, so there is no preview here."
+msgstr "このカメラのセンサーはプロセッサの画像処理ユニット（IPU）に直接つながっています。アプリは libcamera と PipeWire を通して使います。生のノードだけでは映像が得られないため、ここではプレビューできません。"
+
+#: src/apps/mediadevices/video.cpp:527
+msgid "Current Format"
+msgstr "現在のフォーマット"
+
+#: src/apps/mediadevices/video.cpp:531
+msgid "Controls"
+msgstr "コントロール"
+
+#: src/apps/mediadevices/video.cpp:534
+msgid "%1 can't be opened: %2"
+msgstr "%1 を開けません: %2"
+
+#: src/apps/mediadevices/video.cpp:544
+msgid "see the Audio tab"
+msgstr "「オーディオ」タブを参照"
+
+#: src/apps/mediadevices/audio.cpp:324
+msgid "Sound Server Name"
+msgstr "サウンドサーバでの名前"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Input"
+msgstr "入力に使用"
+
+#: src/apps/mediadevices/audio.cpp:326
+msgid "Use for Output"
+msgstr "出力に使用"
+
+#: src/apps/mediadevices/audio.cpp:327
+#: src/apps/mediadevices/midi.cpp:302
+msgid "Test"
+msgstr "テスト"
+
+#: src/apps/mediadevices/audio.cpp:334
+msgid "%1 (not connected)"
+msgstr "%1（未接続）"
+
+#: src/apps/mediadevices/audio.cpp:375
+msgid "Profile"
+msgstr "プロファイル"
+
+#: src/apps/mediadevices/audio.cpp:379
+msgid "%1 (unavailable)"
+msgstr "%1（使用不可）"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:559
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device"
+msgstr "複数出力装置"
+
+#: src/apps/mediadevices/audio.cpp:392
+#: src/apps/mediadevices/audio.cpp:561
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Virtual Cable"
+msgstr "仮想ケーブル"
+
+#: src/apps/mediadevices/audio.cpp:476
+msgctxt "loopback"
+msgid "Off"
+msgstr "オフ"
+
+#: src/apps/mediadevices/audio.cpp:477
+msgid "not running"
+msgstr "実行されていません"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Sample Rate and Buffer Size"
+msgstr "サンプルレートとバッファサイズ"
+
+#: src/apps/mediadevices/audio.cpp:511
+msgid "Every device"
+msgstr "すべてのデバイス"
+
+#: src/apps/mediadevices/audio.cpp:519
+msgid "Sample Rate"
+msgstr "サンプルレート"
+
+#: src/apps/mediadevices/audio.cpp:522
+msgid "Automatic (%1 kHz)"
+msgstr "自動（%1 kHz）"
+
+#: src/apps/mediadevices/audio.cpp:532
+msgid "Buffer Size"
+msgstr "バッファサイズ"
+
+#: src/apps/mediadevices/audio.cpp:537
+msgid "Automatic (%1 samples)"
+msgstr "自動（%1 サンプル）"
+
+#: src/apps/mediadevices/audio.cpp:540
+msgid "%1 samples (%2 ms)"
+msgstr "%1 サンプル（%2 ms）"
+
+#: src/apps/mediadevices/audio.cpp:547
+msgid "Follow Each Song's Rate"
+msgstr "曲ごとのレートに合わせる"
+
+#: src/apps/mediadevices/audio.cpp:552
+msgid "A lower buffer size means less delay (for music apps and live monitoring) and more work for the processor. Following each song's rate plays 44.1 kHz music without resampling."
+msgstr "バッファサイズを小さくすると遅延が減り（音楽アプリやライブモニタリング向け）、プロセッサの負荷が増えます。曲ごとのレートに合わせると、44.1 kHz の音楽をリサンプリングせずに再生します。"
+
+#: src/apps/mediadevices/audio.cpp:558
+msgid "Virtual Devices"
+msgstr "仮想デバイス"
+
+#: src/apps/mediadevices/audio.cpp:559
+msgid "Plays on several outputs at once."
+msgstr "複数の出力で同時に再生します。"
+
+#: src/apps/mediadevices/audio.cpp:561
+msgid "An output whose sound comes back as a microphone: one app's sound into another (streaming, recording, calls)."
+msgstr "音がマイクとして戻ってくる出力：あるアプリの音を別のアプリへ（配信、録音、通話）。"
+
+#: src/apps/mediadevices/audio.cpp:563
+msgid "Create…"
+msgstr "作成…"
+
+#: src/apps/mediadevices/audio.cpp:563
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable"
+msgstr "新規仮想ケーブル"
+
+#: src/apps/mediadevices/audio.cpp:564
+msgid "Hear an input on an output: a capture card's or a microphone's sound through the speakers."
+msgstr "入力を出力で聞きます：キャプチャカードやマイクの音をスピーカーから。"
+
+#: src/apps/mediadevices/audio.cpp:575
+#: src/apps/mediadevices/audio.cpp:879
+#: src/apps/mediadevices/audio.cpp:950
+msgid "This device is no longer there."
+msgstr "このデバイスはもうありません。"
+
+#: src/apps/mediadevices/audio.cpp:578
+msgid "Virtual Device"
+msgstr "仮想デバイス"
+
+#: src/apps/mediadevices/audio.cpp:592
+msgid "The sound server hasn't made it (a device it needs isn't there?)"
+msgstr "サウンドサーバが作成できませんでした（必要なデバイスがありませんか？）"
+
+#: src/apps/mediadevices/audio.cpp:597
+msgid "Play On"
+msgstr "再生先"
+
+#: src/apps/mediadevices/audio.cpp:621
+msgid "Route"
+msgstr "ルーティング"
+
+#: src/apps/mediadevices/audio.cpp:622
+msgid "From"
+msgstr "入力元"
+
+#: src/apps/mediadevices/audio.cpp:629
+msgid "What plays on %1"
+msgstr "%1 で再生中の音"
+
+#: src/apps/mediadevices/audio.cpp:632
+msgid "To"
+msgstr "出力先"
+
+#: src/apps/mediadevices/audio.cpp:647
+msgid "Delay"
+msgstr "遅延"
+
+#: src/apps/mediadevices/audio.cpp:651
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#: src/apps/mediadevices/audio.cpp:660
+msgid "Pick what to hear and where, then turn on Playing. A microphone heard on the speakers near it makes a loud howl: use headphones for that."
+msgstr "何をどこで聞くかを選んでから「再生中」をオンにしてください。マイクの音を近くのスピーカーで鳴らすとハウリングが起きます：ヘッドフォンを使ってください。"
+
+#: src/apps/mediadevices/audio.cpp:663
+msgid "Apps that play to “%1” are heard by apps that record from “%1”, as if a cable joined them."
+msgstr "「%1」に再生するアプリの音は、「%1」から録音するアプリに聞こえます。ケーブルでつないだように。"
+
+#: src/apps/mediadevices/audio.cpp:850
+msgid "The volume can't be changed."
+msgstr "音量を変更できません。"
+
+#: src/apps/mediadevices/audio.cpp:854
+msgid "It can't be muted."
+msgstr "消音できません。"
+
+#: src/apps/mediadevices/audio.cpp:858
+msgid "The sound server didn't switch the port."
+msgstr "サウンドサーバがポートを切り替えませんでした。"
+
+#: src/apps/mediadevices/audio.cpp:861
+msgid "The sound server didn't switch the profile."
+msgstr "サウンドサーバがプロファイルを切り替えませんでした。"
+
+#: src/apps/mediadevices/audio.cpp:862
+#: src/apps/mediadevices/audio.cpp:910
+msgid "It can't be made the default."
+msgstr "デフォルトにできません。"
+
+#: src/apps/mediadevices/audio.cpp:886
+msgid "A Multi-Output Device plays on at least one output."
+msgstr "複数出力装置は少なくとも 1 つの出力で再生します。"
+
+#: src/apps/mediadevices/audio.cpp:920
+#: src/apps/mediadevices/pulse.cpp:241
+msgid "The sound server isn't running."
+msgstr "サウンドサーバが動作していません。"
+
+#: src/apps/mediadevices/audio.cpp:925
+msgid "Multi-Output Device %1"
+msgstr "複数出力装置 %1"
+
+#: src/apps/mediadevices/audio.cpp:973
+msgid "New Multi-Output Device"
+msgstr "新規複数出力装置"
+
+#: src/apps/mediadevices/audio.cpp:974
+msgid "New Virtual Cable…"
+msgstr "新規仮想ケーブル…"
+
+#: src/apps/mediadevices/audio.cpp:975
+msgid "New Loopback"
+msgstr "新規ループバック"
+
+#: src/apps/mediadevices/main.cpp:943
+msgid "There is nothing it can be connected to."
+msgstr "接続できるものがありません。"
+
+#: src/apps/mediadevices/midi.cpp:202
+msgid "Virtual MIDI Ports"
+msgstr "仮想 MIDI ポート"
+
+#: src/apps/mediadevices/midi.cpp:301
+msgid "Connect…"
+msgstr "接続…"
+
+#: src/apps/mediadevices/midi.cpp:319
+msgid "Apps connected to a virtual port hear what other apps send to it, like a cable between them. The ports are made again at each login."
+msgstr "仮想ポートに接続したアプリには、ほかのアプリがそのポートへ送ったものが届きます。アプリ同士をケーブルでつなぐように。ポートはログインのたびに作り直されます。"
+
+#: src/apps/mediadevices/midi.cpp:321
+msgid "New Port…"
+msgstr "新規ポート…"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port"
+msgstr "新規仮想 MIDI ポート"
+
+#: src/apps/mediadevices/midi.cpp:321
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port"
+msgstr "仮想ポート"
+
+#: src/apps/mediadevices/midi.cpp:548
+msgid "The ALSA sequencer isn't available."
+msgstr "ALSA シーケンサが使えません。"
+
+#: src/apps/mediadevices/midi.cpp:555
+msgid "The sequencer said no: %1"
+msgstr "シーケンサが拒否しました: %1"
+
+#: src/apps/mediadevices/midi.cpp:652
+#: src/apps/mediadevices/midi.cpp:666
+#: src/apps/mediadevices/vaudio.cpp:165
+msgid "The name can't be empty."
+msgstr "名前を空にはできません。"
+
+#: src/apps/mediadevices/midi.cpp:654
+#: src/apps/mediadevices/midi.cpp:668
+msgid "There is a port called “%1” already."
+msgstr "「%1」という名前のポートはすでにあります。"
+
+#: src/apps/mediadevices/midi.cpp:663
+msgid "This port is no longer there."
+msgstr "このポートはもうありません。"
+
+#: src/apps/mediadevices/midi.cpp:707
+msgid "Send to %1"
+msgstr "%1 へ送信"
+
+#: src/apps/mediadevices/midi.cpp:709
+msgid "Receive from %1"
+msgstr "%1 から受信"
+
+#: src/apps/mediadevices/midi.cpp:716
+msgid "New Virtual MIDI Port…"
+msgstr "新規仮想 MIDI ポート…"
+
+#: src/apps/mediadevices/midi.cpp:717
+msgid "Virtual Port %1"
+msgstr "仮想ポート %1"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Mono"
+msgstr "モノラル"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Left"
+msgstr "左前"
+
+#: src/apps/mediadevices/pulse.cpp:288
+msgid "Front Right"
+msgstr "右前"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Left"
+msgstr "左後"
+
+#: src/apps/mediadevices/pulse.cpp:289
+msgid "Rear Right"
+msgstr "右後"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Rear Center"
+msgstr "中央後"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Subwoofer"
+msgstr "サブウーファー"
+
+#: src/apps/mediadevices/pulse.cpp:290
+msgid "Side Left"
+msgstr "左サイド"
+
+#: src/apps/mediadevices/pulse.cpp:291
+msgid "Side Right"
+msgstr "右サイド"
+
+#: src/apps/mediadevices/vaudio.cpp:171
+msgid "The sound server couldn't make it: %1"
+msgstr "サウンドサーバが作成できませんでした: %1"
+
+#: src/apps/mediadevices/vaudio.cpp:240
+msgid "PipeWire's settings can't be changed (pw-metadata didn't work)."
+msgstr "PipeWire の設定を変更できません（pw-metadata が動作しませんでした）。"
+
+#: src/apps/mediadevices/video.cpp:376
+msgid "Changes apply at once and last until the device is unplugged."
+msgstr "変更はすぐに反映され、デバイスを取り外すまで有効です。"
+
+#: src/apps/mediadevices/video.cpp:377
+msgid "Reset to Defaults"
+msgstr "デフォルトに戻す"
+
+#: src/apps/mediadevices/video.cpp:591
+msgid "The device didn't take it: %1"
+msgstr "デバイスが値を受け付けませんでした: %1"
+
+#: src/apps/mediadevices/video.cpp:593
+msgid "The device no longer has this control."
+msgstr "デバイスにこのコントロールがもうありません。"
+

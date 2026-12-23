@@ -54,8 +54,8 @@ if [ "$BUILD" = 1 ]; then
     exit 1
   fi
   missing=()
-  for p in wayland-client wayland-egl wayland-protocols egl glesv2 xkbcommon freetype2 harfbuzz fontconfig \
-           gdk-pixbuf-2.0 libpng gio-2.0 gio-unix-2.0 libpulse libpulse-simple libdrm; do
+  for p in wayland-client wayland-egl wayland-cursor wayland-protocols egl glesv2 xkbcommon freetype2 harfbuzz \
+           fontconfig gdk-pixbuf-2.0 libpng gio-2.0 gio-unix-2.0 libpulse libpulse-simple alsa libdrm libcrypto; do
     pkg-config --exists "$p" || missing+=("$p")
   done
   for t in cmake pkg-config wayland-scanner; do command -v "$t" >/dev/null || missing+=("$t"); done
@@ -63,7 +63,8 @@ if [ "$BUILD" = 1 ]; then
     echo "Missing build dependencies: ${missing[*]}" >&2
     echo "On Ubuntu/Debian: sudo apt install build-essential cmake ninja-build pkg-config wayland-protocols \\" >&2
     echo "  libwayland-dev libegl-dev libgles-dev libxkbcommon-dev libfreetype-dev libharfbuzz-dev \\" >&2
-    echo "  libfontconfig-dev libgdk-pixbuf-2.0-dev libpng-dev libglib2.0-dev libpulse-dev libdrm-dev" >&2
+    echo "  libfontconfig-dev libgdk-pixbuf-2.0-dev libpng-dev libglib2.0-dev libpulse-dev libasound2-dev \\" >&2
+    echo "  libdrm-dev libssl-dev" >&2
     exit 1
   fi
   # velocity-compositor: the session runs on nothing else
@@ -205,6 +206,9 @@ if [ "$SESSION" = 1 ]; then
   run chmod 644 "$fcconf/71-velocityos-emoji.conf"
   if [ -z "$DEST" ] && command -v fc-cache >/dev/null; then run fc-cache -f "$PREFIX/share/fonts/velocityos" >/dev/null 2>&1 || true; fi
   command -v ufw >/dev/null || say "note: the firewall needs ufw (sudo apt install ufw)"
+  # Media Device Manager (sample rate, buffer size) and the menu bar's camera light read PipeWire's tools
+  command -v pw-dump >/dev/null && command -v pw-metadata >/dev/null ||
+    say "note: Media Device Manager and the camera indicator need PipeWire's tools (sudo apt install pipewire-bin)"
   if [ ! -x /usr/libexec/xdg-desktop-portal-wlr ] && [ ! -x /usr/lib/xdg-desktop-portal-wlr ]; then
     say "note: screen sharing needs xdg-desktop-portal-wlr (sudo apt install xdg-desktop-portal-wlr)"
   fi
@@ -239,6 +243,12 @@ if [ "$GREETER" = 1 ]; then
 fi
 # readable and runnable by every user of the machine
 run chmod -R a+rX "$DEST$PREFIX"
+# the apps' entries: which one opens which file type (Notepad, Fonts, Media Player...)
+if [ -d "$DEST$PREFIX/share/applications" ] && command -v update-desktop-database >/dev/null; then
+  run update-desktop-database -q "$DEST$PREFIX/share/applications" || true
+fi
+apps=$(ls "$DEST$PREFIX/share/applications"/org.velocityos.*.desktop 2>/dev/null | wc -l)
+say "apps: $apps entries in $PREFIX/share/applications (Launchpad lists every one not marked NoDisplay)"
 run sh -c "printf '%s\n' '$PREFIX' > '$DEST$PREFIX/.installed-prefix'"
 
 # ---- SphereOS, the install from before the rename: gone now that Velocity OS is in place
@@ -274,6 +284,8 @@ if [ -z "$DEST" ]; then
   cat <<MSG
 
   Log out, click the gear icon on the login screen, choose "Velocity OS", log in.
+  Already in a Velocity OS session: log out and in again, so the shell and compositor are the new ones
+  (until then Launchpad, the menu bar and the window titlebars are the old build's).
   Session log:   ~/.local/state/velocityos/session.log   (compositor: \$XDG_RUNTIME_DIR/velocityos/weston.log)
   Uninstall:     sudo $PREFIX/bin/uninstall.sh
 MSG

@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Media Device Manager
+Name[th]=ตัวจัดการอุปกรณ์มีเดีย
+Name[vi]=Trình quản lý thiết bị đa phương tiện
+Name[zh_CN]=媒体设备管理器
+Name[ja]=メディアデバイスマネージャ
+Comment=Sound cards, MIDI devices, cameras and capture cards
+Comment[th]=การ์ดเสียง อุปกรณ์ MIDI กล้อง และการ์ดจับภาพ
+Comment[vi]=Card âm thanh, thiết bị MIDI, camera và card capture
+Comment[zh_CN]=声卡、MIDI 设备、摄像头和采集卡
+Comment[ja]=サウンドカード、MIDI デバイス、カメラ、キャプチャカード
+Exec=@PREFIX@/bin/velocity-mediadevices
+Icon=@PREFIX@/share/velocityos/appicons/Media Devices.png
+Categories=System;HardwareSettings;AudioVideo;
+Keywords=audio;sound;alsa;sound card;midi;keyboard;synth;camera;webcam;capture card;hdmi;v4l2;video;microphone;
+StartupNotify=true
