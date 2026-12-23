@@ -496,6 +496,7 @@ void Server::tickIdleFade() {
             if (blankPendingSleep) {
                 blankPendingSleep = false;
                 sleepFired = true;
+                lastWallSec = time(nullptr);
                 pid_t pid = fork();
                 if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
             }
@@ -1019,7 +1020,7 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
     if (ev->keycode == 116) {   // KEY_POWER: smooth fade-out -> suspend / wake -> fade-in
         if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
             if (s->screenBlanked) s->noteActivity();
-            else if (sphere::motion::now() - s->wakeAt > 0.8) s->startBlankFade(true, true);
+            else if (s->blankFadeT0 < 0 && sphere::motion::now() - s->wakeAt > 2.0) s->startBlankFade(true, true);
         }
         return;
     }
@@ -1596,7 +1597,7 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "hot-corners ", 12)) s->setHotCorners(line + 12);
             else if (!strncmp(line, "idle ", 5)) s->setIdlePrefs(line + 5);
             else if (!strcmp(line, "blank")) s->startBlankFade(true, false);
-            else if (!strcmp(line, "wake")) s->noteActivity();
+            else if (!strcmp(line, "wake")) { s->wakeAt = sphere::motion::now(); s->noteActivity(); }
             else if (!strncmp(line, "tile ", 5)) { if (s->focused) s->focused->snapTile(line + 5); }
             // the shell: System Settings' choices
             else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);
