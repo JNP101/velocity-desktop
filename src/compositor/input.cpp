@@ -508,6 +508,7 @@ void Server::noteActivity() {
     sleepFired = false;
     blankPendingSleep = false;
     if (screenBlanked) {
+        wakeAt = sphere::motion::now();
         if (savedBacklight > 0) {
             setBacklight(findBacklightName(), savedBacklight);
             savedBacklight = -1;
@@ -518,6 +519,13 @@ void Server::noteActivity() {
 
 void Server::checkIdle() {
     if (idleTimer) wl_event_source_timer_update(idleTimer, 1000);
+    time_t nowWall = time(nullptr);
+    if (screenBlanked && sleepFired && lastWallSec > 0 && (nowWall - lastWallSec >= 2)) {
+        lastWallSec = nowWall;
+        noteActivity();
+        return;
+    }
+    lastWallSec = nowWall;
     if (inhibitors > 0) {
         lastActivity = sphere::motion::now();
         return;
@@ -1004,6 +1012,13 @@ bool Server::runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool over
 
 static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
     Server* s = k->s;
+    if (ev->keycode == 116) {   // KEY_POWER: smooth fade-out -> suspend / wake -> fade-in
+        if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
+            if (s->screenBlanked) s->noteActivity();
+            else if (sphere::motion::now() - s->wakeAt > 0.8) s->startBlankFade(true, true);
+        }
+        return;
+    }
     if (!k->kb->xkb_state || !k->kb->keymap) return;   // a virtual keyboard before its keymap
     wlr_idle_notifier_v1_notify_activity(s->idle, s->seat);
     s->noteActivity();

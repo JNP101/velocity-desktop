@@ -656,6 +656,8 @@ struct Server {
     double blankFadeT0 = -1.0;
     bool blankOffDone = false;
     bool blankPendingSleep = false;
+    double wakeAt = -10.0;
+    time_t lastWallSec = 0;
     void setIdlePrefs(const char* args);
     void noteActivity();
     void checkIdle();
