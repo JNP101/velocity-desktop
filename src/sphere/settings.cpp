@@ -18,6 +18,7 @@ static const std::map<std::string, float>& defaults() {
         {"display.brightness", 0.72f}, {"sound.volume", 0.45f},
         {"wifi", 1}, {"bluetooth", 1}, {"nearby", 0}, {"focus", 0}, {"menubar.spotlight", 1},
         {"desktop.widgets", 1}, {"wallpaper.dynamic", 1}, {"sound.effects", 1},
+        {"cc.layout", 0}, {"cc.show.media", 1}, {"cc.show.focus", 1}, {"cc.show.quick", 1}, {"cc.show.vpn", 1},
     };
     return d;
 }

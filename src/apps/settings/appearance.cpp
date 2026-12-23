@@ -363,12 +363,25 @@ Row SystemSettings::batteryPercentRow(const std::string& label) {
 // ------------------------------------------------------ Control Center
 Page SystemSettings::controlCenter() {
     Page p;
-    Group cc{tr("Control Center Modules"), tr("These modules always appear in Control Center.")};
-    for (auto [label, sym, col] : {std::tuple{N_("Wi-Fi"), "wifi", cBlue}, {N_("Bluetooth"), "bluetooth", cBlue},
-                                   {N_("Focus"), "moon.fill", cIndigo}, {N_("Display"), "sun.max.fill", cBlue},
-                                   {N_("Sound"), "speaker.wave.3.fill", cPink},
-                                   {N_("Now Playing"), "play.fill", cPink}})
-        cc.rows.push_back(withIcon(value(tr(label), tr("Show in Control Center")), sym, col));
+    Group lay{tr("Layout"), tr("Choose how modules are arranged in Control Center.")};
+    lay.rows.push_back(popup(tr("Style"), {tr("Tahoe (Default)"), tr("Compact"), tr("Media Focus")},
+                             std::clamp((int)settings().num("cc.layout"), 0, 2), [this](int i) {
+                                 settings().set("cc.layout", (float)i);
+                                 saveSettings();
+                             }));
+    p.groups.push_back(lay);
+    Group cc{tr("Control Center Modules"), tr("Show or hide optional modules in Control Center.")};
+    auto ccMod = [&](const char* label, const char* key, const char* sym, Color col) {
+        std::string k = key;
+        return withIcon(toggle(tr(label), settings().flag(key), [this, k](bool v) {
+            settings().set(k, v ? 1.f : 0.f);
+            saveSettings();
+        }), sym, col);
+    };
+    cc.rows.push_back(ccMod(N_("Now Playing"), "cc.show.media", "play.fill", cPink));
+    cc.rows.push_back(ccMod(N_("Focus & Stage Manager"), "cc.show.focus", "moon.fill", cIndigo));
+    cc.rows.push_back(ccMod(N_("Quick Actions"), "cc.show.quick", "square.grid.2x2.fill", cBlue));
+    cc.rows.push_back(ccMod(N_("VPN"), "cc.show.vpn", "lock.fill", cGreen));
     p.groups.push_back(cc);
     Group mb{tr("Menu Bar")};
     mb.rows.push_back(withIcon(batteryPercentRow(tr("Battery percentage")), "battery.100percent", cGreen));

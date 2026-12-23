@@ -309,6 +309,7 @@ float glassBlurScale(const Settings& s) {
 // A dark contour outside; inside, Velocity's edge light: a hairline that catches the light along the
 // top edge and fades down the sides, so a glass panel reads as lit from above.
 void popoverBorder(gfx::Renderer& r, const Rect& f, float rad) {
+    if (!gfx::glassTuning().edges) return;
     static const float dark[4] = {0.42f, 0.13f, 0.07f, 0.09f};
     static const float light[4] = {1.0f, 0.6f, 0.4f, 0.45f};
     r.rimGradient(f.inset(0.5f), rad - 0.5f, 1, Color::white(), gDark ? dark : light, 0.16f, 0.55f, false);
@@ -344,7 +345,7 @@ void glassControl(gfx::Renderer& r, const Rect& f, float radius, bool hot) {
     bool see = r.seeThrough();
     r.setSeeThrough(false);
     r.glass(f, radius, controlGlass(hot));
-    if (hot) {
+    if (hot && gfx::glassTuning().edges) {
         static const float rimHot[4] = {0.72f, 0.25f, 0.14f, 0.18f};
         r.rimGradient(f.inset(0.5f), std::max(0.f, radius - 0.5f), 1.f, Color::white(), rimHot, 0.18f, 0.55f, false);
     }
@@ -433,8 +434,10 @@ void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough
     r.shadow(f.offset(0, 2), rad, 10, Color::black(gDark ? 0.24f : 0.08f));
     if (seeThrough) r.erase(f, rad);
     r.rect(f, rad, t);
-    static const float sbRim[4] = {0.36f, 0.12f, 0.06f, 0.08f};
-    r.rimGradient(f.inset(0.5f), rad - 0.5f, 1.f, Color::white(), sbRim, 0.16f, 0.55f, false);
+    if (gfx::glassTuning().edges) {
+        static const float sbRim[4] = {0.36f, 0.12f, 0.06f, 0.08f};
+        r.rimGradient(f.inset(0.5f), rad - 0.5f, 1.f, Color::white(), sbRim, 0.16f, 0.55f, false);
+    }
 }
 
 void windowShadow(gfx::Renderer& r, const Rect& f, bool focused, bool around) {

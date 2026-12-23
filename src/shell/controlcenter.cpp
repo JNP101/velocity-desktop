@@ -74,13 +74,13 @@ void Shell::drawControlCenter() {
     g.frost = 0.6f;
     g.refract = 0.55f;
     if (dark) {
-        g.tint = Color{0.07f, 0.07f, 0.08f, 1};
-        g.tintAmount = 0.36f;
-        g.seeAmount = 0.36f;
+        g.tint = Color{0.06f, 0.07f, 0.10f, 1};
+        g.tintAmount = 0.28f;
+        g.seeAmount = 0.30f;
     } else {
         g.tint = Color::white();
-        g.tintAmount = 0.46f;
-        g.seeAmount = 0.46f;
+        g.tintAmount = 0.38f;
+        g.seeAmount = 0.38f;
     }
     auto cell = [&](int col, int row, int w, int h) {   // a module's box; sets its opacity (called once per module)
         Rect f{x0 + col * (u + gap), y0 + row * (u + gap), span(w), span(h)};
@@ -94,16 +94,25 @@ void Shell::drawControlCenter() {
         Rect f = (!id.empty() && hover_ == id && pointerDown_) ? orig.inset(1.5f) : orig;
         r.shadow(f.offset(0, 8), rad, 22, Color::black(dark ? 0.28f : 0.12f));
         r.glass(f, rad, g);
-        r.rectBorder(f.inset(0.5f), rad - 0.5f, Color::black(0), 1, Color::white(dark ? 0.12f : 0.6f));
+        if (gfx::glassTuning().edges) {
+            static const float rimD[4] = {0.42f, 0.14f, 0.08f, 0.10f};
+            static const float rimL[4] = {0.90f, 0.55f, 0.35f, 0.40f};
+            r.rimGradient(f.inset(0.5f), rad - 0.5f, 1.f, Color::white(), dark ? rimD : rimL, 0.16f, 0.55f, false);
+        }
         if (!id.empty() && hover_ == id) r.rect(f, rad, fg(0.05f));
         if (!id.empty()) hits.push_back({id, orig});
     };
     const Color ink = menuInk(), ink2 = fg(0.55f);
-    // a round toggle: accent when on
+    // macOS 26 Tahoe round toggle: bright white circle + accent icon when ON
     auto circle = [&](const Rect& c, const std::string& sym, int fallback, bool on) {
-        r.rect(c, c.w / 2, on ? kMenuAccent : fg(dark ? 0.12f : 0.08f));
+        if (on) {
+            r.shadow(c.offset(0, 1.5f), c.w / 2, 6, Color::black(0.18f));
+            r.rect(c, c.w / 2, Color::white(0.95f));
+        } else {
+            r.rect(c, c.w / 2, fg(dark ? 0.14f : 0.10f));
+        }
         float s = c.w * 0.46f;
-        symbol({c.cx() - s / 2, c.cy() - s / 2, s, s}, sym, on ? Color::white() : ink, fallback);
+        symbol({c.cx() - s / 2, c.cy() - s / 2, s, s}, sym, on ? kAccent : ink, fallback);
     };
 
     // ---- Sound detail: volume, the output devices and the inputs (ALSA's, plus the server's others: Bluetooth...)
@@ -360,17 +369,21 @@ void Shell::drawControlCenter() {
         module(f, 26, "");
         hits.push_back({id, f});
         ts_.drawIn(r, Semibold, 12.5f, {f.x + 16, f.y + 9, f.w - 32, 16}, title, ink, 0);
-        Rect t{f.x + 14, f.y + 33, f.w - 28, 26};
-        ccSlider_[idx] = t;
-        r.rect(t, t.h / 2, fg(dark ? 0.14f : 0.10f));
-        if (idx == 1) {
-            ccVolumeFill(r, t, value, dark);
-        } else {
-            float fw = std::max(t.h, t.w * std::clamp(value, 0.f, 1.f));
-            r.rect({t.x, t.y, fw, t.h}, t.h / 2, Color::white(0.95f));
-            if (!dark) r.rectBorder({t.x, t.y, fw, t.h}, t.h / 2, Color::black(0), 0.75f, Color::black(0.10f));
-        }
-        symbol({t.x + 8, t.cy() - 7, 15, 14}, sym, Color::black(0.55f), fb);
+        float trackL = f.x + 36, trackR = f.right() - (idx == 1 ? 62 : 36);
+        Rect t{trackL, f.y + 40, std::max(40.f, trackR - trackL), 6};
+        ccSlider_[idx] = t.inset(-10, -14);
+        r.rect(t, 3, fg(dark ? 0.22f : 0.16f));
+        float clamped = std::clamp(value, 0.f, 1.f);
+        float fw = std::max(6.f, t.w * clamped);
+        r.rect({t.x, t.y, fw, 6}, 3, Color::white(0.95f));
+        // Tahoe crisp white thumb knob
+        float kx = t.x + fw;
+        Rect knob{kx - 8, t.cy() - 8, 16, 16};
+        r.shadow(knob.offset(0, 1.5f), 8, 5, Color::black(0.28f));
+        r.rect(knob, 8, Color::white(0.98f));
+        // Flanking small/large icons
+        symbol({f.x + 14, t.cy() - 7, 14, 14}, idx == 0 ? "sun.min" : "speaker.wave.1.fill", ink2, fb);
+        symbol({trackR + 8, t.cy() - 7, 15, 14}, sym, ink, fb);
         if (idx == 1) {   // the outputs (the button at the title's end)
             Rect b{f.right() - 14 - 22, f.y + 6, 22, 22};
             std::string over = overVolumeText();   // past 100%: how far, in red, before the button
@@ -579,6 +592,16 @@ void Shell::ccToggle(const std::string& what) {
         ccOpen_ = false;
         ccDetail_.clear();
         startApp("settings", "sound");
+        return;
+    } else if (what == "calc") {
+        ccOpen_ = false;
+        startApp("calculator");
+        redrawAll();
+        return;
+    } else if (what == "edit") {
+        ccOpen_ = false;
+        startApp("settings", "controlcenter");
+        redrawAll();
         return;
     } else if (what == "mirror" || what == "settings") {
         ccOpen_ = false;
