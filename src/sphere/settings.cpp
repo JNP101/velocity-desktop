@@ -17,7 +17,7 @@ static const std::map<std::string, float>& defaults() {
         {"glass.style", 1}, {"glass.opacity", 0.5f}, {"glass.accent", 0}, {"glass.edges", 1},
         {"display.brightness", 0.72f}, {"sound.volume", 0.45f},
         {"wifi", 1}, {"bluetooth", 1}, {"nearby", 0}, {"focus", 0}, {"menubar.spotlight", 1},
-        {"desktop.widgets", 1}, {"wallpaper.dynamic", 1},
+        {"desktop.widgets", 1}, {"wallpaper.dynamic", 1}, {"sound.effects", 1},
     };
     return d;
 }

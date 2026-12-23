@@ -259,6 +259,7 @@ private:
     void drawDock();
     void drawDynamicAtmosphere(gfx::Renderer& r, float w, float h);
     void drawDesktopWidgets(gfx::Renderer& r, float w, float h);
+    void playSystemSound(const char* kind);
     void drawTooltip();
     void drawMenu();
     void drawNotification();

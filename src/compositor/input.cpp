@@ -561,6 +561,7 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
         wl_event_source_timer_update(touchLongTimer, 0);
     }
     if (touches.size() == 3) {
+        touch3StartX = (touches[0].lx + touches[1].lx + touches[2].lx) / 3.0;
         touch3StartY = (touches[0].ly + touches[1].ly + touches[2].ly) / 3.0;
         touch3Fired = false;
     }
@@ -577,9 +578,14 @@ void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
             wl_event_source_timer_update(touchLongTimer, 0);
     }
     if (touches.size() == 3 && !touch3Fired) {
+        double avgX = (touches[0].lx + touches[1].lx + touches[2].lx) / 3.0;
         double avgY = (touches[0].ly + touches[1].ly + touches[2].ly) / 3.0;
+        double dx = avgX - touch3StartX;
         double dy = avgY - touch3StartY;
-        if (dy < -70.0) {
+        if (std::abs(dx) > std::abs(dy) && std::abs(dx) > 80.0) {
+            touch3Fired = true;
+            switchSpace(dx < 0 ? space + 1 : space - 1, true);
+        } else if (dy < -70.0) {
             touch3Fired = true;
             missionControl(1);
         } else if (dy > 70.0) {

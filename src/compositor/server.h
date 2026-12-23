@@ -653,7 +653,7 @@ struct Server {
     wl_event_source* touchLongTimer = nullptr;
     double touchDownX = 0, touchDownY = 0;
     bool touchLongFired = false;
-    double touch3StartY = 0;
+    double touch3StartX = 0, touch3StartY = 0;
     bool touch3Fired = false;
     void touchDown(int32_t id, double lx, double ly, uint32_t timeMs);
     void touchMotion(int32_t id, double lx, double ly, uint32_t timeMs);

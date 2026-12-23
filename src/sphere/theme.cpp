@@ -428,13 +428,14 @@ void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough
                     : (focused ? Color::rgb(230, 230, 232) : Color::rgb(243, 243, 244));
     const float k = focused ? 0.03f : 0.015f;
     t = Color{t.r + (kAccent.r - t.r) * k, t.g + (kAccent.g - t.g) * k, t.b + (kAccent.b - t.b) * k, 1};
-    if (seeThrough) t.a = gDark ? (focused ? 0.86f : 0.92f) : (focused ? 0.84f : 0.92f);
-    // rounded on the left only: drawn a corner wider than the column, under a clip to it
-    Rect pane{col.x, col.y, col.w + kWinR, col.h};
-    r.pushClip(col);
-    if (seeThrough) r.erase(pane, kWinR);   // through the window body, down to the compositor's blur
-    r.rect(pane, kWinR, t);
-    r.popClip();
+    if (seeThrough) t.a = gDark ? (focused ? 0.78f : 0.86f) : (focused ? 0.76f : 0.86f);
+    // macOS 26 Tahoe floating Liquid Glass sidebar with concentric radius (kWinR - kSideInset = 18px)
+    float rad = kWinR - kSideInset;
+    r.shadow(f.offset(0, 2), rad, 10, Color::black(gDark ? 0.24f : 0.08f));
+    if (seeThrough) r.erase(f, rad);
+    r.rect(f, rad, t);
+    static const float sbRim[4] = {0.36f, 0.12f, 0.06f, 0.08f};
+    r.rimGradient(f.inset(0.5f), rad - 0.5f, 1.f, Color::white(), sbRim, 0.16f, 0.55f, false);
 }
 
 void windowShadow(gfx::Renderer& r, const Rect& f, bool focused, bool around) {

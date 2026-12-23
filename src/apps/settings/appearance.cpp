@@ -221,6 +221,10 @@ Page SystemSettings::appearance() {
         settings().set("desktop.widgets", v ? 1.f : 0.f);
         saveSettings();
     }, tr("Liquid Glass clock, calendar, and battery cards on the desktop")));
+    s.rows.push_back(toggle(tr("Play user interface sound effects"), settings().flag("sound.effects"), [this](bool v) {
+        settings().set("sound.effects", v ? 1.f : 0.f);
+        saveSettings();
+    }, tr("Subtle chimes for charging and notifications")));
     s.rows.push_back(value(tr("Icon theme"), S::gsString(IFACE, "icon-theme", "—")));
     p.groups.push_back(s);
     Group adv;

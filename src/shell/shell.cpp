@@ -658,6 +658,63 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
         float mfr = memTotGb > 0 ? std::clamp(memUsedGb / memTotGb, 0.f, 1.f) : 0.f;
         r.rect({mp.x, mp.y, std::max(4.f, mp.w * mfr), mp.h}, 3, Color::rgb(48, 176, 199));
     }
+    // 5. Now Playing card (MPRIS)
+    if (ccMedia_.have && !ccMedia_.title.empty()) {
+        float c5y = topY + sq + gap + (batPct_ >= 0 ? 88 + gap : 0) + 88 + gap;
+        if (c5y + 80 < h - 86) {
+            Rect c5{x0, c5y, wideW, 80};
+            r.shadow(c5.offset(0, 6), 22, 18, Color::black(0.24f));
+            r.glass(c5, 22, liquidGlass());
+            Rect art{c5.x + 14, c5.y + 14, 52, 52};
+            if (!ccMedia_.art.empty()) {
+                if (gfx::Texture t = r.loadImage(ccMedia_.art, 104, 104, true); t.id) r.image(art, t.id, 12);
+                else { r.rect(art, 12, kAccent.alpha(0.22f)); symbol(art.inset(14), "music.note", accentInk(), 0); }
+            } else {
+                r.rect(art, 12, kAccent.alpha(0.22f));
+                symbol(art.inset(14), "music.note", accentInk(), 0);
+            }
+            float tx = art.right() + 14, tw = c5.right() - tx - 16;
+            ts_.drawIn(r, Semibold, 10.f, {tx, c5.y + 15, tw, 14}, ccMedia_.playing ? "NOW PLAYING" : "PAUSED", accentInk(), 0);
+            ts_.drawIn(r, Semibold, 13.f, {tx, c5.y + 30, tw, 18}, ts_.ellipsize(Semibold, 13.f, ccMedia_.title, tw), ink, 0);
+            if (!ccMedia_.artist.empty())
+                ts_.drawIn(r, Regular, 11.5f, {tx, c5.y + 49, tw, 16}, ts_.ellipsize(Regular, 11.5f, ccMedia_.artist, tw), ink2, 0);
+        }
+    }
+}
+
+void Shell::playSystemSound(const char* kind) {
+    if (!settings_.flag("sound.effects")) return;
+    std::string path = std::string("/tmp/velocity-sfx-") + kind + ".wav";
+    struct stat st{};
+    if (stat(path.c_str(), &st) != 0) {
+        const int sr = 44100;
+        bool chg = !strcmp(kind, "charge");
+        int n = chg ? sr / 5 : sr / 8;
+        std::vector<int16_t> pcm(n);
+        for (int i = 0; i < n; i++) {
+            double t = (double)i / sr;
+            double env = std::min(1.0, t / 0.006) * std::exp(-t * (chg ? 16.0 : 24.0));
+            double sig = chg
+                ? (i < n / 2 ? std::sin(2 * M_PI * 523.25 * t) : std::sin(2 * M_PI * 783.99 * t))
+                : std::sin(2 * M_PI * 659.25 * t);
+            pcm[i] = (int16_t)(sig * env * 12000.0);
+        }
+        if (FILE* f = fopen(path.c_str(), "wb")) {
+            uint32_t dataSz = (uint32_t)(n * 2), riffSz = 36 + dataSz, br = sr * 2;
+            uint16_t pcmFmt = 1, ch = 1, ba = 2, bps = 16;
+            fwrite("RIFF", 1, 4, f); fwrite(&riffSz, 4, 1, f); fwrite("WAVEfmt ", 1, 8, f);
+            uint32_t fmtSz = 16; fwrite(&fmtSz, 4, 1, f); fwrite(&pcmFmt, 2, 1, f); fwrite(&ch, 2, 1, f);
+            uint32_t sru = sr; fwrite(&sru, 4, 1, f); fwrite(&br, 4, 1, f); fwrite(&ba, 2, 1, f); fwrite(&bps, 2, 1, f);
+            fwrite("data", 1, 4, f); fwrite(&dataSz, 4, 1, f); fwrite(pcm.data(), 2, n, f);
+            fclose(f);
+        }
+    }
+    pid_t pid = fork();
+    if (pid == 0) {
+        setsid();
+        execlp("paplay", "paplay", "--volume=32000", path.c_str(), nullptr);
+        _exit(127);
+    }
 }
 
 void Shell::renderPart(Part p) {
