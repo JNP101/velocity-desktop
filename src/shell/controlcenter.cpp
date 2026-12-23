@@ -628,7 +628,7 @@ void Shell::ccToggle(const std::string& what) {
         ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
         std::string dir = n > 0 ? std::string(exe, n) : std::string();
         dir = dir.substr(0, dir.rfind('/'));
-        spawnDetached({"sh", "-c", "sleep 0.4; exec \"$0\"", dir + "/velocity-screenshot"});
+        spawnDetached({"sh", "-c", "sleep 0.35; ctl=\"${XDG_RUNTIME_DIR}/velocity-compositor-${WAYLAND_DISPLAY}.ctl\"; if [ -p \"$ctl\" ]; then printf 'screenshot screen\\n' > \"$ctl\"; else exec \"$0\"; fi", dir + "/velocity-screenshot"});
         redrawAll();
         return;
     } else if (what == "lineup") {

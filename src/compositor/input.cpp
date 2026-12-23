@@ -419,6 +419,18 @@ static void setBacklight(const std::string& name, int val) {
     }
 }
 
+static bool isMediaRepeat(xkb_keysym_t sym) {
+    return sym == XKB_KEY_XF86AudioRaiseVolume || sym == XKB_KEY_XF86AudioLowerVolume ||
+           sym == XKB_KEY_XF86MonBrightnessUp || sym == XKB_KEY_XF86MonBrightnessDown;
+}
+
+void Server::stopKeyRepeat() {
+    if (keyRepeatTimer) wl_event_source_timer_update(keyRepeatTimer, 0);
+    repeatKeycode = 0;
+    repeatAction.clear();
+    repeatArg.clear();
+}
+
 void Server::setIdlePrefs(const char* args) {
     int s = 0, sl = 0, lk = 0;
     if (args && sscanf(args, "%d %d %d", &s, &sl, &lk) >= 2) {
@@ -657,6 +669,13 @@ void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
             break;
         }
     bool first = touches.empty();
+    if (first && !locked && shot) {
+        wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
+        shotButton(true);
+        p.emulated = true;
+        touches.push_back(p);
+        return;
+    }
     if (first && !locked && tileMenuOpen()) {
         wlr_cursor_warp_closest(cursor, nullptr, lx, ly);
         tileMenuButton(true);
@@ -973,6 +992,11 @@ bool Server::runBinding(uint32_t mods, xkb_keysym_t sym, bool release, bool over
         if (overAll && b.action != "screenshot" && b.action != "record" &&
             !(b.sym >= 0x1008FF00 && b.sym <= 0x1008FFFF)) continue;
         runAction(b.action, b.arg);
+        if (!release && isMediaRepeat(b.sym) && keyRepeatTimer) {
+            repeatAction = b.action;
+            repeatArg = b.arg;
+            wl_event_source_timer_update(keyRepeatTimer, 300);
+        }
         return true;
     }
     return false;
@@ -1036,6 +1060,16 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         s->superAlone = superKey && mods == 0;
         if (!superKey) s->superAlone = false;
         // picking what to screenshot: the keys are its own
+        for (int i = 0; i < n; i++) {
+            if (syms[i] == XKB_KEY_XF86AudioRaiseVolume) s->volUpHeld = true;
+            if (syms[i] == XKB_KEY_XF86AudioLowerVolume) s->volDownHeld = true;
+        }
+        if (s->volUpHeld && s->volDownHeld) {
+            s->stopKeyRepeat();
+            s->screenshot("screen");
+            return;
+        }
+        s->stopKeyRepeat();
         if (s->shot && n > 0 && s->shotKey(mods, syms[0], true)) return;
         // screenshots, recordings and the media keys work over Mission Control, the switcher and Super+P
         // too (they took every key, so Super-Shift-3 / 4 / 5 did nothing there)
@@ -1052,7 +1086,13 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         for (int i = 0; i < n && !handled; i++) handled = s->runBinding(mods, syms[i], false);
         for (int i = 0; i < nr && !handled; i++) handled = s->runBinding(mods, raw[i], false);
         for (int i = 0; i < nb && !handled; i++) handled = s->runBinding(mods, base[i], false);
+        if (handled && !s->repeatAction.empty()) s->repeatKeycode = ev->keycode;
     } else {
+        for (int i = 0; i < n; i++) {
+            if (syms[i] == XKB_KEY_XF86AudioRaiseVolume) s->volUpHeld = false;
+            if (syms[i] == XKB_KEY_XF86AudioLowerVolume) s->volDownHeld = false;
+        }
+        if (ev->keycode == s->repeatKeycode) s->stopKeyRepeat();
         if (s->chooser && n > 0) s->chooserKey(mods, syms[0], false);   // Super up: a choice made by repeating P
         if (s->ov && n > 0) s->overviewKey(mods, syms[0], false);   // Alt up: the switcher picks
         for (int i = 0; i < n; i++)
@@ -1245,6 +1285,14 @@ void Server::setupInput() {
 
     // virtual input (wtype, wlrctl, tests: tools/headless): keyboards bring their own keymap
     lastActivity = sphere::motion::now();
+    keyRepeatTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
+        auto* s = static_cast<Server*>(d);
+        if (!s->repeatAction.empty()) {
+            s->runAction(s->repeatAction, s->repeatArg);
+            wl_event_source_timer_update(s->keyRepeatTimer, 75);
+        }
+        return 0;
+    }, this);
     idleTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
         static_cast<Server*>(d)->checkIdle();
         return 0;

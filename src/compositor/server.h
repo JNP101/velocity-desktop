@@ -661,6 +661,12 @@ struct Server {
     void checkIdle();
     void startBlankFade(bool blank, bool thenSleep = false);
     void tickIdleFade();
+    // Media key hold-to-repeat & VolUp+VolDown tablet screenshot chord
+    wl_event_source* keyRepeatTimer = nullptr;
+    uint32_t repeatKeycode = 0;
+    std::string repeatAction, repeatArg;
+    bool volUpHeld = false, volDownHeld = false;
+    void stopKeyRepeat();
     // Green Button Tile Popover
     void openTileMenu(View* v, int bx, int by);
     void closeTileMenu();
