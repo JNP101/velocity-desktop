@@ -146,29 +146,59 @@ static const ShadowImage& shadowImage(float scale, bool active) {
 // full: a full-screen window's: no minimising (yellow off), the green one leaves full screen.
 static void drawLights(cairo_t* cr, bool on, int hover, int pressed, double x0, double cy, bool dark,
                        bool full = false) {
-    const uint32_t colors[3] = {0xff5f57, 0xfebc2e, 0x28c840};
+    static const uint32_t topC[3] = {0xfc6f65, 0xfbba29, 0x61cf29};
+    static const uint32_t botC[3] = {0xf38b83, 0xfed343, 0x98da77};
+    static const uint32_t ringC[3] = {0xc41614, 0xc47a10, 0x166e12};
+    auto ch = [](uint32_t c, int sh) { return ((c >> sh) & 255) / 255.0; };
     double r = kLightD / 2;
     bool glyphs = hover >= 0 || pressed >= 0;
     for (int i = 0; i < 3; i++) {
         double cx = x0 + i * kLightPitch;
         bool off = full && i == 1;
-        cairo_new_path(cr);
-        cairo_arc(cr, cx, cy, r - 0.25, 0, 2 * M_PI);
         if ((on || glyphs) && !off) {
-            rgb(cr, colors[i]);
+            // Soft luminous bottom glow matching shaders/light_fs.glsl
+            cairo_pattern_t* gl = cairo_pattern_create_radial(cx, cy + 1.2, r * 0.45, cx, cy + 1.2, r + 2.4);
+            double gr = ch(botC[i], 16) * 0.55 + 0.45;
+            double gg = ch(botC[i], 8) * 0.55 + 0.45;
+            double gb = ch(botC[i], 0) * 0.55 + 0.45;
+            cairo_pattern_add_color_stop_rgba(gl, 0.0, gr, gg, gb, 0.34);
+            cairo_pattern_add_color_stop_rgba(gl, 1.0, gr, gg, gb, 0.0);
+            cairo_new_path(cr);
+            cairo_arc(cr, cx, cy + 1.2, r + 2.4, 0, 2 * M_PI);
+            cairo_set_source(cr, gl);
+            cairo_fill(cr);
+            cairo_pattern_destroy(gl);
+
+            cairo_new_path(cr);
+            cairo_arc(cr, cx, cy, r - 0.25, 0, 2 * M_PI);
+            cairo_pattern_t* pat = cairo_pattern_create_linear(cx, cy - r, cx, cy + r);
+            cairo_pattern_add_color_stop_rgba(pat, 0.22, ch(topC[i], 16), ch(topC[i], 8), ch(topC[i], 0), 1.0);
+            cairo_pattern_add_color_stop_rgba(pat, 0.80, ch(botC[i], 16), ch(botC[i], 8), ch(botC[i], 0), 1.0);
+            cairo_set_source(cr, pat);
             cairo_fill_preserve(cr);
+            cairo_pattern_destroy(pat);
             if (pressed == i) {
-                cairo_set_source_rgba(cr, 0, 0, 0, 0.25);
+                cairo_set_source_rgba(cr, 0, 0, 0, 0.22);
                 cairo_fill_preserve(cr);
             }
-            cairo_set_source_rgba(cr, 0, 0, 0, 0.14);
+            rgb(cr, ringC[i], 0.55);
+            cairo_set_line_width(cr, 0.75);
+            cairo_stroke(cr);
         } else {
-            rgb(cr, dark ? 0x4a4a4d : 0xd0d0d2);
+            cairo_new_path(cr);
+            cairo_arc(cr, cx, cy, r - 0.25, 0, 2 * M_PI);
+            uint32_t tc = dark ? 0x545353 : 0xe9eaeb;
+            uint32_t bc = dark ? 0x4a4949 : 0xecedef;
+            cairo_pattern_t* pat = cairo_pattern_create_linear(cx, cy - r, cx, cy + r);
+            cairo_pattern_add_color_stop_rgba(pat, 0.0, ch(tc, 16), ch(tc, 8), ch(tc, 0), 1.0);
+            cairo_pattern_add_color_stop_rgba(pat, 1.0, ch(bc, 16), ch(bc, 8), ch(bc, 0), 1.0);
+            cairo_set_source(cr, pat);
             cairo_fill_preserve(cr);
-            cairo_set_source_rgba(cr, 0, 0, 0, dark ? 0.2 : 0.08);
+            cairo_pattern_destroy(pat);
+            rgb(cr, dark ? 0xb4b4b4 : 0xa7a7ab, dark ? 0.45 : 0.50);
+            cairo_set_line_width(cr, 0.6);
+            cairo_stroke(cr);
         }
-        cairo_set_line_width(cr, 0.5);
-        cairo_stroke(cr);
         if (!glyphs || off) continue;
         cairo_set_source_rgba(cr, 0, 0, 0, 0.6);
         cairo_set_line_width(cr, 1.25);
