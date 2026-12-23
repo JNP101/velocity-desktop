@@ -324,6 +324,7 @@ private:
     std::string hover_, pressHit_, lastClickId_;
     float lastClickTime_ = -10;
     float mx_ = -1, my_ = -1;
+    bool zoomHover_ = false;   // the pointer is on the green light (velocity-compositor was told)
     bool buttonDown_ = false, animating_ = false, seeThrough_ = false;
     bool clickShift_ = false, clickCmd_ = false;
     struct Shown { bool open = false, started = false; motion::Tween tw; };

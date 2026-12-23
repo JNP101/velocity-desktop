@@ -625,6 +625,20 @@ void Shell::openStatusMenu(const std::string& h) {
         info(whole ? trf("%1 is sharing your screen", app) : trf("%1 is sharing “%2”", app, tr(sharing_.what)));
         sep();
         add(tr("Stop Sharing"), [this] { stopSharing(); });
+    } else if (h == "status:mic" || h == "status:camera") {
+        bool cam = h == "status:camera";
+        const auto& users = cam ? privacy_.camera() : privacy_.mic();
+        if (users.empty()) return;
+        header(cam ? tr("Camera") : tr("Microphone"));
+        // each app, and the device it uses on the right
+        for (const auto& u : users) {
+            std::string label = u.app;
+            if (alt && u.pid > 0) label += "  (" + std::to_string(u.pid) + ")";
+            add(label, nullptr, false, u.device);
+        }
+        sep();
+        const char* link = cam ? "settings://privacy/camera" : "settings://privacy/microphone";
+        add(tr("Privacy & Security Settings…"), [this, link] { startApp("settings", link); });
     } else if (h == "status:input") {
         header(tr("Input Sources"));
         for (int i = 0; i < (int)inputLayouts_.size(); i++) {

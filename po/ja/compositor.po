@@ -44,3 +44,55 @@ msgstr "録画"
 
 msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
 msgstr "画面収録 %Y-%m-%d %H.%M.%S"
+#: src/compositor/winmenu.cpp:55
+msgid "Top"
+msgstr "上"
+
+#: src/compositor/winmenu.cpp:56
+msgid "Bottom"
+msgstr "下"
+
+#: src/compositor/winmenu.cpp:57
+msgid "Top Left"
+msgstr "左上"
+
+#: src/compositor/winmenu.cpp:58
+msgid "Top Right"
+msgstr "右上"
+
+#: src/compositor/winmenu.cpp:59
+msgid "Bottom Left"
+msgstr "左下"
+
+#: src/compositor/winmenu.cpp:60
+msgid "Bottom Right"
+msgstr "右下"
+
+#: src/compositor/winmenu.cpp:61
+msgid "Fill"
+msgstr "フィル"
+
+#: src/compositor/winmenu.cpp:63
+msgid "Left & Right"
+msgstr "左右"
+
+#: src/compositor/winmenu.cpp:64
+msgid "Top & Bottom"
+msgstr "上下"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Move & Resize"
+msgstr "移動とサイズ変更"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Fill & Arrange"
+msgstr "フィルと配置"
+
+#: src/compositor/winmenu.cpp:338
+msgid "Move to %1"
+msgstr "%1 に移動"
+
+#: src/compositor/winmenu.cpp:339
+msgid "Return to Previous Size"
+msgstr "以前のサイズに戻す"
+

@@ -125,6 +125,7 @@ void Server::processMotion(uint32_t timeMs) {
         return;
     }
     if (chooserMotion()) return;
+    if (zoomMenuMotion()) return;
     if (dragIcon)
         wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
     if (mode == CursorMode::Move && grabView) {
@@ -163,7 +164,13 @@ void Server::processMotion(uint32_t timeMs) {
     // the traffic lights light up while the pointer is over them
     for (View* v : views) {
         int want = -1;
-        if (hit == &v->deco) want = v->deco.buttonAt(cursor->x - v->x, cursor->y - v->y) >= 0 ? 3 : -1;
+        if (hit == &v->deco) {
+            int b = v->deco.buttonAt(cursor->x - v->x, cursor->y - v->y);
+            want = b >= 0 ? 3 : -1;
+            double lx, ly;   // resting on the green one: where the window goes (a popover, in a moment)
+            if (b == 2 && mode == CursorMode::Passthrough && v->deco.lightCentre(2, &lx, &ly))
+                zoomHover(v, v->x + lx, v->y + ly);
+        }
         if (mode == CursorMode::DecoButton && grabView == v) want = 3;
         if (v->deco.hover != want) {
             v->deco.hover = want;
@@ -222,6 +229,7 @@ void Server::beginMove(View* v) {
 void Server::beginResize(View* v, uint32_t edges) {
     if (!v || v->fullscreen || !edges) return;
     if (v->maximized) v->setMaximized(false);
+    v->tilePlaced = false;   // a size of its own now: nothing to return to
     mode = CursorMode::Resize;
     grabView = v;
     grabX = cursor->x;
@@ -259,6 +267,7 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
     }
     if (s->shotButton(press)) return;
     if (s->chooserButton(press)) return;
+    if (s->zoomMenuButton(press)) return;
     if (s->mode == CursorMode::Passthrough && s->overviewButton(press)) return;
     if (s->mode == CursorMode::Passthrough && s->fullBarButton(press)) return;
     if (s->mode == CursorMode::Passthrough && s->lineupButton(press)) return;
@@ -607,6 +616,7 @@ void Server::runAction(const std::string& a, const std::string& arg) {
     else if (a == "record") recordLine(arg.c_str());
     else if (a == "next-window") cycle(false);
     else if (a == "prev-window") cycle(true);
+    else if (a.rfind("place-", 0) == 0 && v) placeView(v, a.substr(6));   // place-left, place-top-right...
     else if ((a == "snap-left" || a == "snap-right") && v) {
         Output* o = v->lastOutput ? v->lastOutput : primaryOutput();
         if (!o) return;
@@ -723,6 +733,7 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         }
         // the screen-mode chooser (Super+P) too
         if (s->chooser && n > 0 && s->chooserKey(mods, nr > 0 ? raw[0] : syms[0], true)) return;
+        if (n > 0 && s->zoomMenuKey(syms[0])) return;   // Escape closes the green light's popover
         // Mission Control / the switcher take the keys while they are up
         if (s->ov && (n > 0 || nr > 0) && s->overviewKey(mods, n > 0 ? syms[0] : raw[0], true)) return;
         for (int i = 0; i < n && !handled; i++) handled = s->runBinding(mods, syms[i], false);
@@ -1074,6 +1085,10 @@ void Server::setupControl(const char* socket) {
             else if (!strcmp(line, "screenshot")) s->screenshot("");   // the shell: Spotlight, menus
             else if (!strncmp(line, "screenshot ", 11)) s->screenshot(line + 11);
             else if (!strncmp(line, "record", 6)) s->recordLine(line + 6);   // the shell's stop button, tests
+            else if (!strncmp(line, "zoom-hover ", 11)) s->zoomMenuLine(line + 11);   // an app's green light
+            else if (!strncmp(line, "place ", 6)) {   // the window in front: "place left", "place top-right"...
+                if (s->focused && s->focused->mapped) s->placeView(s->focused, line + 6);
+            }
         }
         return 0;
     }, this);

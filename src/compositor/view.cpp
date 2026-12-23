@@ -18,7 +18,31 @@ std::string View::title() const {
 }
 std::string View::appId() const {
     const char* t = xdg ? xdg->app_id : xw ? xw->class_ : nullptr;
-    return t ? t : "";
+    if (t && *t) return t;
+    // a window that names no app id (some toolkits leave it unset until asked): its program's name,
+    // so the Dock, the menu bar (which matches an app's menus to its processes) and rules still find it
+    return procName();
+}
+std::string View::procName() const {
+    if (procNameRead_) return procName_;
+    wlr_surface* sf = surface();
+    if (!sf) return "";
+    procNameRead_ = true;
+    pid_t pid = 0;
+    if (xw) pid = xw->pid;
+    else {
+        uid_t uid;
+        gid_t gid;
+        wl_client_get_credentials(wl_resource_get_client(sf->resource), &pid, &uid, &gid);
+    }
+    if (pid <= 0) return "";
+    if (FILE* f = fopen(("/proc/" + std::to_string(pid) + "/comm").c_str(), "r")) {
+        char buf[64] = {};
+        if (fgets(buf, sizeof buf, f)) procName_ = buf;
+        fclose(f);
+    }
+    while (!procName_.empty() && (procName_.back() == '\n' || procName_.back() == ' ')) procName_.pop_back();
+    return procName_;
 }
 int View::titleH() const { return ssd && !fullscreen ? kTitleH : 0; }
 wlr_box View::geo() const {
@@ -264,6 +288,7 @@ void View::onUnmap() {
     s->spacesForget(this);
     s->shotForget(this);
     s->fullBarForget(this);
+    s->zoomMenuForget(this);
     s->animClose(this);   // a snapshot before the tree goes
     s->captureUnmapped(this);
     s->lineupForget(this);

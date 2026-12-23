@@ -132,7 +132,7 @@ function(sphere_program name)
   target_link_libraries(${name} PRIVATE sphere)
   target_compile_options(${name} PRIVATE ${VELOCITY_WARNINGS})
 endfunction()
-sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/screens.cpp src/shell/menubar.cpp src/shell/dock.cpp src/shell/controlcenter.cpp src/shell/notifications.cpp src/shell/ipc.cpp src/shell/input.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp src/shell/lock.cpp)
+sphere_program(velocity-shell src/shell/main.cpp src/shell/shell.cpp src/shell/screens.cpp src/shell/menubar.cpp src/shell/dock.cpp src/shell/controlcenter.cpp src/shell/notifications.cpp src/shell/ipc.cpp src/shell/input.cpp src/shell/launchpad.cpp src/shell/spotlight.cpp src/shell/topbar.cpp src/shell/missioncontrol.cpp src/shell/notifyd.cpp src/shell/filemanager.cpp src/shell/appmenus.cpp src/shell/auth.cpp src/shell/screenshare.cpp src/shell/tray.cpp src/shell/access.cpp src/shell/dockpop.cpp src/shell/media.cpp src/shell/forcequit.cpp src/shell/cliphist.cpp src/shell/clipboard.cpp src/shell/lock.cpp src/shell/privacy.cpp)
 sphere_program(velocity-files src/apps/files/main.cpp src/apps/files/commands.cpp src/apps/files/input.cpp src/apps/files/dragdrop.cpp
                src/apps/files/draw.cpp src/apps/files/servers.cpp src/apps/files/ops.cpp src/apps/files/undo.cpp src/apps/files/state.cpp src/apps/files/common.cpp
                src/apps/files/quicklook.cpp src/apps/files/info.cpp src/apps/files/portal.cpp src/apps/files/network.cpp
@@ -162,6 +162,11 @@ sphere_program(velocity-media src/apps/media/main.cpp src/apps/files/media.cpp) 
 target_link_libraries(velocity-media PRIVATE PkgConfig::PULSE_SIMPLE)
 sphere_program(velocity-notepad src/apps/notepad/main.cpp src/apps/notepad/textfile.cpp)   # Notepad (text files)
 sphere_program(velocity-logs src/apps/logs/main.cpp)   # Logs (the system journal)
+sphere_program(velocity-mediadevices src/apps/mediadevices/main.cpp src/apps/mediadevices/devices.cpp
+               src/apps/mediadevices/hw.cpp src/apps/mediadevices/audio.cpp src/apps/mediadevices/midi.cpp
+               src/apps/mediadevices/video.cpp src/apps/mediadevices/pulse.cpp src/apps/mediadevices/vaudio.cpp
+               src/apps/camera/capture.cpp)   # Media Device Manager
+target_link_libraries(velocity-mediadevices PRIVATE PkgConfig::PULSE_SIMPLE)   # its Test sound
 sphere_program(velocity-recovery src/apps/recovery/main.cpp src/apps/installer/common.cpp)   # Velocity OS Recovery (os/debian/recovery)
 sphere_program(velocity-nearby src/apps/nearby/main.cpp)   # Nearby: files to computers close by, and its service
 sphere_program(velocity-diskutil src/apps/diskutil/main.cpp src/apps/diskutil/build.cpp src/apps/diskutil/partitions.cpp src/apps/diskutil/actions.cpp src/apps/diskutil/disks.cpp src/apps/diskutil/fake.cpp)
@@ -230,7 +235,7 @@ if(WLROOTS_FOUND)
     DEPENDS ${KAM_XML} VERBATIM)
   list(APPEND SPROTO_HDRS ${SPROTO_DIR}/kde-appmenu-protocol.h ${SPROTO_DIR}/kde-appmenu-protocol.c)
   add_executable(velocity-compositor src/compositor/main.cpp src/compositor/output.cpp src/compositor/view.cpp
-                 src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp src/compositor/tiling.cpp
+                 src/compositor/input.cpp src/compositor/deco.cpp src/compositor/blur.cpp src/compositor/anim.cpp src/compositor/appmenu.cpp src/compositor/overview.cpp src/compositor/screenshot.cpp src/compositor/gesture.cpp src/compositor/capture.cpp src/compositor/spaces.cpp src/compositor/screenmode.cpp src/compositor/lineup.cpp src/compositor/tiling.cpp src/compositor/winmenu.cpp
                  src/compositor/record.cpp src/compositor/lock.cpp src/compositor/security.cpp src/sphere/i18n.cpp ${CATALOG_HDR} ${SPROTO_HDRS})
   target_include_directories(velocity-compositor PRIVATE ${SPROTO_DIR} ${CMAKE_SOURCE_DIR}/src ${CMAKE_BINARY_DIR}/generated)
   target_link_libraries(velocity-compositor PRIVATE PkgConfig::WLROOTS m)
@@ -262,7 +267,7 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 endif()
 install(TARGETS velocity-shell velocity-files velocity-terminal velocity-settings velocity-activity velocity-preview velocity-calculator
                 velocity-camera velocity-forcequit velocity-about velocity-systeminfo velocity-hosts velocity-packages velocity-displays velocity-screenshot velocity-diskutil
-                velocity-openwith velocity-fonts velocity-media velocity-notepad velocity-logs velocity-recovery
+                velocity-openwith velocity-fonts velocity-media velocity-notepad velocity-logs velocity-mediadevices velocity-recovery
                 velocity-installer velocity-setup velocity-greeter velocity-nearby RUNTIME DESTINATION bin)
 install(PROGRAMS session/velocityos-session session/velocityos-shell-start session/velocityos-shell-loop
                  session/velocityos-recovery-session session/velocityos-recovery-start

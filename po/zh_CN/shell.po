@@ -684,3 +684,7 @@ msgstr "状况"
 
 msgid "Show Recovery Options"
 msgstr "显示恢复选项"
+#: src/shell/topbar.cpp:641
+msgid "Privacy & Security Settings…"
+msgstr "隐私与安全性设置…"
+

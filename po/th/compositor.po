@@ -44,3 +44,55 @@ msgstr "อัด"
 
 msgid "Screen Recording %Y-%m-%d at %H.%M.%S"
 msgstr "การอัดหน้าจอ %Y-%m-%d เวลา %H.%M.%S"
+#: src/compositor/winmenu.cpp:55
+msgid "Top"
+msgstr "บน"
+
+#: src/compositor/winmenu.cpp:56
+msgid "Bottom"
+msgstr "ล่าง"
+
+#: src/compositor/winmenu.cpp:57
+msgid "Top Left"
+msgstr "บนซ้าย"
+
+#: src/compositor/winmenu.cpp:58
+msgid "Top Right"
+msgstr "บนขวา"
+
+#: src/compositor/winmenu.cpp:59
+msgid "Bottom Left"
+msgstr "ล่างซ้าย"
+
+#: src/compositor/winmenu.cpp:60
+msgid "Bottom Right"
+msgstr "ล่างขวา"
+
+#: src/compositor/winmenu.cpp:61
+msgid "Fill"
+msgstr "เต็มพื้นที่"
+
+#: src/compositor/winmenu.cpp:63
+msgid "Left & Right"
+msgstr "ซ้ายและขวา"
+
+#: src/compositor/winmenu.cpp:64
+msgid "Top & Bottom"
+msgstr "บนและล่าง"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Move & Resize"
+msgstr "ย้ายและปรับขนาด"
+
+#: src/compositor/winmenu.cpp:227
+msgid "Fill & Arrange"
+msgstr "เติมและจัดเรียง"
+
+#: src/compositor/winmenu.cpp:338
+msgid "Move to %1"
+msgstr "ย้ายไปที่ %1"
+
+#: src/compositor/winmenu.cpp:339
+msgid "Return to Previous Size"
+msgstr "กลับเป็นขนาดก่อนหน้า"
+

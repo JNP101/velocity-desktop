@@ -510,6 +510,22 @@ void Shell::drawMenuBar() {
         b.add(ic);
         root.add(b);
     }
+    // the camera (green) and the microphone (orange) while an app uses them, as a capsule with its symbol
+    auto inUse = [&](const char* id, const char* sym, Color c, float sw, float sh) {
+        ui::Node& b = L.box().row().h(kMenuBarH).pad(4, 0).center().hit(id);
+        bool open = dockMenuFor_ == id;
+        b.onPaint([this, open, openBg, pill](const Rect& f) { if (open) R().rect(pill(f), 6, openBg); });
+        ui::Node& cap = L.box().size(26, 17);
+        std::string s = sym;
+        cap.onPaint([this, s, c, sw, sh](const Rect& f) {
+            R().rect(f, 8.5f, c);
+            symbol({f.cx() - sw / 2, f.cy() - sh / 2, sw, sh}, s, Color::white(), 0);
+        });
+        b.add(cap);
+        root.add(b);
+    };
+    if (!privacy_.camera().empty()) inUse("status:camera", "video", Color::rgb(52, 199, 89), 13, 9);
+    if (!privacy_.mic().empty()) inUse("status:mic", "microphone.fill", Color::rgb(255, 149, 0), 8, 11);
     // screen sharing: a purple capsule while a screen is recorded
     if (sharing_.active) {
         ui::Node& b = L.box().row().h(kMenuBarH).pad(6, 0).center().hit("status:share");
