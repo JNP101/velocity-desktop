@@ -55,6 +55,7 @@ uint64_t Shell::notify(const std::string& title, const std::string& body, int ic
     noteFile_ = file;
     noteClipPic_ = false;
     noteTime_ = now();
+    playSystemSound("notify");
     noteExpanded_ = noteClosing_ = false;
     noteExpTw_.snap(0);
     redrawAll();

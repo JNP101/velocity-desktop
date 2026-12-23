@@ -315,6 +315,12 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
         if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) s->focusLayer(l);
     }
     if (s->tileMenuOpen()) { s->tileMenuButton(ev->state == WL_POINTER_BUTTON_STATE_PRESSED); return; }
+    if (ev->button == 0x111 && ev->state == WL_POINTER_BUTTON_STATE_PRESSED && hit && hit->kind == Kind::Deco && view) {
+        if (view->deco.buttonAt(s->cursor->x - view->x, s->cursor->y - view->y) == 2) {
+            s->openTileMenu(view, (int)s->cursor->x - 20, (int)s->cursor->y + 14);
+            return;
+        }
+    }
     if (ev->state == WL_POINTER_BUTTON_STATE_PRESSED)
         s->hintModifiers(hit && hit->kind == Kind::Layer && surf ? wl_resource_get_client(surf->resource) : nullptr);
 

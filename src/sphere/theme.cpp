@@ -423,7 +423,6 @@ void toggleSwitch(gfx::Renderer& r, const Rect& f, bool on) {
 // background. With compositor blur (`seeThrough`) it is nearly opaque: the blurred desktop only
 // shows through faintly; without, the same grey, solid.
 void sidebarPanel(gfx::Renderer& r, const Rect& f, bool focused, bool seeThrough) {
-    Rect col = f.inset(-kSideInset);
     Color t = gDark ? (focused ? Color::rgb(22, 22, 24) : Color::rgb(20, 20, 22))
                     : (focused ? Color::rgb(230, 230, 232) : Color::rgb(243, 243, 244));
     const float k = focused ? 0.03f : 0.015f;

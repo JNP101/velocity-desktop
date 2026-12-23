@@ -371,6 +371,9 @@ void Deco::destroy() {
     // the nodes go with the view's tree
     tree = nullptr;
     bar = nullptr;
+    cornerTree = nullptr;
+    corner[0] = corner[1] = nullptr;
+    cornerSig = 0;
 }
 
 int Deco::buttonAt(double lx, double ly) const {
