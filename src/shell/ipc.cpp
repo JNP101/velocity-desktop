@@ -278,6 +278,19 @@ void Shell::sendGlassBlur() {
     compositorCtl(l);
 }
 
+void Shell::sendIdlePrefs() {
+    int screenSec = std::max(0, sys::gsInt("org.gnome.desktop.session", "idle-delay", 300));
+    bool lockOn = sys::gsBool("org.gnome.desktop.screensaver", "lock-enabled", false);
+    bool onAC = sys::power().onAC || batChg_;
+    const char* P = "org.gnome.settings-daemon.plugins.power";
+    std::string stype = sys::gsString(P, onAC ? "sleep-inactive-ac-type" : "sleep-inactive-battery-type", onAC ? "nothing" : "suspend");
+    int sleepSec = (stype == "suspend") ? std::max(0, sys::gsInt(P, onAC ? "sleep-inactive-ac-timeout" : "sleep-inactive-battery-timeout", 900)) : 0;
+    std::string cmd = "idle " + std::to_string(screenSec) + " " + std::to_string(sleepSec) + " " + (lockOn ? "1" : "0");
+    if (cmd == lastIdleCmd_) return;
+    lastIdleCmd_ = cmd;
+    compositorCtl(cmd);
+}
+
 void Shell::sendHotCorners() {
     auto hc = [&](const char* k) { std::string v = settings_.str(k); return v.empty() ? std::string("none") : v; };
     compositorCtl("hot-corners " + hc("hc.tl") + " " + hc("hc.tr") + " " + hc("hc.bl") + " " + hc("hc.br"));
@@ -381,6 +394,7 @@ void Shell::settingsChanged(Client* from) {
         sendGlassBlur();
         sendNightShift();
         sendHotCorners();
+        sendIdlePrefs();
     }
     for (auto& c : clients_)
         if (&c != from) c.conn->send({"settings"});

@@ -383,6 +383,8 @@ private:
     void sendGlassBlur();
     void sendNightShift();
     void sendHotCorners();
+    void sendIdlePrefs();
+    std::string lastIdleCmd_;
     int lastNightTemp_ = -1;
 
     // top bar (topbar.cpp)

@@ -643,6 +643,16 @@ struct Server {
     void setHotCorners(const char* args);
     void checkHotCorners(double lx, double ly);
     void fireHotCorner(int corner);
+    // Native idle screen-off, auto-lock, and auto-sleep
+    int idleScreenSec = 0, idleSleepSec = 0;
+    bool idleLock = false, screenBlanked = false, sleepFired = false;
+    double lastActivity = 0;
+    int savedBacklight = -1;
+    wl_event_source* idleTimer = nullptr;
+    wlr_scene_rect* blankCurtain = nullptr;
+    void setIdlePrefs(const char* args);
+    void noteActivity();
+    void checkIdle();
     // Green Button Tile Popover
     void openTileMenu(View* v, int bx, int by);
     void closeTileMenu();

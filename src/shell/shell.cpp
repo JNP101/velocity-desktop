@@ -181,6 +181,7 @@ int Shell::run(int argc, char** argv) {
         sendGlassBlur();
         sendNightShift();
         sendHotCorners();
+        sendIdlePrefs();
         sendAppearance();
     }
     if (!getenv("VELOCITY_NO_DISKS")) startDiskWatch();   // plugged-in disks ask before they open

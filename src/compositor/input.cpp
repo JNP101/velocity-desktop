@@ -9,6 +9,9 @@
 //                                      space-next, space-prev, space N (1-based), space-move-next,
 //                                      space-move-prev, space-new (desktops: spaces.cpp)
 #include "server.h"
+#include "../sphere/motion.h"
+#include <filesystem>
+#include <fstream>
 #include <filesystem>
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -120,6 +123,7 @@ void Server::cursorImageSet(const char* shape, wlr_surface* surf, int32_t hx, in
 // ================================================================== pointer
 void Server::processMotion(uint32_t timeMs) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
     if (mirrorOn) mirrorCursors();
     if (locked) {   // only the lock screen is there
         lockMotion(timeMs);
@@ -250,6 +254,7 @@ static void endGrab(Server* s) {
 
 static void onButton(Server* s, wlr_pointer_button_event* ev) {
     wlr_idle_notifier_v1_notify_activity(s->idle, s->seat);
+    s->noteActivity();
     s->superAlone = false;
     bool press = ev->state == WL_POINTER_BUTTON_STATE_PRESSED;
     if (s->locked) {   // the lock screen's, or nobody's
@@ -381,6 +386,97 @@ static void emulateButton(Server* s, bool press, uint32_t t, uint32_t btn = 0x11
 }
 
 
+
+static std::string findBacklightName() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    for (auto& e : fs::directory_iterator("/sys/class/backlight", ec)) {
+        return e.path().filename().string();
+    }
+    return "";
+}
+
+static int readBacklight(const std::string& name) {
+    if (name.empty()) return -1;
+    std::ifstream f("/sys/class/backlight/" + name + "/brightness");
+    int v = -1;
+    if (f) f >> v;
+    return v;
+}
+
+static void setBacklight(const std::string& name, int val) {
+    if (name.empty() || val < 0) return;
+    std::string vs = std::to_string(val);
+    pid_t pid = fork();
+    if (pid == 0) {
+        setsid();
+        execlp("gdbus", "gdbus", "call", "--system",
+               "-d", "org.freedesktop.login1",
+               "-o", "/org/freedesktop/login1/session/auto",
+               "-m", "org.freedesktop.login1.Session.SetBrightness",
+               "backlight", name.c_str(), vs.c_str(), nullptr);
+        _exit(127);
+    }
+}
+
+void Server::setIdlePrefs(const char* args) {
+    int s = 0, sl = 0, lk = 0;
+    if (args && sscanf(args, "%d %d %d", &s, &sl, &lk) >= 2) {
+        idleScreenSec = std::max(0, s);
+        idleSleepSec = std::max(0, sl);
+        idleLock = lk != 0;
+    }
+}
+
+void Server::noteActivity() {
+    lastActivity = sphere::motion::now();
+    sleepFired = false;
+    if (screenBlanked) {
+        screenBlanked = false;
+        if (blankCurtain) {
+            wlr_scene_node_destroy(&blankCurtain->node);
+            blankCurtain = nullptr;
+        }
+        if (savedBacklight > 0) {
+            setBacklight(findBacklightName(), savedBacklight);
+            savedBacklight = -1;
+        }
+    }
+}
+
+void Server::checkIdle() {
+    if (idleTimer) wl_event_source_timer_update(idleTimer, 1000);
+    if (inhibitors > 0) {
+        lastActivity = sphere::motion::now();
+        return;
+    }
+    double idleFor = sphere::motion::now() - lastActivity;
+    if (idleScreenSec > 0 && !screenBlanked && idleFor >= idleScreenSec) {
+        screenBlanked = true;
+        std::string bl = findBacklightName();
+        savedBacklight = readBacklight(bl);
+        if (savedBacklight > 0) setBacklight(bl, 0);
+        if (!blankCurtain) {
+            const float blk[4] = {0, 0, 0, 1};
+            blankCurtain = wlr_scene_rect_create(lOverlay, 40000, 40000, blk);
+            wlr_scene_node_set_position(&blankCurtain->node, -10000, -10000);
+        }
+        if (idleLock && !locked) {
+            pid_t pid = fork();
+            if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+        }
+    }
+    if (idleSleepSec > 0 && !sleepFired && idleFor >= idleSleepSec) {
+        sleepFired = true;
+        if (idleLock && !locked) {
+            pid_t pid = fork();
+            if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+        }
+        pid_t pid = fork();
+        if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
+    }
+}
+
 void Server::setHotCorners(const char* args) {
     std::string t[4];
     std::istringstream ss(args ? args : "");
@@ -486,6 +582,7 @@ static Server::TouchPt* findTouch(Server* s, int32_t id) {
 
 void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
     wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
     // Allow touch on lock screen via pointer emulation (handled below via !locked)
     superAlone = false;
     if (findTouch(this, id)) touchUp(id, t);
@@ -577,6 +674,7 @@ void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
     TouchPt* p = findTouch(this, id);
     if (!p) return;
     wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
     p->lx = lx;
     p->ly = ly;
     if (touches.size() == 1 && touchLongTimer && !touchLongFired) {
@@ -832,6 +930,7 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
     Server* s = k->s;
     if (!k->kb->xkb_state || !k->kb->keymap) return;   // a virtual keyboard before its keymap
     wlr_idle_notifier_v1_notify_activity(s->idle, s->seat);
+    s->noteActivity();
     uint32_t code = ev->keycode + 8;
     const xkb_keysym_t* syms;
     int n = xkb_state_key_get_syms(k->kb->xkb_state, code, &syms);
@@ -1085,6 +1184,7 @@ void Server::setupInput() {
     cursorAxis.on(&cursor->events.axis, [this](void* d) {
         auto* ev = static_cast<wlr_pointer_axis_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
         if (locked && !lockOwns(seat->pointer_state.focused_surface)) return;
         wlr_seat_pointer_notify_axis(seat, ev->time_msec, ev->orientation, ev->delta, ev->delta_discrete, ev->source,
                                      ev->relative_direction);
@@ -1092,6 +1192,12 @@ void Server::setupInput() {
     cursorFrame.on(&cursor->events.frame, [this](void*) { wlr_seat_pointer_notify_frame(seat); });
 
     // virtual input (wtype, wlrctl, tests: tools/headless): keyboards bring their own keymap
+    lastActivity = sphere::motion::now();
+    idleTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
+        static_cast<Server*>(d)->checkIdle();
+        return 0;
+    }, this);
+    wl_event_source_timer_update(idleTimer, 1000);
     hotCornerTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
         auto* s = static_cast<Server*>(d);
         if (s->hotCornerArmed >= 0) s->fireHotCorner(s->hotCornerArmed);
@@ -1147,6 +1253,7 @@ void Server::setupInput() {
     tabletProxH.on(&cursor->events.tablet_tool_proximity, [this, penMapXY, penTool](void* d) {
         auto* ev = static_cast<wlr_tablet_tool_proximity_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
         penMapXY(ev->tablet, ev->x, ev->y, true, true);
         auto* tool = penTool(ev->tool);
         if (ev->state == WLR_TABLET_TOOL_PROXIMITY_OUT) {
@@ -1173,6 +1280,7 @@ void Server::setupInput() {
     tabletAxisH.on(&cursor->events.tablet_tool_axis, [this, penMapXY, penTool](void* d) {
         auto* ev = static_cast<wlr_tablet_tool_axis_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
         penMapXY(ev->tablet, ev->x, ev->y, ev->updated_axes & WLR_TABLET_TOOL_AXIS_X, ev->updated_axes & WLR_TABLET_TOOL_AXIS_Y);
         auto* tool = penTool(ev->tool);
         wlr_surface* surf = nullptr; double sx = 0, sy = 0;
@@ -1199,6 +1307,7 @@ void Server::setupInput() {
     tabletTipH.on(&cursor->events.tablet_tool_tip, [this, penMapXY, penTool](void* d) {
         auto* ev = static_cast<wlr_tablet_tool_tip_event*>(d);
         wlr_idle_notifier_v1_notify_activity(idle, seat);
+    noteActivity();
         penMapXY(ev->tablet, ev->x, ev->y, true, true);
         auto* tool = penTool(ev->tool);
         bool down = ev->state == WLR_TABLET_TOOL_TIP_DOWN;
@@ -1334,7 +1443,7 @@ void Server::setupControl(const char* socket) {
             // the desktop under the cover or sends keys
             if (s->locked) {
                 static const char* const settings[] = {"keymap ", "layout ", "graphics ", "appearance ", "blur-scale ",
-                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift ", "hot-corners "};
+                                                       "pointer ", "titlebar-dbl ", "double-click ", "night-shift ", "hot-corners ", "idle "};
                 bool ok = false;
                 for (const char* p : settings) ok |= !strncmp(line, p, strlen(p));
                 if (!ok) continue;
@@ -1366,6 +1475,7 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "blur-scale ", 11)) s->setBlurScale((float)atof(line + 11));   // Appearance's glass
             else if (!strncmp(line, "night-shift ", 12)) s->setNightShift(atoi(line + 12));
             else if (!strncmp(line, "hot-corners ", 12)) s->setHotCorners(line + 12);
+            else if (!strncmp(line, "idle ", 5)) s->setIdlePrefs(line + 5);
             else if (!strncmp(line, "tile ", 5)) { if (s->focused) s->focused->snapTile(line + 5); }
             // the shell: System Settings' choices
             else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);
