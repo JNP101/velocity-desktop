@@ -650,9 +650,17 @@ struct Server {
     int savedBacklight = -1;
     wl_event_source* idleTimer = nullptr;
     wlr_scene_rect* blankCurtain = nullptr;
+    float blankAlpha = 0.f;
+    float blankTarget = 0.f;
+    float blankFadeFrom = 0.f;
+    double blankFadeT0 = -1.0;
+    bool blankOffDone = false;
+    bool blankPendingSleep = false;
     void setIdlePrefs(const char* args);
     void noteActivity();
     void checkIdle();
+    void startBlankFade(bool blank, bool thenSleep = false);
+    void tickIdleFade();
     // Green Button Tile Popover
     void openTileMenu(View* v, int bx, int by);
     void closeTileMenu();

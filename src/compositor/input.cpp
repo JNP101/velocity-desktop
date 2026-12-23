@@ -428,19 +428,79 @@ void Server::setIdlePrefs(const char* args) {
     }
 }
 
+void Server::startBlankFade(bool blank, bool thenSleep) {
+    if (blank) {
+        if (!blankCurtain) {
+            const float blk[4] = {0, 0, 0, blankAlpha};
+            blankCurtain = wlr_scene_rect_create(lOverlay, 40000, 40000, blk);
+            wlr_scene_node_set_position(&blankCurtain->node, -10000, -10000);
+        }
+        screenBlanked = true;
+        blankOffDone = false;
+        blankPendingSleep = thenSleep;
+    } else {
+        screenBlanked = false;
+        blankPendingSleep = false;
+        if (!blankCurtain) return;
+    }
+    blankFadeFrom = blankAlpha;
+    blankTarget = blank ? 1.f : 0.f;
+    blankFadeT0 = sphere::motion::now();
+    for (Output* o : outputs)
+        if (o->out) wlr_output_schedule_frame(o->out);
+}
+
+void Server::tickIdleFade() {
+    if (!blankCurtain || blankFadeT0 < 0) return;
+    namespace mo = sphere::motion;
+    constexpr double kFadeOut = 0.36, kFadeIn = 0.28;
+    bool darkening = blankTarget > blankFadeFrom;
+    double dur = mo::reduceMotion() ? 0.01 : (darkening ? kFadeOut : kFadeIn) * mo::slow();
+    float t = mo::clamp01((float)((mo::now() - blankFadeT0) / std::max(0.01, dur)));
+    float e = darkening ? mo::easeInOut(t) : mo::easeOut(t);
+    blankAlpha = blankFadeFrom + (blankTarget - blankFadeFrom) * e;
+    const float blk[4] = {0, 0, 0, blankAlpha};
+    wlr_scene_rect_set_color(blankCurtain, blk);
+    if (t < 1.f) {
+        for (Output* o : outputs)
+            if (o->out) wlr_output_schedule_frame(o->out);
+        return;
+    }
+    blankFadeT0 = -1.0;
+    if (blankTarget >= 1.f) {
+        if (!blankOffDone) {
+            blankOffDone = true;
+            std::string bl = findBacklightName();
+            savedBacklight = readBacklight(bl);
+            if (savedBacklight > 0) setBacklight(bl, 0);
+            if (idleLock && !locked) {
+                pid_t pid = fork();
+                if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+            }
+            if (blankPendingSleep) {
+                blankPendingSleep = false;
+                sleepFired = true;
+                pid_t pid = fork();
+                if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
+            }
+        }
+    } else {
+        wlr_scene_node_destroy(&blankCurtain->node);
+        blankCurtain = nullptr;
+        blankAlpha = 0.f;
+    }
+}
+
 void Server::noteActivity() {
     lastActivity = sphere::motion::now();
     sleepFired = false;
+    blankPendingSleep = false;
     if (screenBlanked) {
-        screenBlanked = false;
-        if (blankCurtain) {
-            wlr_scene_node_destroy(&blankCurtain->node);
-            blankCurtain = nullptr;
-        }
         if (savedBacklight > 0) {
             setBacklight(findBacklightName(), savedBacklight);
             savedBacklight = -1;
         }
+        startBlankFade(false);
     }
 }
 
@@ -452,28 +512,20 @@ void Server::checkIdle() {
     }
     double idleFor = sphere::motion::now() - lastActivity;
     if (idleScreenSec > 0 && !screenBlanked && idleFor >= idleScreenSec) {
-        screenBlanked = true;
-        std::string bl = findBacklightName();
-        savedBacklight = readBacklight(bl);
-        if (savedBacklight > 0) setBacklight(bl, 0);
-        if (!blankCurtain) {
-            const float blk[4] = {0, 0, 0, 1};
-            blankCurtain = wlr_scene_rect_create(lOverlay, 40000, 40000, blk);
-            wlr_scene_node_set_position(&blankCurtain->node, -10000, -10000);
-        }
-        if (idleLock && !locked) {
-            pid_t pid = fork();
-            if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
-        }
+        startBlankFade(true, false);
     }
     if (idleSleepSec > 0 && !sleepFired && idleFor >= idleSleepSec) {
-        sleepFired = true;
-        if (idleLock && !locked) {
+        if (!screenBlanked) {
+            startBlankFade(true, true);
+        } else if (blankOffDone) {
+            sleepFired = true;
+            if (idleLock && !locked) {
+                pid_t pid = fork();
+                if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+            }
             pid_t pid = fork();
-            if (pid == 0) { setsid(); execlp("loginctl", "loginctl", "lock-session", nullptr); _exit(127); }
+            if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
         }
-        pid_t pid = fork();
-        if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
     }
 }
 
@@ -1476,6 +1528,8 @@ void Server::setupControl(const char* socket) {
             else if (!strncmp(line, "night-shift ", 12)) s->setNightShift(atoi(line + 12));
             else if (!strncmp(line, "hot-corners ", 12)) s->setHotCorners(line + 12);
             else if (!strncmp(line, "idle ", 5)) s->setIdlePrefs(line + 5);
+            else if (!strcmp(line, "blank")) s->startBlankFade(true, false);
+            else if (!strcmp(line, "wake")) s->noteActivity();
             else if (!strncmp(line, "tile ", 5)) { if (s->focused) s->focused->snapTile(line + 5); }
             // the shell: System Settings' choices
             else if (!strncmp(line, "pointer ", 8)) s->setPointerPrefs(line + 8);

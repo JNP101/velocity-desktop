@@ -120,6 +120,7 @@ Output::Output(Server* srv, wlr_output* o) : s(srv), out(o) {
         s->tickFullBar();
         s->tickLineup();
         s->tickScreenCovers();
+        s->tickIdleFade();
         if (s->mirrorOn) s->mirrorCursors();
         auto t1 = std::chrono::steady_clock::now();
         s->updateBlur();
