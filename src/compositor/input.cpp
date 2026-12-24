@@ -461,6 +461,7 @@ void Server::startBlankFade(bool blank, bool thenSleep) {
     } else {
         screenBlanked = false;
         blankPendingSleep = false;
+    blankOffAt = -1.0;
         if (!blankCurtain) return;
     }
     blankFadeFrom = blankAlpha;
@@ -491,6 +492,7 @@ void Server::tickIdleFade() {
     if (blankTarget >= 1.f) {
         if (!blankOffDone) {
             blankOffDone = true;
+            blankOffAt = mo::now();
             std::string bl = findBacklightName();
             savedBacklight = readBacklight(bl);
             if (savedBacklight > 0) setBacklight(bl, 0);
@@ -532,6 +534,14 @@ void Server::checkIdle() {
     time_t nowWall = time(nullptr);
     if (screenBlanked && sleepFired && lastWallSec > 0 && (nowWall - lastWallSec >= 2)) {
         lastWallSec = nowWall;
+    if (screenBlanked && blankOffDone && !sleepFired && blankOffAt > 0 &&
+        (sphere::motion::now() - blankOffAt >= 15.0)) {
+        sleepFired = true;
+        lastWallSec = nowWall;
+        pid_t pid = fork();
+        if (pid == 0) { setsid(); execlp("systemctl", "systemctl", "suspend", nullptr); _exit(127); }
+        return;
+    }
         noteActivity();
         return;
     }
@@ -806,6 +816,7 @@ void Server::touchMotion(int32_t id, double lx, double ly, uint32_t t) {
 
 void Server::touchUp(int32_t id, uint32_t t) {
     if (touchLongTimer) wl_event_source_timer_update(touchLongTimer, 0);
+    zoomMenuCancelPending();
     TouchPt* found = findTouch(this, id);
     if (!found) return;
     if (touchLongFired && found->emulated) {
@@ -1033,7 +1044,7 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
         if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
             if (s->blankFadeT0 >= 0) return;
             if (s->screenBlanked) s->noteActivity();
-            else if (sphere::motion::now() - s->wakeAt > 0.6) s->startBlankFade(true, true);
+            else if (sphere::motion::now() - s->wakeAt > 0.6) s->startBlankFade(true, false);
         }
         return;
     }

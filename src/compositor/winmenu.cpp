@@ -359,6 +359,13 @@ static void openMenu(Server* s) {
     drawMenu(s);
 }
 
+void Server::zoomMenuCancelPending() {
+    if (zm && !zm->open && zm->timer) {
+        wl_event_source_timer_update(zm->timer, 0);
+        zm->v = nullptr;
+    }
+}
+
 void Server::zoomHover(View* v, double cx, double cy) {
     if (!v || v->fullscreen || !v->shown() || tilingOn() || lineupOn() || ov || chooser || fixedSize(v)) return;
     if (!zm) zm = new ZoomMenu;

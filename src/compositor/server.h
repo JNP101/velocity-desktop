@@ -389,6 +389,7 @@ struct Server {
     // another screen). The lights the compositor draws say so themselves; Velocity OS apps draw their
     // own and say so on the control fifo ("zoom-hover PID X Y": the light's centre, window-local).
     ZoomMenu* zm = nullptr;
+    void zoomMenuCancelPending();
     void zoomHover(View* v, double cx, double cy);   // the pointer came onto v's green light (layout coords)
     bool zoomMenuMotion();                   // true: the pointer is over the popover (used up)
     bool zoomMenuButton(bool press);         // true: the click was the popover's
@@ -675,6 +676,7 @@ struct Server {
     float blankFadeFrom = 0.f;
     double blankFadeT0 = -1.0;
     bool blankOffDone = false;
+    double blankOffAt = -1.0;
     bool blankPendingSleep = false;
     double wakeAt = -10.0;
     time_t lastWallSec = 0;
