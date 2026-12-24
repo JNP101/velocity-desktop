@@ -324,7 +324,7 @@ void Shell::onInput(const platform::InputEvent& e) {
             }
             closeClipboard();   // a click elsewhere closes it and goes through
         }
-        if (h == "notch:hud") {
+        if (h == "notch:hud" || (!notchOpen_ && notchAppear_ > 0.5f && e.y >= 0.f && e.y <= kMenuBarH && std::abs(e.x - W_ * 0.5f) <= notchW_ * 0.5f)) {
             notchBounceAt_ = now();
             notchOpen_ = !notchOpen_;
             animating_ = true;

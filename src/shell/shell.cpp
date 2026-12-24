@@ -1116,6 +1116,11 @@ void Shell::tick() {
             redrawAll();
         }
     }
+    if (now() - lastMediaRef_ > 1.2f || (ccMedia_.checkAt >= 0 && now() >= ccMedia_.checkAt)) {
+        ccMedia_.checkAt = -1;
+        lastMediaRef_ = now();
+        if (refreshMedia()) redrawAll();
+    }
     if (clockText_ != clock) {
         clockText_ = clock;
         if (View& v = views_[single_ ? PWall : PBar]; v.surf) v.surf->requestRedraw();
