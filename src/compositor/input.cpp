@@ -329,12 +329,7 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
         if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) s->focusLayer(l);
     }
     if (s->tileMenuOpen()) { s->tileMenuButton(ev->state == WL_POINTER_BUTTON_STATE_PRESSED); return; }
-    if (ev->button == 0x111 && ev->state == WL_POINTER_BUTTON_STATE_PRESSED && hit && hit->kind == Kind::Deco && view) {
-        if (view->deco.buttonAt(s->cursor->x - view->x, s->cursor->y - view->y) == 2) {
-            s->openTileMenu(view, (int)s->cursor->x - 20, (int)s->cursor->y + 14);
-            return;
-        }
-    }
+    // Green button Move & Resize is handled by upstream winMenu (hover/touch hold).
     if (ev->state == WL_POINTER_BUTTON_STATE_PRESSED)
         s->hintModifiers(hit && hit->kind == Kind::Layer && surf ? wl_resource_get_client(surf->resource) : nullptr);
 
@@ -470,7 +465,7 @@ void Server::startBlankFade(bool blank, bool thenSleep) {
     }
     blankFadeFrom = blankAlpha;
     blankTarget = blank ? 1.f : 0.f;
-    blankFadeT0 = sphere::motion::now();
+    blankFadeT0 = blank ? sphere::motion::now() : 0.0;
     for (Output* o : outputs)
         if (o->out) wlr_output_schedule_frame(o->out);
 }
@@ -481,6 +476,7 @@ void Server::tickIdleFade() {
     constexpr double kFadeOut = 0.36, kFadeIn = 0.20;
     bool darkening = blankTarget > blankFadeFrom;
     double dur = mo::reduceMotion() ? 0.01 : (darkening ? kFadeOut : kFadeIn) * mo::slow();
+    if (blankFadeT0 == 0.0) blankFadeT0 = mo::now();
     float t = mo::clamp01((float)((mo::now() - blankFadeT0) / std::max(0.01, dur)));
     float e = darkening ? mo::easeInOut(t) : mo::easeOut(t);
     blankAlpha = blankFadeFrom + (blankTarget - blankFadeFrom) * e;
@@ -820,6 +816,12 @@ void Server::touchUp(int32_t id, uint32_t t) {
     TouchPt p = *found;
     touches.erase(touches.begin() + (found - touches.data()));
     if (id == touchDragId) touchDragId = -1;
+    // Tablet edge gesture: swipe up from bottom edge -> Mission Control overview
+    if (Output* o = outputAt(touchDownX, touchDownY)) {
+        if (touchDownY > o->usable.y + o->usable.height - 24 && (p.ly - touchDownY) < -60) {
+            missionControl(-1);
+        }
+    }
     if (id == touchGrabId) {   // the window an app was moving by touch: put down
         touchGrabId = -1;
         if (mode != CursorMode::Passthrough) endGrab(this);
@@ -1029,8 +1031,9 @@ static void onKey(Keyboard* k, wlr_keyboard_key_event* ev) {
     Server* s = k->s;
     if (ev->keycode == 116) {   // KEY_POWER: smooth fade-out -> suspend / wake -> fade-in
         if (ev->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
+            if (s->blankFadeT0 >= 0) return;
             if (s->screenBlanked) s->noteActivity();
-            else if (s->blankFadeT0 < 0 && sphere::motion::now() - s->wakeAt > 2.0) s->startBlankFade(true, true);
+            else if (sphere::motion::now() - s->wakeAt > 0.6) s->startBlankFade(true, true);
         }
         return;
     }
