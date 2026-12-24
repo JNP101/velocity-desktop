@@ -802,7 +802,7 @@ void Shell::drawNotchOverlay() {
 
     float p = motion::clamp01(notchExp_);
     float subA = motion::clamp01((p - 0.25f) / 0.55f);
-    animating_ = true;
+    if (notchMode_ == 2 || (notchMode_ == 3 && ccMedia_.playing)) animating_ = true;
 
     R().pushClip(nr);
     Color w1 = Color::white(0.95f), w2 = Color::white(0.62f * subA);

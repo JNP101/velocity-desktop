@@ -27,6 +27,15 @@
 
 namespace shell {
 
+static size_t safeStoul(const std::string& s, size_t fallback = SIZE_MAX) {
+    try {
+        size_t pos = 0;
+        size_t v = std::stoul(s, &pos);
+        return pos == s.size() ? v : fallback;
+    } catch (...) {
+        return fallback;
+    }
+}
 static int safeStoi(const std::string& s, int def = -1) {
     char* end = nullptr;
     long v = strtol(s.c_str(), &end, 10);
@@ -243,7 +252,7 @@ void Shell::onInput(const platform::InputEvent& e) {
             break;
         }
         if (h.rfind("winpick:", 0) == 0) {
-            size_t i = h == "winpick:bg" ? SIZE_MAX : std::stoul(h.substr(8));
+            size_t i = h == "winpick:bg" ? SIZE_MAX : safeStoul(h.substr(8));
             if (i < wpWins_.size()) {
                 auto fn = wpWins_[i].pick;
                 wpFor_.clear();
@@ -255,7 +264,7 @@ void Shell::onInput(const platform::InputEvent& e) {
         wpCandidate_.clear();
         if (!dockMenuFor_.empty()) {
             if (h.rfind("dockmenu:", 0) == 0 && h != "dockmenu:bg") {
-                size_t i = std::stoul(h.substr(9));
+                size_t i = safeStoul(h.substr(9));
                 auto fn = i < dockMenuFns_.size() ? dockMenuFns_[i] : nullptr;
                 bool keep = i < dockMenu_.size() && dockMenu_[i].keepOpen;
                 std::string menu = dockMenuFor_;

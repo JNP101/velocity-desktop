@@ -131,7 +131,6 @@ void Server::processMotion(uint32_t timeMs) {
     }
     if (chooserMotion()) return;
     if (zoomMenuMotion()) return;
-    if (tileMenuMotion()) return;
     checkHotCorners(cursor->x, cursor->y);
     if (dragIcon)
         wlr_scene_node_set_position(&dragIcon->node, (int)std::lround(cursor->x), (int)std::lround(cursor->y));
@@ -328,7 +327,6 @@ static void onButton(Server* s, wlr_pointer_button_event* ev) {
         auto* l = static_cast<LayerSurf*>(hit);
         if (l->ls->current.keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE) s->focusLayer(l);
     }
-    if (s->tileMenuOpen()) { s->tileMenuButton(ev->state == WL_POINTER_BUTTON_STATE_PRESSED); return; }
     // Green button Move & Resize is handled by upstream winMenu (hover/touch hold).
     if (ev->state == WL_POINTER_BUTTON_STATE_PRESSED)
         s->hintModifiers(hit && hit->kind == Kind::Layer && surf ? wl_resource_get_client(surf->resource) : nullptr);

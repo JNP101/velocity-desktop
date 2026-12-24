@@ -1117,7 +1117,8 @@ void Shell::tick() {
             redrawAll();
         }
     }
-    if (now() - lastMediaRef_ > 1.2f || (ccMedia_.checkAt >= 0 && now() >= ccMedia_.checkAt)) {
+    float mediaInterval = (ccMedia_.playing || ccOpen_ || notchOpen_) ? 1.5f : 4.0f;
+    if (now() - lastMediaRef_ > mediaInterval || (ccMedia_.checkAt >= 0 && now() >= ccMedia_.checkAt)) {
         ccMedia_.checkAt = -1;
         lastMediaRef_ = now();
         if (refreshMedia()) redrawAll();
