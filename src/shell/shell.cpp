@@ -558,11 +558,20 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
     const float sq = 162, wideW = sq * 2 + gap;
     const float x0 = w - padR - wideW;
     const Color ink = kInk, ink2 = kInk2;
+    GlassStyle wg = liquidGlass();
+    if (isDark()) {
+        wg.tint = Color{0.11f, 0.11f, 0.12f, 1};
+        wg.tintAmount = 0.30f;
+    } else {
+        wg.tint = Color::white();
+        wg.tintAmount = 0.28f;
+    }
+    wg.frost = 0.55f;
 
     // 1. Clock & Date card
     Rect c1{x0, topY, sq, sq};
     r.shadow(c1.offset(0, 6), 22, 18, Color::black(0.24f));
-    r.glass(c1, 22, liquidGlass());
+    r.glass(c1, 22, wg);
     char dayBuf[32], timeBuf[16], dateBuf[32];
     strftime(dayBuf, sizeof dayBuf, "%A", &lt);
     strftime(timeBuf, sizeof timeBuf, "%H:%M", &lt);
@@ -578,7 +587,7 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
     // 2. Calendar card
     Rect c2{x0 + sq + gap, topY, sq, sq};
     r.shadow(c2.offset(0, 6), 22, 18, Color::black(0.24f));
-    r.glass(c2, 22, liquidGlass());
+    r.glass(c2, 22, wg);
     char monBuf[32];
     strftime(monBuf, sizeof monBuf, "%B", &lt);
     ts_.drawIn(r, Semibold, 11.5f, {c2.x + 14, c2.y + 12, sq - 28, 16}, monBuf, accentInk(), 0);
@@ -604,7 +613,7 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
     if (batPct_ >= 0) {
         Rect c3{x0, topY + sq + gap, wideW, 88};
         r.shadow(c3.offset(0, 6), 22, 18, Color::black(0.24f));
-        r.glass(c3, 22, liquidGlass());
+        r.glass(c3, 22, wg);
         ts_.drawIn(r, Semibold, 12.f, {c3.x + 18, c3.y + 16, 180, 18}, tr("Battery"), ink2, 0);
         const char* st = batChg_ ? "Charging" : batSaver_ ? "Low Power Mode" : "On Battery";
         ts_.drawIn(r, Regular, 11.5f, {c3.x + 18, c3.y + 34, 180, 16}, tr(st), ink2, 0);
@@ -643,7 +652,7 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
         float c4y = topY + sq + gap + (batPct_ >= 0 ? 88 + gap : 0);
         Rect c4{x0, c4y, wideW, 88};
         r.shadow(c4.offset(0, 6), 22, 18, Color::black(0.24f));
-        r.glass(c4, 22, liquidGlass());
+        r.glass(c4, 22, wg);
         char cpuBuf[24], memBuf[48];
         snprintf(cpuBuf, sizeof cpuBuf, "%.0f%%", cpuPct);
         snprintf(memBuf, sizeof memBuf, "%.1f / %.1f GB", memUsedGb, memTotGb);
@@ -665,7 +674,7 @@ void Shell::drawDesktopWidgets(gfx::Renderer& r, float w, float h) {
         if (c5y + 80 < h - 86) {
             Rect c5{x0, c5y, wideW, 80};
             r.shadow(c5.offset(0, 6), 22, 18, Color::black(0.24f));
-            r.glass(c5, 22, liquidGlass());
+            r.glass(c5, 22, wg);
             Rect art{c5.x + 14, c5.y + 14, 52, 52};
             if (!ccMedia_.art.empty()) {
                 if (gfx::Texture t = r.loadImage(ccMedia_.art, 104, 104, true); t.id) r.image(art, t.id, 12);
