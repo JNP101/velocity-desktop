@@ -322,14 +322,10 @@ void Shell::drawControlCenter() {
         if (m.have && !m.art.empty()) {
             if (gfx::Texture t = r.loadImage(m.art); t.id && t.w > 0 && t.h > 0) {
                 pic = true;
-                float aspect = t.w / t.h;
-                if (std::fabs(aspect - 1) < 0.15f) r.image(art, t.id, 10);
-                else {
-                    r.pushClip(art);
-                    float k = std::max(art.w / t.w, art.h / t.h);
-                    r.image({art.cx() - t.w * k / 2, art.cy() - t.h * k / 2, t.w * k, t.h * k}, t.id, 10);
-                    r.popClip();
-                }
+                r.pushClip(art);
+                float k = std::max(art.w / (float)t.w, art.h / (float)t.h);
+                r.image({art.cx() - t.w * k * 0.5f, art.cy() - t.h * k * 0.5f, t.w * k, t.h * k}, t.id, 10);
+                r.popClip();
             }
         }
         if (!pic) appIcon(art, 8, !icon.empty() ? icon : "Music");
