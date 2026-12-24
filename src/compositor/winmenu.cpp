@@ -369,6 +369,7 @@ void Server::zoomMenuCancelPending() {
 }
 
 void Server::zoomHover(View* v, double cx, double cy) {
+    if (lastInputTouch) return;
     if (!v || v->fullscreen || !v->shown() || tilingOn() || lineupOn() || ov || chooser || fixedSize(v)) return;
     if (!zm) zm = new ZoomMenu;
     ZoomMenu* z = zm;

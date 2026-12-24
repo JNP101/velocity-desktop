@@ -673,6 +673,7 @@ static Server::TouchPt* findTouch(Server* s, int32_t id) {
 }
 
 void Server::touchDown(int32_t id, double lx, double ly, uint32_t t) {
+    lastInputTouch = true;
     wlr_idle_notifier_v1_notify_activity(idle, seat);
     noteActivity();
     // Allow touch on lock screen via pointer emulation (handled below via !locked)

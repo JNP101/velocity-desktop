@@ -701,6 +701,7 @@ struct Server {
     // Touch long-press right-click & 3-finger swipe
     wl_event_source* touchLongTimer = nullptr;
     double touchDownX = 0, touchDownY = 0;
+    bool lastInputTouch = false;
     bool touchLongFired = false;
     double touch3StartX = 0, touch3StartY = 0;
     bool touch3Fired = false;
