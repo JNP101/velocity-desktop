@@ -674,10 +674,18 @@ void Shell::drawMenuBar() {
         else if (!notchOpen_) notchOpen_ = false;
 
         float targetAppear = activeMode > 0 ? 1.f : 0.f;
-        float speed = activeMode > 0 ? 12.f : 9.f;
-        notchAppear_ += (targetAppear - notchAppear_) * std::min(1.f, dt * speed);
-        if (std::abs(targetAppear - notchAppear_) < 0.004f) notchAppear_ = targetAppear;
-        else animating_ = true;
+        float sdt = std::min(dt, 0.025f);
+        float kAp = activeMode > 0 ? 260.f : 320.f;
+        float cAp = activeMode > 0 ? 23.f : 36.f;
+        float aAp = kAp * (targetAppear - notchAppear_) - cAp * notchAppearV_;
+        notchAppearV_ += aAp * sdt;
+        notchAppear_ += notchAppearV_ * sdt;
+        if (std::abs(targetAppear - notchAppear_) < 0.002f && std::abs(notchAppearV_) < 0.005f) {
+            notchAppear_ = targetAppear;
+            notchAppearV_ = 0.f;
+        } else {
+            animating_ = true;
+        }
 
         notchW_ += (targetW - notchW_) * std::min(1.f, dt * 11.f);
         if (std::abs(targetW - notchW_) < 0.4f) notchW_ = targetW;
@@ -687,16 +695,16 @@ void Shell::drawMenuBar() {
 
         float bounce = 0.f;
         float bdt = t - notchBounceAt_;
-        if (bdt >= 0.f && bdt < 0.38f) {
-            bounce = (bdt < 0.08f)
-                ? (-0.07f * (bdt / 0.08f))
-                : (-0.07f * std::exp(-(bdt - 0.08f) * 14.f) * std::cos((bdt - 0.08f) * 28.f));
+        if (bdt >= 0.f && bdt < 0.42f) {
+            bounce = (bdt < 0.09f)
+                ? (-0.045f * (bdt / 0.09f))
+                : (-0.045f * std::exp(-(bdt - 0.09f) * 12.f) * std::cos((bdt - 0.09f) * 20.f));
             animating_ = true;
         }
 
         // Hide compact bar pill while expanded overlay card is shown
         if (notchAppear_ > 0.01f && notchMode_ > 0 && notchExp_ <= 0.05f) {
-            float eased = motion::easeOut(notchAppear_);
+            float eased = std::max(0.f, notchAppear_);
             float nw = (52.f + (notchW_ - 52.f) * eased) * (1.f + bounce);
             float nh = (kMenuBarH + 10.f) * (1.f - bounce * 0.5f);
             float ny = -12.f - (1.f - eased) * (kMenuBarH + 4.f);
@@ -759,17 +767,24 @@ void Shell::drawMenuBar() {
 
 void Shell::drawNotchOverlay() {
     float t = now();
+    float dt = notchExpLastT_ < 0.f ? 0.016f : std::clamp(t - notchExpLastT_, 0.001f, 0.025f);
+    notchExpLastT_ = t;
     float target = notchOpen_ ? 1.f : 0.f;
-    if (std::abs(target - notchExp_) > 0.004f) {
-        notchExp_ += (target - notchExp_) * 0.22f;
-        if (std::abs(target - notchExp_) <= 0.004f) notchExp_ = target;
-        else animating_ = true;
-    } else {
+    float kEx = notchOpen_ ? 290.f : 360.f;
+    float cEx = notchOpen_ ? 25.f : 38.f;
+    float aEx = kEx * (target - notchExp_) - cEx * notchExpV_;
+    notchExpV_ += aEx * dt;
+    notchExp_ += notchExpV_ * dt;
+    if (std::abs(target - notchExp_) < 0.002f && std::abs(notchExpV_) < 0.005f) {
         notchExp_ = target;
+        notchExpV_ = 0.f;
+        notchExpLastT_ = -1.f;
+    } else {
+        animating_ = true;
     }
     if (notchExp_ <= 0.004f || notchMode_ <= 0) return;
 
-    float e = motion::easeOut(notchExp_);
+    float e = std::max(0.f, notchExp_);
     float startW = std::max(140.f, notchW_);
     float expW = 368.f, expH = notchMode_ == 3 ? 132.f : 86.f;
     float w = startW + (expW - startW) * e;

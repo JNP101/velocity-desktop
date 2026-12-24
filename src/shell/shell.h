@@ -641,6 +641,9 @@ private:
     int notchMode_ = 0;            // last active mode for smooth exit morph
     bool notchOpen_ = false;       // expanded Dynamic Island card open
     float notchExp_ = 0.f;         // 0..1 smooth expand/collapse animation
+    float notchAppearV_ = 0.f;     // 2nd-order spring velocity for bezel morph
+    float notchExpV_ = 0.f;        // 2nd-order spring velocity for card expand
+    float notchExpLastT_ = -1.f;   // dt tracking for overlay spring
     void drawNotchOverlay();       // expanded card drawn on POverlay
     // the battery drawn at its level, in `f` (the terminal included); inside: the percentage in it
     void drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charge, bool inside, bool dark);
