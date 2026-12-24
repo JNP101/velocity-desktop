@@ -651,7 +651,7 @@ void Shell::drawMenuBar() {
     L.compute(root, W_, kMenuBarH);
     L.paint(R(), root, &cur_->hits);
 
-    // MacBook Pro Notch-style Dynamic HUD (Dynamic Island bezel morph & tactile bounce)
+    // MacBook Pro Notch-style Dynamic HUD (Dynamic Island bezel morph, art, UTF-8 width)
     if (W_ >= 800) {
         float t = now();
         float dt = notchLastT_ < 0.f ? 0.016f : std::clamp(t - notchLastT_, 0.001f, 0.05f);
@@ -667,9 +667,11 @@ void Shell::drawMenuBar() {
             targetW = 156.f;
         } else if (ccMedia_.playing && !ccMedia_.title.empty()) {
             activeMode = 3;
-            targetW = 228.f;
+            float tw = ts_.measure(Medium, 11.5f, ccMedia_.title);
+            targetW = std::clamp(tw + 74.f, 196.f, std::min(400.f, W_ * 0.38f));
         }
         if (activeMode > 0) notchMode_ = activeMode;
+        else if (!notchOpen_) notchOpen_ = false;
 
         float targetAppear = activeMode > 0 ? 1.f : 0.f;
         float speed = activeMode > 0 ? 12.f : 9.f;
@@ -683,7 +685,6 @@ void Shell::drawMenuBar() {
 
         if (activeMode > 0) animating_ = true;
 
-        // Tactile click bounce (squish then elastic spring-back)
         float bounce = 0.f;
         float bdt = t - notchBounceAt_;
         if (bdt >= 0.f && bdt < 0.38f) {
@@ -693,7 +694,8 @@ void Shell::drawMenuBar() {
             animating_ = true;
         }
 
-        if (notchAppear_ > 0.01f && notchMode_ > 0) {
+        // Hide compact bar pill while expanded overlay card is shown
+        if (notchAppear_ > 0.01f && notchMode_ > 0 && notchExp_ <= 0.05f) {
             float eased = motion::easeOut(notchAppear_);
             float nw = (52.f + (notchW_ - 52.f) * eased) * (1.f + bounce);
             float nh = (kMenuBarH + 10.f) * (1.f - bounce * 0.5f);
@@ -724,17 +726,119 @@ void Shell::drawMenuBar() {
                     ts_.drawIn(R(), Semibold, 11.5f, {inner.x + 16.f, inner.y, inner.w - 16.f, inner.h},
                                buf, Color::white(0.95f * cAlpha), 1);
                 } else if (notchMode_ == 3) {
+                    // Left: 18x18 album art (if available) or accent dot
+                    float tx = inner.x;
+                    Rect artR{inner.x, inner.cy() - 9.f, 18.f, 18.f};
+                    bool drewArt = false;
+                    if (!ccMedia_.art.empty()) {
+                        auto tex = R().loadImage(ccMedia_.art);
+                        if (tex.id) {
+                            R().image(artR, tex.id, 4.f);
+                            drewArt = true;
+                        }
+                    }
+                    if (!drewArt) R().rect(artR.inset(4.f), 5.f, kAccent.alpha(cAlpha));
+                    tx = artR.right() + 8.f;
+                    // Right: 3-bar accent equalizer
+                    float eqW = 16.f;
+                    float eqX = inner.right() - eqW;
                     for (int i = 0; i < 3; i++) {
                         float bh = 4.f + 7.f * (0.5f + 0.5f * std::sin(t * 6.5f + i * 1.4f));
-                        R().rect({inner.x + 2.f + i * 4.5f, inner.cy() - bh * 0.5f, 2.8f, bh}, 1.4f, kAccent.alpha(cAlpha));
+                        R().rect({eqX + i * 5.f, inner.cy() - bh * 0.5f, 3.f, bh}, 1.5f, kAccent.alpha(cAlpha));
                     }
-                    std::string title = ccMedia_.title;
-                    if (title.size() > 26) title = title.substr(0, 23) + "...";
-                    ts_.drawIn(R(), Medium, 11.f, {inner.x + 20.f, inner.y, inner.w - 22.f, inner.h},
-                               title, Color::white(0.92f * cAlpha), 0);
+                    // Center: UTF-8 safe ellipsized title
+                    float textW = std::max(20.f, eqX - tx - 8.f);
+                    std::string shown = ts_.ellipsize(Medium, 11.5f, ccMedia_.title, textW);
+                    ts_.drawIn(R(), Medium, 11.5f, {tx, inner.y, textW, inner.h},
+                               shown, Color::white(0.94f * cAlpha), 0);
                 }
             }
         }
+    }
+}
+
+void Shell::drawNotchOverlay() {
+    float t = now();
+    float target = notchOpen_ ? 1.f : 0.f;
+    if (std::abs(target - notchExp_) > 0.004f) {
+        notchExp_ += (target - notchExp_) * 0.22f;
+        if (std::abs(target - notchExp_) <= 0.004f) notchExp_ = target;
+        else animating_ = true;
+    } else {
+        notchExp_ = target;
+    }
+    if (notchExp_ <= 0.004f || notchMode_ <= 0) return;
+
+    float e = motion::easeOut(notchExp_);
+    float startW = std::max(140.f, notchW_);
+    float expW = 368.f, expH = notchMode_ == 3 ? 132.f : 86.f;
+    float w = startW + (expW - startW) * e;
+    float h = (kMenuBarH + 10.f) + (expH - (kMenuBarH + 10.f)) * e;
+    float rad = 12.f + 12.f * e;
+    Rect nr{W_ * 0.5f - w * 0.5f, -12.f, w, h};
+    R().shadow(nr.offset(0, 10), rad, 28, Color::black(0.38f * e));
+    R().rect(nr, rad, Color{0.05f, 0.05f, 0.06f, 0.96f});
+    if (settings_.flag("glass.edges"))
+        R().rectBorder(nr, rad, Color::black(0), 1.f, Color::white(0.12f));
+    cur_->hits.push_back({"notch:card", Rect{nr.x, 0.f, nr.w, h - 12.f}});
+
+    float cAlpha = motion::clamp01((notchExp_ - 0.35f) / 0.55f);
+    if (cAlpha <= 0.01f) return;
+    animating_ = true;
+
+    Rect in{nr.x + 18.f, 14.f, w - 36.f, h - 30.f};
+    Color w1 = Color::white(0.95f * cAlpha), w2 = Color::white(0.62f * cAlpha);
+    if (notchMode_ == 3) {
+        // Album art 64x64
+        Rect art{in.x, in.y + 4.f, 64.f, 64.f};
+        bool pic = false;
+        if (!ccMedia_.art.empty()) {
+            auto tex = R().loadImage(ccMedia_.art);
+            if (tex.id) {
+                R().image(art, tex.id, 12.f);
+                pic = true;
+            }
+        }
+        if (!pic) {
+            R().rect(art, 12.f, Color::white(0.10f * cAlpha));
+            symbol(art.inset(18.f), "music.note", w2, 0);
+        }
+        float tx = art.right() + 14.f, tw = in.right() - tx - 26.f;
+        ts_.drawIn(R(), Semibold, 13.5f, {tx, in.y + 10.f, tw, 20.f},
+                   ts_.ellipsize(Semibold, 13.5f, ccMedia_.title, tw), w1, 0);
+        std::string sub = !ccMedia_.artist.empty() ? ccMedia_.artist : ccMedia_.app;
+        ts_.drawIn(R(), Regular, 11.5f, {tx, in.y + 32.f, tw, 18.f},
+                   ts_.ellipsize(Regular, 11.5f, sub, tw), w2, 0);
+        // Equalizer right
+        for (int i = 0; i < 3; i++) {
+            float bh = ccMedia_.playing ? (4.f + 9.f * (0.5f + 0.5f * std::sin(t * 6.5f + i * 1.4f))) : 4.f;
+            R().rect({in.right() - 16.f + i * 5.f, in.y + 24.f - bh * 0.5f, 3.f, bh}, 1.5f, kAccent.alpha(cAlpha));
+        }
+        // Controls row
+        const char* syms[3] = {"backward.fill", ccMedia_.playing ? "pause.fill" : "play.fill", "forward.fill"};
+        const char* ids[3] = {"notch:prev", "notch:play", "notch:next"};
+        float by = in.bottom() - 32.f;
+        for (int i = 0; i < 3; i++) {
+            Rect b{in.cx() + (i - 1) * 58.f - 18.f, by, 36.f, 32.f};
+            if (hover_ == ids[i]) R().rect(b, 10.f, Color::white(0.14f * cAlpha));
+            symbol(b.inset(8.f), syms[i], w1, 0);
+            cur_->hits.push_back({ids[i], b});
+        }
+    } else if (notchMode_ == 2) {
+        float pulse = 0.55f + 0.45f * std::sin(t * 4.5f);
+        R().rect({in.x + 2.f, in.cy() - 6.f, 12.f, 12.f}, 6.f, Color::rgb(255, 69, 58).alpha(cAlpha * pulse));
+        int secs = std::max(0, (int)(t - recordingAt_));
+        char buf[64];
+        snprintf(buf, sizeof buf, "Recording  %02d:%02d", secs / 60, secs % 60);
+        ts_.drawIn(R(), Semibold, 13.5f, {in.x + 24.f, in.y, in.w - 110.f, in.h}, buf, w1, 0);
+        Rect stop{in.right() - 78.f, in.cy() - 15.f, 78.f, 30.f};
+        R().rect(stop, 15.f, Color::rgb(255, 69, 58).alpha(cAlpha));
+        ts_.drawIn(R(), Semibold, 12.f, stop, tr("Stop"), Color::white(cAlpha), 1);
+        cur_->hits.push_back({"notch:stoprec", stop});
+    } else if (notchMode_ == 1) {
+        R().rect({in.x + 2.f, in.cy() - 8.f, 16.f, 16.f}, 8.f, Color::rgb(48, 209, 88).alpha(cAlpha));
+        std::string txt = tr("Charging") + " · " + std::to_string(batPct_) + "%";
+        ts_.drawIn(R(), Semibold, 14.f, {in.x + 28.f, in.y, in.w - 28.f, in.h}, txt, w1, 0);
     }
 }
 

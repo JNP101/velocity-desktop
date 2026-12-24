@@ -432,6 +432,7 @@ bool Shell::overlayNeeded() const {
            ncOpen_ || ncAppear_ > 0 || alert_.open || alertAppear_ > 0 || auth_.open || authAppear_ > 0 ||
            share_.open || shareAppear_ > 0 || !asks_.empty() || askAppear_ > 0 || mcOpen_ || mcAppear_ > 0 ||
            !wpFor_.empty() || wpTw_.value() > 0.001f || dlOpen_ || dlTw_.value() > 0.001f ||
+           notchOpen_ || notchExp_ > 0.004f ||
            noteShowing() || now() - flashTime_ < 0.3f * sphere::motion::slow() ||
            now() - hud_.at < kHudHold + 0.4f || now() - layoutHud_.at < kLayoutHudHold + kLayoutHudOut;
 }
@@ -800,6 +801,7 @@ void Shell::renderPart(Part p) {
             drawLaunchpad();
             drawSpotlight();
             drawClipboard();
+            drawNotchOverlay();
             drawMenu();
             drawWindowPicker();
             drawDownloads();

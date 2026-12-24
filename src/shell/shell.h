@@ -639,6 +639,9 @@ private:
     float notchBounceAt_ = -10.f;  // tactile click bounce timestamp
     float notchLastT_ = -1.f;      // dt tracking
     int notchMode_ = 0;            // last active mode for smooth exit morph
+    bool notchOpen_ = false;       // expanded Dynamic Island card open
+    float notchExp_ = 0.f;         // 0..1 smooth expand/collapse animation
+    void drawNotchOverlay();       // expanded card drawn on POverlay
     // the battery drawn at its level, in `f` (the terminal included); inside: the percentage in it
     void drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charge, bool inside, bool dark);
     float blur_ = 1;
