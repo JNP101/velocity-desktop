@@ -573,7 +573,8 @@ void Shell::dockClick(const std::string& h) {
         return;
     }
     if (h.size() > 5 && isdigit((unsigned char)h[5])) {
-        const DockItem& it = dock_[std::stoi(h.substr(5))];
+        int di = atoi(h.c_str() + 5); if (di < 0 || di >= (int)dock_.size()) return;
+        const DockItem& it = dock_[di];
         if (std::string(it.file) == "Launchpad") {
             if (lpOpen_) closeLaunchpad();
             else openLaunchpad();
@@ -632,7 +633,7 @@ void Shell::openDockMenu(const std::string& h) {
     auto sep = [&] { dockMenu_.push_back(separator()); dockMenuFns_.push_back(nullptr); };
 
     std::string appId;
-    if (h.size() > 5 && isdigit((unsigned char)h[5])) appId = dock_[std::stoi(h.substr(5))].appId;
+    if (h.size() > 5 && isdigit((unsigned char)h[5])) { int di = atoi(h.c_str() + 5); if (di >= 0 && di < (int)dock_.size()) appId = dock_[di].appId; }
     else if (h.rfind("dock:run:", 0) == 0) appId = h.substr(9);
 
     if (!appId.empty()) {

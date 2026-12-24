@@ -674,6 +674,11 @@ void Shell::drawMenuBar() {
         else if (!notchOpen_) notchOpen_ = false;
 
         float targetAppear = activeMode > 0 ? 1.f : 0.f;
+        if (motion::reduceMotion()) {
+            notchAppear_ = targetAppear;
+            notchAppearV_ = 0.f;
+            notchW_ = targetW;
+        } else {
         float sdt = std::min(dt, 0.025f);
         float kAp = activeMode > 0 ? 260.f : 320.f;
         float cAp = activeMode > 0 ? 23.f : 36.f;
@@ -686,6 +691,7 @@ void Shell::drawMenuBar() {
         } else {
             animating_ = true;
         }
+        }
 
         notchW_ += (targetW - notchW_) * std::min(1.f, dt * 11.f);
         if (std::abs(targetW - notchW_) < 0.4f) notchW_ = targetW;
@@ -695,7 +701,7 @@ void Shell::drawMenuBar() {
 
         float bounce = 0.f;
         float bdt = t - notchBounceAt_;
-        if (bdt >= 0.f && bdt < 0.42f) {
+        if (!motion::reduceMotion() && bdt >= 0.f && bdt < 0.42f) {
             bounce = (bdt < 0.09f)
                 ? (-0.045f * (bdt / 0.09f))
                 : (-0.045f * std::exp(-(bdt - 0.09f) * 12.f) * std::cos((bdt - 0.09f) * 20.f));
@@ -773,6 +779,11 @@ void Shell::drawNotchOverlay() {
     float dt = notchExpLastT_ < 0.f ? 0.016f : std::clamp(t - notchExpLastT_, 0.001f, 0.025f);
     notchExpLastT_ = t;
     float target = notchOpen_ ? 1.f : 0.f;
+    if (motion::reduceMotion()) {
+        notchExp_ = target;
+        notchExpV_ = 0.f;
+        notchExpLastT_ = -1.f;
+    } else {
     float kEx = notchOpen_ ? 290.f : 360.f;
     float cEx = notchOpen_ ? 25.f : 38.f;
     float aEx = kEx * (target - notchExp_) - cEx * notchExpV_;
@@ -784,6 +795,7 @@ void Shell::drawNotchOverlay() {
         notchExpLastT_ = -1.f;
     } else {
         animating_ = true;
+    }
     }
     if (notchExp_ <= 0.004f || notchMode_ <= 0) return;
 
