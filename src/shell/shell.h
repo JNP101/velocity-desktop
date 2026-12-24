@@ -634,6 +634,11 @@ private:
     bool readBattery();   // true: it changed
     // a charger plugged in / out (now()): the bolt springs in and a light sweeps the charge, or it shrinks away
     float batPlugAt_ = -100, batUnplugAt_ = -100;
+    float notchAppear_ = 0.f;      // 0..1 morph in/out of top bezel
+    float notchW_ = 160.f;         // animated width
+    float notchBounceAt_ = -10.f;  // tactile click bounce timestamp
+    float notchLastT_ = -1.f;      // dt tracking
+    int notchMode_ = 0;            // last active mode for smooth exit morph
     // the battery drawn at its level, in `f` (the terminal included); inside: the percentage in it
     void drawBattery(const Rect& f, int pct, bool chg, Color ink, Color charge, bool inside, bool dark);
     float blur_ = 1;

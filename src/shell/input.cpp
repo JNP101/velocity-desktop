@@ -324,6 +324,13 @@ void Shell::onInput(const platform::InputEvent& e) {
             }
             closeClipboard();   // a click elsewhere closes it and goes through
         }
+        if (h == "notch:hud") {
+            notchBounceAt_ = now();
+            animating_ = true;
+            if (notchMode_ == 1) openStatusMenu("status:battery");
+            else ccOpen_ = !ccOpen_;
+            break;
+        }
         if (ccOpen_ && h.rfind("cc", 0) != 0 && h != "status:control") {
             ccOpen_ = false;
             break;
