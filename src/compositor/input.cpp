@@ -839,6 +839,7 @@ void Server::touchUp(int32_t id, uint32_t t) {
         wlr_seat_touch_notify_up(seat, t, id);
         return;
     }
+    if (p.emulated && zoomMenuOpen()) return;
     if (p.emulated) emulateButton(this, false, t);
     else if (p.surf) wlr_seat_touch_notify_up(seat, t, id);
 }
@@ -1351,6 +1352,7 @@ void Server::setupInput() {
     // Long-press right-click timer (550ms)
     touchLongTimer = wl_event_loop_add_timer(loop, [](void* d) -> int {
         auto* s = static_cast<Server*>(d);
+        if (s->zoomMenuOpen()) return 0;
         if (s->touches.size() == 1 && !s->locked) {
             s->touchLongFired = true;
             uint32_t t = nowMs();

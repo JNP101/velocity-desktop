@@ -359,6 +359,8 @@ static void openMenu(Server* s) {
     drawMenu(s);
 }
 
+bool Server::zoomMenuOpen() const { return zm && zm->open; }
+
 void Server::zoomMenuCancelPending() {
     if (zm && !zm->open && zm->timer) {
         wl_event_source_timer_update(zm->timer, 0);

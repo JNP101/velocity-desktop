@@ -390,6 +390,7 @@ struct Server {
     // own and say so on the control fifo ("zoom-hover PID X Y": the light's centre, window-local).
     ZoomMenu* zm = nullptr;
     void zoomMenuCancelPending();
+    bool zoomMenuOpen() const;
     void zoomHover(View* v, double cx, double cy);   // the pointer came onto v's green light (layout coords)
     bool zoomMenuMotion();                   // true: the pointer is over the popover (used up)
     bool zoomMenuButton(bool press);         // true: the click was the popover's
