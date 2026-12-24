@@ -1109,7 +1109,7 @@ void Shell::tick() {
         pendingRefreshAt_ = -1.f;
         if (target == "status:control" && ccOpen_) {
             if (now() - lastPwrRef_ > 3.f) { sys::refreshPower(); lastPwrRef_ = now(); }
-            if (now() - lastMediaRef_ > 3.f) { refreshMedia(); lastMediaRef_ = now(); }
+            if (now() - lastMediaRef_ > 1.2f || (ccMedia_.checkAt >= 0 && now() >= ccMedia_.checkAt)) { ccMedia_.checkAt = -1; if (refreshMedia()) redrawAll(); lastMediaRef_ = now(); }
             redrawAll();
         } else if (dockMenuFor_ == target) {
             openStatusMenu(target, true);

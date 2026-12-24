@@ -328,24 +328,29 @@ void Shell::onInput(const platform::InputEvent& e) {
             notchBounceAt_ = now();
             notchOpen_ = !notchOpen_;
             animating_ = true;
+            updateOverlay();
+            redrawAll();
             break;
         }
         if (h == "notch:prev" || h == "notch:play" || h == "notch:next") {
             mediaControl(h == "notch:play" ? "PlayPause" : h == "notch:prev" ? "Previous" : "Next");
             ccMedia_.checkAt = now() + 0.35f;
             animating_ = true;
+            redrawAll();
             break;
         }
         if (h == "notch:stoprec") {
             compositorCtl("record stop");
             notchOpen_ = false;
             animating_ = true;
+            redrawAll();
             break;
         }
         if (h == "notch:card") break;
         if (notchOpen_) {
             notchOpen_ = false;
             animating_ = true;
+            redrawAll();
             break;
         }
         if (ccOpen_ && h.rfind("cc", 0) != 0 && h != "status:control") {
