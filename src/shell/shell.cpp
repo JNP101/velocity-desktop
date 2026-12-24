@@ -858,6 +858,7 @@ void Shell::renderPart(Part p) {
             drawLaunchpad();
             drawSpotlight();
             drawClipboard();
+            drawNotchOverlay();
             drawMenu();
             drawWindowPicker();
             drawDownloads();

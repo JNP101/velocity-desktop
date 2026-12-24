@@ -328,7 +328,6 @@ void Shell::onInput(const platform::InputEvent& e) {
             notchBounceAt_ = now();
             notchOpen_ = !notchOpen_;
             animating_ = true;
-            updateOverlay();
             redrawAll();
             break;
         }
