@@ -797,64 +797,89 @@ void Shell::drawNotchOverlay() {
         R().rectBorder(nr, rad, Color::black(0), 1.f, Color::white(0.12f));
     cur_->hits.push_back({"notch:card", Rect{nr.x, 0.f, nr.w, h - 12.f}});
 
-    float cAlpha = motion::clamp01((notchExp_ - 0.35f) / 0.55f);
-    if (cAlpha <= 0.01f) return;
+    float p = motion::clamp01(notchExp_);
+    float subA = motion::clamp01((p - 0.25f) / 0.55f);
     animating_ = true;
 
-    Rect in{nr.x + 18.f, 14.f, w - 36.f, h - 30.f};
-    Color w1 = Color::white(0.95f * cAlpha), w2 = Color::white(0.62f * cAlpha);
+    R().pushClip(nr);
+    Color w1 = Color::white(0.95f), w2 = Color::white(0.62f * subA);
     if (notchMode_ == 3) {
-        // Album art 64x64
-        Rect art{in.x, in.y + 4.f, 64.f, 64.f};
+        // Shared-element morph: album art 18x18 -> 64x64
+        float artS = 18.f + (64.f - 18.f) * p;
+        float artR = 4.f + (12.f - 4.f) * p;
+        float artX = nr.x + 12.f + 6.f * p;
+        float compactArtY = (kMenuBarH - 2.f) * 0.5f - 9.f;
+        float artY = compactArtY + (18.f - compactArtY) * p;
+        Rect art{artX, artY, artS, artS};
         bool pic = false;
         if (!ccMedia_.art.empty()) {
             auto tex = R().loadImage(ccMedia_.art);
             if (tex.id) {
-                R().image(art, tex.id, 12.f);
+                R().image(art, tex.id, artR);
                 pic = true;
             }
         }
         if (!pic) {
-            R().rect(art, 12.f, Color::white(0.10f * cAlpha));
-            symbol(art.inset(18.f), "music.note", w2, 0);
+            R().rect(art, artR, Color::white(0.10f));
+            if (p > 0.35f) symbol(art.inset(artS * 0.28f), "music.note", Color::white(0.65f * subA), 0);
         }
-        float tx = art.right() + 14.f, tw = in.right() - tx - 26.f;
-        ts_.drawIn(R(), Semibold, 13.5f, {tx, in.y + 10.f, tw, 20.f},
-                   ts_.ellipsize(Semibold, 13.5f, ccMedia_.title, tw), w1, 0);
-        std::string sub = !ccMedia_.artist.empty() ? ccMedia_.artist : ccMedia_.app;
-        ts_.drawIn(R(), Regular, 11.5f, {tx, in.y + 32.f, tw, 18.f},
-                   ts_.ellipsize(Regular, 11.5f, sub, tw), w2, 0);
-        // Equalizer right
+
+        // Equalizer continuously anchored right
+        float eqX = nr.right() - (12.f + 16.f) - (6.f * p);
+        float eqY = (kMenuBarH - 2.f) * 0.5f + (38.f - (kMenuBarH - 2.f) * 0.5f) * p;
         for (int i = 0; i < 3; i++) {
-            float bh = ccMedia_.playing ? (4.f + 9.f * (0.5f + 0.5f * std::sin(t * 6.5f + i * 1.4f))) : 4.f;
-            R().rect({in.right() - 16.f + i * 5.f, in.y + 24.f - bh * 0.5f, 3.f, bh}, 1.5f, kAccent.alpha(cAlpha));
+            float bh = ccMedia_.playing ? (4.f + (7.f + 2.f * p) * (0.5f + 0.5f * std::sin(t * 6.5f + i * 1.4f))) : 4.f;
+            R().rect({eqX + i * 5.f, eqY - bh * 0.5f, 3.f, bh}, 1.5f, kAccent);
         }
-        // Controls row
-        const char* syms[3] = {"backward.fill", ccMedia_.playing ? "pause.fill" : "play.fill", "forward.fill"};
-        const char* ids[3] = {"notch:prev", "notch:play", "notch:next"};
-        float by = in.bottom() - 32.f;
-        for (int i = 0; i < 3; i++) {
-            Rect b{in.cx() + (i - 1) * 58.f - 18.f, by, 36.f, 32.f};
-            if (hover_ == ids[i]) R().rect(b, 10.f, Color::white(0.14f * cAlpha));
-            symbol(b.inset(8.f), syms[i], w1, 0);
-            cur_->hits.push_back({ids[i], b});
+
+        // Title continuously slides & scales next to morphing album art
+        float tx = art.right() + 8.f + 6.f * p;
+        float tw = std::max(20.f, eqX - tx - 8.f);
+        float tSize = 11.5f + 2.f * p;
+        float tY = 0.f + 24.f * p;
+        float tH = (kMenuBarH - 2.f) + (20.f - (kMenuBarH - 2.f)) * p;
+        ts_.drawIn(R(), p > 0.5f ? Semibold : Medium, tSize, {tx, tY, tw, tH},
+                   ts_.ellipsize(p > 0.5f ? Semibold : Medium, tSize, ccMedia_.title, tw), w1, 0);
+
+        // Artist subtitle & playback controls fade + slide in smoothly
+        if (subA > 0.01f) {
+            float slide = 6.f * (1.f - subA);
+            std::string sub = !ccMedia_.artist.empty() ? ccMedia_.artist : ccMedia_.app;
+            ts_.drawIn(R(), Regular, 11.5f, {tx, 46.f + slide, tw, 18.f},
+                       ts_.ellipsize(Regular, 11.5f, sub, tw), w2, 0);
+            const char* syms[3] = {"backward.fill", ccMedia_.playing ? "pause.fill" : "play.fill", "forward.fill"};
+            const char* ids[3] = {"notch:prev", "notch:play", "notch:next"};
+            float by = nr.bottom() - 46.f + slide;
+            for (int i = 0; i < 3; i++) {
+                Rect b{nr.cx() + (i - 1) * 58.f - 18.f, by, 36.f, 32.f};
+                if (hover_ == ids[i]) R().rect(b, 10.f, Color::white(0.14f * subA));
+                symbol(b.inset(8.f), syms[i], Color::white(0.95f * subA), 0);
+                if (subA > 0.4f) cur_->hits.push_back({ids[i], b});
+            }
         }
     } else if (notchMode_ == 2) {
         float pulse = 0.55f + 0.45f * std::sin(t * 4.5f);
-        R().rect({in.x + 2.f, in.cy() - 6.f, 12.f, 12.f}, 6.f, Color::rgb(255, 69, 58).alpha(cAlpha * pulse));
+        float cy = (kMenuBarH - 2.f) * 0.5f + ((nr.h - 12.f) * 0.5f - (kMenuBarH - 2.f) * 0.5f) * p;
+        float dotR = 4.f + 2.f * p;
+        R().rect({nr.x + 16.f, cy - dotR, dotR * 2.f, dotR * 2.f}, dotR, Color::rgb(255, 69, 58).alpha(pulse));
         int secs = std::max(0, (int)(t - recordingAt_));
         char buf[64];
-        snprintf(buf, sizeof buf, "Recording  %02d:%02d", secs / 60, secs % 60);
-        ts_.drawIn(R(), Semibold, 13.5f, {in.x + 24.f, in.y, in.w - 110.f, in.h}, buf, w1, 0);
-        Rect stop{in.right() - 78.f, in.cy() - 15.f, 78.f, 30.f};
-        R().rect(stop, 15.f, Color::rgb(255, 69, 58).alpha(cAlpha));
-        ts_.drawIn(R(), Semibold, 12.f, stop, tr("Stop"), Color::white(cAlpha), 1);
-        cur_->hits.push_back({"notch:stoprec", stop});
+        snprintf(buf, sizeof buf, p > 0.4f ? "Recording  %02d:%02d" : "%02d:%02d", secs / 60, secs % 60);
+        ts_.drawIn(R(), Semibold, 11.5f + 2.f * p, {nr.x + 36.f, cy - 11.f, nr.w - 130.f, 22.f}, buf, w1, 0);
+        if (subA > 0.01f) {
+            Rect stop{nr.right() - 96.f, cy - 15.f, 78.f, 30.f};
+            R().rect(stop, 15.f, Color::rgb(255, 69, 58).alpha(subA));
+            ts_.drawIn(R(), Semibold, 12.f, stop, tr("Stop"), Color::white(subA), 1);
+            if (subA > 0.4f) cur_->hits.push_back({"notch:stoprec", stop});
+        }
     } else if (notchMode_ == 1) {
-        R().rect({in.x + 2.f, in.cy() - 8.f, 16.f, 16.f}, 8.f, Color::rgb(48, 209, 88).alpha(cAlpha));
+        float cy = (kMenuBarH - 2.f) * 0.5f + ((nr.h - 12.f) * 0.5f - (kMenuBarH - 2.f) * 0.5f) * p;
+        float dotR = 4.f + 4.f * p;
+        R().rect({nr.x + 16.f, cy - dotR, dotR * 2.f, dotR * 2.f}, dotR, Color::rgb(48, 209, 88));
         std::string txt = tr("Charging") + " · " + std::to_string(batPct_) + "%";
-        ts_.drawIn(R(), Semibold, 14.f, {in.x + 28.f, in.y, in.w - 28.f, in.h}, txt, w1, 0);
+        ts_.drawIn(R(), Semibold, 11.5f + 2.5f * p, {nr.x + 40.f, cy - 11.f, nr.w - 56.f, 22.f}, txt, w1, 0);
     }
+    R().popClip();
 }
 
 float Shell::menuWidth(const std::vector<MenuEntry>& entries, float minW) {
