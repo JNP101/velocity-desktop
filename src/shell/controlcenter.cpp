@@ -320,8 +320,7 @@ void Shell::drawControlCenter() {
         const std::string icon = !m.have ? "" : usable(m.icon) ? m.icon : usable(m.app) ? m.app : "";
         bool pic = false;
         if (m.have && !m.art.empty()) {
-            int px = (int)std::lround(art.w * r.scale());
-            if (gfx::Texture t = r.loadImage(m.art, px, px, false); t.id && t.w > 0 && t.h > 0) {
+            if (gfx::Texture t = r.loadImage(m.art); t.id && t.w > 0 && t.h > 0) {
                 pic = true;
                 float aspect = t.w / t.h;
                 if (std::fabs(aspect - 1) < 0.15f) r.image(art, t.id, 10);
