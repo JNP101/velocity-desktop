@@ -61,16 +61,35 @@ std::string distroFamily() {
 std::string cpuModel() {
     std::ifstream f("/proc/cpuinfo");
     std::string line;
-    int cores = 0;
+    int cores = 0, procs = 0;
     std::string model;
     while (std::getline(f, line)) {
+        if (line.rfind("processor", 0) == 0) procs++;
         if (line.rfind("model name", 0) == 0) {
             cores++;
             if (model.empty()) model = trim(line.substr(line.find(':') + 1));
         }
     }
+    if (cores == 0) cores = procs;
+    auto slurp = [](const char* path) -> std::string {
+        std::ifstream in(path, std::ios::binary);
+        if (!in) return {};
+        std::string s((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        size_t z = s.find('\0');
+        if (z != std::string::npos) s.resize(z);
+        return trim(s);
+    };
+    if (model.empty()) {
+        std::string fam = slurp("/sys/devices/soc0/family");
+        std::string mach = slurp("/sys/devices/soc0/machine");
+        if (!fam.empty() && !mach.empty())
+            model = (mach.rfind(fam, 0) == 0) ? mach : (fam + " " + mach);
+        else if (!mach.empty()) model = mach;
+        else if (!fam.empty()) model = fam;
+    }
+    if (model.empty()) model = slurp("/proc/device-tree/model");
     if (model.empty()) return tr("Unknown CPU");
-    return trf("%1 (%2 threads)", model, cores);
+    return cores > 0 ? trf("%1 (%2 threads)", model, cores) : model;
 }
 
 std::string memoryTotal() {

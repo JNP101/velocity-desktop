@@ -329,7 +329,24 @@ Cpu cpu() {
             while (in >> w) c.flags.insert(w);
         } else if ((k == "Hardware" || k == "Model") && c.model.empty()) {
             c.model = v;   // Arm boards
+        } else if (k == "CPU implementer" && c.vendor.empty()) {
+            if (v == "0x51") c.vendor = "Qualcomm";
+            else if (v == "0x41") c.vendor = "ARM";
+            else if (v == "0x61") c.vendor = "Apple";
         }
+    }
+    if (c.model.empty()) {
+        std::string fam = trim(readFile("/sys/devices/soc0/family"));
+        std::string mach = trim(readFile("/sys/devices/soc0/machine"));
+        if (!fam.empty() && !mach.empty())
+            c.model = (mach.rfind(fam, 0) == 0) ? mach : (fam + " " + mach);
+        else if (!mach.empty()) c.model = mach;
+        else if (!fam.empty()) c.model = fam;
+    }
+    if (c.model.empty()) {
+        std::string dt = readFile("/proc/device-tree/model");
+        dt.erase(std::find(dt.begin(), dt.end(), '\0'), dt.end());
+        c.model = trim(dt);
     }
     if (!core.empty()) cores.insert(phys + "/" + core);
     c.cores = cores.empty() ? c.threads : (int)cores.size();
