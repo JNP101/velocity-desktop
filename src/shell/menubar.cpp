@@ -740,8 +740,11 @@ void Shell::drawMenuBar() {
                     bool drewArt = false;
                     if (!ccMedia_.art.empty()) {
                         auto tex = R().loadImage(ccMedia_.art);
-                        if (tex.id) {
-                            R().image(artR, tex.id, 4.f);
+                        if (tex.id && tex.w > 0 && tex.h > 0) {
+                            R().pushClip(artR);
+                            float k = std::max(artR.w / tex.w, artR.h / tex.h);
+                            R().image({artR.cx() - tex.w * k * 0.5f, artR.cy() - tex.h * k * 0.5f, tex.w * k, tex.h * k}, tex.id, 4.f);
+                            R().popClip();
                             drewArt = true;
                         }
                     }
@@ -814,8 +817,11 @@ void Shell::drawNotchOverlay() {
         bool pic = false;
         if (!ccMedia_.art.empty()) {
             auto tex = R().loadImage(ccMedia_.art);
-            if (tex.id) {
-                R().image(art, tex.id, artR);
+            if (tex.id && tex.w > 0 && tex.h > 0) {
+                R().pushClip(art);
+                float k = std::max(art.w / tex.w, art.h / tex.h);
+                R().image({art.cx() - tex.w * k * 0.5f, art.cy() - tex.h * k * 0.5f, tex.w * k, tex.h * k}, tex.id, artR);
+                R().popClip();
                 pic = true;
             }
         }

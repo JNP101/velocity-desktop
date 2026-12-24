@@ -326,9 +326,10 @@ void Shell::drawControlCenter() {
                 float aspect = t.w / t.h;
                 if (std::fabs(aspect - 1) < 0.15f) r.image(art, t.id, 10);
                 else {
-                    r.rect(art, 10, Color::black(0.85f));
-                    float k = std::min(art.w / t.w, art.h / t.h);
-                    r.image({art.cx() - t.w * k / 2, art.cy() - t.h * k / 2, t.w * k, t.h * k}, t.id, 3);
+                    r.pushClip(art);
+                    float k = std::max(art.w / t.w, art.h / t.h);
+                    r.image({art.cx() - t.w * k / 2, art.cy() - t.h * k / 2, t.w * k, t.h * k}, t.id, 10);
+                    r.popClip();
                 }
             }
         }
