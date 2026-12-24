@@ -650,6 +650,62 @@ void Shell::drawMenuBar() {
 
     L.compute(root, W_, kMenuBarH);
     L.paint(R(), root, &cur_->hits);
+
+    // MacBook Pro Notch-style Dynamic HUD (Charging, Recording, Now Playing)
+    if (W_ >= 800) {
+        float t = now();
+        int mode = 0; // 1 = charging, 2 = recording, 3 = now playing
+        float alpha = 1.f;
+        float nw = 0;
+        if (batChg_ && t - batPlugAt_ >= 0.f && t - batPlugAt_ < 2.8f) {
+            mode = 1;
+            nw = 186;
+            float dt = t - batPlugAt_;
+            if (dt < 0.22f) { alpha = motion::easeOut(dt / 0.22f); animating_ = true; }
+            else if (dt > 2.4f) { alpha = motion::clamp01((2.8f - dt) / 0.4f); animating_ = true; }
+            else animating_ = true;
+        } else if (recording_) {
+            mode = 2;
+            nw = 148;
+            animating_ = true;
+        } else if (ccMedia_.playing && !ccMedia_.title.empty()) {
+            mode = 3;
+            nw = 220;
+            animating_ = true;
+        }
+        if (mode > 0 && alpha > 0.01f) {
+            float nh = kMenuBarH + 10.f;
+            Rect nr{W_ * 0.5f - nw * 0.5f, -12.f, nw, nh};
+            R().rect(nr, 12.f, Color{0.05f, 0.05f, 0.06f, 0.94f * alpha});
+            if (settings_.flag("glass.edges"))
+                R().rectBorder(nr, 12.f, Color::black(0), 1.f, Color::white(0.10f * alpha));
+            Rect inner{nr.x + 12.f, 0.f, nw - 24.f, kMenuBarH - 2.f};
+            if (mode == 1) {
+                R().rect({inner.x + 2.f, inner.cy() - 4.f, 8.f, 8.f}, 4.f, Color::rgb(48, 209, 88).alpha(alpha));
+                std::string txt = tr("Charging") + "  " + std::to_string(batPct_) + "%";
+                ts_.drawIn(R(), Semibold, 11.5f, {inner.x + 16.f, inner.y, inner.w - 16.f, inner.h},
+                           txt, Color::white(0.95f * alpha), 1);
+            } else if (mode == 2) {
+                float pulse = 0.55f + 0.45f * std::sin(t * 4.5f);
+                R().rect({inner.x + 4.f, inner.cy() - 4.f, 8.f, 8.f}, 4.f, Color::rgb(255, 69, 58).alpha(alpha * pulse));
+                int secs = std::max(0, (int)(t - recordingAt_));
+                char buf[32];
+                snprintf(buf, sizeof buf, "%02d:%02d", secs / 60, secs % 60);
+                ts_.drawIn(R(), Semibold, 11.5f, {inner.x + 16.f, inner.y, inner.w - 16.f, inner.h},
+                           buf, Color::white(0.95f * alpha), 1);
+            } else if (mode == 3) {
+                // 3-bar accent equalizer
+                for (int i = 0; i < 3; i++) {
+                    float bh = 4.f + 7.f * (0.5f + 0.5f * std::sin(t * 6.5f + i * 1.4f));
+                    R().rect({inner.x + 2.f + i * 4.5f, inner.cy() - bh * 0.5f, 2.8f, bh}, 1.4f, kAccent.alpha(alpha));
+                }
+                std::string title = ccMedia_.title;
+                if (title.size() > 26) title = title.substr(0, 23) + "...";
+                ts_.drawIn(R(), Medium, 11.f, {inner.x + 20.f, inner.y, inner.w - 22.f, inner.h},
+                           title, Color::white(0.92f * alpha), 0);
+            }
+        }
+    }
 }
 
 float Shell::menuWidth(const std::vector<MenuEntry>& entries, float minW) {
